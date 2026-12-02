@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Exploring Intersegment Differences for Red Meat
+Consumption and Reduction: An Application of the CADM model on the
+Quebecer Population</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Exploring Intersegment Differences for Red Meat Consumption and
+Reduction: An Application of the CADM model on the Quebecer Population
+</p>
+<p class="meta">
+2026-12-02 · Metacheck 0.4.4.41
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>2</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>2</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>11</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(2)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 2 imprecise <em>p</em> values out of 16 detected <em>p</em>
+values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Reporting <em>p</em> values imprecisely (e.g., <em>p</em> &lt; .05)
+reduces transparency, reproducibility, and re-use (e.g., in <em>p</em>
+value meta-analyses). Best practice is to report exact p-values with
+three decimal places (e.g., <em>p</em> = .032) unless <em>p</em> values
+are smaller than 0.001, in which case you can use <em>p</em> &lt;
+.001.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (e.g., “decreased at the <em>p</em>
+&lt; .05 significance threshold”).</p>
+<table class="dt-static">
+<colgroup>
+<col style="width:10%" />
+<col style="width:90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align:left;">
+P-Value
+</th>
+<th style="text-align:left;">
+Text
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+p-value&lt;0.005
+</td>
+<td style="text-align:left;">
+This last point is supported by the finding that habit was a strong
+predictor of red meat consumption frequency (β = 0.657,
+p-value&lt;0.005).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p ≤ .007
+</td>
+<td style="text-align:left;">
+In the personal norms’ equation, awareness of consequences was
+significant in every segment (all p ≤ .007).
+</td>
+</tr>
+</tbody>
+</table>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>The APA manual states: Report exact <em>p</em> values (e.g.,
+<em>p</em> = .031) to two or three decimal places. However, report
+<em>p</em> values less than .001 as <em>p</em> &lt; .001. However, 2
+decimals is too imprecise for many use-cases (e.g., a <em>p</em> value
+meta-analysis), so report <em>p</em> values with three digits.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Effect
+Sizes in t-tests and F-tests</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 1 t-test and/or F-test where effect sizes are not reported.
+Check these tests in the table below, and consider adding effect
+sizes.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We recommend checking the sentences below, and add any missing effect
+sizes.</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Similarly to the intention path, the interaction model did not improve
+fit relative to the common-effects model, F(10, 1364) = 1.45, p = .155,
+and the segment-specific slope comparisons were not statistically
+significant (see Table 9).
+</td>
+</tr>
+</tbody>
+</table>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>For metascientific articles demonstrating that effect sizes are often
+not reported:</p>
+<ul>
+<li>Peng, C.-Y. J., Chen, L.-T., Chiang, H.-M., &amp; Chiang, Y.-C.
+(2013). The Impact of APA and AERA Guidelines on Effect Size Reporting.
+Educational Psychology Review, 25(2), 157–209. <a href="doi:%5B10.1007/s10648-013-9218-2" class="uri">doi:[10.1007/s10648-013-9218-2</a>](<a href="https://doi.org/10.1007/s10648-013-9218-2" class="uri">https://doi.org/10.1007/s10648-013-9218-2</a>).</li>
+</ul>
+<p>For educational material on reporting effect sizes:</p>
+<ul>
+<li><a href="https://matthewbjane.quarto.pub/guide-to-effect-sizes-and-confidence-intervals/">Guide
+to Effect Sizes and Confidence Intervals</a></li>
+</ul>
+</div>
+<div class="callout-tip" title="All detected and assessed stats" collapse="true">
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Sentence
+</th>
+<th style="text-align:left;">
+Effect Size
+</th>
+<th style="text-align:left;">
+Reported Test
+</th>
+<th style="text-align:left;">
+Test Type
+</th>
+<th style="text-align:left;">
+d Coherence
+</th>
+<th style="text-align:left;">
+d Assumption
+</th>
+<th style="text-align:left;">
+d Coherence Note
+</th>
+<th style="text-align:left;">
+eta Coherence
+</th>
+<th style="text-align:left;">
+eta Assumption
+</th>
+<th style="text-align:left;">
+eta Coherence Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Similarly to the intention path, the interaction model did not improve
+fit relative to the common-effects model, F(10, 1364) = 1.45, p = .155,
+and the segment-specific slope comparisons were not statistically
+significant (see Table 9).
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+F(10, 1364) = 1.45
+</td>
+<td style="text-align:left;">
+F-test
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+indeterminate
+</td>
+<td style="text-align:left;">
+none
+</td>
+<td style="text-align:left;">
+No parseable eta-squared effect size found.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(2)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>1 of 1 paper appeared to report data about people or animals that
+need an ethics statement, and lacked one.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>The paper appears to analyse data about people, but we could not tell
+where the data came from. If the authors collected them, or obtained
+records for this study, an ethics statement is needed. If they come from
+an open resource such as UK Biobank or NHANES, it is not. We found no
+ethics statement.</p>
+<p>We based this on: a named study, survey or cohort.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 4 non-significant p values that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<table class="dt-static">
+<colgroup>
+<col style="width:10%" />
+<col style="width:90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align:left;">
+Text
+</th>
+<th style="text-align:left;">
+Sentence
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+p-value=0.600
+</td>
+<td style="text-align:left;">
+Hypotheses testing: As shown in Table 5 and Figure 2, all our hypotheses
+were confirmed, except for H7: behavioral intention was not
+significantly associated with the frequency of consuming red meat (β =
+-0.017, p-value=0.600).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p-value=0.600
+</td>
+<td style="text-align:left;">
+Importantly, however, intention to reduce read meat did not
+significantly predict red meat consumption frequency (β = -0.017,
+p-value=0.600).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p = .432
+</td>
+<td style="text-align:left;">
+The interaction model did not improve fit relative to the common effects
+model, LR χ²(25) = 25.54, p = .432 (see Table 9).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p = .155
+</td>
+<td style="text-align:left;">
+Similarly to the intention path, the interaction model did not improve
+fit relative to the common-effects model, F(10, 1364) = 1.45, p = .155,
+and the segment-specific slope comparisons were not statistically
+significant (see Table 9).
+</td>
+</tr>
+</tbody>
+</table>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</div>
+</div>
+</details>
+</div>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>We detected no errors in t-tests or F-tests.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(11)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Power Analysis Check</p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository).</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>PubPeer Comments</p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>RetractionWatch</p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Replication Check</p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details>
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details>
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 45 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details>
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 45 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 45 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, ηp2, and ωp2 can be computed
+against the reported value. If effects are missing, or might be
+incorrect, you the module provides a warning. The module was validated
+on APA reported statistical tests, and might miss effect sizes that were
+reported in other reporting styles. It was validated by the Metacheck
+team on papers published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of six labels: <code>own_this</code> (made by the authors for
+this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), or <code>not_data</code> (a publication such as a
+preprint, not a deposit), with <code>ownership_group</code> (“own”,
+“others”, “not_data”) and the reason. It is decided without a language
+model, from the sentence or reference that cites the link, the paper’s
+authors (names, ORCID iDs, affiliations), and what the deposit’s own
+record and files say (who made it, what it names, when, whether it is a
+software package; for an OSF project cited only in the reference list,
+its record alone). On a round of labelled links the rules had not been
+written from, the three groups were right for 98% of links in the main
+text (93 of 95) and 90% in reference lists (74 of 82); the labels were
+made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. When every linked deposit is set aside, the traffic
+light is “na”. A deposit that is the paper’s own is counted as such when
+its README, title or description names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>People have different opinions, attitudes, and habits regarding red meat consumption and reduction, and research on this subject is multiplying. To date, researchers have explored red meat reduction using traditional behavioral framework such as TPB or NAM, with the absence namely of habitual processes within the model. Moreover, segmentation research has been mostly descriptive, limiting the potential to test whether the theoretical behavioral path is heterogeneous or homogenous among existing consumer segments. This paper aims to close this gap, by 1) modeling red meat reduction using the Comprehensive Action Determination Model, 2) conducting a segmentation exercise to explore existing consumer segments, and 3) exploring whether the model&#x27;s structural paths hold across segments. Study 1 confirmed that the structured path of the CADM model explains the associations between variables for red meat reduction behavior, except for that between intention and behavior, which was not significant. Study 2 identified 6 consumer profiles, from less to more sustainable: Habitual Eaters, Low-Norms Uncommitted Reducers, High-Norms Uncommitted Reducers, Habit-Driven Intentional Reducers, Less Habit-Driven Intentional Reducers, and Committed Reducers. Study 3 suggested that the structured path might vary across profiles for the determinants of behavior (habit and intention), but not for those of intention or personal norms. Interestingly, red meat consumption habit was consistently significant and positively influenced the frequency of red meat consumption across all profiles. The findings advance both theory and practice on red meat reduction.</p>
+<h3>Introduction</h3>
+<p>The urgency to act and protect earth&#x27;s resources and ecosystems is rising, as the current global consumption trends are beyond Earth&#x27;s capacity to regenerate. Particularly, the food sector is considered one of the main contributors to greenhouse gas emissions (along with construction and transport), specifically with rising demand for meat and diary, driven by income growth and urbanization trends primarily in western developed countries (Mishra, 2025).</p>
+<p>Red meat consumption has been on the debate table for a number of years, because of its high environmental impact, and the important mitigation potential that can be derived from reducing or eliminating this food item from people&#x27;s diets. Namely, the carbon footprint of red meat is 3 to 9 times that of poultry (Poore &amp; Nemecek, 2018). As such, reducing red meat consumption has been identified by the Eat-Lancet Commission as a primordial goal to achieve by 2050, as part of the critically needed diet transformation (Willett et al., 2019). Widespread dietary shifts towards reduced red meat consumption can limit the adverse environmental effects of the food system, however, these shifts require a deep understanding of the mechanisms underlying meat reduction and key levers for respective behavioral change.</p>
+<h3>Theoretical Background</h3>
+<h3>Modeling Red Meat Consumption: Social Psychology Models</h3>
+<p>To understand the explicative mechanisms underlying red meat consumption / reduction, researchers have adopted either a rationalistic perspective (Theory of Planned Behavior, Value-Norm-Behavior) or a habit-based perspective (Lanzini &amp; Tencati, 2023), with each having their share of applications and studies validating its relevance in explaining the behavior at hand.</p>
+<h3>Theory of Planned Behavior</h3>
+<p>The Theory of Planned Behavior (TPB), proposed by Icek Ajzen, is a widely used framework for predicting and understanding human behavior, specifically in the context of eco-friendly behaviors (Ajzen, 1991).</p>
+<p>The main premises of this theory can be distilled into two main propositions. Attitude directly affects behavioral intentions which in turn shape behavior. And subjective norms along with perceived behavioral control (PBC) influence behavior through the mediation of intention. Broadly in pro-environmental research, the variables of the TPB, specifically, attitude, subjective norm, and PBC have been found to influence intentions and consequently behavior to act responsibly (ElHaffar et al., 2020; Li et al., 2019).</p>
+<p>In the context of reducing red meat consumption, several studies confirm this link. Wolstenholme et al (2021b) for instance, showed that attitude, subjective norms, and PBC motivate the intention to reduce red meat, mediated by nationality (UK vs Italy) and readiness to change. In addition, Çoker &amp; van der Linden (2022) apply the TPB on meat reduction and find similar trends, as the attitude, subjective norm, and PBC positively impact behavioral intention. Castellini &amp; Graffigna (2024) also use the TPB variables to predict meat reduction, and find that attitudes and subjective norms have a positive and significant effect on behavioral intentions, while PBC exerts a direct, significant effect on behavior.</p>
+<p>Nevertheless, the TPB has been criticized for not being comprehensive in the inclusion of broader explanatory variables such as values (Goh et al 2017 as cited by (Lanzini &amp; Tencati, 2023)).</p>
+<h3>Norm Activation Model and Value-Belief-Norm Model</h3>
+<p>Since performing a pro-environmental behavior is closely linked to duty, obligation and altruism, theories based on moral norms have been proposed as an alternative to explain and predict such behaviors. The norm activation model (NAM), for instance, posits that behavior is activated by a feeling of personal moral obligation (personal norm), which is ignited through two main factors: awareness of consequences, i.e. what would happen if one does not perform the action, and the ascription of responsibility i.e. having a sense of personal responsibility towards performing the action (Lanzini &amp; Tencati, 2023).</p>
+<p>Another moral based theory is the value-belief norm (VBN), which stipulates that behavior is the outcome of a chain of dependant constructs, each one influencing the next. As such, fundamental values guiding a person&#x27;s life choices represent the first building blocks, which encompass biospheric, altruistic and egoistic values. These values influence a person&#x27;s beliefs and worldview, specifically the ecological worldview (perceptions about the environment and human relation, also captured in the New Environmental Paradigm), awareness of consequences and ascription of responsibility (explained above). The chain then simulates that of the NAM in the sequence leading to behavioral activation (Stern, 2000).</p>
+<p>Empirical evidence shows the relevance of such a normative behavioral sequence in activating pro-environmental behaviors such as electric vehicle adoption and RMR (Saleem et al., 2025). For example, Lai et al., (2020) conducted an online supermarket simulation and showed that the VBN chain holds true for predicting meat consumption, as biospheric values and descriptive norms activate the VBN sequence, directly influencing personal norms and subsequently behavior. A similar pattern is presented in a recent publication where VBN causal pathways were found significant, confirming that fundamental values (biospheric, altruistic and egoistic) determine world view perceptions, which in turn activate personal norms and behavior to reduce red meat (Kardar, 2025).</p>
+<p>Both the TPB and the VBN frameworks provide substantial explanatory margin to RMR, whether independent (such as in the studies mentioned above) or combined (such as in the work of Carfora et al., 2020). These models delineate the rational and the normative boundaries of behavior but lack one final component to complete the picture: habits.</p>
+<h3>The Comprehensive Action Determination Model</h3>
+<p>To overcome the shortcomings of rational and normative behavioral models, Klöckner &amp; Blöbaum (2010) integrated several of these models together into one comprehensive framework, and added habit as a key variables that play a detrimental role in predicting behavior. This framework has been referred to as the Comprehensive Action Determination Model, and it posits that behavior is determined by both deliberate factors such as intention and perceived behavioral control (variables derived from the Theory of Planned Behavior), and habitual processes (a component that is absent from classic psychological models). Other variables complement the model to draw the cognitive sequence of behavioral influence. For instance, social norms dictate personal norms that in turn influence intentions (Klöckner, 2015). Another route of influence is that starting with the environmental worldview (New environmental paradigm), passing through awareness of consequences, then ascription of responsibility and personal norms. These variables are delineated in the Value Belief Norm theory, and are also part of the comprehensive model, however, their influence is farther away from behavior, affecting it indirectly.</p>
+<p>Research on sustainable consumption behavior confirmed that combining rational, normative and habitual constructs exhibits a higher predictive power, and better highlights the cognitive links that lead to the adoption of a specific behavior (Lanzini &amp; Tencati, 2023). Applications of the CADM has mostly been focused on recycling behavior (Ataei et al., 2025; Dong et al., 2025; Fang et al., 2021; Ofstad et al., 2017), however, its potential expands to other pro-environmental behaviors.</p>
+<p>Because of its comprehensive nature, we adopt the CADM as a base for our study, first to explore its viability on RMR behavior, then to determine the variables that will be included in the segmentation exercise, and later to test the relations between the different variables within each identified segment.</p>
+<h3>Segmenting red meat consumers and reducers</h3>
+<p>In the food sector, scholars have paid particular attention to red meat consumption and reduction behavior due to their potential mitigating effect (See Table 1 for summary). Two streams of research exist in this body of literature.</p>
+<p>A first stream of research takes the whole population and divides it into a continuum of consumers from vegans to frequent meat eaters. For instance, Zimmerman (2024) divides the US population, based on a representative sample of 1000 respondents, into four segments: 1) veg*ns, 2) flexitarians, 3) future flexitarians, and 4) committed meat eaters. They included willingness to reduce red meat, as well as the latitude of acceptance, non-commitment, and rejection of the reduction behavior as segmentation variables. Similarly, Aschemann-Witzel et al. (2023) perform a segmentation on the Danish population, and present 3 segments and 8 subsegments. Their segmentation variables include environmental concern, perceived benefit of reducing meat, perceived beliefs about meat production and consumption, conflict perception, number of people known to have reduced meat consumption, and importance of others who have reduced meat consumption. Lacroix &amp; Gifford (2019) divided their Canadian consumer sample into three groups: high-, moderate-, and low-hindrance based on their perceived hindrances to reduce red meat. They include eighteen variables in their segmentation model that cover a wide range of psychographic and behavioral variables, such as environmental identity and dependence on meat.</p>
+<p>A second stream of research excludes the vegans and vegetarians and then divides the rest of the sample into segments. Delley et al (2024) for instance applies this approach to populations from two countries, Vietnam and Switzerland. Their results show three common segments between the two countries: 1) meat lovers (non-green), 2) proactive consumers (green), and 3) suggestible consumers (gappers), and then two distinct segments for each country, namely for Vietnam, the confident (non-green) and the anxious (green), and for Switzerland, the traditional (non-green) and the basic (non-green). Their segmentation variables include, among others, meat attachment, meat safety concerns, animal welfare and pro-environmental attitude. Two studies use the stages of change measurement from the transtheoretical model of change as their segmentation variable (Hielkema &amp; Lund, 2021; Lucas et al., 2025), where the authors exclude the respondents who are in the maintenance phase, and present consumer segments in four stages: 1) not willing, 2) willing but not ready, 3) willing and involved, and 4) committed and acting. While the segmentation is solely based on this one variables, the authors of both papers use a plethora of profiling variables to describe the resulting segments, such as perceived risk and vulnerability of overconsuming meat, meat safety concern, self-efficacy of meat reduction (Lucas et al., 2025), food choice motives, climate awareness, family support and financial burden (Hielkema &amp; Lund, 2021).</p>
+<p>The present research belongs to the second stream of research (i.e., excludes vegans and vegetarians) and uses both behavioral and psychographic segmentation variables. However, unlike the majority of the literature, this paper conducts an innovative theory-informed segmentation based on the CADM, which integrates rational, normative and habitual dimensions of behavior, making the results more solid, structured and aligned with human profiles and their decision-making processes. The survey also measured a series of questions specific to the consumption of red meat, including TPB and VBN variables, stage of change, habits, warm glow as well as motivations and barriers. The data is available https://futur-simple.ca/ressources/connaissances-perceptions-et-comportements-environnementaux-au-quebec. For the purpose of the current work, we focused on the variables related to the theoretical model adopted above. We present the measurement items in both French and English in Appendix 1.</p>
+<h3>Study 1: Testing the CADM on the general population</h3>
+<h3>Conceptual model and hypotheses</h3>
+<p>Our paper is built on the comprehensive action determination model (CADM) to explain RMR behavior and explore the correlations between the variables of the model. The CADM explains behavior through a sequential causal chain of interconnected constructs starting from those conditioning personal norms. Personal norms are defined as feelings of moral obligations to do the right thing, such as reducing red meat consumption, recycling and eating healthy (Schwartz &amp; Howard, 1981) as cited by (De Groot et al., 2021). These norms are formed through the many interactions that an individual has with his social spheres (Schwartz, 1973), overlapping therefore, and correlating with social norms, both descriptive and injunctive. Previous research findings confirm that social norms are corelated with personal norms in numerous behavioral contexts such as public transportation (Bamberg et al., 2007) and recycling (Fang et al., 2021). We posit that this link stands in the context of RMR, and hence our first hypothesis is:</p>
+<p>H1: Social norms have a positive influence on personal norms towards reducing red meat consumption.</p>
+<p>Besides social norms, personal norms are shaped by the extent to which a person feels personally concerned, responsible and capable of the behavior, i.e. ascription of responsibility is elevated. Moreover, this ascription is compound to the awareness of the negative consequences related to not taking action, as well as the positive consequences linked to taking action. The saliency and weight of these beliefs are directly linked to personal norm activation (Schwartz, 1973). This relationship has been explored in previous studies in the context of red meat consumption. For instance, Carfora et al (2020) found that awareness of consequences was significantly correlated to ascription of responsibility, which in turn influenced personal norms of RMR. Lai et al (2020) also confirmed the significant influence of awareness of consequences on personal norms. Theoretically, the CADM model placed both ascription of responsibility and awareness of consequences on the same level of influence towards personal norms, however, the original path in the VBN model makes the link sequential, from awareness to ascription to norms. Some studies found this link to be insignificant (Lai et al., 2020), while others excluded ascription of responsibility from the model altogether (Fang et al., 2021). In the present study, we follow Fang et al, and we eliminate ascription of responsibility, and keep awareness of consequences, to avoid multicollinearity, thus our second hypothesis is:</p>
+<p>H2: Awareness of consequences has a positive influence on personal norms towards reducing red meat consumption Moving downstream, personal norms directly influence behavioral intentions and behaviors, in a theorized causal relationship: the more morally obligated an individual feels to act a certain way, the more likely their behavior will follow (Schwartz, 1973). This link has been explored and confirmed in the context of sustainable behaviors, specifically, the influence of personal norms on the intention to reduce red and processed meat (Carfora et al., 2020), as well as the direct influence on the behavior of reducing red meat (Lai et al., 2020). Thus, our third hypothesis is:</p>
+<p>H3: Personal norms have a positive influence on the intention to reduce red meat consumption.</p>
+<p>In line with the TPB, we examine the direct links to behavior and behavioral intentions of several constructs, specifically the influence of attitude, subjective norms (here social norms) and PBC on behavioral intentions, and that of intention on RMR behavior, hence our fourth, fifth and sixth hypotheses are:</p>
+<p>H4: Attitude has a positive influence on behavioral intentions.</p>
+<p>H5: Social norms have a positive influence on behavioral intentions.</p>
+<p>H6: PBC has a positive influence on behavioral intentions.</p>
+<p>As for behavior, we posit that having intentions to reduce red meat would be aligned with a tendency to reduce red meat, and hence a lower frequency of consuming red meat. Hence our seventh hypothesis is :</p>
+<p>H7: Behavioral intention is negatively associated with the frequency of consuming red meat.</p>
+<p>Finally, we explore the role of habits in promoting red meat consumption. Interestingly, habits have been conceptualized in the CADM model as the extent to which the desired behavior is habitual, which attenuates the need for intentional behavioral efforts (Klöckner &amp; Blöbaum, 2010). However, recent studies have been looking at the role of antagonistic habits in obstructing the desired behavior. Indeed, when introducing a new behavior, another competing behavior usually exists, which acts as a barrier to change (Whittle et al., 2024a). It is this angle that we adopt in our current study, as it covers the construct of habits as an overlap between both concepts of habitual processes and behavioral barriers. While habits are confirmed to positively correlate directly with behaviors (Fang et al., 2021; Klöckner &amp; Blöbaum, 2010; Ofstad et al., 2017), antagonistic habits&#x27; influence has been found to be indirect, passing through intentions (Whittle et al., 2024a). We posit that antagonistic habits (habits of eating red meat), would correlate negatively both with behavioral intention and behavior, thus our eight and ninth hypotheses:</p>
+<p>H8: Antagonistic habit (habit of regularly eating red meat) has a negative influence on behavioral intention H9: Antagonistic habit (habit of regularly eating red meat) has a negative influence on the behavior of reducing red meat consumption</p>
+<p>The above presented hypotheses are presented visually through the conceptual model in Figure 1.</p>
+<h3>Conceptual Model of Study 1</h3>
+<h3>Data Analysis and Results</h3>
+<h3>Reliability and Validity of Measurement Model:</h3>
+<p>To validate the measurement tool we ran a CFA model, then we assessed internal consistency through Cronbach alpha, and composite reliability (CR), the convergent validity through average variance extracted (AVE) and discriminant validity through Heterotrait -Monotrait (HTMT) criterion. The results are presented in Table 3, Table 4, and Appendix 2. They confirm that our measurement tool is valid.foot_0</p>
+<h3>Model fit:</h3>
+<p>To test our hypotheses, we ran a structural equation model in RStudio, using the lavaan package with Maximum likelihood as the model estimator (Rosseel, 2012). Figure 1 shows the hypothesized relationships among study variables. Hypotheses testing: As shown in Table 5 and Figure 2, all our hypotheses were confirmed, except for H7: behavioral intention was not significantly associated with the frequency of consuming red meat (β = -0.017, p-value=0.600).</p>
+<h3>Path</h3>
+<h3>B SE z p β</h3>
+<p>Intention Note. B = unstandardized coefficient; SE = standard error; β = fully standardized coefficient. Variance explained: R² = .213 for Behavior, R² = .451 for Intention, and R² = .360 for Personal norms. Discussion of Study 1</p>
+<p>Study 1 examined whether the CADM framework (Klöckner &amp; Blöbaum, 2010) could explain RMR behavior among a representative sample of the Quebecer population. Overall, the results provide support for the sequential structure of the model. Consistent with the CADM, awareness of consequences and social norms were associated with personal norms, which in turn, along with attitude and PBC, correlated with intentions to reduce red meat consumption. Social norms were also directly associated with intentions. This patten replicates earlier work showing that the causal chain linking norms and beliefs across pro-environmental contexts (Ataei et al., 2025; Dong et al., 2025; Fang et al., 2021; Ofstad et al., 2017) and extends in to RMR as a target behavior, which, to the authors&#x27; knowledge has not yet been explored.</p>
+<p>Importantly, however, intention to reduce read meat did not significantly predict red meat consumption frequency (β = -0.017, p-value=0.600). This finding illustrates the well-documented intention-behavior gap (ElHaffar et al., 2020): a favorable moral obligation and motivational orientation do not necessarily translate into action. Several explanations are possible. The routes leading to intention, whether from the TPB or from the NAM, capture important psychographic variables, but fail to integrate the situational inhibitors and contextual factors that could limit taking action. Behavior was also measured at the beginning of the survey, rather than at the end, to eliminate social desirability. This might have given us more accurate, but also differently oriented responses than previous studies in this regard. In addition, the measurement of the behavior was conducted using a red meat consumption frequency scale, and not using a self-reported questionnaire of RMR. The behavior of reducing red meat consumption is deliberate, while eating red meat is habitual. Thus, investigating RMR as a target behavior (deliberate) would be counterintuitive, and would require more cognitive effort than that of eating red meat (habitual). This last point is supported by the finding that habit was a strong predictor of red meat consumption frequency (β = 0.657, p-value&lt;0.005). This is consistent with recent research which shows how habits override intentions when the relevant facilitating conditions exist (Gardner et al., 2020). In such cases, intention may add little to no predictive power once habit strength is accounted for. Our results therefore suggest that meat eating frequency is less driven by deliberate reasoning that by established habits.</p>
+<p>The findings of Study 1 describe relationships at the level of the whole sample and therefore represent an average across consumers. Such averages may mask meaningful heterogeneity, which we know exists in populations, Therefore, before drawing practical implications for interventions, it is primordial to identify the existing consumer groups within our population of interest, specifically regarding their red meat consumption habits and reduction attitudes.</p>
+<h3>Study 2: Unravelling the existing segments</h3>
+<p>While Study 1 established the viability of the CADM&#x27;s structural paths for the Quebecer population (except for that between intention and behavior), it did not highlight how individual differences could affect those paths. Our research explores the existing differences within population segments. To do that, Study 2 presents a segmentation exercise, which will feed into Study 3 to explore behavioral heterogeneity.</p>
+<h3>Choice of segmentation variables</h3>
+<p>Based on a thorough analysis of the most influential variables in our dataset (see Appendix 3 for more details), we decided to include attitude, intention, subjective norms and habits in the segmentation model.</p>
+<h3>Validation variable</h3>
+<p>Our choice of validation variable was guided by our study objective, which is to inform group-specific interventions to reduce red meat consumption. Thus, we chose the frequency of eating red meat to validate that our segments differ in their current consumption of red meat.</p>
+<h3>K-medoids clustering analysis</h3>
+<p>We used the k-medoids machine learning algorithm to cluster the data. The choice of cluster number was based on mathematical and practical considerations. The segmentation algorithm used is appropriated from the &quot;cluster&quot; package, where we used the Partitioning Around Medoids (pam) function, with &quot;Manhattan&quot; as the distance metric (Maechler, 2018).</p>
+<p>We first eliminated the vegan participants (4.27%) which left us with 1844 observations, and then we computed the 23 default indices for the optimal number of clusters, using the NbClust function from the NbClust package in R (Charrad et al., 2014). The indices pointed to varied results of optimal segments ranging from 2 to 7 (see Appendix 4). From a practical perspective, 4 to 6 clusters are considered pragmatically acceptable, and the literature shows that most of the past segmentation research classified their customers into 4 segments (Salminen et al., 2023). We opted for a two-step segmentation, starting with k=4, then proceeding to another segmentation of the larger segments (two segments out of four underwent further segmentation, each segment was further divided into two subsegments). The approach was more inductive than deductive in nature, with the aim to produce practically meaningful and theoretically distinguishable segments. Table 6. Descriptive statistics by segment Note. N = unweighted count; Weighted N = sum of survey weights. All means are weighted. Percentages for subgroups (e.g., with/without social support, habit-/health-oriented) are shown as proportions of the total sample and sum to their parent cluster.</p>
+<h3>Data Analysis and Results</h3>
+<h3>Initial Segmentation (4 segments):</h3>
+<p>The first k-medoids segmentation, with k=4, generated four segments, with the following distribution: 15.6%, 17.6%, 30.7% and 35.9%.</p>
+<p>Between-subject ANOVA and post-hoc Tukey HSD analysis showed that all four clusters are significantly different from each other in regard to the segmentation variables, i.e. attitude, intention, subjective norms, and habits. Table shows the details of those analyses.</p>
+<p>To validate our segmentation, we examined whether the resulting clusters differed on a variable that was not included in the segmentation process-specifically, the behavior variable representing the weekly frequency of consuming red meat. The analysis confirmed that the clusters are significantly distinct from one another with respect to this variable. Table 7 shows the results of the ANOVA and post-hoc Tukey HSD analysis.</p>
+<h3>Additional Segmentation (for a total of 6 segments):</h3>
+<p>The two largest segments were further divided into two groups each following similar k-medoids segmentation process, which split one segment into two groups of 9.8% and 20.9%, and the other into two groups of 15.6% and 20.3%. Post hoc ANOVA and Tukey HSD analysis were performed to explore whether each resulting pair of clusters were significantly different both on the segmentation variables and on the validation variable (weekly frequency of consuming red meat). The post hoc ANOVA and Tukey HSD analyses are included in Appendix 5.</p>
+<p>The resulting 6 segments are described next. It is noteworthy to underscore that the names chosen for each segment do not indicate the underlying mechanism of the segments&#x27; behaviors, rather it is purely based on the average scores of the segmentation variables, and the validation variable used in the analysis.</p>
+<h3>Habitual Eaters</h3>
+<p>The Habitual Meat Eaters (HE) represent 18.08% of the Quebecer population. They construct a segment that has the most negative attitude towards RMR (Mean Attitude-HE =2.78), the lowest intention to reduce their current consumption (Mean Intention-HE = 1.2), and their social circles share these views with them (Mean Subjective Norm-HE = 1.15). They also report eating red meat as an established habit (Mean Habit-HE = 3.21), which translates in their frequency of eating red meat, with more than 56% reporting eating red meat more than 3 times a week.</p>
+<h3>Uncommitted Reducers</h3>
+<h3>Low Norms</h3>
+<p>The</p>
+<h3>High Norms</h3>
+<p>The</p>
+<h3>Intentional Reducers</h3>
+<h3>Habit Driven</h3>
+<p>The Habit-Driven Intentional Reducers (HD-IR) are more oriented towards embracing meat reduction than the previous segments. They score higher on attitude (Mean Attitude-HD-IR = 6.62), intention (Mean Intention-HD-IR = 2.88), and subjective norms (Mean Subjective Norm-HD-IR =2.12), and these scores are higher than the population&#x27;s average.</p>
+<p>Their red meat-eating habits are established, which hinders their progress. They score high on habits (Mean Habits -HD- IR= 2.98) and on behavior (Mean Behavior -HD-IR = 2.47), with a score that is higher than that of the two segments of Uncommitted Reducers.</p>
+<h3>Less Habit Driven</h3>
+<p>The Less Habit Driven Intention Reducers (LH-IR) are &quot;greener&quot; than the Habit Driven segment. They score higher on their attitudes (Mean Attitude-LH-IR = 7.20) and intentions (Mean Intention-LH-IR = 3.13), and slightly lower on subjective norms (Mean Subjective Norm-LH-IR =1.97). They score lower on red meat consumption habits (Mean Habits-LH-IR =2.05) and on behavioral frequency (Mean Behavior-LH-IR =1.93) compared to the Habit Driven.</p>
+<h3>Committed Reducers</h3>
+<p>The Committed Meat Reducers (CR) represent the &quot;greenest&quot; segment, with 13.9% of the Quebec population.</p>
+<p>They score highest across all the segments on attitudes (Mean Attitude-CR = 8.78), intentions (Mean Intention-CR =3.84), and subjective norms (Mean Subjective Norm-CR =2.37), with low scores of red meat consumption habits (Mean Habit-CR = 1.74) and frequencies (Mean Behavior-CR =1.53, with 58.22% consuming red meat less than once a week).</p>
+<h3>Discussion of Study 2</h3>
+<p>The objective of study 2 was to identify consumer segments in relation to meat reduction behavior. The cluster analysis yielded six segments reflecting distinct configurations of attitudes, subjective norms, intentions, habitual consumption, and consumption frequency. This is consistent with prior segmentation work showcasing distinct meat-consumer profiles within the omnivore populations (Hielkema &amp; Lund, 2021; Lacroix &amp; Gifford, 2019b; Zimmerman, 2024). It also extends research highlighting the importance of moving beyond dietary labels to capture the psychological drivers and barriers underlying consumers choices (Delley et al., 2024).</p>
+<p>The two extreme segments (Habitual Eaters and Committed Reducers) represent intuitive consumer profiles where the weak attitudes, intentions and norms are reinforced by strong meat consumption habits, and vice versa. However, the intermediate segments provide informative insights specifically in regard to the intention-habit interplay.</p>
+<p>Particularly noteworthy is the distinction between consumers who express favorable attitudes towards reduction and those whose strong intentions towards reduction are opposed by high read meat-eating habits. The Intentional Reducers segment illustrates this tension: despite relatively favorable attitudes, and stronger intentions to reduce red meat, its members retain comparatively strong meat consumption habits, especially those in the Habit Driven subsegment. Conversely, those in the Less Habit Driven subsegment combine more favorable reduction intentions with weaker consumption habits and lower consumption frequency. This pattern mirrors the findings of study 1 and is also consistent with emerging research on the intention-behavior gap in meat reduction (ElHaffar et al., 2020; Gardner et al., 2020), which suggests that favorable intentions do not necessarily translate into substantial changes in consumption when established habits remain influential.</p>
+<p>An additional insight is the distinction between the two subsegments of the Uncommitted Reducers segment. Differences in perceived social norms do not appear to be accompanied by corresponding differences in reduction intentions, suggesting that normative support alone may not be sufficient to activate the causal chain towards behavior change.</p>
+<p>The profiles resulting from the segmentation exercise underscore that consumers meat reduction orientation is multidimensional: favorable attitudes, perceived social expectations and high intentions can coexist with habitual consumption patterns that differ considerably across individuals. The resulting segmentation therefore provides a more nuanced account of consumer heterogeneity than consumption frequency alone, while establishing a basis for examining in Study 3, whether the relationships between CADM determinants and consumption behavior also vary across these segments.</p>
+<h3>Study 3: Testing the heterogeneity of mechanisms among segments</h3>
+<p>The segmentation conducted in Study 2 further highlights the heterogeneity of the population by identifying distinct consumer segments characterized by different configurations of behavioral determinants. While these segments differ in their attitudes, norms, intentions, and habits, it remains unclear whether the relationships between these determinants and behavior operate similarly across segments. Indeed, Study 1 examined this relationship at the population level, which captures average relationships, potentially overlooking intersegment variations. Building on the conceptual model examined in Study 1, Study 3 therefore extends the analysis by investigating the relationships proposed by CADM within each of the consumer segments identified in Study 2.</p>
+<h3>Data Analysis &amp; Results</h3>
+<p>We re-estimated each CADM equation with segment as a moderator. For each equation, we compared a model with segment and the equation&#x27;s predictors as main effects against a model that added all segment x predictor interactions. Behavior and intentions are captured each in one item, and are ordinal, therefore, they were modeled with cumulative link, ordinal logit models, compared by likelihood ratio (LR). Personal norms is treated as a scalemean variable (composite variable captured by two items), and was therefore modeled by an OLS linear regression, compared by F-test. The omnibus test for each equation evaluated whether the addition of segment-by-predictor interactions improved the model fit. See Table 8 for a description of the three structural equations.</p>
+<p>Equation Outcome Estimator Predictors (plus segment main effect) Segment × predictor terms n Behavior Behavior (GP3), 6-point ordinal Cumulative link model, logit link Intention (V11, numeric), Habit Intention, Habit 1,844 Intention Intention (V11), 4-point ordinal Cumulative link model, logit link Habit, Att_V1, PBC, Personal norms, Descriptive norms All five predictors 1,382 Personal norms Personal norms, continuous scale mean Ordinary least squares Awar_V1, Descriptive norms Awar_V1, Descriptive norms 1,382</p>
+<p>Table 8. Specification of the three structural equations Note. All equations include segment as a main effect. Segment moderation was tested by comparing a main-effects model with a model adding segment × predictor interactions (Table 2). Intention was additionally modeled with a partial proportional-odds specification as a sensitivity analysis (see Table A3). n = complete cases; segment-level counts are in Table A2.</p>
+<p>The Behavior Path: The interaction model improved fit relative to the common-effects model, LR χ²(10) = 21.60, p = .017, suggesting that the association between intention and behavior or habits and behavior vary across segments (see Table 9). Descriptively, the estimated intention-behavior slope varied across segments, from negative (Habitual Eaters, Committed Reducers) to positive (the other segments) ranging from -0.55 to 0.23. However, it was only statistically significant for the Habitual Eaters&#x27; segment. In contrast, the estimated habit-behavior slope was steadily positive and statistically significant among all segments. It ranged from 0.32 (for the Habitual Eaters) to 0.90 (for Engaged Reducers).</p>
+<p>Nevertheless, these results remain suggestive because the proportional-odds diagnostic for the interaction model failed as some segment-by-outcome cells were sparse, and the pairwise comparisons were not statistically significant.</p>
+<h3>The Intention Path:</h3>
+<p>The interaction model did not improve fit relative to the common effects model, LR χ²(25) = 25.54, p = .432 (see Table 9). The pairwise comparisons of slopes between segments also showed no statistically significant differences after adjustment. In addition, the proportional-odds diagnostics indicated that the standard ordinal model may not fully satisfy the assumption for some predictors, particularly segments and habit, suggesting that the interpretation of this path should be cautious. Taken together, the results provide no strong evidence that the intention-related relationships (Habit, Att_V1, PBC, Personal norms, Descriptive norms) differ across segments.</p>
+<h3>The Personal Norms Path:</h3>
+<p>Similarly to the intention path, the interaction model did not improve fit relative to the common-effects model, F(10, 1364) = 1.45, p = .155, and the segment-specific slope comparisons were not statistically significant (see Table 9). Thus, there was no evidence that the effects of awareness of responsibility and descriptive norms on personal norms differed by segment.</p>
+<p>Predictor Habitual Eaters Low-Norms Uncommitted Reducers High-Norms Uncommitted Reducers Habit-Driven Intentional Reducers Less Habit-Driven Intentional Reducers Committed Reducers b (SE) p b (SE) p b (SE) p b (SE) p b (SE) p b (SE) p Panel A. Intention equation (outcome: Intention, V11) Habit 1.47 (0.50) .003 0.50 (0.36) .168 0.93 (0.28) .001 -0.11 (0.42) .792 0.57 (0.36) .112 1.14 (0.36) .001 Att_V1 -0.49 (0.21) .021 -0.39 (0.23) .085 -0.33 (0.12) .007 -0.10 (0.13) .467 -0.38 (0.10) &lt; .001 -0.27 (0.17) .104 V3AV13B_V5 -0.12 (0.30) .691 0.06 (0.35) .867 0.51 (0.28) .064 0.07 (0.24) .767 0.63 (0.23) .005 0.53 (0.26) .038 Personal norms 1.41 (0.46) .002 0.21 (0.40) .602 0.26 (0.30) .381 0.50 (0.25) .049 0.36 (0.24) .127 0.46 (0.27) .087 Descriptive norms -0.33 (0.40) .415 0.35 (0.35) .318 0.73 (0.29) .011 0.56 (0.20) .006 0.33 (0.20) .101 0.48 (0.26) .071 Panel B. Behavior equation (outcome: Behavior, GP3) Intention (V11) -0.55 (0.20) .006 -0.21 (0.50) .680 0.23 (0.20) .245 0.14 (0.32) .659 0.07 (0.20) .717 -0.42 (0.23) .068 Habit 0.32 (0.12) .008 0.58 (0.19) .002 0.72 (0.17) &lt; .001 0.63 (0.29) .028 0.90 (0.27) .001 0.83 (0.17) &lt; .001 Panel C. Personal norms equation (outcome: Personal norms) Awar_V1 0.40 (0.08) &lt; .001 0.25 (0.07) &lt; .001 0.17 (0.06) .007 0.28 (0.06) &lt; .001 0.26 (0.05) &lt; .001 0.39 (0.06) &lt; .001 Descriptive norms 0.06 (0.09) .491 0.11 (0.07) .148 0.22 (0.07) .001 0.09 (0.05) .062 0.09 (0.05) .057 0.19 (0.05) &lt; .001</p>
+<p>Table 10. Segment-specific effects of each predictor in the intention, behavior, and personal norms equations Segment-specific results: By isolating results by segment, we can observe which predictors reach significance for each segment (Table 10). In the intention equation, the set of significant predictors differed across segments. Habit, attitude and personal norms were significant among Habitual Eaters. Habit, attitude and descriptive norms were significant among High-Norms Uncommitted Reducers. Personal and descriptive norms were significant among Habit-Driven Intentional Reducers. Attitude and PBC were significant among Less Habit-Driven Intentional Reducers, and habit and PBC among Committed Reducers. No predictor reached significance among Low-Norms Uncommitted Reducers. Attitude slopes were negative wherever significant. In the behavior equation, habit was a significant positive predictor in all six segments, whereas intention was significant only among Habitual Eaters, where its slope was negative (b = -0.55, p = .006). In the personal norms&#x27; equation, awareness of consequences was significant in every segment (all p ≤ .007). Descriptive norms were significant only among High-Norms Uncommitted Reducers (p = .001) and Committed Reducers (p &lt; .001). These tests are unadjusted for multiple comparisons, and none of the pairwise differences between segment slopes were significant after Tukey adjustment (Appendix 7).</p>
+<h3>Discussion of Study 3</h3>
+<p>Study 3 explored whether the structural paths differ between segments. We found conflicting evidence: for the intention and personal norms paths, there was no significant difference between the segments, nevertheless, for behavior, we found primary evidence that it might differ across segments. This is an interesting result which shows the importance of customizing and tailoring behavioral change interventions to the specific behavioral needs of each segment. Further research is needed to confirm this finding, because of the specific analysis methods that we used, and because of the use of the same dataset for the three consecutive studies. These limitations are further discussed in the limitation section below.</p>
+<p>Descriptively, our findings show that the paths to intention and to personal norms hold stable across segments, and for some variables this stability can be shown in the direction of the coefficient (negative or positive) across segments such as for habits, attitude and personal norms (for the intention path), and awareness of consequences and descriptive norms (for the personal norms path). And while the direction of the coefficients (negative or positive) in the segment-specific model mirror that of the initial model of Study 1 for most paths, surprisingly, the path from attitude to intention yields a reversed negative coefficient within segments, contrary to the positive coefficient in Study 1. Further analysis showed that this sign reversal is not due to hazard nor measurement error but rather represents a common case of reversal paradox or Simpson paradox (see Appendix 6 for more details) (Kievit et al., 2013). This finding is of utmost relevance in the context of the ongoing heterogeneity revolution in behavioral science and should not be overlooked in consumer and marketing research.</p>
+<p>As for the behavior path, our finding that habit represents a better predictor than intention is noteworthy, as it holds as significant and positive for the whole population and for segment-specific equations. It further highlights the importance of addressing habits, by reinforcing the desirable and interrupting the undesirable habits. The path from intention to behavior is long and overly rational, which might go against the intuitive eating behavior for most people, justifying the need for more gentle and subtle nudging to get consumers to eat more sustainably.</p>
+<p>Zooming into the segments, we notice that habitual eaters are intentionally eating meat. While habit explain part of their eating behavior, another part is intentional and might be linked to who they are and how they view themselves. This could be related to the carnism identity (Monteiro et al., 2017). As for the uncommitted reducers (both low and high norms), their reduction behavior is not intentional, but rather contextual or circumstantial. They are not motivated by the idea of reducing their meat reduction, but for some reason (e.g., financial), their frequency of eating red meat is less than that of the habitual eaters. The other segments are more intentional about their RMR goal, although this intention does not always translate into actual behavior. Specifically, the intentional reducers have strong intentions (see average from Study 2), but this intention is not driving the behavior (not significant in Study 3). Rather, habit is driving their behavior. It is important here to point out to the names of the segments and the contrast that we find between the names and the results of Study 3. In particular, the sub-segments were named Habit Driven and Less Habit Driven to refer to their higher and lower than average habits. However, in Study 3, we noticed that habit coefficient is larger for the Less Habit Driven (b=0.90, p=0.001) than for the Habit Driven (b=0.63, p=0.028). This is another limitation that we discuss in the next section. Finally, the Committed Reducers, are primarily driven by their established reduction habits, rather than their high intentions to reduce meat. This finding mirrors previous research suggesting that intention is a weak predictor of eating behavior, while habit is a more reliable and stronger predictor (van&#x27;t Riet et al., 2011).</p>
+<h3>General Discussion</h3>
+<p>In this research, we addressed our goal of exploring the behavioral paths of RMR behavior by testing the CADM model on a representative sample of the Quebecer population. We further unveiled six existing consumer segments within the population that differ in their attitudes, norms, intention, habits and frequency of consuming red meat. Finally, we compared the structural paths across segments and found initial evidence that the behavioral path leading to frequency of consuming red meat might differ. In the following, we present the theoretical contributions and the practical implications of our research.</p>
+<h3>Theoretical implications</h3>
+<p>Our work has three main theoretical contributions. First, we extend the CADM model to red meat consumption, which has so far been applied only to recycling behavior (Fang et al., 2021; Ofstad et al., 2017). We confirmed that the CADM is empirically valid for red meat reduction behavior, apart from the link between intention and behavior, which we found to not be significant. This finding is in line with prior work on the role of habit in food choice showing that intention is a poor predictor of habitual behaviors such as eating, and that intention only predicts the eating behavior for people with weak habits, not strong ones (van&#x27;t Riet et al., 2011). Eating meat is primordially predicted by established habits over a long period of time, which explains the weak role of intention in predicting it. This is also justified by the intention-action gap (ElHaffar et al., 2020), which is a recurrent phenomenon is sustainable consumption and behaviors, and which can offer further explanation to the non-significant finding.</p>
+<p>Our second contribution feeds into meat reduction segmentation literature. On one hand, we include a frequency of behavior measure as a validation variable, which brings further face validity to the research. Moreover, antagonistic habit is included as a segmentation variable, which complements the traditionally used psychographics (intentions, norms, attitudes) with a behavioral lens. Although antagonistic habits have been researched in the context of RMR (Whittle et al., 2024b), they had not been explored as a segmentation variable, but rather as a predictive variable in a modelling exercise. On the other hand, our segmentation mirrors previous segmentation work as it presents 6 gradual segments from the least sustainable to the most sustainable (See Table 1).</p>
+<p>The present paper also contributes to the ongoing heterogeneity exploration in behavioral science. Mainstream research in behavioral science, marketing and consumer studies focused on main effects, at the expense of more nuanced heterogeneous analyses, which have been previously thought of as noise (Bryan et al., 2021; Davidoff, 2009). We embrace the heterogeneity proposition throughout this work, as we explore the possible mechanism shifts between resulting segments. Our findings primary shows that there are some common structural paths between segments but also suggest that there might be significant differences between those segments in the context of structural path leading to behavior. While this finding should be interpreted with caution due to the limitations mentioned in the discussion section of Study 3, it remains a contribution that we provide to consolidate evidence while moving forward within the heterogeneity revolution.</p>
+<h3>Practical implications</h3>
+<p>When promoting RMR, managers and policy makers need to understand and integrate the heterogeneous nature of the market. Our research allows us to briefly sketch behavioral change strategies that would resonate with the different profiles of consumers.</p>
+<h3>Habitual Eaters:</h3>
+<p>This segment shows the lowest scores on attitudes, intention and subjective norm regarding RMR, and the driving force of their high meat consumption is habit and intention. Interventions that take the rational deliberate route of behavioral change might fail or take longer than desired to achieve change, thus subtle approaches are more suitable such as soft nudges (e.g. environmental restructuring through product placement and portion size), economic incentives (e.g. sales and free samples), social norm manipulation (e.g. through communication and salient cues), gain frames (e.g. healthy and tasty), and psychological distance reduction (e.g. make the experience more tangible and less abstract).</p>
+<h3>Uncommitted Reducers:</h3>
+<p>This segment is one step ahead of the Habitual Eaters, as their average scores on attitudes, intentions and subjective norms are higher. Nevertheless, they are not planning on making an effort, nor are they interested in the idea of RMR. For this segment, interventions should focus on making the customer experience more seamless and the RMR journey more appealing, desirable and normalized. As such, setting meatless default options in restaurants or in workplace canteens could prove beneficial to help this segment. Adding more behavioral friction to buying meat, such as requiring an additional step in ordering the meal, or making it a side dish with a supplementary charge, could also help.</p>
+<h3>Intentional Reducers:</h3>
+<p>This group has strong intentions to reduce red meat, however, these do not translate into actual behavior. For this group, interventions should vary from facilitating behavior (nudge integration and sludge reduction) to cognitively stimulating communications (increasing motivation to act). For instance, communication strategies clarifying the expectations of the desired behavioral frequency in red meat consumption or setting a clear measurable goal (for example eating red meat once a week, or 300g per week) would expose the gap between their belief and their actual behavior. Interventions could include information about international dietary recommendations (either three times a week from a health perspective or once a week from an environmental perspective). Simplified communication on the expected quantity of red meat consumed is also necessary to anchor the desired behavior relative to the actual behavior.</p>
+<h3>Committed Reducers:</h3>
+<p>Although this group is not vegan or vegetarian, they represent the highest desirable state of a flexitarian profile. In marketing communication, this can be more helpful than the vegan profiles, with whom flexitarian do not easily identify. For instance, someone whose family eats a lot of meat, would find it easier to cut down on meat (similar to the committed reducers), than avoiding it altogether (such as a vegans and vegetarians). This is why it is important to highlight the choices that the committed reducers do, their lifestyles and profiles, showcasing them as ambassadors and integrating social leadership cues around them.</p>
+<p>Moreover, it is helpful to remember, from a behavioral change perspective, that the meat eating frequency we can expect to achieve varies from one segment to another. We cannot, for example, expect similar results from Habitual Eaters and Intentional Reducers, as they have different starting points. More realistically, we could aim to move each segment one step forward in their behavioral change journey. Visualizing and integrating this gradual and steady shift is helpful when designing interventions and evaluating communication campaigns.</p>
+<p>Finally, our findings highlight the communalities that exist across segments such as the role of habit. These common paths allow practitioners to reduce the budget, as they include heterogeneity in the desired outcomes while avoiding the trap of over customization.</p>
+<h3>Limitations</h3>
+<p>This study has certain limitations that should be addressed in future research. First, the most salient limitation is that our measurement tool is designed to capture the variables related to RMR, except for habit and behavior, which are related to red meat consumption, i.e. red meat consumption habit and red meat consumption frequency. While this is useful, and albeit can be more intuitive for respondents to report, it does not match mainstream research. Another limitation is the use of the same dataset in all three studies. It would have been more prudent to collect multiple datasets, but this was not possible due to budget limitations. Finally, the segmentation labels do not fully capture the nuances between segments. Hence reusing the labels should be done with caution.</p>
+<h3>Conclusion</h3>
+<p>Our research replicates the CADM model for RMR behavior, which integrates habit into traditional theoretical behavioral models, and expands the generalizability of the model to other sustainable consumption behaviors, specifically food consumption behavior. We also went one step further to explore heterogeneity across segments, unravelling the existing segments within the Quebecer population, and comparing the behavioral paths within these segments. We find that the path from norms to intention is not significantly different across groups, and that the path from intention to behavior is significantly different, bringing forward preliminary evidence to be confirmed in future research. Most importantly, our work contributes to both theory and practice on RMR.</p>
+<p>Generative AI Disclosure</p>
+<p>During the preparation of this manuscript, the authors used Claude to support the following tasks: (a) writing the rationale and objectives of Study 1; (b) suggesting names for identified segments; (c) producing initial drafts of the structure of the Discussion sections of Study 1 and Study 2, which the authors then revised and personalized; and (d) formatting some of the tables. The authors reviewed and edited all AI-assisted content and take full responsibility for the content of the publication. INTENTION Veuillez indiquer dans quelle mesure l&#x27;affirmation suivante vous décrit en ce qui concerne votre consommation de viande rouge. Je prévois réduire (ou continuer à réduire) ma consommation de viande rouge au cours du prochain mois. Please indicate how much the following statement describes you when it comes to your consumption of red meat. I plan to reduce (or keep reducing) my red meat consumption in the next month PERCEIVED BEHAVIORAL CONTROL Je suis persuadé que si je le veux, je peux réduire ma consommation hebdomadaire de viande rouge. I am confident that if I am willing to, I can reduce my weekly consumption of red meat. (Wang &amp; Scrimgeour, 2021) La décision de réduire ma consommation hebdomadaire de viande est entièrement sous mon contrôle.</p>
+<p>The decision to reduce my weekly consumption of red meat is completely within my control.</p>
+<h3>DESCRIPTIVE SUBJECTIVE NORMS</h3>
+<p>Les personnes qui sont importantes pour moi commencent à réduire leur consommation hebdomadaire de viande rouge.</p>
+<p>People who are important to me are beginning to reduce their weekly consumption of red meat. (Fornara et al., 2011; Lai et al., 2020; Seffen &amp; Dohle, 2023) La plupart de mon entourage commencent à réduire leur consommation hebdomadaire de viande rouge.</p>
+<p>Most of the people around me are beginning to reduce their weekly consumption of red meat.</p>
+<h3>PERSONAL NORMS</h3>
+<p>Selon mes principes, réduire ma consommation hebdomadaire de viande rouge, c&#x27;est important parce que…</p>
+<p>According to my principles, reducing my weekly consumption of red meat is important because... (Harland et al., 1999) ...je me sens personnellement obligé de la réduire. …I feel a strong personal obligation to reduce it.</p>
+<p>...je me sentirais coupable si je ne la réduisais pas.. …I would feel guilty if I did not reduce it. …c&#x27;est important et je suis ouvert à mettre plus d&#x27;effort dans ce geste. …it is important and I am willing to put extra effort into it. BEHAVIOR Dans une semaine typique, combien de fois consommez-vous de la viande rouge (bœuf, veau, agneau)? 9+ fois /semaine 7-8 fois par semaine 5-6 fois par semaine 3-4 fois par semaine 1-2 fois par semaine Moins d&#x27;une fois par semaine Je ne consomme pas de viande rouge In a typical week, how often do you eat red meat (beef, veal, lamb)? 9+ fois /semaine 7-8 fois par semaine 5-6 fois par semaine 3-4 fois par semaine 1-2 fois par semaine Moins d&#x27;une fois par semaine Je ne consomme pas de viande rouge</p>
+<h3>AWARENESS OF CONSEQUENCES</h3>
+<p>Une consommation hebdomadaire excessive de viande rouge entraîne de graves problèmes environnementaux, tels que les changements climatiques.</p>
+<p>Excessive weekly consumption of red meat causes serious environmental problems, such as climate change. (Carfora et al., 2020) La réduction de la consommation hebdomadaire de viande rouge contribue à la protection de l&#x27;environnement.</p>
+<p>Reducing weekly consumption of red meat helps protect the environment.</p>
+<h3>ASCRIPTION OF RESPONSIBILITY</h3>
+<p>Je pense qu&#x27;il est utile de réduire ma consommation hebdomadaire de viande rouge afin de réduire les problèmes environnementaux, tels que les changements climatiques.</p>
+<p>I think it&#x27;s helpful to reduce my weekly consumption of red meat to reduce environmental problems, such as climate change. (Carfora et al., 2020) Je peux prendre mes responsabilités face aux changements climatiques en réduisant ma consommation hebdomadaire de viande rouge. I can take responsibility for climate change by reducing my weekly consumption of red meat. Je pense pouvoir contribuer à la réduction des problèmes environnementaux, tels que les changements climatiques, en réduisant ma consommation hebdomadaire de viande rouge. I think I can contribute to reducing environmental problems, such as climate change, by reducing my weekly consumption of red meat.</p>
+<h3>Appendix 2: Study 1 Complementary Analysis</h3>
+<p>Table A2.1: Confirmatory Factor Analysis: Standardized Factor Loadings, Internal Consistency, Composite Reliability, and Average Variance Extracted Construct Item B SE z β α CR (ω) AVE Attitude VOA_1 1.000 a --.660 .889 .834 .581 VOB_1 1.076 .043 24.783 .599 VOC_1 1.552 .105 14.856 .849 VOD_1 1.557 .103 15.130 .874 Awareness of consequences V3AV13B_V3A 1.000 a --.786 .857 .787 .649 V3AV13B_V3B 1.027 .058 17.688 .826 Perceived behavioral control V3AV13B_V5 1.000 a --1.000 -b b b Injunctive norms V3AV13B_V12A 1.000 a --.805 .739 .760 .525 V3AV13B_V12B 0.451 .037 12.244 .387 V3AV13B_V12C 1.073 .048 22.588 .861 Personal norms V10_V10A 1.000 a --.674 .763 .756 .524 V10_V10B 1.122 .048 23.401 .750 V10_V10C 0.872 .059 14.809 .733 Habit V3AV13B_V13A 1.000 a --.801 .755 .741 .59 c V3AV13B_V13B 0.940 .058 16.146 .734 Behavior GP3 1.000 a --1.000 -b b b Intention V11 1.000 a --1.000 -b b b Note. B = unstandardized loading; SE = standard error; β = standardized loading; α = Cronbach&#x27;s alpha (standardized); CR = composite reliability (model-based omega); AVE = average variance extracted. All estimated loadings were significant at p &lt; .001. a Loading fixed to 1 to set the scale of the latent variable. b Not computed for single-item constructs. c Calculated from the standardized loadings (the AVE routine returned no value for this construct).</p>
+<p>Table A2.2: Structural Model: Measurement Model Factor Loadings Construct Item B SE z β Habit V3AV13B_V13A 1.000 a --.794 V3AV13B_V13B 0.950 .050 18.919 .735 Attitude VOA_1 1.000 a --.658 VOB_1 1.078 .055 19.651 .597 VOC_1 1.560 .060 26.096 .849 VOD_1 1.567 .059 26.503 .876 Perceived behavioral control V3AV13B_V5 1.000 a --1.000 Descriptive norms V3AV13B_V7A 1.000 a --.832 V3AV13B_V7B 0.951 .050 19.113 .807 Personal norms V10_V10A 1.000 a --.677 V10_V10B 1.129 .053 21.162 .757 V10_V10C 0.859 .041 20.809 .725 Awareness of consequences V3AV13B_V3A 1.000 a --.785 V3AV13B_V3B 1.021 .049 20.933 .820 Construct Item B SE z β Intention V11 1.000 a --1.000 Behavior GP3 1.000 a --1.000 Note. B = unstandardized loading; SE = standard error; β = standardized loading. All estimated loadings were significant at p &lt; .001. a Loading fixed to 1 to set the scale of the latent variable.</p>
+<p>Table A2.3. : Discriminant Validity: Heterotrait-Monotrait (HTMT) Ratios Construct 1 2 3 4 5 1. Attitude -2. Awareness of consequences .635 -3. Injunctive norms .528 .549 -4. Personal norms .397 .495 .461 -5. Habit -.522 -.311 -.248 -.186 -Note. HTMT ratios were computed on the item correlation matrix for multi-item constructs only.</p>
+<p>Table A2.4.: Standardized Correlations Among Exogenous Latent Variables Construct 1 2 3 4 5 1. Habit -2. Attitude -.503 -3. Perceived behavioral control -.214 .386 -4. Descriptive norms -.238 .332 .211 -5. Awareness of consequences -.226 .392 .368 .340 -Note. All correlations were significant at p &lt; .001. Occasional Meat Eaters (with and without support) 1 72.57 72.57 45.56 0.00 Residuals 564 898.35 1.59 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters (with and without support) 2-1 0.769 0.545 0.993 0.00 Yes Note. Results from a one-way ANOVA comparing clusters 2.1 (with established norms) and 2.2 (without established norms) on Attitude. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators. Intention Table A5.2. ANOVA and Post-hoc Results for Intention Between Disengaged Meat Eaters With and Without Established Norm Term df Sum of Squares Mean Square Statistic p-value Occasional Meat Eaters (with and without support) 1 0.027 0.027 0.143 0.71 Residuals 564 105.93 0.188 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters (with and without support) 2-1 -0.015 -0.092 0.062 0.71 No Note. Results from a one-way ANOVA comparing clusters 2.1 (with established norms) and 2.2 (without established norms) on Intention. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators.</p>
+<h3>Subjective Norms</h3>
+<p>Table A5.3. ANOVA and Post-hoc Results for Subjective Norms Between Disengaged Meat Eaters With and Without Established Norm Term df Sum of Squares Mean Square Statistic p-value Occasional Meat Eaters (with and without support) 1 134.265 134.265 840.715 0.00 Residuals 564 90.073 0.160 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters (with and without support) 2-1 -1.046 -1.117 -0.975 0.00 Yes Note. Results from a one-way ANOVA comparing clusters 2.1 (with established norms) and 2.2 (without established norms) on Injunctive Norms. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators. Habits Table A5.4. ANOVA and Post-hoc Results for Habits Between Disengaged Meat Eaters With and Without Established Norm Term df Sum of Squares Mean Square Statistic p-value Occasional Meat Eaters (with and without support) 1 0.716 0.716 1.784 0.18 Residuals 564 226.473 0.402 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters (with and without support) 2-1 -0.076 -0.189 0.036 0.18 No Note. Results from a one-way ANOVA comparing clusters 2.1 (with established norms) and 2.2 (without established norms) on Habits. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators. Behavior Table A5.6. ANOVA and Post-hoc Results for Behavior Between Disengaged Meat Eaters With and Without Established Norms Term df Sum of Squares Mean Square Statistic p-value Occasional Meat Eaters (with and without support) 1 12.716 12.716 13.394 0.00 Residuals 564 535.440 0.949 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters (with and without support) 2-1 -0.322 -0.495 -0.149 0.00 Yes Note. Results from a one-way ANOVA comparing clusters 2.1 (with established norms) and 2.2 (without established norms) on Behavior. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators Intentional Reducers: Post-hoc analysis-Tukey HSD Attitude Table A5.7. ANOVA and Post-hoc Results for Attitude Between Motivated Flexitarians with and without established red meat eating habits Term df Sum of Squares Mean Square Statistic p-value Motivated Flexitarians (habit and health oriented) 1 56.504 56.504 33.256 0.00 Residuals 660 1121.360 1.699 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Motivated Flexitarians (habit and health oriented) 2-1 -0.589 -0.79 -0.389 0.00 Yes Note. Results from a one-way ANOVA comparing clusters 3.1 (without established red meat eating habits) and 3.2 (with established red meat eating habits) on Attitude. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators. Intention Table A5.8. ANOVA and Post-hoc Results for Intention Between Motivated Flexitarians with and without established red meat-eating habits Term df Sum of Squares Mean Square Statistic p-value Motivated Flexitarians (habit and health oriented) 1 11.183 11.183 56.966 0.00 Residuals 660 129.562 0.196 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters 2-1 0.262 0.194 0.33 0.00 Yes (with and without support) Note. Results from a one-way ANOVA comparing clusters 3.1 (without red meat eating habits) and 3.2 (with established red meat eating habits) on Intention. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators.</p>
+<h3>Subjective Norms</h3>
+<p>Table A5.9. ANOVA and Post-hoc Results for Injunctive Norms Between Motivated Flexitarians With and Without established red meat eating habits Term df Sum of Squares Mean Square Statistic p-value Motivated Flexitarians (habit and health oriented) 1 3.928 3.928 7.707 0.01 Residuals 660 336.355 0.510 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters (with and without support) 2-1 0.155 0.045 0.265 0.01 Yes Note. Results from a one-way ANOVA comparing clusters 3.1 (without red meat eating habits) and 3.2 (with red meat eating habits) on Subjective Norm. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators. Habits Table A5.10. ANOVA and Post-hoc Results for Habits Between Motivated Flexitarians With and Without Established Red Meat Eating Habits Term df Sum of Squares Mean Square Statistic p-value Motivated Flexitarians (habit and health oriented) 1 140.399 140.399 978.737 0.00 Residuals 660 94.676 0.143 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Motivated Flexitarians (habit and health oriented) 2-1 0.929 0.871 0.987 0.00 Yes Note. Results from a one-way ANOVA comparing clusters 3.1 (without red meat eating habits) and 3.2 (with red meat eating habits) on Habits. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents posthoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators. Behavior Table A5.11. ANOVA and Post-hoc Results for Behavior Between Motivated Flexitarians With and Without Established Red Meat Eating Habits Term df Sum of Squares Mean Square Statistic p-value Occasional Meat Eaters (with and without support) 1 38.454 38.454 45.989 0.00 Residuals 660 551.8686 0.836 NA NA Term Contrast Estimate CI Lower CI Upper Adj. p-value Significant Occasional Meat Eaters (with and without support) 2-1 0.486 0.345 0.627 0.00 Yes Note. Results from a one-way ANOVA comparing clusters 3.1 (without red meat eating habits) and 3.2 (with red meat eating habits) on Behavior. The first table reports sum of squares, mean square, F-statistic, and p-value. The second table presents post-hoc contrasts with effect estimates, 95% confidence intervals, adjusted p-values, and significance indicators. Table A7.1. Pairwise differences between segments in predictor effects on intention Contrast Intention equation Habit Att_V1 V3AV13B_V5 Personal norms Descriptive norms Δb (SE) p Δb (SE) p Δb (SE) p Δb (SE) p Δb (SE) p HE -UR-LN 0.97 (0.61) .607 -0.10 (0.31) .999 -0.18 (0.46) .999 1.20 (0.60) .346 -0.68 (0.53) .803 HE -UR-HN 0.54 (0.57) .932 -0.16 (0.24) .985 -0.63 (0.41) .631 1.15 (0.54) .277 -1.06 (0.50) .268 HE -IR-HD 1.58 (0.65) .144 -0.40 (0.25) .608 -0.19 (0.39) .996 0.91 (0.52) .504 -0.88 (0.45) .365 HE -IR-LHD 0.90 (0.61) .676 -0.11 (0.24) .997 -0.75 (0.37) .342 1.05 (0.52) .320 -0.66 (0.45) .690 HE -RE 0.33 (0.61) .995 -0.22 (0.27) .967 -0.65 (0.39) .561 0.95 (0.53) .469 -0.80 (0.48) .549 UR-LN -UR-HN -0.43 (0.45) .933 -0.06 (0.25) 1.000 -0.45 (0.44) .908 -0.05 (0.49) 1.000 -0.38 (0.45) .957 UR-LN -IR-HD 0.61 (0.55) .880 -0.29 (0.26) .873 -0.01 (0.42) 1.000 -0.29 (0.47) .990 -0.21 (0.40) .996 UR-LN -IR-LHD -0.07 (0.51) 1.000 -0.01 (0.25) 1.000 -0.57 (0.41) .734 -0.15 (0.46) 1.000 0.02 (0.40) 1.000 UR-LN -RE -0.64 (0.51) .806 -0.11 (0.28) .999 -0.48 (0.43) .879 -0.25 (0.48) .995 -0.13 (0.44) 1.000 UR-HN -IR-HD 1.04 (0.50) .308 -0.23 (0.18) .785 0.44 (0.37) .841 -0.24 (0.39) .990 0.18 (0.35) .996 UR-HN -IR-LHD 0.36 (0.45) .968 0.05 (0.16) 1.000 -0.12 (0.36) 1.000 -0.10 (0.38) 1.000 0.40 (0.35) .858 UR-HN -RE -0.21 (0.46) .997 -0.05 (0.21) 1.000 -0.02 (0.38) 1.000 -0.20 (0.40) .996 0.26 (0.39) .987 IR-HD -IR-LHD -0.68 (0.55) .822 0.28 (0.17) .528 -0.56 (0.33) .548 0.14 (0.34) .999 0.23 (0.28) .967 IR-HD -RE -1.25 (0.55) .204 0.18 (0.21) .961 -0.46 (0.35) .785 0.04 (0.37) 1.000 0.08 (0.33) 1.000 IR-LHD -RE -0.58 (0.51) .864 -0.10 (0.20) .995 0.10 (0.34) 1.000 -0.10 (0.36) 1.000 -0.15 (0.33) .998 Note. Δb = difference in segment-specific slopes (first segment minus second). Segments: HE = Habitual Eaters; UR-LN = Uncommitted Reducers, Low Norms; UR-HN = Uncommitted Reducers, High Norms; IR-HD = Intentional Reducers, Habit Driven; IR-LHD = Intentional Reducers, Less Habit Driven; RE = Réducteurs engagés. p-values are Tukey-adjusted for the 15 pairwise comparisons within each predictor; none is below .05.</p>
+<p>Table A7.2. Pairwise differences between segments in predictor effects on behavior and personal norms Contrast Behavior equation Personal norms equation Intention (V11) Habit Awar_V1 Descriptive norms Δb (SE) p Δb (SE) p Δb (SE) p Δb (SE) p HE -UR-LN -0.34 (0.54) .989 -0.27 (0.23) .844 0.15 (0.11) .715 -0.04 (0.12) .999 HE -UR-HN -0.78 (0.28) .065 -0.40 (0.20) .369 0.24 (0.10) .177 -0.15 (0.11) .762 HE -IR-HD -0.69 (0.38) .459 -0.31 (0.31) .913 0.13 (0.10) .833 -0.03 (0.10) 1.000 HE -IR-LHD -0.62 (0.28) .238 -0.58 (0.30) .371 0.14 (0.10) .702 -0.03 (0.10) 1.000 HE -RE -0.12 (0.30) .999 -0.52 (0.20) .115 0.02 (0.10) 1.000 -0.13 (0.10) .834 UR-LN -UR-HN -0.44 (0.54) .965 -0.13 (0.25) .995 0.09 (0.09) .934 -0.11 (0.10) .884 UR-LN -IR-HD -0.35 (0.60) .992 -0.05 (0.34) 1.000 -0.03 (0.09) 1.000 0.02 (0.09) 1.000 UR-LN -IR-LHD -0.28 (0.54) .996 -0.31 (0.33) .935 -0.01 (0.09) 1.000 0.02 (0.09) 1.000 UR-LN -RE 0.21 (0.55) .999 -0.25 (0.25) .921 -0.13 (0.09) .698 -0.08 (0.09) .939 UR-HN -IR-HD 0.09 (0.38) 1.000 0.09 (0.33) 1.000 -0.11 (0.09) .797 0.12 (0.08) .660 UR-HN -IR-LHD 0.16 (0.28) .993 -0.18 (0.32) .993 -0.10 (0.08) .830 0.13 (0.08) .615 UR-HN -RE 0.66 (0.31) .268 -0.12 (0.24) .996 -0.22 (0.09) .110 0.03 (0.08) 1.000 IR-HD -IR-LHD 0.07 (0.38) 1.000 -0.27 (0.40) .985 0.01 (0.08) 1.000 0.00 (0.07) 1.000 IR-HD -RE 0.56 (0.40) .717 -0.20 (0.33) .990 -0.11 (0.09) .833 -0.10 (0.07) .724 IR-LHD -RE 0.49 (0.30) .586 0.06 (0.32) 1.000 -0.12 (0.08) .662 -0.10 (0.07) .671 Note. As in Table 4. Behavior-equation slopes are on the log-odds scale; personal-norms-equation slopes are unstandardized OLS coefficients. Δb = difference in segment-specific slopes (first segment minus second). Segments: HE = Habitual Eaters; UR-LN = Uncommitted Reducers, Low Norms; UR-HN = Uncommitted Reducers, High Norms; IR-HD = Intentional Reducers, Habit Driven; IR-LHD = Intentional Reducers, Less Habit Driven; RE = Réducteurs engagés. p-values are Tukey-adjusted for the 15 pairwise comparisons within each predictor; none is below .05.</p>
+<p>3.776122e+03 1.889506e+03 1.197715e+03 8.553097e+02 6.501548e+02 5.382372e+02 DB 1.017200e+00 1.257000e+00 1.332400e+00 1.492400e+00 1.532600e+00 1.465300e+00 Dunn 3.550000e-02 3.710000e-02 4.230000e-02 4.340000e-02 4.700000e-02 4.740000e-02 McClain 4.955000e-01 1.124600e+00 1.312900e+00 1.621500e+00 1.827700e+00 1.851700e+00 SDbw 1.960100e+00 1.082500e+00 8.446000e-01 9.048000e-01 1.878600e+00 5.619000e-01 Silhouette 3.640000e-01 2.264000e-01 1.971000e-01 1.595000e-01 1.681000e-01 1.665000e-01 Dindex Correlation / Pairwise 1.872700e+00 1.625200e+00 1.504100e+00 1.422500e+00 1.367200e+00 1.345900e+00 Frey 1.182200e+00 3.215000e-01 5.534000e-01 4.012000e-01 2.368000e-01 2.631000e-01 Hubert 1.000000e-04 1.000000e-04 1.000000e-04 2.000000e-04 2.000000e-04 2.000000e-04 PtBiserial 5.001000e-01 4.572000e-01 4.654000e-01 4.523000e-01 4.463000e-01 4.465000e-01 Index Type k=2 k=3 k=4 k=5 k=6 k=7 Ratkowsky 3.240000e-01 3.227000e-01 2.915000e-01 2.642000e-01 2.619000e-01 2.479000e-01 CCC Information Gain 6.523180e+01 4.907950e+01 4.319590e+01 3.873720e+01 3.558010e+01 3.124580e+01 Hartigan 6.121209e+02 3.372605e+02 2.212851e+02 1.770770e+02 6.501320e+01 7.778600e+01 KL 4.035600e+00 3.647100e+00 1.239840e+01 2.588100e+00 1.780000e-02 1.617400e+00 Marriot 1.40e+13 1.88e+13 2.29e+13 2.51e+13 2.57e+13 2.98e+13 Scott 8.197931e+03 9.141051e+03 9.841401e+03 1.049846e+04 1.112460e+04 1.142232e+04 SDindex Other 1.117100e+00 1.352400e+00 1.558800e+00 1.731900e+00 1.774200e+00 1.708500e+00 Beale Statistical Test 1.462800e+00 1.255900e+00 8.386000e-01 8.806000e-01 6.690000e-01 1.795700e+00 Duda 6.225000e-01 6.575000e-01 7.419000e-01 7.323000e-01 7.823000e-01 5.716000e-01 Pseudot2 7.222374e+02 3.381376e+02 2.087590e+02 1.798316e+02 6.373110e+01 9.817990e+01 CH Variance / Inertia 1.611748e+03 1.378988e+03 1.199508e+03 1.062568e+03 9.667952e+02 8.445361e+02 Cindex 3.732000e-01 3.387000e-01 3.597000e-01 3.441000e-01 3.537000e-01 3.530000e-01 Friedman 5.997580e+01 6.846750e+01 8.131770e+01 1.015006e+02 1.064614e+02 1.096476e+02 Rubin 1.462400e+01 1.948370e+01 2.305300e+01 2.582540e+01 2.831220e+01 2.931360e+01 TrCovW 5.63e+06 2.41e+06 1.58e+06 1.19e+06 1.04e+06 9.903616e+05 TraceW 7.552243e+03 5.668520e+03 4.790862e+03 4.276548e+03 3.900929e+03 3.767660e+03</p>
+<h3>VARIABLE ITEMS (FRENCH) ITEMS (ENGLISH) REFERENCE ATTITUDE Pour moi, réduire ma consommation de viande rouge serait Mauvais-----Bon Inutile------------Utile Désagréable--------Agréable (Karaiskos et al., 2012)</h3>
+<p>Appendix 3: Analysis to reveal the most influential variables</p>
+<p>Random Forest Analysis Plots Random forest results, for N1=1382 Random forest results, for N2=1927 Ridge Regression Plots S1 Intercept 0.08463556 Intercept . V1 (Intention) -0.14162981 V3AV13B_V5 (PBC) -0.04341039 Att_V -0.14964415 Awar_V -0.06608146 Ascrib_V 0.03590768 NormeInj_V 0.06909373 Habit_V 0.23283816 Appendix 4: Optimal Number of Clusters Analysis Index Type k=2 k=3 k=4 k=5 k=6 k=7 Ball Compactness / Separation Appendix 5: Additional Segmentation Uncommitted Reducers: Post-hoc analysis-Tukey HSD Attitude Table A5.1: ANOVA and Post-hoc Results for Attitude Between Disengaged Meat Eaters With and Without Established Norm Term df Sum of Squares Mean Square Statistic p-value</p>
+<h3>Figure 1.</h3>
+<p>Figure 1. Conceptual Model of Study 1 (CFA) and the Structural Model (SEM) Note.</p>
+<p>N = 1,382 (listwise sample used out of 1,844 respondents). The CFA was estimated with maximum likelihood with robust standard errors (MLR); the CFA χ², CFI, TLI, RMSEA and GFI are the scaled or robust values. The SEM was estimated with maximum likelihood (ML). CFI = comparative fit index; TLI = Tucker-Lewis index; RMSEA = root mean square error of approximation; SRMR = standardized root mean square residual; GFI = goodness-of-fit index; AIC = Akaike information criterion; BIC = Bayesian information criterion. AIC and BIC are not comparable across the two models because their indicator sets differ. a Unscaled χ²(94) = 946.855; scaling correction factor = 1.163.</p>
+<h3>Figure 2.</h3>
+<p>Figure 2. Study 1 model and estimated loadings</p>
+<p>Low-Norms Uncommitted Meat Reducers (LN-UR) score higher than the Habitual Eaters in their attitude towards RMR (Mean Attitude-LN-UR = 5.56) and intention to reduce red meat (Mean Intention-LN-UR=2.05), though still lower than the population average (Population Average Attitude = 5.81; Population Average Intention = 2.48). Their assigned name derives from the lack of social support on the issue of reducing red meat, as this segment scores the lowest among all segments on this variable (Mean Subjective Norm-LN-UR =1.09). As for their habits, red meat consumption is routinely embedded (Mean Habit-LN-UR =2.82), which is reflected in their relatively high frequency of eating red meat (Mean Behavior-LN-UR = 2.21), although lower than the population&#x27;s average (Population Average Behavior = 2.31).</p>
+<p>High-Norms Uncommitted Reducers (HN-UR) are similar to the LN-UR on most of the variables (Mean Habits- HN-UR = 2.91, Mean Intention-HN-UR = 2.06, Mean Behavior-HN-UR =2.53), but differ significantly on two variables: subjective norm, with the HN-UMR scoring higher on this variable (Mean Subjective Norm-HN-UR = 2.13) , and the attitude towards RMR, with the HN-UR scoring lower (Mean Attitude-HN-UR = 4.83).</p>
+<h3>Note.</h3>
+<p>Entries are segment-specific slopes (b) from the segment × predictor interaction models, with standard errors in parentheses. Slopes in Panels A and B are on the log-odds scale of the cumulative logit model; slopes in Panel C are unstandardized OLS coefficients. p-values test b = 0 (Wald z in Panels A and B; t(1364) in Panel C) and are not adjusted for multiple comparisons; values below .05 are in bold. Intention in the behavior equation was entered as numeric. For Panel B, standard errors and p-values were derived from the reported estimates and 95% confidence intervals.</p>
+<h3>Appendix 6 :</h3>
+<p>Simpson&#x27;s Paradox: The sign reversal Appendix 7: Pairwise comparison between segments</p>
+<h3>Table 1.</h3>
+<p>Past research in meat consumption / reduction segmentationDataSampleParticipants were recruited from a national panel, representative of the Quebec population. Starting from an initial sample size of 2000, 1927 observations were retained after data cleaning and elimination of inattentive or patterned responses. The observations were weighted based on demographics: gender, age, spoken language, administrative region, education, and number of kids at home. Normalized weights were used in the analysis.</p>
+<h3>Table 3.</h3>
+<p>The model demonstrated borderline acceptable model fit, with the overall chi-square being significant at χ2(88) = 875.133, p &lt; .001, CFI acceptable at CFI=0.914, and TLI marginal at TLI=0.883, which can be explained by the large sample size and the complexity of the model. Absolute fit indices indicate a reasonable approximation with RMSEA = 0.077, 90% CI [.072, .082] and SRMR = 0.058. Goodness of fit index was satisfactory at GFI=-.934, 90% CI [.926, .941]. These indices show that our model has an acceptable fit.Fit Indices of the Measurement Model</p>
+<h3>Table 4.</h3>
+<p>Internal Consistency, Composite Reliability, and Average Variance ExtractedNote. α = Cronbach&#x27;s alpha (standardized); CR = composite reliability (model-based omega); AVE = average variance extracted. Loadings are from the confirmatory factor analysis; the full item-level results are in TableA1. a Not computed for single-item constructs. b Calculated from the standardized loadings (the AVE routine returned no value for this construct).</p>
+<h3>Table 5.</h3>
+<p>Structural Path Estimates shows the frequency distribution of each segment along with suggested segment names and average values of the segmentation and validation variables.</p>
+<h3>Table 7.</h3>
+<p>Tukey HSD Post-hoc Results for Behavior by ClusterNote. Tukey HSD post-hoc comparisons for Behavior across clusters (MedClust4). Estimates represent mean differences between clusters. CI = confidence interval. Adj. p-value = adjusted p-value for multiple comparisons.</p>
+<h3>Table 9.</h3>
+<p>Omnibus tests of whether predictor effects differ across segmentsNote. LR = likelihood-ratio test of the main-effects model against the segment × predictor interaction model; AIC = Akaike information criterion. ᵃ Segment and habit effects were allowed to vary across outcome thresholds; both fitted models returned a numerically singular Hessian, so this result should be interpreted with caution. ᵇ Linear model, tested with an F test (residual SS = 468.26 vs. 463.35).</p>
+<p>An initial model including ascription of responsibility and environmentalism (NEP) was originally computed, however, a CFA analysis steered us towards deleting one item due to low internal validity (from the construct PBC), and to remove two factors; one due to low discriminant validity (ascription of responsibility which was conceptually very similar to awareness of consequences), and another for low internal and convergent validity (NEP).</p>
+<h3>References</h3>
+<p>Aschemann-Witzel, J., Mulders, M. D., Janssen, M., &amp; Perez-Cueto, F. J. (2023). Tipping the next customer on the shoulder? A segmentation study and discussion of targeted marketing to further plant-rich dietary transition. Cleaner and Responsible Consumption, 11, 100154.</p>
+<p>Ataei, P., Karimi, H., Hallaj, Z., &amp; Menatizadeh, M. (2025). Agricultural waste recycling by farmers: A behavioral study. Sustainable Futures, 9, 100443.</p>
+<p>Bamberg, S., Hunecke, M., &amp; Blöbaum, A. (2007). Social context, personal norms and the use of public transportation: Two field studies. Journal of Environmental Psychology, 27(3), 190-203.</p>
+<p>Bianchi, F., Dorsel, C., Garnett, E., Aveyard, P., &amp; Jebb, S. A. (2018). Interventions targeting conscious determinants of human behaviour to reduce the demand for meat: A systematic review with qualitative comparative analysis. International Journal of Behavioral Nutrition and Physical Activity, 15(1), 102.</p>
+<p>Bryan, C. J., Tipton, E., &amp; Yeager, D. S. (2021). Behavioural science is unlikely to change the world without a heterogeneity revolution. Nature Human Behaviour, 5(8), 980-989.</p>
+<p>Carfora, V., Conner, M., Caso, D., &amp; Catellani, P. (2020). Rational and moral motives to reduce red and processed meat consumption. Journal of Applied Social Psychology, 50(12), 744-755. https://doi.org/10.1111/jasp.12710</p>
+<p>Castellini, G., &amp; Graffigna, G. (2024). The moderating role of food involvement: An application of the theory of planned behaviour model in reducing red meat consumption. Food Quality and Preference, 120, 105255.</p>
+<p>Charrad, M., Ghazzali, N., Boiteau, V., &amp; Niknafs, A. (2014). NbClust: An R Package for Determining the Relevant Number of Clusters in a Data Set. Journal of Statistical Software, 61(6), 1-36. https://doi.org/10.18637/jss.v061.i06</p>
+<p>Çoker, E. N., &amp; van der Linden, S. (2022). Fleshing out the theory of planned of behavior: Meat consumption as an environmentally significant behavior. Current Psychology, 41(2), 681-690.</p>
+<p>Davidoff, F. (2009). Heterogeneity is not always noise: Lessons from improvement. Jama, 302(23), 2580-2586.</p>
+<p>De Groot, J. I., Bondy, K., &amp; Schuitema, G. (2021). Listen to others or yourself? The role of personal norms on the effectiveness of social norm interventions to change pro-environmental behavior. Journal of Environmental Psychology, 78, 101688.</p>
+<p>Delley, M., Ha, T. M., Götze, F., Markoni, E., Ngo, M. H., Nguyen, A. D., Bui, T. L., Le, N. T., Pham, B. D., &amp; Brunner, T. A. (2024). Understanding and tackling meat reduction in different cultural contexts: A segmentation study of Swiss and Vietnamese consumers. Frontiers in Psychology, 15, 1286579.</p>
+<p>Dong, X., Tang, Z., Ma, D., &amp; Soltwisch, B. (2025). Unpacking the role of maximizing decision-making style in employee&#x27;s waste sorting intentions: The perspective of comprehensive action determinant model. Journal of Social Marketing, 15(2-3), 309-337.</p>
+<p>ElHaffar, G., Durif, F., &amp; Dubé, L. (2020). Towards closing the attitude-intention-behavior gap in green consumption: A narrative review of the literature and an overview of future research directions. Journal of Cleaner Production, 275, 122556.</p>
+<p>Fang, W.-T., Huang, M.-H., Cheng, B.-Y., Chiu, R.-J., Chiang, Y.-T., Hsu, C.-W., &amp; Ng, E. (2021). Applying a comprehensive action determination model to examine the recycling behavior of Taipei city residents. Sustainability, 13(2), 490.</p>
+<p>Fornara, F., Carrus, G., Passafaro, P., &amp; Bonnes, M. (2011). Distinguishing the sources of normative influence on proenvironmental behaviors: The role of local norms in household waste recycling. Group Processes &amp; Intergroup Relations, 14(5), 623-635.</p>
+<p>Gardner, B., Lally, P., &amp; Rebar, A. L. (2020). Does habit weaken the relationship between intention and behaviour? Revisiting the habit-intention interaction hypothesis. Social and Personality Psychology Compass, 14(8), e12553.</p>
+<p>Harguess, J. M., Crespo, N. C., &amp; Hong, M. Y. (2020). Strategies to reduce meat consumption: A systematic literature review of experimental studies. Appetite, 144, 104478.</p>
+<p>Harland, P., Staats, H., &amp; Wilke, H. A. (1999). Explaining proenvironmental intention and behavior by personal norms and the Theory of Planned Behavior 1. Journal of Applied Social Psychology, 29(12), 2505-2528.</p>
+<p>Hielkema, M. H., &amp; Lund, T. B. (2021). Reducing meat consumption in meat-loving Denmark: Exploring willingness, behavior, barriers and drivers. Food Quality and Preference, 93, 104257.</p>
+<p>Karaiskos, D. C., Drossos, D. A., Tsiaousis, A. S., Giaglis, G. M., &amp; Fouskas, K. G. (2012). Affective and social determinants of mobile data services adoption. Behaviour &amp; Information Technology, 31(3), 209-219.</p>
+<p>Kardar, S. (2025). Determinants of Exerciser Environmentalism to Lower Meat Consumption in the Practice of Climate Stewardship. medRxiv, 2025-10.</p>
+<p>Kievit, R. A., Frankenhuis, W. E., Waldorp, L. J., &amp; Borsboom, D. (2013). Simpson&#x27;s paradox in psychological science: A practical guide. Frontiers in Psychology, 4, 513.</p>
+<p>Klöckner, C. A. (2015). The psychology of pro-environmental communication: Beyond standard information strategies. Springer.</p>
+<p>Klöckner, C. A., &amp; Blöbaum, A. (2010). A comprehensive action determination model: Toward a broader understanding of ecological behaviour using the example of travel mode choice. Journal of Environmental Psychology, 30(4), 574-586.</p>
+<p>Lacroix, K., &amp; Gifford, R. (2019a). Reducing meat consumption: Identifying group-specific inhibitors using latent profile analysis. Appetite, 138, 233-241.</p>
+<p>Lacroix, K., &amp; Gifford, R. (2019b). Reducing meat consumption: Identifying group-specific inhibitors using latent profile analysis. Appetite, 138, 233-241.</p>
+<p>Lai, A. E., Tirotto, F. A., Pagliaro, S., &amp; Fornara, F. (2020). Two Sides of the Same Coin: Environmental and Health Concern Pathways Toward Meat Consumption. Frontiers in Psychology, 11, 578582. https://doi.org/10.3389/fpsyg.2020.578582</p>
+<p>Lanzini, P., &amp; Tencati, A. (2023). Inside the black box of responsible consumers: Novel perspectives from an integrative literature review. Business Ethics, the Environment &amp; Responsibility, 32(2), 847-867. https://doi.org/10.1111/beer.12525</p>
+<p>Li, D., Zhao, L., Ma, S., Shao, S., &amp; Zhang, L. (2019). What influences an individual&#x27;s pro-environmental behavior? A literature review. Resources, Conservation and Recycling, 146, 28-34.</p>
+<p>Lucas, B. F., Ha, T. M., Götze, F., Ngo, M. H., Markoni, E., Bui, T. L., Nguyen, A. D., Le, N. T., Delley, M., &amp; Pham, B. D. (2025). Are you ready to eat less meat? Consumer segmentation based on the transtheoretical model of behaviour change. Cleaner and Responsible Consumption, 100295.</p>
+<p>Maechler, M. (2018). Cluster: Cluster analysis basics and extensions. R Package Version 2.0.7-1.</p>
+<p>Moeller, J., Dietrich, J., Neubauer, A. B., Brose, A., Kühnel, J., Dehne, M., Jähne, M. F., Schmiedek, F., Bellhäuser, H., &amp; Malmberg, L.-E. (2022). Generalizability crisis meets heterogeneity revolution: Determining under which boundary conditions findings replicate and generalize.</p>
+<p>Monteiro, B. M. A., Pfeiler, T. M., Patterson, M. D., &amp; Milburn, M. A. (2017). The Carnism Inventory: Measuring the ideology of eating animals. Appetite, 113, 51-62.</p>
+<p>Moreira, M. N. B., da Veiga, C. P., da Veiga, C. R. P., Reis, G. G., &amp; Pascuci, L. M. (2022). Reducing meat consumption: Insights from a bibliometric analysis and future scopes. Future Foods, 5, 100120.</p>
+<p>Ofstad, S. P., Tobolova, M., Nayum, A., &amp; Klöckner, C. A. (2017). Understanding the mechanisms behind changing people&#x27;s recycling behavior at work by applying a comprehensive action determination model. Sustainability, 9(2), 204.</p>
+<p>Poore, J., &amp; Nemecek, T. (2018). Reducing food&#x27;s environmental impacts through producers and consumers. Science, 360(6392), 987-992. https://doi.org/10.1126/science.aaq0216</p>
+<p>Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. Journal of Statistical Software, 48, 1-36.</p>
+<p>Saleem, M. A., Hinchcliff, M., Papakosmas, M., Hughes, G., &amp; Heffernan, T. (2025). Norms-driven behaviour change for GHG reduction: A meta-analytic review of high and low involvement behaviours. Australasian Marketing Journal, 14413582251345550.</p>
+<p>Salminen, J., Mustak, M., Sufyan, M., &amp; Jansen, B. J. (2023). How can algorithms help in segmenting users and customers? A systematic review and research agenda for algorithmic customer segmentation. Journal of Marketing Analytics, 11(4), 677-692.</p>
+<p>Schwartz, S. H. (1973). Normative explanations of helping behavior: A critique, proposal, and empirical test. Journal of Experimental Social Psychology, 9(4), 349-364.</p>
+<p>Schwartz, S. H., &amp; Howard, J. A. (1981). A normative decision-making model of altruism. Altruism and Helping Behavior, 189-211.</p>
+<p>Seffen, A. E., &amp; Dohle, S. (2023). What motivates German consumers to reduce their meat consumption? Identifying relevant beliefs. Appetite, 187, 106593.</p>
+<p>Stern, P. C. (2000). New environmental theories: Toward a coherent theory of environmentally significant behavior. Journal of Social Issues, 56(3), 407-424.</p>
+<p>Stoll-Kleemann, S., &amp; Schmidt, U. J. (2017). Reducing meat consumption in developed and transition countries to counter climate change and biodiversity loss: A review of influence factors. Regional Environmental Change, 17(5), 1261-1277.</p>
+<p>van&#x27;t Riet, J., Sijtsema, S. J., Dagevos, H., &amp; De Bruijn, G.-J. (2011). The importance of habits in eating behaviour. An overview and recommendations for future research. Appetite, 57(3), 585-596.</p>
+<p>Wang, O., &amp; Scrimgeour, F. (2021). Willingness to adopt a more plant-based diet in China and New Zealand: Applying the theories of planned behaviour, meat attachment and food choice motives. Food Quality and Preference, 93, 104294.</p>
+<p>Whittle, C., Nash, N., Haggar, P., &amp; Whitmarsh, L. (2024a). The inclusion of habits in the stage model of self- regulated behavior change: An investigation of life events and red meat consumption in the UK. Frontiers in Psychology, 15, 1426171.</p>
+<p>Whittle, C., Nash, N., Haggar, P., &amp; Whitmarsh, L. (2024b). The inclusion of habits in the stage model of self- regulated behavior change: An investigation of life events and red meat consumption in the UK. Frontiers in Psychology, 15, 1426171.</p>
+<p>Willett, W., Rockström, J., Loken, B., Springmann, M., Lang, T., Vermeulen, S., Garnett, T., Tilman, D., DeClerck, F., &amp; Wood, A. (2019). Food in the Anthropocene: The EAT-Lancet Commission on healthy diets from sustainable food systems. The Lancet, 393(10170), 447-492.</p>
+<p>Wolstenholme, E., Carfora, V., Catellani, P., Poortinga, W., &amp; Whitmarsh, L. (2021a). Explaining intention to reduce red and processed meat in the UK and Italy using the theory of planned behaviour, meat-eater identity, and the Transtheoretical model. Appetite, 166, 105467.</p>
+<p>Wolstenholme, E., Carfora, V., Catellani, P., Poortinga, W., &amp; Whitmarsh, L. (2021b). Explaining intention to reduce red and processed meat in the UK and Italy using the theory of planned behaviour, meat-eater identity, and the Transtheoretical model. Appetite, 166, 105467.</p>
+<p>Zimmerman, A. (2024). Willingness to reduce meat consumption among US flexitarians: Sampling, segmentation, and judgmental latitudes. Food Quality and Preference, 118, 105194.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
