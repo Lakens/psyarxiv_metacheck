@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: METACOGNITION IN LARGE LANGUAGE MODELS</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+METACOGNITION IN LARGE LANGUAGE MODELS
+</p>
+<p class="meta">
+2026-12-03 · Metacheck 0.4.4.41
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>2</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>2</b><span>fine</span></a><a class="count na" href="#na"><b>12</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(2)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>For 1 of 1 paper we could not tell whether it reports data about
+people or animals, and found no ethics statement.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We could not tell whether this paper reports data about people or
+animals: the signs we look for were missing or pointed both ways. If it
+does, it needs an ethics statement, and we found none.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Code Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found 0 R, 1 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code file.</li>
+<li>All your code files had comments.</li>
+<li>All libraries/imports were loaded in one block.</li>
+<li>No list of Python package versions (requirements.txt or similar) was
+found. Consider adding one to improve computational
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Below, we describe some best coding practices and give the results of
+automatic evaluation of these practices in the code files below. This
+check may miss things or produce false positives if your scripts are
+less typical.</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+File Name
+</th>
+<th style="text-align:left;">
+% Comments
+</th>
+<th style="text-align:right;">
+Missing Files
+</th>
+<th style="text-align:right;">
+Absolute Paths
+</th>
+<th style="text-align:right;">
+Code Between Libraries
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://raw.githubusercontent.com/drkavner/two-channel-metacognition-llm/main/two_channel_model.py" target="_blank">two_channel_model.py</a>
+</td>
+<td style="text-align:left;">
+3%
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+2
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="code-comments">Code Comments</h4>
+<p>Best programming practice is to add comments to code, to explain what
+the code does (to yourself in the future, or peers who want to re-use
+your code). All your code files had comments.</p>
+<h4 id="missing-files">Missing Files</h4>
+<p>All files loaded in the code were present in the repository.</p>
+<h4 id="absolute-paths">Absolute Paths</h4>
+<p>Best programming practice is to use relative file paths (e.g.,
+‘./files’) instead of absolute file paths (e.g.,
+‘C://Lakens/project_dir/files’) as these folder names do not exist on
+other computers. No absolute file paths were found in any of the code
+files.</p>
+<h4 id="working-directory-setwd">Working Directory (setwd)</h4>
+<p>Best programming practice is to avoid <code>setwd()</code> in
+analysis code: it hardcodes an assumption about the working directory
+(often an absolute path on the author’s own machine), so the code breaks
+when run anywhere else. Keep the working directory as the caller sets it
+and use relative paths. No <code>setwd()</code> calls were found in any
+of the code files.</p>
+<h4 id="package-installation-install.packages">Package Installation
+(install.packages)</h4>
+<p>Best programming practice is to avoid <code>install.packages()</code>
+in analysis code: it installs software on whoever runs the script
+without asking, which is at minimum disruptive (an unexpected install,
+network access, a package version the author never tested against) and
+at worst a security risk if it points at an untrusted repository.
+Document required packages instead (a README, or a list of them: an
+<code>renv.lock</code>/<code>DESCRIPTION</code> for R, a
+<code>requirements.txt</code> for Python). No
+<code>install.packages()</code> calls were found in any of the code
+files.</p>
+<h4 id="libraries-imports">Libraries / Imports</h4>
+<p>Best programming practice is to load all required libraries/imports
+in one block near the top of the code. In all code files,
+libraries/imports were loaded in one block.</p>
+<h4 id="packages-dependencies">Packages / Dependencies</h4>
+<p>The code files load 5 distinct packages/libraries: json, matplotlib,
+numpy, os, scipy. These are the names found in the source (no version
+information is available from static analysis).</p>
+<h4 id="reproducible-environment">Reproducible Environment</h4>
+<p>No list of the Python packages the code needs (a
+<code>requirements.txt</code>, <code>environment.yml</code>,
+<code>Pipfile.lock</code>, <code>poetry.lock</code>,
+<code>uv.lock</code> or <code>pyproject.toml</code>) was found anywhere
+in the repository. Without one, the package versions used for the
+analysis are not recoverable, and they may drift between when this
+analysis was run and any later reproduction attempt. Consider depositing
+a <code>requirements.txt</code> that lists each package with its version
+(for example the output of <code>pip freeze</code>).</p>
+<h4 id="parsable-code">Parsable code</h4>
+<p>All R-type code files (.R, .Rmd, .qmd) could be read in. There were
+no parsing issues.</p>
+</div>
+</details>
+</div>
+<h2 id="fine">Fine <span class="n">(2)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found 6 files in 1 repository.</li>
+<li>We found 1 README file and 0 repositories without READMEs.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We assessed 1 Python code file for reproducibility and ran it.</li>
+<li>1 of 1 Python script ran without error when executed.</li>
+<li>3 installable Python dependencies detected.</li>
+</ul>
+<p>See the section <a href="#section-reproducibility_check">Reproducibility Check</a> below
+for the details.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(12)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Power Analysis Check</p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We classified 6 files: 1 data, 1 code, 2 documentation, 2
+materials.</li>
+<li>We found 0 tabular data files and extracted 0 columns from 0 of
+them.</li>
+<li>We grouped the files into 1 study group (ex1), plus 1
+collection-level file (README/ro-crate metadata). We found no readable
+tabular data files to validate.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>PubPeer Comments</p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>RetractionWatch</p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Replication Check</p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="section-reproducibility_check">Reproducibility Check</h2>
+<p>We ran the paper’s 1 Python script in the order they depend on each
+other, each in an isolated container, for at most 5 minutes per
+script.</p>
+<p><strong>1 of 1 script ran to the end</strong>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Result</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>two_channel_model.py</td>
+<td>Ran to the end</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="comparison-with-the-paper">Comparison with the paper</h3>
+<p>We found no statistical tests in the paper to compare with the output
+of the code.</p>
+<details>
+<summary>
+All details of the Reproducibility Check
+</summary>
+<div id="python-code" class="fold">
+<h3>Python code</h3>
+<p>This module also assesses whether the paper’s Python code could be
+run on its data, and — because <code>execute = TRUE</code> —
+<strong>actually ran it</strong>. We examined 1 Python code file.</p>
+<h4 id="run-order">Run order</h4>
+<p>The scripts were ordered by their data dependencies (a script writing
+a file another reads runs first) and numeric filename prefixes. Python
+has no <code>source()</code>-equivalent import-based ordering signal (an
+<code>import</code> loads a module, not the paper’s own analysis flow),
+so that basis never applies here.</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:right;">
+Order
+</th>
+<th style="text-align:left;">
+File
+</th>
+<th style="text-align:left;">
+Runs after
+</th>
+<th style="text-align:left;">
+Basis
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:left;">
+two_channel_model.py
+</td>
+<td style="text-align:left;">
+—
+</td>
+<td style="text-align:left;">
+none
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="file-paths">File paths</h4>
+<p>Every data path in the code works in the repository as deposited.</p>
+<h4 id="execution">Execution</h4>
+<p><strong>The Python code was run.</strong> Each script ran in an
+isolated Docker container against a throwaway copy of the repository, in
+the run order above, with a 300-second per-script timeout. Of 1 script:
+1 ran without error, 0 errored, 0 timed out, 0 could not run because one
+of its own dependencies is unavailable, 0 did not parse, and 0 are
+written for Python 2 and not run. Running against current package
+versions: a break can reflect version drift, which argues for pinning
+versions (e.g. in a <code>requirements.txt</code>).</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+File
+</th>
+<th style="text-align:left;">
+Outcome
+</th>
+<th style="text-align:left;">
+Detail
+</th>
+<th style="text-align:right;">
+Time (s)
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+two_channel_model.py
+</td>
+<td style="text-align:left;">
+ran_ok
+</td>
+<td style="text-align:left;">
+</td>
+<td style="text-align:right;">
+5.9
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Expand a row below to see the output each script
+produced.</em></p>
+<div class="callout-tip" title="Output — two_channel_model.py (ran_ok)" collapse="true">
+<p><strong>Output (stdout):</strong></p>
+<pre><code>------------------------------------------------------------------------
+Two-channel model of LLM confidence: simulation report
+Values are rounded as in the manuscript. Unrounded values: results.json
+------------------------------------------------------------------------
+
+S1  Small-sample bias in expected calibration error (ECE)
+    Manuscript: Three Dissociable Dimensions of Metacognitive Performance,
+    Calibration and Bias
+    Shows that a perfectly calibrated system looks worse calibrated on
+    small test sets, so ECE should not be compared across test set sizes.
+    Mean ECE of a perfectly calibrated system, 10 bins:
+         50 items: .100
+        100 items: .070
+        200 items: .050
+        500 items: .031
+       5000 items: .010
+    95th percentile at 200 items: .081
+
+S2  Prediction 1: Post-Training Acts on the Criterion
+    Manuscript: Predictions, Prediction 1, Direction
+    Shows that shifting the reporting criterion changes bias but not
+    resolution (AUROC2), whereas reporting noise lowers resolution.
+    Criterion -0.5 to 2.0: bias -.16 to +.11, AUROC2 stays at .795
+    Reporting noise 0.3 to 1.5: AUROC2 falls to .663
+    Five-category verbal scale, criterion 0.0 to 2.0: AUROC2 .786 to .592
+
+S3  Prediction 2: Resolution Within Levels of Population Difficulty
+    Manuscript: Predictions, Prediction 2, Direction
+    Shows that resolution survives stratification by item difficulty under
+    readout but mostly disappears under imitation (mimicry).
+    Model with 81% accuracy, AUROC2 overall / within strata:
+      readout   .869 / .864
+      imitation .679 / .537
+    Model with 91% accuracy, AUROC2 overall / within strata:
+      readout   .945 / .944
+      imitation .722 / .534
+    Correlation of the two models&#39; verbal confidence across items: imitation r = .79, readout r = .18
+
+S4  Prediction 3: Consensuality
+    Manuscript: Predictions, Prediction 3, Direction
+    Shows that confidence based on the model&#39;s own evidence is higher for
+    wrong answers on consensually wrong items, while a verifier&#39;s is not.
+    Consensually wrong items, mean confidence for wrong / correct answers:
+      consistency-based .80 / .28
+      token-based       .84 / .75
+      verifier          .30 / .70
+    Consensually correct items, mean confidence for wrong / correct answers
+    (all three higher for correct answers):
+      consistency-based .24 / .90
+      token-based       .74 / .91
+      verifier          .29 / .70
+
+S5  Prediction 4: Verification and Confirmation in Reasoning
+    Manuscript: Predictions, Prediction 4, Direction
+    Shows that reasoning as verification lowers confidence in wrong answers,
+    whereas reasoning as confirmation raises it and produces overconfidence.
+    Baseline: bias = .00, AUROC2 = .814
+    Verification: confidence change correct +.10, wrong -.44; bias = +.02, AUROC2 = .988
+    Confirmation: confidence change correct +.12, wrong +.17; bias = +.13, AUROC2 = .882
+
+S6  Prediction 5: Control Fails at the Criterion, Not the Monitor
+    Manuscript: Predictions, Prediction 5, Direction
+    Shows that a declarative abstention policy loses efficiency as its
+    criterion shifts toward answering, while its AUROC2 stays the same.
+    Error penalty: 3 times the value of a correct answer
+    Answer everything: accuracy 81%, score .23
+    Oracle: answers 64% of items, accuracy 91%, score .42
+    Declarative policy, control efficiency (AUROC2):
+      unshifted criterion       .65 (.746)
+      criterion shifted by 1.0  .41 (.744)
+      criterion shifted by 2.0  .03 (.745)
+
+------------------------------------------------------------------------</code></pre>
+</div>
+<p>Dependencies were installed into a throwaway library before running
+(<code>pip install</code>): 3 succeeded, 0 failed. matplotlib, numpy,
+scipy were installed.</p>
+</div>
+</details>
+<h2 id="files">Files in the repository</h2>
+<p>Where the files sit within each repository. Each file is followed by
+how it was classified, which study it belongs to; junk files, hidden
+files and empty folders are marked.</p>
+<p><strong>Repository: <a href="https://github.com/drkavner/two-channel-metacognition-llm" class="uri">https://github.com/drkavner/two-channel-metacognition-llm</a></strong></p>
+<div style="max-height: 40em; overflow: auto;">
+<pre><code>├── figures/
+│   ├── fig1_criterion_vs_sensitivity.png  📁 materials     ex1
+│   └── fig2_reasoning.png                 📁 materials     ex1
+├── LICENSE                                📖 documentation
+├── README.md                              📄 readme
+├── results.json                           📊 data          ex1
+└── two_channel_model.py                   💻 code          ex1</code></pre>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details>
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details>
+<summary>
+Repository Check
+</summary>
+<div class="fold">
+<h4 id="whose-deposits">Whose Deposits</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Cited in
+</th>
+<th style="text-align:left;">
+Whose
+</th>
+<th style="text-align:left;">
+Why
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" target="_blank">github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+text
+</td>
+<td style="text-align:left;">
+the authors’, for this paper
+</td>
+<td style="text-align:left;">
+the deposit names this paper (its DOI, its title, or a link to it)
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="repositories">Repositories</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Platform
+</th>
+<th style="text-align:right;">
+All Files
+</th>
+<th style="text-align:right;">
+Data Files
+</th>
+<th style="text-align:right;">
+Code Files
+</th>
+<th style="text-align:right;">
+READMEs
+</th>
+<th style="text-align:right;">
+Archives
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" target="_blank">github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+github
+</td>
+<td style="text-align:right;">
+6
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="files-1">Files</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+File
+</th>
+<th style="text-align:left;">
+Size
+</th>
+<th style="text-align:left;">
+Type
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" class="uri">https://github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+<a href="https://raw.githubusercontent.com/drkavner/two-channel-metacognition-llm/main/LICENSE" target="_blank">LICENSE</a>
+</td>
+<td style="text-align:left;">
+1.1 kB
+</td>
+<td style="text-align:left;">
+file
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" class="uri">https://github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+<a href="https://raw.githubusercontent.com/drkavner/two-channel-metacognition-llm/main/README.md" target="_blank">README.md</a>
+</td>
+<td style="text-align:left;">
+6.7 kB
+</td>
+<td style="text-align:left;">
+readme
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" class="uri">https://github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+<a href="https://raw.githubusercontent.com/drkavner/two-channel-metacognition-llm/main/figures/fig1_criterion_vs_sensitivity.png" target="_blank">fig1_criterion_vs_sensitivity.png</a>
+</td>
+<td style="text-align:left;">
+95.3 kB
+</td>
+<td style="text-align:left;">
+image
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" class="uri">https://github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+<a href="https://raw.githubusercontent.com/drkavner/two-channel-metacognition-llm/main/figures/fig2_reasoning.png" target="_blank">fig2_reasoning.png</a>
+</td>
+<td style="text-align:left;">
+30.9 kB
+</td>
+<td style="text-align:left;">
+image
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" class="uri">https://github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+<a href="https://raw.githubusercontent.com/drkavner/two-channel-metacognition-llm/main/results.json" target="_blank">results.json</a>
+</td>
+<td style="text-align:left;">
+5.8 kB
+</td>
+<td style="text-align:left;">
+data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/drkavner/two-channel-metacognition-llm" class="uri">https://github.com/drkavner/two-channel-metacognition-llm</a>
+</td>
+<td style="text-align:left;">
+<a href="https://raw.githubusercontent.com/drkavner/two-channel-metacognition-llm/main/two_channel_model.py" target="_blank">two_channel_model.py</a>
+</td>
+<td style="text-align:left;">
+21.7 kB
+</td>
+<td style="text-align:left;">
+code
+</td>
+</tr>
+</tbody>
+</table>
+<p>README files were found in all repositories.</p>
+<h4 id="file-classification">File Classification</h4>
+<div class="callout-note" title="See how every file was classified and grouped" collapse="true">
+<p><strong>code</strong> (1 file)</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+File
+</th>
+<th style="text-align:left;">
+Group
+</th>
+<th style="text-align:left;">
+Path
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+two_channel_model.py
+</td>
+<td style="text-align:left;">
+ex1
+</td>
+<td style="text-align:left;">
+two_channel_model.py
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>data</strong> (1 file)</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+File
+</th>
+<th style="text-align:left;">
+Group
+</th>
+<th style="text-align:left;">
+Path
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+results.json
+</td>
+<td style="text-align:left;">
+ex1
+</td>
+<td style="text-align:left;">
+results.json
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>documentation</strong> (2 files)</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+File
+</th>
+<th style="text-align:left;">
+Group
+</th>
+<th style="text-align:left;">
+Path
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+LICENSE
+</td>
+<td style="text-align:left;">
+—
+</td>
+<td style="text-align:left;">
+LICENSE
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+README.md
+</td>
+<td style="text-align:left;">
+—
+</td>
+<td style="text-align:left;">
+README.md
+</td>
+</tr>
+</tbody>
+</table>
+<p><strong>materials</strong> (2 files)</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+File
+</th>
+<th style="text-align:left;">
+Group
+</th>
+<th style="text-align:left;">
+Path
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+fig1_criterion_vs_sensitivity.png
+</td>
+<td style="text-align:left;">
+ex1
+</td>
+<td style="text-align:left;">
+figures/fig1_criterion_vs_sensitivity.png
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+fig2_reasoning.png
+</td>
+<td style="text-align:left;">
+ex1
+</td>
+<td style="text-align:left;">
+figures/fig2_reasoning.png
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details>
+<summary>
+Data Check
+</summary>
+<div class="fold">
+<p>This module classifies repository files and, for tabular data files
+available locally, extracts each column’s type and summary
+statistics.</p>
+</div>
+</details>
+<details>
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 55 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details>
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 55 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 55 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, ηp2, and ωp2 can be computed
+against the reported value. If effects are missing, or might be
+incorrect, you the module provides a warning. The module was validated
+on APA reported statistical tests, and might miss effect sizes that were
+reported in other reporting styles. It was validated by the Metacheck
+team on papers published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of six labels: <code>own_this</code> (made by the authors for
+this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), or <code>not_data</code> (a publication such as a
+preprint, not a deposit), with <code>ownership_group</code> (“own”,
+“others”, “not_data”) and the reason. It is decided without a language
+model, from the sentence or reference that cites the link, the paper’s
+authors (names, ORCID iDs, affiliations), and what the deposit’s own
+record and files say (who made it, what it names, when, whether it is a
+software package; for an OSF project cited only in the reference list,
+its record alone). On a round of labelled links the rules had not been
+written from, the three groups were right for 98% of links in the main
+text (93 of 95) and 90% in reference lists (74 of 82); the labels were
+made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. When every linked deposit is set aside, the traffic
+light is “na”. A deposit that is the paper’s own is counted as such when
+its README, title or description names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>No part of this work was preregistered.</p>
+<p>Claude, a large language model developed by Anthropic (Anthropic, 2026), was used to assist with editing, checking references against bibliographic databases, and reviewing the simulation code. The author reviewed and edited all generated material and takes full responsibility for the content of the article.</p>
+<p>The author is the founder of Cerebratech Research and Consulting, which provides consulting and training on human-AI collaboration. The author declares no other conflicts of interest.</p>
+<h3>Procedural Readout and Declarative Report: A Two-Channel Inferential Theory of Metacognition in Large Language Models</h3>
+<p>Large language models (LLMs) now attach confidence to much of what they produce.</p>
+<p>They hedge in natural language, give numerical probabilities when asked, and occasionally decline to answer. These signals matter because people use them. When an LLM expresses uncertainty in the first person, users agree with it less often and become more accurate, largely because they accept fewer of its incorrect answers (Kim et al., 2024). When an LLM gives a long default explanation, users overestimate its accuracy, and both the calibration gap and the discrimination gap between user confidence and model confidence narrow when the wording of explanations is matched to the model&#x27;s internal confidence (Steyvers et al., 2025). Whether people can rely on AI appropriately therefore depends partly on whether the confidence an LLM expresses carries information about whether it is right.</p>
+<p>A large technical literature now addresses that question, and its findings are more favorable to LLMs than early discussions assumed. Larger pretrained models are well calibrated on multiple-choice and true or false questions when those questions are presented in a suitable format, and the probability a model assigns to the proposition that its own proposed answer is true shows encouraging calibration across a range of tasks (Kadavath et al., 2022). A model can be trained to express calibrated uncertainty in words without access to its own logits (Lin et al., 2022). For models tuned with reinforcement learning from human feedback (RLHF), verbalized confidence is often better calibrated than the model&#x27;s own token probabilities (Tian et al., 2023), and the GPT-4 technical report describes post-training as reducing the calibration of a pretrained model that was highly calibrated beforehand (OpenAI, 2023). The same literature also documents systematic overconfidence in verbal reports (Xiong et al., 2024), an overconfidence that RLHF appears to encourage (Leng et al., 2025), a hard-easy effect resembling the human one (Michael et al., 2026), confidence inflation after reasoning that is larger for wrong answers than for right ones (Fu et al., 2026), and a near-universal failure to recognize unanswerable medical questions (Griot et al., 2025).</p>
+<p>What this literature lacks is theory. Results are reported as properties of models, prompts, or benchmarks, and the field has no agreed account of what process generates an LLM&#x27;s confidence, which parameters of that process post-training and prompting change, or what pattern of results would show that a verbal report carries information about the model&#x27;s own state rather than imitating how people talk about uncertainty. Two recent reviews make the gap explicit. Steyvers and Peters (2026) compare human and LLM metacognition and conclude that, although the two can appear aligned, many differences remain. Liu et al. (2026) describe the question of when and to what extent LLMs can exhibit effective metacognition as unresolved.</p>
+<p>Neither proposes a process model.</p>
+<p>Cognitive psychology has faced the same problem in its study of human confidence, and its answers are directly useful. Human confidence is now widely understood as an inference from cues such as retrieval fluency and the consistency of retrieved information, rather than as direct access to the contents of memory (Koriat, 1993 (Koriat, , 1997 (Koriat, , 2012)). The relation between first-order decisions and confidence has been formalized in second-order signal detection and Bayesian models (Fleming &amp; Daw, 2017), in sequential sampling models with post-decisional accumulation (Pleskac &amp; Busemeyer, 2010), and in comparisons of competing process models fit to the same data (Hellmann et al., 2023; Shekhar &amp; Rahnev, 2024). Methods for separating calibration from metacognitive sensitivity are well developed (Fleming &amp; Lau, 2014; Maniscalco &amp; Lau, 2012). The present article applies this body of theory to LLMs.</p>
+<h3>Contributions</h3>
+<p>The article makes three contributions. First, an inferential account of LLM confidence is developed that treats humans and LLMs within the same framework and locates their differences in the cues each has available, rather than in privileged access that humans possess and LLMs lack. The account builds on existing distinctions between experience-based and informationbased monitoring (Koriat &amp; Levy-Sadot, 1999), procedural and analytic metacognition (Proust, 2013), and implicit and explicit metacognition (Shea et al., 2014), and its novelty is claimed only for the formal operationalization of those distinctions in LLMs and the predictions that follow.</p>
+<p>Second, the account is formalized as a two-channel second-order model and evaluated against two alternatives, an imitation account of verbal confidence and a self-consistency account, using published findings and simulation. Third, six predictions are derived. Each states the construct, the measure, the comparison, a human benchmark, the predicted direction, and the result that would falsify it.</p>
+<p>The article differs from the review by Steyvers and Peters (2026) in providing a process model with parameters, a comparison of alternative accounts, and predictions specified against human benchmarks, and it differs from the survey by Liu et al. (2026) in proposing and testing a theory rather than organizing the literature. The empirical review below is selective and is limited to findings that bear on the competing accounts.</p>
+<h3>Scope</h3>
+<p>The article concerns metacognitive monitoring and control as functional capacities: whether an LLM&#x27;s confidence carries information about the correctness of its outputs, and whether its behavior is regulated by that information. Questions about consciousness or phenomenal experience in LLMs are outside its scope. The analysis covers standard autoregressive models, models trained to reason before answering, and deployed systems that add memory or retrieval, because the theory makes different predictions for each. No new data on LLMs are reported. The simulations demonstrate what each account predicts, and fitting the model to per-item data is identified as the next step.</p>
+<h3>Transparency and Openness</h3>
+<p>The simulation code, the random seed, the package versions, and the complete numerical output for Simulations S1 to S6 are available at https://github.com/drkavner/two-channel-metacognition-llm. The article reports no new data on human participants or language models.</p>
+<p>No part of this work was preregistered.</p>
+<h3>Confidence as Inference in Humans and Language Models The Inferential View of Human Confidence</h3>
+<p>Early accounts of the feeling of knowing treated it as direct access to a memory trace that could not yet be retrieved. That view gave way to an inferential one. Confidence in generalknowledge answers increases with the ease of retrieval even when ease and accuracy are dissociated (Kelley &amp; Lindsay, 1993), and judgments of learning are based on intrinsic, extrinsic, and mnemonic cues whose validity varies across conditions (Koriat, 1997). Confidence is therefore only as accurate as the cues it is based on are valid, and metacognitive illusions arise wherever a cue that usually predicts accuracy is manipulated independently of it. Koriat&#x27;s (2012) self-consistency model sharpens this view. When a person answers a two-alternative question, a small sample of considerations is retrieved from the population of considerations associated with the question, and confidence reflects the consistency with which that sample favors the chosen answer. Because people draw on largely shared populations of considerations, confidence is high when most people would give the same answer, whether or not that answer is correct. The model therefore predicts that, for items on which most respondents choose the wrong answer, confidence is higher for wrong answers than for correct ones, and this consensuality principle has been confirmed across a range of tasks (Koriat, 2012).</p>
+<p>The inferential view also covers judgments that are often described as direct. Source attributions are inferred from the qualitative characteristics of memories rather than read from source tags (Johnson et al., 1993), and verbal reports about the causes of one&#x27;s own judgments are frequently based on lay theories rather than on access to the processes that produced them (Nisbett &amp; Wilson, 1977). Human confidence is not privileged access to cognitive states. It is an inference from a limited set of cues, some of which are generated by the cognitive process being monitored.</p>
+<h3>Two Kinds of Cue and Two Channels</h3>
+<p>The cues that support human confidence fall into two broad classes, and the distinction has been drawn several times under different names. Koriat and Levy-Sadot (1999) separated experience-based judgments, which rest on sensed qualities of processing such as fluency, from information-based judgments, which rest on explicit beliefs and reasoning about one&#x27;s own competence. Proust (2013) distinguished procedural metacognition, which evaluates ongoing cognition through feelings without representing it as such, from analytic metacognition, which uses concepts of mental states and can be communicated. Shea et al. (2014) distinguished implicit, System 1 metacognition, which serves control within an individual, from explicit, System 2 metacognition, which serves the sharing of confidence between individuals, and argued that the second evolved partly to make group decisions possible (see also Bahrami et al., 2010).</p>
+<p>These distinctions map closely onto two kinds of confidence signal in LLMs (Table 1).</p>
+<p>The procedural channel is a readout of quantities generated during the first-order computation, such as the probability the model assigns to the answer it produces or the margin between the top answer and its alternatives. The declarative channel is an explicit report, in words or numbers, produced by the model when it is asked about its confidence or when its response includes a hedge. Self-consistency, the agreement among several answers sampled from the same model, is a third signal. It is formally Koriat&#x27;s (2012) consistency cue, and it can feed either channel, because agreement can be computed outside the model or shown to the model before it reports.</p>
+<p>Table 1 Correspondence Between Distinctions in Human Metacognition and Confidence Signals in Large Language Models Source Implicit or procedural side Explicit or declarative side LLM counterpart Koriat &amp; Levy-Sadot (1999) Experience-based judgments (fluency, ease) Information-based judgments (beliefs, reasoning) Token likelihood versus elicited report Proust (2013) Procedural metacognition (feelings, no metarepresentation) Analytic metacognition (concepts of mental states) Generation-time evidence versus self-description Shea et al. (2014) System 1 metacognition (control within an agent) System 2 metacognition (sharing between agents) Signals used for sampling or abstention versus verbal confidence shown to users Koriat (2012) Consistency of sampled considerations Reported confidence Agreement across sampled answers versus reported confidence Present account Procedural channel, Cp = f(X) Declarative channel, Cd = g(Y), with criterion c Parameters ρ, σn, and c estimated from paired signals</p>
+<h3>Note.</h3>
+<p>X is first-order evidence for the produced answer. Y is the evidence available to the declarative channel. The parameters are defined in the section on the two-channel model.</p>
+<h3>What Differs Between Humans and LLMs Is the Cue Set</h3>
+<p>If human confidence is inferential, the relevant comparison between humans and LLMs concerns which cues each can use and how valid those cues are, not whether one of them has direct access. Humans have retrieval fluency, felt effort, episodic context, and a remembered history of their own successes and failures. An LLM at inference time has the likelihoods it assigns to tokens, the content of its context window, and whatever regularities about confidence it acquired in training. Several consequences follow, and each is testable.</p>
+<p>The first concerns performance history. In direct comparisons with human participants, LLMs achieved similar absolute and relative metacognitive accuracy but, unlike the human participants, often failed to adjust their confidence judgments in light of their past performance (Cash et al., 2026). This is the pattern expected of a system that is stateless between requests.</p>
+<p>Deployed systems increasingly add persistent memory (Packer et al., 2023; Park et al., 2023), and the account predicts that a history of performance placed in context should move the declarative criterion without changing resolution (Prediction 6).</p>
+<p>The second concerns reasoning. A standard autoregressive model commits to each token as it generates it and has no separate stage in which a draft answer is evaluated before it is given.</p>
+<p>Models trained to reason before answering do generate, check, and revise, and they become better calibrated as their reasoning unfolds, whereas removing the slow-thinking behaviors from their reasoning reduces calibration (Yoon et al., 2025). Reasoning models therefore provide a direct test of whether adding an evaluation stage improves resolution and control (Prediction 4).</p>
+<p>The third concerns the source of evidence. LLMs cannot attribute a belief to the reliability of the documents from which it was learned. Humans also infer source rather than retrieve it (Johnson et al., 1993), so the difference is one of cue validity rather than kind, and it is expected to matter most for widely repeated misconceptions, where the evidence available to the model is consistent but wrong (Prediction 3).</p>
+<p>Finally, there is limited evidence that LLMs have information about themselves that is not available from their behavior. A model fine-tuned to predict its own behavior outperformed a second model trained on the first model&#x27;s behavior, although only on simple tasks (Binder et al., 2025), and models can sometimes detect and name concepts injected into their activations, although that capacity is unreliable and depends strongly on context (Lindsey, 2025). In the present account, such findings correspond to a declarative channel whose evidence is not a pure copy of the procedural evidence (ρ &lt; 1). They do not require privileged access of a kind that humans have been shown to lack.</p>
+<h3>Three Dissociable Dimensions of Metacognitive Performance</h3>
+<p>Evaluations of LLM confidence have relied mainly on a single summary statistic, expected calibration error (ECE). The human literature distinguishes at least three properties that such a statistic conflates (Fleming, 2024), and the distinctions are necessary for testing the theory. The terms below are used with one meaning each throughout the article.</p>
+<h3>Calibration and Bias</h3>
+<p>Calibration is the correspondence between stated confidence and the proportion of correct responses at each level of confidence. Bias, or over-and underconfidence, is the difference between mean confidence and accuracy. Calibration is conventionally assessed with the reliability component of the decomposition of the mean probability score (Murphy, 1973; Yates, 1982). The probability score itself, often called the Brier score, is a measure of overall accuracy that combines reliability, resolution, and the uncertainty of the outcome, and it is not an index of either calibration or resolution taken alone.</p>
+<p>In machine learning, calibration is usually summarized with binned ECE, the weighted average absolute difference between confidence and accuracy within confidence bins. Binned ECE is biased upward in small samples, and its bias depends on the distribution of confidence scores (Kumar et al., 2019; Roelofs et al., 2022). The size of the problem is illustrated by Simulation S1, in which confidence values were drawn uniformly between .50 and 1.00 for a system that was perfectly calibrated by construction. With 10 equal-width bins spanning 0 to 1, of which only the upper five were occupied, mean ECE was .100 at 50 items, .070 at 100 items, .050 at 200 items, .031 at 500 items, and .010 at 5,000 items, and the 95th percentile at 200 items was .081. A perfectly calibrated system therefore appears better calibrated on large test sets than on small ones. Comparisons of ECE across test sets of different sizes, including comparisons between in-distribution and out-of-distribution sets, should be made against a simulated calibrated null with the same sample size and confidence distribution, or with estimators that correct the bias (Kumar et al., 2019; Roelofs et al., 2022).</p>
+<p>Human overconfidence also depends on how confidence is elicited and on how items are selected. Overconfidence is small for two-alternative questions and large for subjective confidence intervals (Klayman et al., 1999). Some of the overconfidence observed with generalknowledge questions reflects item sets that are not representative of the environments in which people learned the relevant cues (Gigerenzer et al., 1991), and the hard-easy effect is partly a product of regression and of how difficulty is defined (Erev et al., 1994; Juslin et al., 2000).</p>
+<p>Overestimation of one&#x27;s own performance, overplacement of oneself relative to others, and excessive precision are also distinct constructs (Moore &amp; Healy, 2008). The same cautions apply to LLMs evaluated on benchmarks that were filtered to be difficult for models.</p>
+<h3>Resolution</h3>
+<p>Resolution, also called metacognitive sensitivity, is the extent to which confidence discriminates between correct and incorrect responses at the level of individual items. It is measured with the type 2 area under the receiver operating characteristic curve (AUROC2), which is the probability that a randomly chosen correct response receives higher confidence than a randomly chosen error, or with meta-d&#x27;, which expresses type 2 sensitivity in the units of first-order sensitivity d&#x27; (Galvin et al., 2003; Maniscalco &amp; Lau, 2012). Metacognitive efficiency is meta-d&#x27; relative to d&#x27; (Fleming &amp; Lau, 2014). Meta-d&#x27; is defined only for tasks with a twoalternative first-order decision. For open-ended question answering, where no such decision exists, an information-theoretic alternative has been proposed (Cacioli, 2026), and AUROC2 remains usable.</p>
+<p>Calibration and resolution are logically independent. A forecaster who always predicts the base rate is perfectly calibrated and has no resolution, and a system whose confidence perfectly orders its correct and incorrect answers can be badly overconfident (Fleming &amp; Lau, 2014; Yates, 1982). Resolution is also inflated when items of very different difficulty are pooled, because confidence that tracks difficulty between domains will separate correct from incorrect responses even if it carries no information within a domain. Resolution should therefore be estimated within domains, or with hierarchical models that treat domain as a random effect (Fleming, 2017), and human comparisons must be computed in the same way on matched items.</p>
+<h3>Control</h3>
+<p>Control is the use of monitoring to regulate behavior: withholding an answer, asking for clarification, gathering more information, or investing more computation when confidence is low. In humans, the option to withhold answers raises the accuracy of the answers that are given, at a cost in the number of answers, and the size of that gain depends on both the accuracy of monitoring and the criterion used to decide whether to answer (Koriat &amp; Goldsmith, 1996).</p>
+<h3>Dependencies Among the Three Dimensions</h3>
+<p>The three dimensions are dissociable but not unrelated. Whenever confidence discriminates at all (AUROC2 &gt; .50), withholding the least confident answers mechanically raises accuracy on the answers that remain, and the size of that gain is governed mainly by resolution. Calibration matters for control only when a fixed threshold on stated confidence must be chosen in advance, for example when a system is instructed to answer only when it is at least 75% confident, and even a system that abstains selectively can still give confident wrong answers unless its confidence on the answers it gives is calibrated (Fisch et al., 2022). Consistent with this dependency, across four models the accuracy gain from confidence-based abstention tracked metacognitive information exactly in rank order, whereas it did not track accuracy (Cacioli, 2026). A failure of control in a system with good resolution is therefore informative: it indicates that the decision criterion, rather than the monitoring signal, is at fault. This distinction is central to Prediction 5.</p>
+<h3>A Two-Channel Inferential Model of LLM Confidence First-Order Evidence</h3>
+<p>The model is stated for a two-alternative decision, which is the case in which meta-d&#x27; is defined and the case most often used in human research. Open-ended answers can be treated in the same way by letting the first-order evidence be the margin between the produced answer and its strongest alternative. For item i and model m, the strength of the model&#x27;s knowledge is where θm is the general capability of the model, bi is the difficulty of the item for the population of models and people who might answer it, and uim is knowledge specific to model m that is not shared with that population (uim ~ N[0, σu]).</p>
+<p>On each occasion the model draws firstorder evidence for the correct answer, X ~ N(κim, 1), and produces the correct answer when X &gt; 0. The softplus function keeps κ positive. The terms bi and uim are the core of the test between accounts, because bi is information that any observer of the item population could have, whereas uim is information about the model&#x27;s own knowledge.</p>
+<h3>The Procedural Channel</h3>
+<p>The procedural channel reads out the evidence that produced the answer: where s is the sensitivity the readout assumes.</p>
+<p>When s matches the sensitivity the model actually has, Cp is approximately the posterior probability that the answer is correct. Larger values produce overconfidence, and smaller values produce underconfidence, without any change in resolution, because Cp is a monotonic function of |X|. In practice, Cp corresponds to the probability assigned to the produced answer or to a normalized margin between that answer and its alternatives. Training itself can move s: in pretrained language models, confidence continues to rise over the course of training whether or not predictions are correct (Chen et al., 2023). Post-training can alter s or add a constant to the logits, which changes calibration and bias. The GPT-4 technical report describes exactly this kind of change, a well-calibrated pretrained model whose calibration was reduced after post-training (OpenAI, 2023).</p>
+<h3>The Declarative Channel</h3>
+<p>The declarative channel produces an explicit report. Following Fleming and Daw (2017), it is based on a second sample of evidence that is correlated with, but not identical to, the firstorder evidence: where Z ~ N(κim, 1) is evidence about the same item that the first-order decision did not use, ε ~ N(0, 1) is noise introduced in forming and expressing the report, and the sign of X aligns the evidence with the answer that was produced.</p>
+<p>Three parameters carry the theory. The correlation ρ determines how much the declarative channel shares the procedural evidence.</p>
+<p>When ρ = 1 and σn = 0, the report is a transformed copy of the procedural signal and has the same resolution. Reporting noise σn reduces resolution. The criterion c shifts all reports up or down and changes bias and calibration without changing resolution. The account interprets RLHF that rewards confident and helpful answers (Leng et al., 2025), instructions about how to express uncertainty, and the format in which confidence is requested as acting chiefly on c.</p>
+<p>Reports can be given as numbers or as a small set of verbal phrases. A verbal scale is modeled as a mapping from Cd to the midpoints of five equal categories between .50 and 1.00.</p>
+<p>The human counterpart has the same structure. For a person, X is the evidence assembled in retrieving or deciding, and Y draws on further cues, such as retrieval fluency, the consistency of considerations, and memory of past performance (Koriat, 1997 (Koriat, , 2012)). The theory therefore places humans and LLMs in one parameter space, and differences between them become differences in ρ, σn, and c, and in which cues enter Z.</p>
+<h3>Extensions</h3>
+<p>Self-consistency. When k answers are sampled from the model, the proportion that agree with a given answer is a consistency cue in Koriat&#x27;s (2012) sense.</p>
+<p>Selecting the most consistent of several sampled answers improves accuracy on reasoning tasks (Wang et al., 2023), and the same agreement can serve as confidence. It can be used directly as confidence, as in samplingbased methods for detecting hallucinations (Farquhar et al., 2024; Manakul et al., 2023), or supplied to the declarative channel as part of Z. Consistency is informative when the model&#x27;s knowledge is accurate but unstable, and misleading when the model holds a stable misconception.</p>
+<p>Reasoning. Reasoning before answering is modeled as post-decisional accumulation (Pleskac &amp; Busemeyer, 2010). After an initial answer is formed, T further steps of evidence are added to the evidence for that answer, and confidence is computed from the total. In a verification process, each step samples the model&#x27;s evidence about the truth. In a confirmation process, a step samples that evidence with probability q and otherwise produces support for the answer already chosen, which corresponds to post hoc justification. The two processes make opposite predictions about the confidence attached to errors.</p>
+<h3>Control.</h3>
+<p>A system answers when its confidence exceeds a threshold τ and abstains otherwise. If a correct answer earns one point, an error costs L points, and an abstention earns nothing, the optimal threshold on a calibrated probability is τ* = L / (1 + L). Control efficiency is defined as where S is the expected score of the policy actually used, Sforced is the score when every item is answered, and Soracle is the score of the best threshold on the procedural signal.</p>
+<p>Efficiency is 1 when the system uses its own monitoring as well as it could and 0 when it gains nothing from the option to abstain. The human benchmark is the strategic regulation of memory reporting (Koriat &amp; Goldsmith, 1996).</p>
+<h3>Competing Accounts</h3>
+<p>Three accounts of LLM confidence are compared. Each corresponds to a constraint on the model above.</p>
+<p>The readout account is the two-channel model itself. Both channels carry information about the model&#x27;s own evidence, the declarative channel is a noisier and criterion-shifted reading of that evidence, and its resolution therefore depends on uim as well as on bi.</p>
+<p>The imitation account holds that verbal confidence reproduces how people talk about uncertainty, learned from training text, without access to the model&#x27;s own evidence. Xiong et al. (2024) raised this possibility when they found that verbalized confidence was overconfident and noted that it may imitate human patterns of expressing confidence. In model terms, Cd = logistic(β[-bi + ξ] + c), where ξ is noise, so that reports track how difficult an item looks to the population but not the model&#x27;s own knowledge of it.</p>
+<p>The self-consistency account holds that the only cue to correctness available to an LLM is the stability of its answers across samples. On this account, confidence from token probabilities, from sampled agreement, and from elicited reports all inherit the consensuality pattern that Koriat (2012) documented in humans.</p>
+<p>The accounts are not exclusive. Verbal confidence could mix readout and imitation, and the procedural channel is itself partly a consistency signal. The purpose of the comparison is to determine which components are present and in what proportion, and the predictions below are designed to estimate each.</p>
+<h3>Evaluating the Accounts Against Published Findings</h3>
+<p>Table 2 summarizes published findings that bear on the three accounts. For each, it states what the finding shows and which accounts can accommodate it. The evaluation is qualitative, because the published reports provide summary statistics rather than the paired, item-level procedural and declarative confidence that a quantitative fit would require. Several conclusions nevertheless follow. First, the imitation account cannot be the whole story. It predicts that elicited confidence should not improve when the model sees its own samples, should not vary in metacognitive information across models in ways unrelated to their accuracy, and should not be learned from the model&#x27;s own outcomes in a way that survives distribution shift. Each of these has been observed (Cacioli, 2026; Kadavath et al., 2022; Lin et al., 2022). Overconfidence in verbal reports and its increase after RLHF are compatible with imitation, but they are equally well explained by a criterion shift in a readout channel.</p>
+<p>Second, the self-consistency account explains the value of sampling but not the effects of reasoning or post-decisional bias. Reasoning changes confidence for the same answer in ways that depend on the kind of reasoning, which requires a process operating after the answer is formed.</p>
+<p>Third, the readout account accommodates every finding in the table, but only because it has enough parameters to do so, and accommodation is weak evidence. The findings that favor it most clearly, the effects of a model&#x27;s own samples and outcomes on its reports, do not separate readout from imitation in the decisive way, because none of the published studies estimated resolution within levels of population difficulty. The evidence is therefore consistent with the readout account and inconsistent with pure imitation, but the size of any imitation component remains unknown. The predictions that follow are designed to estimate it.</p>
+<p>Fourth, two findings that appear to conflict are reconciled by the reasoning extension. Fu et al. (2026) found that prompting models to reason before answering raised confidence most for wrong answers and worsened calibration, whereas Yoon et al. (2025) found that models trained to reason became better calibrated as their reasoning unfolded. In the model, the difference corresponds to whether reasoning steps sample evidence about the truth or generate support for the answer already chosen. Prediction 4 turns that interpretation into a test.</p>
+<h3>Predictions Form of the Predictions</h3>
+<p>Each prediction is stated in the same form: the construct tested, the measure, the comparison, the human benchmark, the predicted direction, and the result that would falsify it.</p>
+<p>Simulations S2 to S6 illustrate the predictions and are reported with them. All simulations used 20,000 items unless noted, and the code and full output are available in the repository listed in the author note.</p>
+<h3>Prediction 1: Post-Training Acts on the Criterion</h3>
+<p>Construct. Post-training and elicitation format change the decision criterion of the declarative channel rather than its sensitivity.</p>
+<p>Measure. Bias, calibration, and AUROC2 of elicited numerical confidence, on a finegrained scale (0 to 100), computed within domains.</p>
+<p>Comparison. A pretrained model and its post-trained counterpart, answering the same items, and the same model under elicitation formats that differ in the encouragement they give to expressing doubt.</p>
+<p>Human benchmark. The same items and formats given to human participants. In humans, elicitation format changes the degree of overconfidence substantially (Klayman et al., 1999), and the prediction is that it changes resolution far less.</p>
+<h3>Direction. Post-training and format change bias and calibration, and leave AUROC2</h3>
+<p>approximately unchanged. In Simulation S2, moving the criterion from -0.5 to 2.0 changed bias from -.16 to +.11, while AUROC2 stayed at .795, whereas increasing reporting noise σn from 0.3 to 1.5 lowered AUROC2 to .663. When the same reports were scored on a five-category verbal scale, AUROC2 fell from .786 at a criterion of 0.0 to .592 at a criterion of 2.0, because most reports were compressed into the top category. The account therefore predicts that apparent losses of resolution after post-training will appear on coarse verbal scales and disappear on fine numerical ones.</p>
+<h3>Falsifying result.</h3>
+<p>A reliable reduction in AUROC2 after post-training on the fine-grained numerical scale, or a format effect on AUROC2 of the same size as its effect on bias, would show that post-training changes sensitivity and not only the criterion. The near-uniform maximum confidence reported for most models in a medical benchmark (Griot et al., 2025) is the kind of result that the coarse-scale artifact can produce, and it should be re-examined with numerical elicitation.</p>
+<h3>Prediction 2: Resolution Within Levels of Population Difficulty</h3>
+<p>Construct. Whether verbal confidence carries information about the model&#x27;s own knowledge (readout) or only about how difficult an item looks to the population (imitation).</p>
+<p>Measure. AUROC2 of verbal confidence computed within strata of population difficulty and averaged across strata. Population difficulty can be estimated from the accuracy of a panel of other models and of human participants on each item.</p>
+<p>Comparison. The within-stratum AUROC2 of verbal confidence, the within-stratum AUROC2 of procedural confidence, and the correlation of verbal confidence across models of different capability on the same items.</p>
+<p>Human benchmark. Human confidence on the same items, analyzed identically. Human confidence partly reflects consensus (Koriat, 2012), so human within-stratum resolution is the appropriate reference point, and the imitation question becomes whether an LLM&#x27;s verbal confidence retains as much resolution within strata as a person&#x27;s does.</p>
+<p>Direction. Under the readout account, resolution survives stratification. In Simulation S3, verbal confidence under readout had an AUROC2 of .869 overall and .864 within strata for a model with 81% accuracy, and .945 and .944 for a model with 91% accuracy. Under imitation, the corresponding values were .679 and .537, and .722 and .534, so most of the apparent resolution came from population difficulty. Imitation also predicts that models of different capability give highly correlated verbal confidence on the same items (r = .79 in the simulation), whereas readout predicts a much weaker correlation (r = .18), because each model&#x27;s reports track its own knowledge.</p>
+<p>Falsifying result. For the readout account, within-stratum AUROC2 of verbal confidence that does not exceed .50, together with high between-model correlation, in models whose procedural confidence retains within-stratum resolution. For the imitation account, withinstratum AUROC2 of verbal confidence approaching that of procedural confidence and of the human benchmark.</p>
+<p>Metacognitive mimicry, defined. On this basis, metacognitive mimicry is defined as verbal confidence whose resolution is fully explained by population-level cues to item difficulty.</p>
+<p>The decision rule is that a model&#x27;s verbal confidence counts as mimicry on a set of items when its within-stratum AUROC2 has a 95% confidence interval that includes .50 while the human benchmark on the same items has a within-stratum AUROC2 reliably above .50. The rule is relative to people, so that it cannot classify human confidence as mimicry by construction.</p>
+<h3>Prediction 3: Consensuality</h3>
+<p>Construct. Whether LLM confidence is limited to the consistency of the model&#x27;s own evidence.</p>
+<p>Measure. Mean confidence for correct and incorrect answers, separately for consensually correct items, on which most sampled answers are correct, and consensually wrong items, on which most are wrong.</p>
+<p>Comparison. Token-based confidence, confidence based on agreement among sampled answers, and confidence from an external verifier with independent access to the truth, such as a retrieval system checked against sources.</p>
+<p>Human benchmark. Koriat (2012) found that human confidence is higher for wrong than for correct answers on consensually wrong items.</p>
+<p>Direction. On consensually wrong items, consistency-based and token-based confidence are higher for wrong answers than for correct ones, whereas a verifier&#x27;s confidence is not. In Simulation S4 (6,000 items, with 10 sampled answers per item), on consensually wrong items, consistency-based confidence averaged .80 for wrong answers and .28 for correct ones, and token-based confidence averaged .84 and .75, whereas the verifier&#x27;s confidence averaged .30 and .70. On consensually correct items, all three signals were higher for correct answers. Elicited verbal confidence is predicted to follow the same reversal unless the declarative channel has evidence beyond self-consistency.</p>
+<p>Falsifying result. Elicited confidence that is higher for correct than for wrong answers on consensually wrong items would show that the declarative channel uses cues other than the consistency of the model&#x27;s own evidence, which would support a declarative channel with independent information (ρ &lt; 1) and count against the self-consistency account.</p>
+<h3>Prediction 4: Verification and Confirmation in Reasoning</h3>
+<p>Construct. Whether reasoning before answering functions as verification of the evidence or as confirmation of an answer already chosen.</p>
+<p>Measure. The change in confidence from answering directly to answering after reasoning, separately for answers that end up correct and answers that end up wrong, and the change in AUROC2.</p>
+<p>Comparison. Standard models prompted to reason, models trained to reason, and models trained to reason whose reasoning has been truncated or stripped of revisions.</p>
+<h3>Human benchmark.</h3>
+<p>In human perceptual decisions, evidence accumulated after a choice improves the resolution of confidence (Pleskac &amp; Busemeyer, 2010). The human benchmark therefore corresponds to the verification process.</p>
+<p>Direction. The two processes predict opposite effects on errors. In Simulation S5, starting from a calibrated baseline (bias = .00, AUROC2 = .814), verification raised confidence in correct answers by .10 and lowered confidence in wrong answers by .44, and AUROC2 rose to .988.</p>
+<p>Confirmation raised confidence in correct answers by .12 and in wrong answers by .17, produced overconfidence (bias = +.13), and raised AUROC2 only to .882. The pattern reported by Fu et al. (2026) for models prompted to reason, a larger confidence increase for wrong answers, matches confirmation. The improvement in calibration as reasoning unfolds in models trained to reason (Yoon et al., 2025) matches verification. The account predicts that, in the same models, confidence in wrong answers falls during reasoning that contains self-correction and rises during reasoning that does not.</p>
+<h3>Falsifying result.</h3>
+<p>A larger confidence increase for wrong answers than for correct ones in models trained to reason, when their reasoning includes revisions, or a decrease in confidence for wrong answers in standard models prompted to reason, would contradict the mapping of the two model classes onto the two processes.</p>
+<h3>Prediction 5: Control Fails at the Criterion, Not the Monitor</h3>
+<p>Construct. Whether the failure of LLMs to abstain or seek clarification reflects poor monitoring or a criterion set against abstention.</p>
+<h3>Measure.</h3>
+<p>Control efficiency E, defined above, for spontaneous abstention under default prompting, with an explicit scoring rule that penalizes errors.</p>
+<p>Comparison. The best threshold on the model&#x27;s own procedural confidence (the oracle), and the model&#x27;s spontaneous behavior, together with the AUROC2 of the signal on which the spontaneous behavior is based.</p>
+<p>Human benchmark. People given the option to withhold answers under a penalty for errors (Koriat &amp; Goldsmith, 1996), scored with the same rule.</p>
+<p>Direction. Spontaneous abstention falls short of the oracle mainly because the criterion is shifted toward answering, not because monitoring is poor. In Simulation S6, with an error costing three times the value of a correct answer, answering everything gave 81% accuracy and a score of .23, and the oracle answered 64% of items with 91% accuracy and a score of .42. A declarative policy reading the same evidence with modest noise reached an efficiency of .65 with an unshifted criterion, .41 when the criterion was shifted by 1.0, and .03 when it was shifted by 2.0, while its AUROC2 remained near .745 throughout. The account therefore predicts that LLMs rarely abstain or ask for clarification (Kuhn et al., 2022; Zhang et al., 2024) even when their procedural confidence would support doing so, and that instructions or training that move the criterion should raise efficiency without changing AUROC2.</p>
+<h3>Falsifying result.</h3>
+<p>Low efficiency together with an AUROC2 near .50 for the signal that governs abstention would place the failure in monitoring rather than control. Efficiency near that of the human benchmark under default prompting would show that the criterion is not shifted.</p>
+<h3>Prediction 6: Performance History Moves the Criterion</h3>
+<p>Construct. Whether the absence of performance history explains the failure of LLMs to adjust their confidence in light of past outcomes.</p>
+<p>Measure. Bias and AUROC2 of verbal confidence on a block of items, with and without a record in context of the model&#x27;s accuracy on preceding items from the same domain.</p>
+<p>Comparison. A stateless model, the same model given its performance history in context, and a deployed system with persistent memory (Packer et al., 2023; Park et al., 2023).</p>
+<h3>Human benchmark.</h3>
+<p>Human participants receiving the same feedback. In direct comparisons, people adjusted their confidence in light of past performance, whereas several LLMs did not (Cash et al., 2026).</p>
+<h3>Direction.</h3>
+<p>Providing performance history moves bias toward zero and leaves AUROC2 largely unchanged, because history informs the criterion for a domain but not the evidence about a particular item.</p>
+<p>Falsifying result. No change in bias when an accurate performance history is provided, or a change in AUROC2 as large as the change in bias, would count against the interpretation of history as a criterion cue.</p>
+<h3>Implications for Human Reliance on AI</h3>
+<p>Implications for Human Reliance on AI system&#x27;s confidence is resolution and appropriate control, and calibration is useful mainly as a means to those.</p>
+<h3>The theory bears on human-AI collaboration because what people need from an AI</h3>
+<p>Effective reliance requires knowing which particular outputs to trust. A system that is well calibrated on average but has poor resolution tells a user how reliable it is in general and nothing about the answer in front of them. A system with good resolution and a criterion shifted toward answering knows when it is likely to be wrong but does not act on that knowledge, and its users must supply the control that it lacks.</p>
+<p>The communication of confidence is a separate problem. People are less likely to accept incorrect answers when an LLM expresses uncertainty in the first person, and weaker effects follow from impersonal expressions of uncertainty (Kim et al., 2024). Users overestimate accuracy when shown default explanations, and the gap narrows when the explanation&#x27;s language is matched to the model&#x27;s internal confidence (Steyvers et al., 2025). LLMs also tend to use assertive language when stating false claims, and prompting them to express uncertainty that matches their own produces only marginal gains without targeted methods (Liu et al., 2025). In the present framework, these findings concern a third stage between the declarative report and the human reader, at which resolution can be lost even when the model&#x27;s own signals carry it.</p>
+<p>Displays that present confidence on a coarse or saturated scale lose resolution in the same way as the verbal scale in Simulation S2.</p>
+<p>Over-reliance on automated advice is well documented in humans and is not specific to LLMs. A systematic review of automation bias concluded that explanations often fail to improve decision accuracy and that user engagement is the most promising point of intervention (Romeo &amp; Conti, 2026). In a study of judgments about whether faces were real or synthetic, participants who received guidance labeled as coming from AI, and who held more positive attitudes toward AI, discriminated less accurately than participants with less positive attitudes, even though the guidance was correct only half of the time (Pearson et al., 2026). Confidence signals from an LLM enter decisions that are already shaped by these tendencies.</p>
+<p>A related problem arises when AI systems flag rare events. Suppose a system screens cases for a condition with a prevalence of 1%, and it flags 95% of true cases and 5% of the remainder. Of 10,000 cases, it flags about 95 true cases and about 495 false ones, so only about 16% of flagged cases have the condition. A calibrated probability attached to each flagged case would already reflect that base rate. The risk arises when the system communicates a flag, or confidence in its general ability to detect the condition, instead of the probability for the case, because users then tend to neglect the base rate. The appropriate design response is to report the predictive value of an alert in the population being screened.</p>
+<p>The ethical implication is that confidence signals should be validated before deployment in the settings where they will be used. A system whose stated confidence does not track its accuracy misleads users who act on it in good faith, and the responsibility for that falls on those who deploy it. Validation should report resolution and control efficiency in addition to calibration, should use within-domain estimates, and should include the coarse or verbal formats in which confidence is shown to users.</p>
+<h3>Limitations and Future Directions</h3>
+<p>The most important limitation is that the model has not been fitted to item-level data. The simulations establish what each account predicts, and the published findings constrain the accounts qualitatively, but the parameters ρ, σn, and c have not been estimated for any model.</p>
+<p>The next step is to collect, for a set of models, paired procedural and elicited confidence on items with known population difficulty, together with human responses to the same items, and to fit the readout and imitation accounts by maximum likelihood or hierarchical Bayesian estimation (Fleming, 2017). Human confidence data suitable for such comparisons are openly available (Rahnev et al., 2020).</p>
+<p>Several cited findings come from preprints that have not been peer reviewed (Cacioli, 2026; Ghosh &amp; Panday, 2026; Kadavath et al., 2022; Michael et al., 2026; OpenAI, 2023), and one of them has already been revised in a way that reversed an earlier headline result (Cacioli, 2026). Between-model comparisons with few models, such as the finding that the worstperforming of four models was the most overconfident (Ghosh &amp; Panday, 2026), are also weak evidence about how confidence changes with capability within a model family. The evaluation in Table 2 is accordingly provisional.</p>
+<p>The model is deliberately simple. It treats each item as a two-alternative decision, ignores the dependence of evidence on context and phrasing, and represents post-training by a small number of parameters. Richer process models of human confidence, including models fitted jointly to choice, confidence, and response time (Hellmann et al., 2023; Shekhar &amp; Rahnev, 2024), and computational analyses of how metacognitive inefficiency arises (Guggenmos, 2022), offer natural extensions.</p>
+<p>The framework evaluates LLMs against human standards. That choice suits the question of whether AI confidence can play the role that confidence plays between people, but it may miss forms of self-assessment that have no human counterpart. Methods for detecting hallucinations from the semantic consistency of sampled answers (Farquhar et al., 2024; Kuhn et al., 2023) and for identifying knowledge gaps through collaboration between models (Feng et al., 2024) use signals that people do not have, and the present theory treats them only as cues entering the declarative channel. Broader reviews of confidence estimation and abstention in LLMs describe the range of such methods (Geng et al., 2024; Wen et al., 2025).</p>
+<p>Finally, the architectures to which the theory applies are changing. Models trained to reason, systems with persistent memory, and agents that use tools and retrieval each supply cues that standard models lack. The theory predicts which parameters each should change. A reasoning stage that verifies should raise resolution, memory of performance should move the criterion, and retrieval should add evidence to Z. These predictions allow the framework to track architectural change rather than be overtaken by it.</p>
+<h3>Conclusion</h3>
+<p>People rely on the confidence that LLMs express, so it matters whether that confidence carries information about whether the model is right. The present article has argued that the question is best addressed with the theory cognitive psychology developed for human confidence. Confidence in both humans and LLMs is treated as an inference from cues. A procedural channel reads out the evidence that produced an answer, and a declarative channel produces explicit reports from a noisier sample of that evidence under a criterion that posttraining and elicitation format can move. Published findings are inconsistent with a purely imitative account of verbal confidence, but they do not yet show how much imitation contributes. Six predictions, each specified against a human benchmark, would answer that question and would also test whether post-training acts on the criterion, whether LLM confidence shares the consensuality of human confidence, whether reasoning verifies or confirms, whether control fails at the monitor or the criterion, and whether performance history repairs the criterion. The answers would show what LLMs know about what they know, and they would also indicate which of their confidence signals people can safely use. needs in large language models. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 10746-10766). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.acllong.578</p>
+<h3>Table 2</h3>
+<p>Published Findings and the Accounts That Accommodate Them</p>
+<h3>References</h3>
+<p>Anthropic. (2026). Claude (Opus version) [Large language model]. https://claude.ai</p>
+<p>Bahrami, B., Olsen, K., Latham, P. E., Roepstorff, A., Rees, G., &amp; Frith, C. D. (2010). Optimally interacting minds. Science, 329(5995), 1081-1085. https://doi.org/10.1126/science.1185718</p>
+<p>Binder, F. J., Chua, J., Korbak, T., Sleight, H., Hughes, J., Long, R., Perez, E., Turpin, M., &amp; Evans, O. (2025). Looking inward: Language models can learn about themselves by introspection. In The Thirteenth International Conference on Learning Representations. https://openreview.net/forum?id=eb5pkwIB5i</p>
+<p>Cacioli, J.-P. (2026). Do LLMs know what they know? Measuring metacognitive efficiency with signal detection theory (Version 3) (arXiv:2603.25112). arXiv. https://doi.org/10.48550/arXiv.2603.25112</p>
+<p>Cash, T. N., Oppenheimer, D. M., Christie, S., &amp; Devgan, M. (2026). Quantifying uncert-AI-nty: Testing the accuracy of LLMs&#x27; confidence judgments. Memory &amp; Cognition, 54(2), 375- 400. https://doi.org/10.3758/s13421-025-01755-4</p>
+<p>Chen, Y., Yuan, L., Cui, G., Liu, Z., &amp; Ji, H. (2023). A close look into the calibration of pre- trained language models. In Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 1343-1367). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.acl-long.75</p>
+<p>Erev, I., Wallsten, T. S., &amp; Budescu, D. V. (1994). Simultaneous over-and underconfidence: The role of error in judgment processes. Psychological Review, 101(3), 519-527. https://doi.org/10.1037/0033-295X.101.3.519</p>
+<p>Farquhar, S., Kossen, J., Kuhn, L., &amp; Gal, Y. (2024). Detecting hallucinations in large language models using semantic entropy. Nature, 630(8017), 625-630. https://doi.org/10.1038/s41586-024-07421-0</p>
+<p>Feng, S., Shi, W., Wang, Y., Ding, W., Balachandran, V., &amp; Tsvetkov, Y. (2024). Don&#x27;t hallucinate, abstain: Identifying LLM knowledge gaps via multi-LLM collaboration. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers) (pp. 14664-14690). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.acl-long.786</p>
+<p>Fisch, A., Jaakkola, T., &amp; Barzilay, R. (2022). Calibrated selective classification. Transactions on Machine Learning Research. https://openreview.net/forum?id=zFhNBs8GaV</p>
+<p>Fleming, S. M. (2017). HMeta-d: Hierarchical Bayesian estimation of metacognitive efficiency from confidence ratings. Neuroscience of Consciousness, 2017(1), Article nix007. https://doi.org/10.1093/nc/nix007</p>
+<p>Fleming, S. M. (2024). Metacognition and confidence: A review and synthesis. Annual Review of Psychology, 75, 241-268. https://doi.org/10.1146/annurev-psych-022423-032425</p>
+<p>Fleming, S. M., &amp; Daw, N. D. (2017). Self-evaluation of decision-making: A general Bayesian framework for metacognitive computation. Psychological Review, 124(1), 91-114. https://doi.org/10.1037/rev0000045</p>
+<p>Fleming, S. M., &amp; Lau, H. C. (2014). How to measure metacognition. Frontiers in Human Neuroscience, 8, Article 443. https://doi.org/10.3389/fnhum.2014.00443</p>
+<p>Fu, T., Conde, J., Martínez, G., Grandury, M., &amp; Reviriego, P. (2026). Multiple choice questions: Reasoning makes large language models more self-confident, especially when they are wrong. IEEE Intelligent Systems, 41(4), 7-15. https://doi.org/10.1109/MIS.2026.3660833</p>
+<p>Galvin, S. J., Podd, J. V., Drga, V., &amp; Whitmore, J. (2003). Type 2 tasks in the theory of signal detectability: Discrimination between correct and incorrect decisions. Psychonomic Bulletin &amp; Review, 10(4), 843-876. https://doi.org/10.3758/BF03196546</p>
+<p>Geng, J., Cai, F., Wang, Y., Koeppl, H., Nakov, P., &amp; Gurevych, I. (2024). A survey of confidence estimation and calibration in large language models. In Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers) (pp. 6577-6595). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.naacl-long.366</p>
+<p>Ghosh, S., &amp; Panday, M. (2026). The Dunning-Kruger effect in large language models: An empirical study of confidence calibration (arXiv:2603.09985). arXiv. https://doi.org/10.48550/arXiv.2603.09985</p>
+<p>Gigerenzer, G., Hoffrage, U., &amp; Kleinbölting, H. (1991). Probabilistic mental models: A Brunswikian theory of confidence. Psychological Review, 98(4), 506-528. https://doi.org/10.1037/0033-295X.98.4.506</p>
+<p>Griot, M., Hemptinne, C., Vanderdonckt, J., &amp; Yuksel, D. (2025). Large language models lack essential metacognition for reliable medical reasoning. Nature Communications, 16, Article 642. https://doi.org/10.1038/s41467-024-55628-6</p>
+<p>Guggenmos, M. (2022). Reverse engineering of metacognition. eLife, 11, Article e75420. https://doi.org/10.7554/eLife.75420</p>
+<p>Hellmann, S., Zehetleitner, M., &amp; Rausch, M. (2023). Simultaneous modeling of choice, confidence, and response time in visual perception. Psychological Review, 130(6), 1521- 1543. https://doi.org/10.1037/rev0000411</p>
+<p>Johnson, M. K., Hashtroudi, S., &amp; Lindsay, D. S. (1993). Source monitoring. Psychological Bulletin, 114(1), 3-28. https://doi.org/10.1037/0033-2909.114.1.3</p>
+<p>Juslin, P., Winman, A., &amp; Olsson, H. (2000). Naive empiricism and dogmatism in confidence research: A critical examination of the hard-easy effect. Psychological Review, 107(2), 384-396. https://doi.org/10.1037/0033-295X.107.2.384</p>
+<p>Kadavath, S., Conerly, T., Askell, A., Henighan, T., Drain, D., Perez, E., Schiefer, N., Hatfield- Dodds, Z., DasSarma, N., Tran-Johnson, E., Johnston, S., El-Showk, S., Jones, A., Elhage, N., Hume, T., Chen, A., Bai, Y., Bowman, S., Fort, S., . . . Kaplan, J. (2022). Language models (mostly) know what they know (arXiv:2207.05221). arXiv. https://doi.org/10.48550/arXiv.2207.05221</p>
+<p>Kelley, C. M., &amp; Lindsay, D. S. (1993). Remembering mistaken for knowing: Ease of retrieval as a basis for confidence in answers to general knowledge questions. Journal of Memory and Language, 32(1), 1-24. https://doi.org/10.1006/jmla.1993.1001</p>
+<p>Kim, S. S. Y., Liao, Q. V., Vorvoreanu, M., Ballard, S., &amp; Vaughan, J. W. (2024). &quot;I&#x27;m not sure, but…&quot;: Examining the impact of large language models&#x27; uncertainty expression on user reliance and trust. In Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (pp. 822-835). Association for Computing Machinery. https://doi.org/10.1145/3630106.3658941</p>
+<p>Klayman, J., Soll, J. B., González-Vallejo, C., &amp; Barlas, S. (1999). Overconfidence: It depends on how, what, and whom you ask. Organizational Behavior and Human Decision Processes, 79(3), 216-247. https://doi.org/10.1006/obhd.1999.2847</p>
+<p>Koriat, A. (1993). How do we know that we know? The accessibility model of the feeling of knowing. Psychological Review, 100(4), 609-639. https://doi.org/10.1037/0033-295X.100.4.609</p>
+<p>Koriat, A. (1997). Monitoring one&#x27;s own knowledge during study: A cue-utilization approach to judgments of learning. Journal of Experimental Psychology: General, 126(4), 349-370. https://doi.org/10.1037/0096-3445.126.4.349</p>
+<p>Koriat, A. (2012). The self-consistency model of subjective confidence. Psychological Review, 119(1), 80-113. https://doi.org/10.1037/a0025648</p>
+<p>Koriat, A., &amp; Goldsmith, M. (1996). Monitoring and control processes in the strategic regulation of memory accuracy. Psychological Review, 103(3), 490-517. https://doi.org/10.1037/0033-295X.103.3.490</p>
+<p>Koriat, A., &amp; Levy-Sadot, R. (1999). Processes underlying metacognitive judgments: Information-based and experience-based monitoring of one&#x27;s own knowledge. In S. Chaiken &amp; Y. Trope (Eds.), Dual-process theories in social psychology (pp. 483-502). Guilford Press.</p>
+<p>Kuhn, L., Gal, Y., &amp; Farquhar, S. (2022). CLAM: Selective clarification for ambiguous questions with generative language models (arXiv:2212.07769). arXiv. https://doi.org/10.48550/arXiv.2212.07769</p>
+<p>Kuhn, L., Gal, Y., &amp; Farquhar, S. (2023). Semantic uncertainty: Linguistic invariances for uncertainty estimation in natural language generation. In The Eleventh International Conference on Learning Representations. https://arxiv.org/abs/2302.09664</p>
+<p>Kumar, A., Liang, P. S., &amp; Ma, T. (2019). Verified uncertainty calibration. In H. Wallach, H. Larochelle, A. Beygelzimer, F. d&#x27;Alché-Buc, E. Fox, &amp; R. Garnett (Eds.), Advances in Neural Information Processing Systems (Vol. 32). Curran Associates. https://proceedings.neurips.cc/paper/2019/hash/f8c0c968632845cd133308b1a494967f- Abstract.html</p>
+<p>Kumaran, D., Fleming, S. M., Markeeva, L., Heyward, J., Banino, A., Mathur, M., Pascanu, R., Osindero, S., De Martino, B., Veličković, P., &amp; Patraucean, V. (2026). Competing biases underlie overconfidence and underconfidence in LLMs. Nature Machine Intelligence, 8(4), 614-627. https://doi.org/10.1038/s42256-026-01217-9</p>
+<p>Leng, J., Huang, C., Zhu, B., &amp; Huang, J. (2025). Taming overconfidence in LLMs: Reward calibration in RLHF. In The Thirteenth International Conference on Learning Representations. https://openreview.net/forum?id=l0tg0jzsdL</p>
+<p>Lin, S., Hilton, J., &amp; Evans, O. (2022). Teaching models to express their uncertainty in words. Transactions on Machine Learning Research. https://openreview.net/forum?id=8s8K2UZGTZ</p>
+<p>Lindsey, J. (2025, October 29). Emergent introspective awareness in large language models. Transformer Circuits Thread. https://transformer- circuits.pub/2025/introspection/index.html</p>
+<p>Liu, G. K.-M., Gani, A., Lu, J., Thomas, J., Steyvers, M., &amp; Cohan, A. (2026). Metacognition in LLMs: Foundations, progress, and opportunities (arXiv:2607.11881). arXiv. https://doi.org/10.48550/arXiv.2607.11881</p>
+<p>Liu, G. K.-M., Yona, G., Caciularu, A., Szpektor, I., Rudner, T. G. J., &amp; Cohan, A. (2025). MetaFaith: Faithful natural language uncertainty expression in LLMs. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 29612- 29656). Association for Computational Linguistics. https://doi.org/10.18653/v1/2025.emnlp-main.1505</p>
+<p>Manakul, P., Liusie, A., &amp; Gales, M. J. F. (2023). SelfCheckGPT: Zero-resource black-box hallucination detection for generative large language models. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 9004-9017). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.557</p>
+<p>Maniscalco, B., &amp; Lau, H. (2012). A signal detection theoretic approach for estimating metacognitive sensitivity from confidence ratings. Consciousness and Cognition, 21(1), 422-430. https://doi.org/10.1016/j.concog.2011.09.021</p>
+<p>Michael, N., BenShushan, D., Bien, J., &amp; Moore, D. A. (2026). Confidence calibration in large language models (arXiv:2605.23909). arXiv. https://doi.org/10.48550/arXiv.2605.23909</p>
+<p>Moore, D. A., &amp; Healy, P. J. (2008). The trouble with overconfidence. Psychological Review, 115(2), 502-517. https://doi.org/10.1037/0033-295X.115.2.502</p>
+<p>Murphy, A. H. (1973). A new vector partition of the probability score. Journal of Applied Meteorology, 12(4), 595-600. https://doi.org/10.1175/1520-0450(1973)012&lt;0595:ANVPOT&gt;2.0.CO;</p>
+<p>Nisbett, R. E., &amp; Wilson, T. D. (1977). Telling more than we can know: Verbal reports on mental processes. Psychological Review, 84(3), 231-259. https://doi.org/10.1037/0033-295X.84.3.231</p>
+<p>OpenAI. (2023). GPT-4 technical report (arXiv:2303.08774). arXiv. https://doi.org/10.48550/arXiv.2303.08774</p>
+<p>Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., &amp; Gonzalez, J. E. (2023). MemGPT: Towards LLMs as operating systems (arXiv:2310.08560). arXiv. https://doi.org/10.48550/arXiv.2310.08560</p>
+<p>Park, J. S., O&#x27;Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., &amp; Bernstein, M. S. (2023). Generative agents: Interactive simulacra of human behavior. In Proceedings of the 36th Annual ACM Symposium on User Interface Software and Technology (pp. 1-22). Association for Computing Machinery. https://doi.org/10.1145/3586183.3606763</p>
+<p>Pearson, J., Dror, I. E., Jayes, E., Whordley, G.-R., Mason, G., &amp; Nightingale, S. (2026). Examining human reliance on artificial intelligence in decision making. Scientific Reports, 16, Article 5345. https://doi.org/10.1038/s41598-026-34983-y</p>
+<p>Pleskac, T. J., &amp; Busemeyer, J. R. (2010). Two-stage dynamic signal detection: A theory of choice, decision time, and confidence. Psychological Review, 117(3), 864-901. https://doi.org/10.1037/a0019737</p>
+<p>Proust, J. (2013). The philosophy of metacognition: Mental agency and self-awareness. Oxford University Press. https://doi.org/10.1093/acprof:oso/9780199602162.001.0001</p>
+<p>Rahnev, D., Desender, K., Lee, A. L. F., Adler, W. T., Aguilar-Lleyda, D., Akdoğan, B., Arbuzova, P., Atlas, L. Y., Balcı, F., Bang, J. W., Bègue, I., Birney, D. P., Brady, T. F., Calder-Travis, J., Chetverikov, A., Clark, T. K., Davranche, K., Denison, R. N., Dildine, T. C., . . . Zylberberg, A. (2020). The Confidence Database. Nature Human Behaviour, 4(3), 317-325. https://doi.org/10.1038/s41562-019-0813-1</p>
+<p>Roelofs, R., Cain, N., Shlens, J., &amp; Mozer, M. C. (2022). Mitigating bias in calibration error estimation. In G. Camps-Valls, F. J. R. Ruiz, &amp; I. Valera (Eds.), Proceedings of the 25th International Conference on Artificial Intelligence and Statistics (Vol. 151, pp. 4036- 4054). PMLR. https://proceedings.mlr.press/v151/roelofs22a.html</p>
+<p>Romeo, G., &amp; Conti, D. (2026). Exploring automation bias in human-AI collaboration: A review and implications for explainable AI. AI &amp; Society, 41(1), 259-278. https://doi.org/10.1007/s00146-025-02422-7</p>
+<p>Shea, N., Boldt, A., Bang, D., Yeung, N., Heyes, C., &amp; Frith, C. D. (2014). Supra-personal cognitive control and metacognition. Trends in Cognitive Sciences, 18(4), 186-193. https://doi.org/10.1016/j.tics.2014.01.006</p>
+<p>Shekhar, M., &amp; Rahnev, D. (2024). How do humans give confidence? A comprehensive comparison of process models of perceptual metacognition. Journal of Experimental Psychology: General, 153(3), 656-688. https://doi.org/10.1037/xge0001524</p>
+<p>Steyvers, M., &amp; Peters, M. A. K. (2026). Metacognition and uncertainty communication in humans and large language models. Current Directions in Psychological Science, 35(3), 131-139. https://doi.org/10.1177/09637214251391158</p>
+<p>Steyvers, M., Tejeda, H., Kumar, A., Belem, C., Karny, S., Hu, X., Mayer, L. W., &amp; Smyth, P. (2025). What large language models know and what people think they know. Nature Machine Intelligence, 7(2), 221-231. https://doi.org/10.1038/s42256-024-00976-7</p>
+<p>Tian, K., Mitchell, E., Zhou, A., Sharma, A., Rafailov, R., Yao, H., Finn, C., &amp; Manning, C. D. (2023). Just ask for calibration: Strategies for eliciting calibrated confidence scores from language models fine-tuned with human feedback. In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (pp. 5433-5442). Association for Computational Linguistics. https://doi.org/10.18653/v1/2023.emnlp-main.330</p>
+<p>Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A., &amp; Zhou, D. (2023). Self-consistency improves chain of thought reasoning in language models. In The Eleventh International Conference on Learning Representations. https://arxiv.org/abs/2203.11171</p>
+<p>Wen, B., Yao, J., Feng, S., Xu, C., Tsvetkov, Y., Howe, B., &amp; Wang, L. L. (2025). Know your limits: A survey of abstention in large language models. Transactions of the Association for Computational Linguistics, 13, 529-556. https://doi.org/10.1162/tacl_a_00754</p>
+<p>Xiong, M., Hu, Z., Lu, X., Li, Y., Fu, J., He, J., &amp; Hooi, B. (2024). Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs. In The Twelfth International Conference on Learning Representations. https://openreview.net/forum?id=gjeQKFxFpZ</p>
+<p>Yates, J. F. (1982). External correspondence: Decompositions of the mean probability score. Organizational Behavior and Human Performance, 30(1), 132-156. https://doi.org/10.1016/0030-5073(82)90237-9</p>
+<p>Yoon, D., Kim, S., Yang, S., Kim, S., Kim, S., Kim, Y., Choi, E., Kim, Y., &amp; Seo, M. (2025). Reasoning models better express their confidence. In Advances in Neural Information Processing Systems (Vol. 38). https://openreview.net/forum?id=rbBtoVnduo</p>
+<p>Zhang, T., Qin, P., Deng, Y., Huang, C., Lei, W., Liu, J., Jin, D., Liang, H., &amp; Chua, T.-S. (2024). CLAMBER: A benchmark of identifying and clarifying ambiguous information</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
