@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Generating and Sharing Synthetic Neuroimaging
+Data -Ethical, Legal, and Technical Considerations</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Generating and Sharing Synthetic Neuroimaging Data -Ethical, Legal, and
+Technical Considerations
+</p>
+<p class="meta">
+2026-12-04 · Metacheck 0.4.4.41
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p>PubPeer Comments</p>
+</div>
+<div class="d">
+<p>You cited 1 reference with comments in PubPeer.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Ethics Approval Check</p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Power Analysis Check</p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository).</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>RetractionWatch</p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Replication Check</p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details>
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a statement that there are no data), so we do not
+expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>No new data were created or analyzed to support this study.</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>For human subject research, the Rule imposes two main requirements:
+(1) informed consent from human subjects and (2) review of research
+activity by an Institutional Review Board (IRB).</p>
+</blockquote>
+<blockquote>
+<p>According to the guidance from the Office of Human Research
+Protections (OHRP) (2018), private information is not individually
+identifiable when the investigator cannot readily ascertain the identity
+of the individual(s) to whom the private information pertains.</p>
+</blockquote>
+<blockquote>
+<p>As discussed above, some US research institutions have waived IRB
+review or informed consent requirements for researchers conducting
+studies on synthetic data by determining that these studies do not
+constitute human subjects research under the Common Rule (Extance,
+2025).</p>
+</blockquote>
+<blockquote>
+<p>Nevertheless, under the Common Rule, these studies may still be
+classified as involving no more than minimal risk and qualify for
+expedited IRB review (45 C.F.R. § 46.110 (b)) or a waiver of informed
+consent (45 C.F.R. § 46.116(f)(3)), given that the resulting synthetic
+images are sufficiently nonidentifiable (Extance, 2025).</p>
+</blockquote>
+<blockquote>
+<p>In the United States, federal agencies such as the Department of
+Health and Human Services (HHS), particularly the Office for Civil
+Rights (OCR) and Office for Human Research Protections (OHRP) which are
+responsible for enforcing HIPAA and the Common Rule, respectively, could
+play an important role in developing such guidance (Susser et al.,
+2024).</p>
+</blockquote>
+<blockquote>
+<p>At the institutional level, IRBs and ethics committees will also need
+to be prepared with adequate knowledge to evaluate the potential
+benefits and risks of research studies involving synthetic data.</p>
+</blockquote>
+</div>
+</details>
+<details>
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details>
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 98 references with DOIs. You cited 1 reference with
+comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Reference
+</th>
+<th style="text-align:right;">
+Comments
+</th>
+<th style="text-align:left;">
+Commenters
+</th>
+<th style="text-align:left;">
+PubPeer Link
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Choudhury, S., Fishman, J. R., McGowan, M. L., &amp; Juengst, E. T.
+(2014). Big data, open science and the brain: Lessons learned from
+genomics. Frontiers in Human Neuroscience, 8, 239. <a href="https://doi.org/10.3389/fnhum.2014.00239" class="uri">https://doi.org/10.3389/fnhum.2014.00239</a>
+</td>
+<td style="text-align:right;">
+1
+</td>
+<td style="text-align:left;">
+Peer 1
+</td>
+<td style="text-align:left;">
+<a href="https://pubpeer.com/publications/3B3C5348C20D6D2A3B48FBF08D8CAA" target="_blank">link</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details>
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 98 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 98 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, ηp2, and ωp2 can be computed
+against the reported value. If effects are missing, or might be
+incorrect, you the module provides a warning. The module was validated
+on APA reported statistical tests, and might miss effect sizes that were
+reported in other reporting styles. It was validated by the Metacheck
+team on papers published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of six labels: <code>own_this</code> (made by the authors for
+this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), or <code>not_data</code> (a publication such as a
+preprint, not a deposit), with <code>ownership_group</code> (“own”,
+“others”, “not_data”) and the reason. It is decided without a language
+model, from the sentence or reference that cites the link, the paper’s
+authors (names, ORCID iDs, affiliations), and what the deposit’s own
+record and files say (who made it, what it names, when, whether it is a
+software package; for an OSF project cited only in the reference list,
+its record alone). On a round of labelled links the rules had not been
+written from, the three groups were right for 98% of links in the main
+text (93 of 95) and 90% in reference lists (74 of 82); the labels were
+made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. When every linked deposit is set aside, the traffic
+light is “na”. A deposit that is the paper’s own is counted as such when
+its README, title or description names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Neuroimaging researchers have been at the forefront of promoting open science practices. The growing adoption of AI and machine learning models in neuroimaging research has further underscored the need for data sharing. However, evolving ethical and legal constraints make the sharing of neuroimaging data more challenging, particularly regarding the protection of subject privacy and confidentiality of data. Synthetic neuroimaging data produced by generative models, such as generative adversarial networks (GANs), variational autoencoders (VAEs), and diffusion models, have emerged as a promising approach to address both data scarcity and privacy concerns. Despite the proposed benefits, the generation and use of synthetic neuroimaging data are still in their infancy, and technical challenges remain to be resolved for broad application. They also introduce important ethical considerations related to scientific validity, bias, scientific integrity and transparency, and remaining privacy concerns. In addition, uncertainties around the legal status of synthetic data raise significant challenges for regulatory compliance and cross-border sharing. To address these concerns, it is crucial to develop best practices and standards for generation and evaluation of synthetic neuroimaging data, regulatory guidelines and data governance frameworks, and infrastructural support to promote open science practice.</p>
+<h3>1. Introduction</h3>
+<p>Neuroimaging researchers have been at the forefront of promoting open science practices (Poline et al., 2012; Poldrack &amp; Gorgolewski, 2014; Choudhury et al., 2014). Over the past few decades, a number of data-sharing initiatives and repositories have been established (Markiewicz et al., 2021; Milham et al., 2018; Matthews &amp; Sudlow, 2015; Van Essen et al., 2013; Jack Jr. et al., 2008), and the development and widespread adoption of community standards on neuroimaging data format and structure have also facilitated data sharing (Poldrack et al., 2024). With these efforts, the scale and scope of shared neuroimaging data have been substantially expanded. Secondary research on shared data holds promise for improving the rigor and reproducibility of neuroimaging research, which will in turn accelerate novel scientific discoveries about the human brain and its function.</p>
+<p>The growing adoption of AI and machine learning models in neuroimaging research in recent years (Yan et al., 2022) has further underscored the need for data sharing. These models have been widely used for a variety of tasks, ranging from disease classification, image reconstruction, brain age prediction, as well as accelerating image registration and segmentation. Yet developing robust models to achieve accurate and generalizable performance requires training on large, well-annotated, and representative datasets (Litjens et al, 2017). Large-scale sharing and access to neuroimaging data are not just beneficial, but also essential for model development and the systematic evaluation of model performance.</p>
+<p>However, as data protection becomes a global imperative, evolving ethical and legal constraints make the sharing of neuroimaging data far more challenging. One main concern is subject privacy and confidentiality of data (Brakewood &amp; Poldrack, 2013; Jwa &amp; Poldrack, 2022). Researchers have adopted various deidentification measures, such as redaction of direct identifiers from metadata and removal of facial features from structural scans, to mitigate the privacy risks. Nevertheless, advances in cutting-edge reidentification techniques (e.g., refacing (Abramian &amp; Eklund, 2019), face recognition (Schwarz et al., 2021), and cross-dataset linkage) have raised renewed concerns about the adequacy of existing safeguards.</p>
+<p>Against this backdrop, synthetic neuroimaging data have emerged as a promising approach to address both data scarcity and privacy concerns (Giouroukou et al., 2026; Yi et al., 2019). Generative models, such as generative adversarial networks (GANs), variational autoencoders (VAEs), and diffusion models, can produce realistic synthetic images by learning the statistical properties of human brain scans. See Figure 1 for examples of synthetic brain images and volumes. The resulting images do not correspond to any specific identifiable individual and, thus, may facilitate broader data sharing and support the development of AI and machine learning models for neuroimaging. Figure 1. Left: Representative synthetic brain volumes generated by 3D GANs and a 3D diffusion model (marked ours) (noise-to-image generation), along with a real brain volume to the right. The ADNI dataset was used for training the generative models. Image included in Tudosiu et al. (2024), available under CC license. Right: Representative synthetic 4-channel brain tumor images generated by several 2D GANs and a 2D diffusion model (noise-to-image generation), along with a real example at the top. Each synthetic image consists of four channels, T1-weighted, T1-weighted with gadolinium contrast, T2-weighted, and FLAIR weighted, and the fifth channel contains the synthetic annotation of different parts of the tumor. The BraTS dataset was used for training the generative models. Image included in Akbar et al. (2024), available under CC license.</p>
+<p>Despite the proposed benefits, the generation and use of synthetic neuroimaging data are still in their infancy, and technical challenges remain to be resolved for broad application. They also introduce important ethical considerations related to scientific validity, bias, scientific integrity and transparency, and remaining privacy concerns (Giuffrè &amp; Shung, 2023; Susser et al., 2024; Foraker et al., 2025; Boraschi et al., 2025). In addition, uncertainties around the legal status of synthetic data raise significant challenges for regulatory compliance and cross-border sharing (Beduschi, 2024; Nisevic et al., 2025).</p>
+<p>This paper presents an in-depth interdisciplinary review and a forward-looking discussion to ensure scientifically rigorous generation and responsible sharing of synthetic data. It begins with an overview of the current state of synthetic data in neuroimaging research, including technical challenges and bottlenecks. This review then examines the ethical and scientific concerns about synthetic neuroimaging data and identifies the complexities and gaps to be addressed within existing regulatory frameworks. It concludes by outlining future directions for realizing potential benefits of synthetic neuroimaging data. Here we limit our scope of analysis to imaging data, but similar generative models can also be used to generate time series data (e.g., synthetic EEG and MEG data). One general challenge for such data is how to generate very long time series, whereas privacy concerns should be less critical compared with imaging data.</p>
+<h3>2. Generative Models for Neuroimaging Data: Current Methods and Applications</h3>
+<p>There are many potential applications of synthetic neuroimaging data, see Table 1 for an overview of applications along with their challenges. The synthetic images can be generated from noise, from another image or from a text prompt, see Table 2 for an overview. A number of different approaches have been proposed for image generation, including traditional image processing techniques and modern generative models based on deep learning (e.g. GANs, diffusion models). See Table 3 for an overview of different generative approaches, and Supplementary Information for a gentle introduction to each approach. Although these approaches differ greatly in their technical implementation and computational complexity, they share the common objective of approximating the statistical structure of real neuroimaging data. Their goal is to generate realistic synthetic images that can support downstream analysis, method development, training of AI models, and data sharing. Importantly, all current approaches rely, directly or indirectly, on real neuroimaging data during model development or training, as the anatomical and imaging characteristics of the brain must be learned from empirical examples. Recent work suggests that ensembles of generative models may better capture the breadth of variability present in real datasets (Tronchin et al., 2026), at the cost of a longer training time.</p>
+<p>Application / Use case Example Challenges Data sharing Distribute synthetic brain volumes to legally bypass strict privacy constraints (e.g., HIPAA/GDPR) and enable open research as well as education. Memorization (data leakage), covering the full distribution of the training images (evaluation metrics), training a generative model using a small dataset, generating 3D and 4D images, lack of data sharing platforms for synthetic data. Data augmentation Inject synthetic images from underrepresented groups (e.g., age, sex, rare diseases) to balance a real dataset. Increase the number of images when training AI models. The synthetic images are more diverse than traditional data augmentation (e.g. random rotations and non-linear deformations of images). Achieving precise conditional generation to guarantee the synthetic samples actually represent those minority groups. Pipeline development Generate synthetic brain volumes with specific properties to stress-test processing pipelines. Ensuring synthetic images are anatomically correct to avoid creating false errors that would not exist in real data. Create missing data Create missing modalities for incomplete subject profiles (e.g., generate a T2-weighted MR image from a T1-weighted image). The model may hallucinate or fail on out-of-distribution data (e.g., removing a tumor in the synthetic T2-weighted image if tumors were not in the training set). Harmonize data Images from different scanners have different properties, such as image quality, resolution and intensity histograms. Generative models can translate images from scanner A to look like images from scanner B.</p>
+<p>The harmonization process might alter or erase subtle biological properties critical for downstream tasks.</p>
+<p>Anomaly detection Create a synthetic healthy brain image from an image of a subject with a certain disease. Calculate the difference between the real diseased image and the synthetic healthy image, to see where the images differ (indicating an anomaly).</p>
+<p>High false positive rates, unclear definitions of anomaly, limited interpretability, vulnerability to domain shifts. Restricted architectures (must be invertible), high memory usage, lower image quality Table 3. Overview of different generative approaches, along with their benefits and drawbacks. In general improved image quality and diversity come at the cost of a higher computational complexity for training and image generation. See Supplementary Information for a gentle introduction to each approach.</p>
+<p>To better understand the ethical and legal implications of sharing synthetic data, we will first describe current applications and then examine technical challenges, including how to evaluate synthetic data.</p>
+<h3>2.1. Current Applications in Neuroimaging</h3>
+<p>A few studies have used generative models for data sharing in neuroimaging (see Table 4). Fu et al. (2023) used diffeomorphic image registration to simulate healthy aging brains for sharing. Pinaya et al. (2022) shared 100,000 synthetic brains generated by a 3D diffusion model, covering a wide range of ages through conditional generation. Akbar et al. (2024) shared synthetic brain tumor images and the corresponding tumor annotations, using different 2D GANs and a 2D diffusion model. Barr et al. (2025) used a 2D diffusion model to synthesize cervical spine radiographs, and shared the radiographs to facilitate machine learning in neurosurgery. Rusak et al. (2022) used a GAN to generate synthetic brain volumes with known levels of atrophy, and shared them for further use. Solak et al. (2025) performed many non-linear registrations between 438 brain tumor patients, to create 23,049 new volumes by partially applying the found deformation field for each pair of brains. One of the most common applications of synthetic neuroimaging data is advanced data augmentation, as generative models can create completely new images (instead of for example applying rotation and scaling to existing images). Generative noise-to-image and text-to-image models can create synthetic images that increase dataset size and diversity, which helps mitigate class imbalance and improves the robustness and generalizability of models for tasks such as image segmentation, disease classification, and regression-based prediction. This is particularly important in neuroimaging, where annotated datasets are often small, class imbalanced, and costly to produce. Han et al. (2019) and Li et al. (2020) used GANs to generate additional images for tumor detection and segmentation. Fernandez et al. (2024) generated synthetic brain tumor images and the corresponding tumor annotations, to augment training of segmentation networks. Tan et al. (2025) used a GAN to generate functional connectivity matrices, and used them for data augmentation.</p>
+<p>Synthetic neuroimaging data can also provide a controlled environment for testing and validating analysis pipelines. Because the data-generating process is known, researchers can systematically evaluate preprocessing workflows, statistical models, and machine learning algorithms under controlled conditions, such as anatomical variability, or scanner artifacts. For example, Rusak et al. (2022) used a GAN to generate synthetic brain volumes with known levels of atrophy, to test softwares for cortical thickness estimation. A general challenge here is to be sure that the synthetic volumes are anatomically correct, to not experience software errors which would not happen for real data.</p>
+<p>Generative image-to-image models are frequently used to synthesize missing imaging modalities, such as generating T2-weighted MRI from T1-weighted MRI (Dai et al., 2020), generating diffusion MRI scalar maps from structural MRI (Gu et al., 2018) (see Figure 2), generating PET from MRI (Zhang et al., 2022), or synthesizing CT images from MRI (Lei et al., 2019). These approaches can reduce scanning time, enable multimodal analyses in retrospective datasets, increase the spatial resolution of already collected data (Wang et al., 2020 , Wu et al, 2023 , Iglesias et al., 2023), facilitate image registration between different modalities (Gu et al., 2019 , Iglesias et al, 2023), and support studies where certain modalities are unavailable or of low quality. There are already clinically approved products for generating CT from MRI, for example used in radiotherapy treatment planning (Lerner et al., 2021). Differences between MR and CT scanners, as well as site-specific acquisition protocols, often introduce systematic variability that can confound neuroimaging analyses. Generative models have been proposed as tools for harmonizing data across sites, by mapping images into a shared domain that reduces site-related effects (using image-to-image models), while preserving biologically meaningful variation (Modanwal et al., 2020 , Liu et al., 2021 , Bashyam et al, 2022 , Lan et al., 2025). To handle more than two domains (sites), multi-domain generative models such as StarGAN (Choi et al., 2018) can be used. See Figure 3 for an example of multi-site harmonization of ABIDE II data using a diffusion model.</p>
+<p>. Some studies have explored counterfactual generation, in which images are transformed to reflect hypothetical conditions, such as converting diseased brains to healthy versions or vice versa (Han et al., 2021 , Luo et al., 2023 , Kim &amp; Shin, 2026). The difference between the real diseased image and the synthetic healthy image can be used for anomaly detection, see Figure 4 for an example.</p>
+<h3>2.2. Technical Challenges</h3>
+<p>Controlling the generation of synthetic neuroimaging data using interpretable variables, such as age, sex, diagnosis, or textual descriptions, remains challenging. Although conditional generative models such as StyleGAN and latent diffusion models offer partial solutions, achieving reliable and fine-grained control is still an active area of research. As an example, Tudosiu et al. (2024) trained a diffusion model to generate brain volumes conditioned on age. In general, diffusion models allow conditioning of image generation by a text prompt (e.g. Bluethgen et al., 2025), while this is more difficult for GANs.</p>
+<p>Three-dimensional generative models remain relatively uncommon and are generally more difficult to train than two-dimensional models, due to increased computational and memory demands. Some exceptions include the work by Tudosiu et al. (2024), Mallardi et al. (2025), and Dar et al. (2025). As a result, it is still common to use 2D generative models working on slices, thus not considering the 3D nature of medical volumes. The application of generative models to functional MRI and diffusion MRI is further constrained by the four-dimensional nature of these data, which include temporal or directional components in addition to the three spatial dimensions. Deep learning frameworks such as Tensorflow, Keras and Pytorch include functions for 3D convolution, but they do not include 4D convolutions. In theory one could first train a 3D noise-to-image model to generate a first fMRI or dMRI volume, and then train a 3D image-to-image model to generate additional fMRI and dMRI volumes from this first volume.</p>
+<p>For diffusion MRI this approach could work well, as the main difference between the diffusion-weighted volumes is the diffusion direction or using different b-values. For functional MRI it may be hard to create a 4D dataset with long temporal correlations.</p>
+<p>Generative models typically require large training datasets, creating a catch-22 in contexts where data scarcity (e.g. small local datasets) motivates the use of synthetic data in the first place. There are several potential solutions to this problem, summarized in Table 5. Data augmentation techniques can be used for the discriminator in a GAN (Karras et al., 2020b), to prevent it from overfitting to the small number of training images. Pre-trained generative models (transfer learning) are another potential solution (Mo et al., 2020), as pre-trained models can be fine-tuned with much smaller datasets (here meaning hundreds of examples). But the generalizability of pre-trained generative models across populations, scanners, and acquisition protocols remains uncertain. Another potential solution is federated training of generative models (Zhang et al., 2023 , Peng et al., 2025), where a larger dataset is indirectly used through sharing model weights from a number of nodes training the same generative model with their local data. Few-shot generation (Wang et al., 2018 , Shi et al., 2025a) is another solution where a generative model learns to create new, realistic examples of a specific concept (e.g. a brain tumor) after analyzing only a tiny handful of such cases (e.g. one to five). It achieves this by leveraging extensive prior knowledge from pre-training (for example on a large number of healthy brains) to quickly grasp the core features of the new data without needing thousands of examples to learn from scratch. But the methods used for few-shot generation are very different from standard transfer learning.</p>
+<h3>Approach</h3>
+<p>Benefits Drawbacks Data augmentation (e.g. random rotations and non-linear deformations of the training images) Supported by most deep learning frameworks and does not require more data. Can be applied strictly to the discriminator in a GAN to prevent augmented synthetic images.</p>
+<p>May not provide enough meaningful diversity to train a generative model from scratch on a very small dataset.</p>
+<p>Pre-trained generative model (transfer learning) Significantly shorter training time; higher probability of convergence; possible to use much smaller training set, lower risk of the model memorizing the small training set.</p>
+<p>Risk of domain shift/bias from the pre-training dataset; requires resampling target data to match the resolution of the pre-trained model.</p>
+<p>Federated learning Enables training across multiple institutions without sharing sensitive raw data, effectively creating a large combined dataset. Instead, the generative model is repeatedly shared High logistical overhead (requires powerful local compute, reliable internet, and dedicated personnel at every site); difficult to achieve convergence for heterogeneous between the institutions during training.</p>
+<p>data across scanners.</p>
+<p>Few-shot generation Explicitly designed to learn new, specific features (like a rare tumor type) from an extremely small number of examples (often 1 to 5).</p>
+<p>Highly complex to implement mathematically; prone to overfitting if the few examples provided happen to be outliers rather than typical representations, requires large pre-training dataset.</p>
+<p>Table 5. Approaches for training generative models with small datasets, along with their benefits and drawbacks.</p>
+<p>Finally, there is a lack of standardized metrics for evaluating synthetic data. See Table 6 for possible ways to evaluate quality, diversity and privacy of synthetic images, and see Borji (2019) for an overview. Traditional metrics for evaluating image quality, such as mean squared error and structural similarity index measure (SSIM), require a ground truth image for comparison, but can in the context of synthetic images instead be used to quantify image diversity by many pairwise comparisons of synthetic images. The most common metrics for evaluating synthetic images are Frechet inception distance (FID) and Inception score (IS) (Salimans et al., 2016). The main idea of these metrics is to propagate real and synthetic images through a pre-trained image network, such as the Inception CNN, and then compare the activations in different layers. However, these metrics were developed for natural 2D images, and not for medical 3D images. Furthermore, it has been demonstrated that such metrics do not always correlate well with the obtained performance when for example using the synthetic images to train a classifier or a segmentation network (e.g. Akbar et al., 2024). Recently, Frechet radiomic distance (FRD) was proposed for medical images (Konz et al., 2026). Compared to FID, the main idea of FRD is to compare the distributions of radiomic features instead of comparing distributions of activations in the Inception network. In medical image analysis, radiomics (Van Timmeren et al., 2020) is the concept of summarizing high-dimensional images with a few hundred features such as mean, variance, kurtosis, shape statistics and gray level co-occurrence matrix. Open questions regarding evaluation of synthetic images include how to assess coverage of the original data distribution, detect memorization, and efficiently evaluate performance on downstream tasks.</p>
+<p>Evaluation Metric / Approach Idea Benefits Drawbacks Expert human evaluation Ask domain experts (e.g., radiologists) to blindly classify a mixed set of images as either real or synthetic. The absolute gold standard for clinical realism. Catches subtle anatomical hallucinations that mathematical metrics miss. Subjective, expensive, time-consuming, and impossible to scale for evaluating millions of images. Structural similarity index measure (SSIM) Designed to mimic human visual perception, by comparing luminance, contrast and structure of two images. Can be used to quantify diversity by comparing pairs of synthetic images. Correlates well with how humans actually perceive image quality and degradation compared to older, purely mathematical pixel-wise metrics (such as mean squared error). Requires a perfectly paired, pixel-to-pixel &quot;ground truth&quot; image to compare against. Sensitive to translation and rotation between images. Fréchet Inception Distance (FID), Inception Score (IS) Compares the statistical distribution of synthetic images to real images using a pre-trained feature extractor (usually Inception CNN). Most common approach, lower scores generally correlate well with human perception of realism. Possible to rather quickly compare performance of different generative models if the same training dataset was used. Combine quality and diversity into one number, not possible to know which one is failing. The pre-trained network is usually biased toward natural images (e.g. dogs, cats, cars), not medical scans. Do not detect memorization. Do not always correlate well with performance of downstream tasks. Frechet radiomic distance (FRD) Computes the statistical distance between real and synthetic image distributions using quantitative radiomic features (e.g., texture, Tailored specifically for medical imaging; captures clinically meaningful tissue properties without the bias of networks pre-trained on natural Relies on predefined, hand-crafted mathematical features rather than complex, abstract representations; often requires precise shape, intensity) instead of deep learning features. images (like ImageNet). region-of-interest masks (segmentations) to extract meaningful data. Unclear how FRD correlates with downstream tasks, as it is a new metric. Classifier-based evaluation (e.g. for mode drop) Pass a large number of synthetic images through a classifier. Compare the resulting histogram of generated classes to the real dataset&#x27;s class histogram. This will reveal if the generative model generates the same distribution of classes. Highly intuitive and clinical. Directly tells you exactly which biological modes (e.g., rare tumor subtypes) the model is dropping. Requires having a highly accurate classifier for the specific medical task. The classifier can potentially be trained with the dataset used for training the generative model, but the classifier may also ignore some classes. Downstream tasks Use the synthetic images to train a classifier or a segmentation network, and test it on real images (not used to train the generative model). Gold standard from a use case perspective. If the synthetic data works for training models, it proves that the biological features were preserved. Can indirectly detect memorization if performance is as good as when training with real images.</p>
+<p>Time consuming, computationally intensive, may be sensitive to specific hyperparameters of downstream tasks.</p>
+<h3>Distance to closest training image</h3>
+<p>Calculate the pixel-wise or feature-wise distance between each synthetic image and its closest match in the real training dataset.</p>
+<p>Simple to implement and intuitive. Directly flags if the model is perfectly copying (memorizing) specific images instead of generating novel ones.</p>
+<p>Computationally expensive for large datasets. Heavily dependent on the distance metric used (e.g., L2 distance might miss semantic memorization if an image is just slightly shifted). One can potentially instead compare feature vectors from an autoencoder to become invariant to linear transformations.</p>
+<h3>Membership inference attacks</h3>
+<p>Simulates a cyberattack by training a secondary model to guess whether a specific real patient&#x27;s image was used in the generator&#x27;s training set.</p>
+<p>Provides a rigorous, security-focused quantification of privacy leakage; aligns with real-world threat models for data sharing.</p>
+<p>Highly complex to set up; requires training separate adversarial models. Results can vary widely depending on how strong the attacker model is.</p>
+<p>Table 6. Approaches for evaluating quality, diversity and privacy of synthetic images, along with their benefits and drawbacks.</p>
+<p>Currently there are not many established platforms for sharing synthetic neuroimaging data. While OpenNeuro (Markiewicz et al., 2021) shares many real datasets, it does not allow sharing synthetic data. The AIDA datahub in Sweden (https://datahub.aida.scilifelab.se/datasets/) (Hedlund et al., 2020) currently shares two synthetic neuroimaging datasets (see Table 4).</p>
+<h3>3. Ethical and Scientific Considerations</h3>
+<p>The generation and use of synthetic data for neuroimaging research raises important ethical and scientific considerations both within and beyond the context of data sharing. These considerations relate to scientific validity, bias amplification, and scientific integrity and transparency. Although synthetic data have the potential to reduce privacy risks, critical limitations remain, such as memorization of training data and vulnerability to adversarial attacks. Below we first discuss these ethical and scientific considerations and relate them to the most common approaches for generating synthetic images.</p>
+<h3>3.1. Scientific Validity</h3>
+<p>Synthetic neuroimaging data are intended to provide realistic images that resemble real human imaging data, but however similar they are, they are only, by definition, approximations of the real data. All generative approaches sample from the high dimensional distribution of real data (e.g. 1 million dimensions for a volume of size 100 x 100 x 100), but real data like medical volumes often lie on a low dimensional manifold (e.g. 100 -1000 dimensions) as a random noise volume of size 100 x 100 x 100 is extremely unlikely to be anatomically correct. A major technical challenge is how to find and fully cover this low dimensional manifold, existing in a very high dimensional space, and generative approaches suffer from different limitations due to this (see Table 3). This fundamental characteristic raises questions about fidelity of synthetic neuroimaging data, i.e. the extent to which synthetic data retain the essential anatomical and functional features of real human data, along with the validity of statistical inferences drawn from such data (Susser et al., 2024). These questions are closely connected to how to evaluate synthetic data (see Table 6).</p>
+<p>The primary consideration here is whether analyses conducted on synthetic neuroimaging data generate the same scientific conclusions as those based on real human data. If synthetic data fail to preserve critical neuroanatomical features and age or gender-related differences, we cannot be sure whether the results of analyses reflect genuine neurobiological phenomena or spurious artifacts of generative processes. In this case, findings derived from synthetic data may not be valid against real-world populations, which undermine the reliability of and trust in neuroimaging research (Susser et al., 2024).</p>
+<p>Recent studies have shown that synthetic neuroimaging data can reproduce the descriptive and predictive properties of real human data, and that the performance of machine learning models trained on synthetic data is comparable to that of models trained on real human datasets (Akbar et al., 2024; Tudosiu et al., 2024), consistent with findings in other related domains (e.g., in tabular health-care data (Foraker et al., 2025)). However, the complexity and variability of brain anatomy and functional states, combined with the unique features of imaging data (e.g., its high dimensionality), still make validation a significant challenge. The inherent risk in the data generation process, such as model collapse, a phenomenon in which recursive iterations of training on synthetic data lead to performance degradation, further underscores the need for rigorous, independent validation measures for synthetic neuroimaging data (Shi et al., 2025b; Shumailov et al., 2024).</p>
+<h3>3.2. Bias Amplification</h3>
+<p>Historical bias and exclusionary practices in data collection have led to persistent disproportionate representation of specific populations (e.g., certain ethnic groups, age ranges, socioeconomic backgrounds, or geographic regions) in neuroimaging research (Ricard et al., 2023). The scarcity of data for rare diseases and small clinical populations has also limited the validity of research findings. One of the suggested benefits of synthetic data is to mitigate this bias by improving representational balance in real human datasets through data augmentation (Susser et al., 2024; Foraker et al., 2025; Giuffrè &amp; Shung, 2023), although this requires very precise control of the image generation.</p>
+<p>However, this corrective potential would require careful identification and examination of existing bias in training data. If not, synthetic data will retain, and even amplify, the very disparities they are proposed to address (Foraker et al., 2025; Susser et al., 2024). If generative models are trained on biased neuroimaging datasets, the resulting synthetic data will fail to capture the spectrum of neurobiological variation across diverse populations. Outcomes of the downstream analyses based on such datasets may appear statistically robust, but they may not be generalizable to populations beyond those represented in the original datasets.</p>
+<p>Bias in synthetic data can also be exacerbated through data generation processes, leading to inequitable outcomes for already marginalized populations in neuroimaging research (Nisevic et al., 2025; Giuffrè &amp; Shung, 2023). For example, diffusion models can worsen distributional distortions in the training datasets, which are heavily influenced by the size of the dataset (Perera &amp; Patel, 2023). In GAN-based models, techniques used to generate higher quality images, such as truncation, can exacerbate bias (e.g., racial imbalance) in the training datasets (Maluleke et al., 2022). The reason for this is that generative models often do not cover the full distribution of real data (finding the low dimensional manifold in a very high dimensional space), leading to that some modes of the distribution (e.g. subjects with a certain combination of age and sex) will be lost or not fully covered. The bias depends on the used generative approach, but a general solution is to train several generative models to together cover a larger proportion of the data distribution (Tronchin et al., 2026).</p>
+<h3>3.3. Scientific Integrity and Transparency</h3>
+<p>The complexity of generative models used to derive synthetic data and the current lack of standardized evaluation metrics raise concerns about scientific integrity. The use of synthetic data in research introduces an additional layer of abstraction between measurement data and downstream findings, making the integrity of these findings closely tied to the transparency of the synthetic data generation process. Therefore, clear documentation of both the rationale for using synthetic data in analyses and the specific generative models employed to produce the data are essential to preserve scientific integrity and foster confidence in reproducibility (Koul et al., 2025). This transparency requirement would further allow verification and replication of scientific findings based on synthetic neuroimaging data.</p>
+<p>It is important to note that transparency is also an ethical imperative that serves as a core foundation for public trust in scientific research (Giuffrè &amp; Shung, 2023; Susser et al., 2024). Rigorous documentation and reporting practices would help research participants, the general public, including patients living with neurological and psychiatric conditions, and policy makers better understand how synthetic neuroimaging data are generated and the limitations of generation methods or training datasets that may affect the validity of resulting conclusions. This for example involves documenting the used hyper parameters of the generative models, the demographics of the training data, how the training data was preprocessed, and how the generative models were evaluated.</p>
+<h3>3.4. Privacy Concerns in Synthetic Neuroimaging Data</h3>
+<p>Although synthetic neuroimaging data have been proposed as a privacy-preserving tool to facilitate data sharing, they do not completely eliminate privacy risks (Giouroukou et al., 2026; Susser et al., 2024). These remaining risks may enable reidentification of training data, potentially leading to unwanted disclosure or misuse of sensitive information that could harm data subjects.</p>
+<p>The main privacy concern in synthetic neuroimaging data is the memorization of training data (Akbar et al., 2024 , Dar et al., 2025). Generative models may remember information from the real human data they are intended to approximate rather than replicate. The reason for this is that the easiest way to find a low dimensional manifold in a very high dimensional space is to simply reproduce the training data. Memorization is more likely to occur if the real dataset is small and the generative model is very complex (Dar et al., 2025). Diffusion models are particularly prone to overfit to their training data (Somepalli et al., 2023 , Carlini et al., 2023 , Akbar et al., 2025 , Dar et al., 2025), reproducing individual-specific features with strikingly high fidelity. GANs are not as likely to memorize the training data, as the generator in a GAN is only updated indirectly through the discriminator (making the training substantially harder). Sharing images from an image-to-image model (e.g., T2-weighted MR images generated from T1-weighted MR images) also comes with a higher privacy risk, as it is possible to train a generative model in the other direction to recover the original images.</p>
+<p>Memorization in generative models can make synthetic data vulnerable to adversarial attacks. One example is a membership inference attack, in which adversaries aim to determine whether a specific individual&#x27;s brain scan is included in a training dataset by comparing the resulting synthetic images with real neuroimaging data of that individual already in the adversaries&#x27; possession (Giouroukou et al., 2026; Zhang et al., 2022). Memorization can significantly increase the effectiveness of this attack, especially when the adversaries can only rely on model queries and observing generated data without access to the model&#x27;s internal parameters, architecture, or training data (Giouroukou et al., 2026).</p>
+<p>Another possible scenario is a model inversion attack, which attempts to reconstruct training data by leveraging a generative model itself as an inversion tool (Giouroukou et al., 2026). This attack can occur when adversaries have direct access to model components (e.g., model parameters and gradients) and use this information to produce synthetic images that replicate specific imaging data in the training dataset. In their 2024 study, Li and colleagues reported high accuracies of inversion attacks through diffusion models on synthetic imaging data (Li et al.,2024).</p>
+<p>It can therefore be argued that generative models should not be shared when the real human scans used for training contain sensitive information. In such cases, the potential reconstruction of training data through an inversion attack poses risks of unauthorized disclosure and misuse. Sharing only synthetic data, without releasing the generative model, can substantially mitigate this risk, as researchers can then evaluate the similarity between synthetic and training data and exclude synthetic data that overly resemble the training data prior to dissemination. However, this approach raises questions regarding reproducibility of the synthetic data.</p>
+<h3>4. Legal and Regulatory Dimensions</h3>
+<p>Existing data governance and protection frameworks were primarily designed to govern the collection, use, and sharing of real human data (Eke et al., 2022). Therefore, it is uncertain whether and to what extent these frameworks would apply to synthetic data derived from human data, particularly given the privacy risks posed by training data memorization (Arora et al., 2025; Giuffrè &amp; Shung, 2023; Nisevic et al., 2025; Arora &amp; Arora, 2022). These ambiguities have posed a significant challenge for researchers, institutions, and data repositories for compliance. This section reviews the current regulatory landscape, focusing on the US and EU, and examines this regulatory challenge that may hinder the responsible sharing and use of synthetic neuroimaging data.</p>
+<h3>4.1. Applicability of Existing Data Protection Frameworks</h3>
+<p>Regarding the applicability of existing data protection regulations, it is important to distinguish between the generation and the processing and sharing of synthetic neuroimaging data (Beduschi, 2024). The generation of synthetic neuroimaging data would generally be governed by existing regulations, as it involves the use of real human brain scans for model training, unless the training data have already been processed to be excluded from the scope of those regulations (e.g., through deidentification under the HIPAA in the US (see Section 4.1.1.) or anonymization under the GDPR in the EU (see Section 4.1.2.)). On the other hand, whether the processing and sharing of the resulting synthetic data would be subject to the regulations hinges on the degree to which these data can in turn be linked back to specific individual subjects in the training data, either directly or in combination with other data sources.</p>
+<h3>4.1.1. United States</h3>
+<p>The Common Rule establishes the standards for the ethical conduct of federally funded research with human subjects. Under this Rule, a study involves human subjects if an investigator: (1) obtains information through intervention or interaction with an individual and uses, studies, or analyzes that information; or (2) obtains, uses, studies, analyzes, or generates identifiable private information (45 C.F.R. § 46.102(e)(1)). For human subject research, the Rule imposes two main requirements: (1) informed consent from human subjects and (2) review of research activity by an Institutional Review Board (IRB).</p>
+<p>Alternatively, research on private information that is not individually identifiable does not constitute human subjects research. According to the guidance from the Office of Human Research Protections (OHRP) (2018), private information is not individually identifiable when the investigator cannot readily ascertain the identity of the individual(s) to whom the private information pertains. Given this distinction, some research institutions have waived the Rule&#x27;s requirements for studies involving synthetic data on the grounds that these studies fall outside the scope of the Common Rule, as synthetic data do not contain identifiable private information (Extance, 2025) (see Section 4.2. for further discussion).</p>
+<p>The Health Insurance Portability and Accountability Act (HIPAA) defines and limits the circumstances under which protected health information (PHI) may be used or disclosed by covered entities (e.g., health plans and health-care providers). Research institutions may also qualify as covered entities if components of the institutions perform covered functions, such as providing health care through affiliated medical facilities. Under the HIPAA Privacy Rule, PHI is defined as individually identifiable health information (45 C.F.R. § 160.103), and covered entities may not use or disclose PHI except as permitted or required by the Privacy Rule.</p>
+<p>However, the Privacy Rule also provides two specific standards to deidentify health information (45 C.F.R. § 164.502(d)). Once information has been deidentified in accordance with these standards, it is no longer regulated under the Privacy Rule (45 C.F.R. § 164.514(a)). The first is the safe harbor standard, which requires the removal of specified identifiers (e.g., name, address, Social Security number, and photographic images), provided the covered entity has no actual knowledge that the remaining information could identify the individual (45 C.F.R. § 164.514(b)(2)). The second standard is a formal determination by a qualified statistician that the risk that the information could be used to identify an individual is very small (45 C.F.R. § 164.514(b)(1)).</p>
+<p>Use of individually identifiable human brain scans to generate synthetic neuroimaging data would be subject to HIPAA Privacy Rule. By contrast, generating synthetic data from deidentified scans that meet either of these two standards would fall outside the purview of the Rule. Regarding the processing and sharing of synthetic neuroimaging data, to the extent that such data do not contain any of the enumerated direct identifiers, they would generally be treated as deidentified under the safe harbor standard. Under the expert determination standard, HIPAA does not establish a fixed numerical threshold for what constitutes a very small risk of reidentification. Instead, an expert assesses an acceptable level of risk based on the ability of an anticipated recipient of the data to identify an individual (Office for Civil Rights (OCR), 2012). There is no particular process required to determine the level of risk, but for synthetic neuroimaging data, relevant factors may include the visual similarity between synthetic and real human training data, memorization metrics, and the availability of and potential linkage to external datasets that contain identifiers.</p>
+<h3>4.1.2. European Union</h3>
+<p>The General Data Protection Regulation (GDPR) is an umbrella data protection regime in the EU that governs the collection, processing, sharing, and storage of personal data. Under the GDPR, personal data are defined as any &quot;information relating to an identified or identifiable natural person (&#x27;data subject&#x27;)&quot; (Art. 4(1)). Processing of personal data is prohibited without a lawful basis enumerated in the Regulation, such as consent from data subjects (Art. 6(1)). The GDPR also establishes a range of data subject rights, including the right to erasure (&quot;right to be forgotten&quot;) (Art. 17).</p>
+<p>However, the principles of data protection under the GDPR do not apply to fully anonymized data. Anonymization is an irreversible process that renders data subjects not or no longer identifiable, and in determining the identifiability of data, all the means reasonably likely to be used should be accounted for (Eke et al., 2021; GDPR Recital 26). Relevant factors to be considered include costs of and the amount of time required for identification and the available technology (GDPR Recital 26). This is a significantly more stringent standard than are the HIPAA&#x27;s deidentification methods. What is likely equivalent to HIPAA deidentified data under the GDPR is pseudonymized data that can be attributed to data subjects using additional information. However, unlike in the US, pseudonymized data are considered personal data and subject to the protection under the GDPR (Vokinger et al., 2020).</p>
+<p>The GDPR would not apply to the generation of synthetic neuroimaging data where the training data have been fully anonymized, although it is an exceptionally demanding standard to meet in practice. Where pseudonymized brain scans are used as training data, however, the GDPR continues to apply -in contrast to HIPAA, under which such data may no longer be regulated as deidentified data.</p>
+<p>The applicability of GDPR to processing and sharing of synthetic neuroimaging data likewise depends on whether the synthetic data can be related to an identified or identifiable person. Synthetic neuroimaging data deemed to be fully anonymized under the GDPR standard would fall outside the scope of the regulation, and compliance would not be required (Beduschi, 2024; Nisevic et al., 2025). However, synthetic data that retain traceable patterns, particularly when derived from small training datasets or rare neurological conditions, would still qualify as personal data under the GDPR (Nisevic, 2025). This distinction is not straightforward in practice, though, as GDPR lacks specific technical standards for anonymization in complex domains, including synthetic data generation (Nisevic et al., 2025), and the level of reidentification risk that would trigger the regulatory protection remains unclear (Beduschi, 2024).</p>
+<p>Furthermore, the interpretation of GDPR (being more or less strict) varies between countries within the EU (Legido-Quigley et al., 2025), further complicating the use and sharing of synthetic neuroimaging data. In some countries such as Sweden, the interpretation can even vary within the country as each hospital region has its own data protection officer (Hedlund et al., 2020).</p>
+<h3>4.2. Ethics Review and Informed Consent</h3>
+<p>The uncertainties surrounding the applicability of existing regulatory frameworks to synthetic data have direct implications for the requirements of ethical conduct of research. Here, the critical questions are whether research studies on synthetic data are subject to ethics review and whether research participants should be informed about the generation and downstream use of synthetic data derived from their brain scans. Answers to these questions may vary across jurisdictions and individual institutions.</p>
+<p>As discussed above, some US research institutions have waived IRB review or informed consent requirements for researchers conducting studies on synthetic data by determining that these studies do not constitute human subjects research under the Common Rule (Extance, 2025). Again, it should be noted that research studies that generate synthetic neuroimaging data do require ethics review, when they employ identifiable or potentially identifiable real human brain scans for model training. Nevertheless, under the Common Rule, these studies may still be classified as involving no more than minimal risk and qualify for expedited IRB review (45 C.F.R. § 46.110 (b)) or a waiver of informed consent (45 C.F.R. § 46.116(f)(3)), given that the resulting synthetic images are sufficiently nonidentifiable (Extance, 2025). Similarly, some institutions in the EU also permit the processing of synthetic data without informed consent and ethics review when research participants have consented to data analysis for AI purposes (Extance, 2025).</p>
+<p>However, this practice could lead to overly broad interpretation of synthetic data, potentially allowing researchers to sidestep ethical obligations (Whitney &amp; Norman, 2024; Extance, 2025). In some cases, synthetic neuroimaging data may pose more than minimal risk of reidentification by memorizing individually unique patterns from real brain scans that could be linked back to data subjects. Synthetic neuroimaging data derived from small and limited training data could also increase the reidentification risks. The responsible conduct of research on synthetic neuroimaging data is thus an open and evolving issue for researchers and institutions that would require both ethical and technical considerations.</p>
+<h3>4.3. Cross-Jurisdictional Challenges</h3>
+<p>Differences in legal frameworks across jurisdictions have created significant challenges for cross-border sharing of neuroimaging data. Varying levels of restrictions on the collection, processing, and sharing of human subject data stemming from divergent regulatory approaches have caused friction in international research collaboration (Eke et al., 2022; Bentzen et al., 2021). Lack of consensus on technical thresholds for acceptable levels of privacy risks, such as the likelihood of reidentification, under differing regulatory standards and growing concerns around the advances in novel reidentification techniques are adding further complexities, making researchers and institutions more risk averse to sharing data (Jwa, Koyejo, &amp; Poldrack, 2024).</p>
+<p>Synthetic neuroimaging data are proposed to mitigate these obstacles by offering an alternative way to ensure privacy protection and regulatory compliance. However, as discussed above, synthetic data are not free from privacy risks, and formal approaches to detect and quantify these residual privacy risks are still under development, causing uncertainties regarding their legal status and the applicability of existing regulatory frameworks. These limitations substantially diminish their potential as substitutes for human neuroimaging data in the effort to avoid regulatory challenges (Susser et al., 2024; Nisevic et al., 2025). In other words, the same regulatory issue may arise in the cross-border sharing of synthetic data as in the sharing of real human imaging data: What constitutes adequate anonymization or deidentification in synthetic data may vary across jurisdictions, such that synthetic data deemed sufficiently deidentified in one jurisdiction could still be considered identifiable under the laws of another. Substantial technical and policy efforts toward harmonization will be required for synthetic neuroimaging data to become a useful tool to facilitate data sharing and open science practice around the globe.</p>
+<h3>5. Future Directions</h3>
+<p>Addressing the technical, ethical, and regulatory concerns raised above will require coordinated efforts across multiple areas. Here we outline core priorities to realize the potential benefits of synthetic neuroimaging data, including scientific and technical support for data generation and validation, rigorous privacy measures, regulatory guidance and data governance, and infrastructure to advance open science.</p>
+<h3>5.1 Ensuring Data Quality, Reliability, and Data Sharing</h3>
+<p>To make sure that synthetic neuroimaging data are of high quality and can be trusted for a variety of tasks, it is necessary to establish clear standards for generation and documentation. It is also necessary to develop validation frameworks specifically made for neuroimaging data, for example using several evaluation approaches listed in Table 6. To facilitate sharing of synthetic data and generative models, data sharing platforms need to mark data as real or synthetic, and for synthetic data clearly specify the training data and the generative model. These topics are further discussed in the following subsections.</p>
+<h3>5.1.1. Best Practices for Generation and Documentation</h3>
+<p>To maximize transparency and reproducibility, it is necessary to develop and adopt best practices for generating and documenting synthetic neuroimaging data (Foraker et al., 2025). The generative model used and its hyperparameters need to be reported, along with how the hyperparameters were determined. It is also necessary to report if the generative model was trained from random weights, or if the generative model was instead finetuned from a pre-trained model. The data used to train or finetune the generative model need to be described in detail, to cover participant demographics, acquisition parameters, if the real images were processed before training, and if the synthetic images were postprocessed. If the model was finetuned, it is crucial to also describe the data used for its initial training.</p>
+<p>Documentation should also cover limitations, such as bias in the data used for training, if synthetic images too similar to the training images were removed or not (and what the similarity threshold for removal was), and if there are specific use cases that should be avoided. Standardized reporting templates, analogous to those proposed for other domains of AI in medicine (Mongan et al., 2020; Collins et al., 2024), would help researchers to be consistent, be rigorous and also facilitate independent evaluation (Vallevik et al., 2024). Considering the transparency and trust concerns discussed in section 3.3, comprehensive documentation is also required in order for research participants, researchers, clinicians, and policymakers to be confident that synthetic images can be trusted.</p>
+<h3>5.1.2. Methods for Validating and Benchmarking Synthetic Neuroimaging Data</h3>
+<p>Validation of synthetic neuroimaging data needs to be performed using a variety of approaches listed in Table 6, as each approach mainly focuses on one aspect (e.g. anatomical correctness, image quality, diversity, privacy). For example, synthetic brain images can be of very high quality, but anatomically incorrect due to unrealistic distributions of cortical thickness or subcortical volumes. Similarly, synthetic images can be anatomically correct but only represent a subset of the ages included in the dataset used for training (low diversity). As noted in Section 2.2., widely used metrics such as Fréchet inception distance and inception score were developed for natural 2D images, and may show poor correlation with downstream task performance such as segmentation (Akbar et al., 2024). The recent metric Fréchet radiomic distance is promising, as it was specifically made for medical images, but comprehensive evaluation frameworks remain lacking (Murtaza et al., 2023).</p>
+<p>One of the most important questions is whether running an analysis pipeline (e.g. FreeSurfer (Fischl, 2012), FSL (Jenkinson et al., 2012), SPM (Penny et al., 2011)) on a synthetic dataset leads to the same conclusion as running the same pipeline on the data used to train the generative model. Ideally the validation of a synthetic dataset should include comparison of scientific conclusions for a number of neuroimaging applications, and at the same time make sure that patterns related to age, sex, and disease are preserved. Development of validation approaches and benchmarks through multi-stakeholder consensus will be important to ensure broad adoption. Professional societies such as the Organization for Human Brain Mapping (OHBM) and International Society for Magnetic Resonance in Medicine (ISMRM) can further support the development of best practices for generation, validation and use.</p>
+<h3>5.1.3. Sharing 2D/3D Generative Models for Fine-Tuning with Smaller Datasets</h3>
+<p>As previously mentioned, training generative models requires large datasets. This can create a catch-22 situation where synthetic images generated from a small local dataset cannot be shared, as the generative model needs to be trained on a large dataset (to prevent memorization and maximize diversity). In medical imaging, foundation models have recently emerged as a way to use large models with small local datasets (Zhang &amp; Metaxas, 2024). Foundation models are trained on huge datasets, often from a large number of sites, and have in medical imaging mainly been finetuned for tasks such as classification and segmentation. The same concept can be used for image generation, by for example training GANs or diffusion models on large open datasets, and then sharing the generative models for finetuning. Importantly, these generative models should only be shared if the training data is also shared (to avoid model inversion attacks to recover training data).</p>
+<p>While pre-trained generative models have the potential to enable sharing of synthetic images from small local datasets, several challenges need to be considered. The size and diversity of the dataset used to pre-train the generative model will determine how well it will generalize across populations, scanners and acquisition parameters. Fine tuning the generative model may propagate or amplify any bias present in its training data, and extensive validation and benchmarking needs to be performed according to the previous section. Data sharing platforms need to support listing the data used to train the generative model, along with limitations and results from benchmarking and validation, such that researchers can assess how suitable the generative model is for their specific applications.</p>
+<h3>5.2. Privacy Measures</h3>
+<p>Generative models are more likely to memorize the training data if the training set is small and if the generative model has a large number of parameters (Dar et al., 2025). In some extreme cases, synthetic data could simply be copies of training data (Somepalli et al., 2023 , Carlini et al., 2023 , Akbar et al., 2025 , Dar et al., 2025). Several strategies, such as data augmentation and differential privacy (Kossen et al., 2022), have therefore recently been proposed to prevent memorization. However, there are currently no privacy measures or mitigations specific to neuroimaging. It is therefore necessary to develop specific metrics for neuroimaging data to quantify data leakage, in order to determine acceptable risk levels (Arora et al., 2025; Giouroukou et al., 2026). The neuroimaging community needs to discuss the trade off between privacy and utility of synthetic images, as more realistic images can improve the performance of downstream tasks while also increasing the risk of data leakage. It is also necessary to quantify and discuss privacy risks associated with sharing generative models, as the training data can potentially be recovered using model inversion attacks (Carlini et al., 2023).</p>
+<h3>5.3. Regulatory Guidance and International Data Governance</h3>
+<p>Uncertainties around the applicability of existing laws and regulations to synthetic data call for guidance to clarify core regulatory questions: whether and to what extent synthetic data meet current legal standards for anonymization or deidentification of human subject data, and under what conditions ethical oversight, such as ethics review and informed consent, are required for research studies involving synthetic data.</p>
+<p>In the United States, federal agencies such as the Department of Health and Human Services (HHS), particularly the Office for Civil Rights (OCR) and Office for Human Research Protections (OHRP) which are responsible for enforcing HIPAA and the Common Rule, respectively, could play an important role in developing such guidance (Susser et al., 2024). The National Institutes of Health (NIH) and the BRAIN Initiative could provide guidelines tailored to synthetic neuroimaging data drawing from their expertise in this domain. However, regulations that specifically target generation, sharing, and use of synthetic data would ultimately be desirable considering the potential widespread use of the data in the research context and beyond.</p>
+<p>At the institutional level, IRBs and ethics committees will also need to be prepared with adequate knowledge to evaluate the potential benefits and risks of research studies involving synthetic data. More broadly, given that ethical and regulatory concerns will become even more complex in the international context, collaborative efforts from various stakeholders across jurisdictions will be essential to develop a harmonized governance framework. Existing initiatives, such as the Brain Research International Data Governance &amp; Exchange (BRIDGE) project (Bridge.incf.org), could provide a useful scaffold for a data governance framework for synthetic neuroimaging data to facilitate cross-border data sharing and research collaboration.</p>
+<h3>5.4. Infrastructure for Open Science Practice</h3>
+<p>Building technical infrastructure to lower barriers for sharing and reuse of synthetic data will be essential to maximize the potential of synthetic neuroimaging data as a way to advance open science. For example, community standards on the organization and structure of synthetic neuroimaging data will make it easy to understand and share the data across research groups and institutions. These standards should be built upon existing frameworks for human neuroimaging data, such as the Brain Imaging Data Structure (BIDS) (Poldrack et al., 2024) to ensure interoperability with common applications and workflows. Consensus on the core elements of metadata and their naming and organization should also be consistent with current practice concerning human neuroimaging data.</p>
+<p>Currently, some shared synthetic neuroimaging datasets are available for secondary research (see Table 4), but dedicated repositories and data sharing platforms for synthetic data, similar to OpenNeuro (Markiewicz et al., 2021), will be beneficial to streamline data access and support governance and quality control. These repositories and platforms could enforce documentation requirements, host validation results, track provenance, and enable community feedback, including reporting of biases or artifacts, alongside version control for dataset updates. They may also offer varying levels of access control and limitations on subsequent use of synthetic neuroimaging data within their terms of use or data use agreements to provide privacy protections and regulatory compliance.</p>
+<h3>6. Conclusion</h3>
+<p>With the aid of recent developments in generative models, synthetic data have been gaining momentum as a promising tool to overcome major challenges in neuroimaging research. It would promote open science practices such as data sharing by mitigating privacy risks and address the need to create large and diverse datasets for methodological and scientific advancement in the field. However, generation and use of synthetic neuroimaging data also raise critical ethical, legal, and technical concerns. Although highly realistic, synthetic neuroimaging data are only approximations of human data, and the validity of outcomes of analyses conducted on synthetic data should be rigorously evaluated. Without careful scrutiny, synthetic neuroimaging data can retain or even propagate historical and structural biases present in training datasets, and the lack of transparency in the data generation process could erode scientific integrity and trust. Moreover, synthetic data are not a complete solution for privacy protection, as remaining risks from memorization and data leakage may still lead to subject reidentification and unauthorized disclosure of sensitive information. Uncertainties around the applicability of existing regulatory frameworks that vary across jurisdictions pose significant challenges for compliance and cross-border sharing. To address these concerns, it is crucial to develop best practices and standards for generation and evaluation of synthetic neuroimaging data, regulatory guidelines and data governance frameworks, and infrastructure support to promote open science practices.</p>
+<h3>Funding</h3>
+<p>This work was supported by the National Institute of Mental Health (NIMH) grant number R24MH117179. Anders Eklund was supported by funding from ELLIIT (excellence center at Linköping -Lund in information technology).</p>
+<h3>Data and Code Availability</h3>
+<p>No new data were created or analyzed to support this study.</p>
+<h3>Declaration of Competing Interest</h3>
+<p>The authors declare no competing interests.</p>
+<h3>Supplementary Information</h3>
+<p>Methods for generating synthetic images and volumes 1. Methods not based on generative AI (traditional image processing) Before the introduction of deep generative models, synthetic neuroimaging data were primarily produced using traditional image processing and simulation techniques. These approaches do not attempt to learn a probability distribution over images. Instead, they generate new samples by applying predefined transformations to existing images, through operations such as rotation, intensity scaling, noise injection, blurring, cropping, or elastic warping (non-linear deformation fields), all common for data augmentation. Through image registration, new brain volumes can be created by, for example, partially applying the non-linear deformation required to transform the brain of one subject into another subject. Anatomical phantoms or atlas-based simulations have historically been used to model idealized brain structures, often combined with physics-based forward models of the MRI acquisition process. The primary advantages of traditional methods include interpretability, computational efficiency, and precise control over the applied transformations. However, because the generated images are derived directly from real images or simplified anatomical models, they offer limited diversity and may retain identifiable characteristics of the original data. As a result, traditional image processing methods are generally insufficient for generating fully novel synthetic neuroimaging datasets.</p>
+<h3>2. Variational autoencoders (VAEs)</h3>
+<p>Variational autoencoders (VAEs) represent one of the earliest deep learning-based approaches for generative modeling in imaging (Kingma &amp; Welling, 2014 , Huang et al., 2018). VAEs learn to compress images into a low-dimensional latent representation that captures the dominant modes of variation in the training data. The compression to a vector is for images often achieved through a convolutional neural network (CNN). Synthetic images can be generated by sampling from this latent space, and decoding the sampled representation back into image space. This can be achieved by feeding the random vector into another CNN, which instead gradually increases the resolution and finally outputs an image. Because the latent space is explicitly regularized to be smooth and continuous, VAEs provide a relatively stable and interpretable generative framework. However, this regularization often leads to overly smooth or &quot;average-looking&quot; images, limiting their ability to capture fine-grained anatomical detail compared to more recent generative approaches.</p>
+<h3>3. Generative adversarial networks (GANs)</h3>
+<p>Generative adversarial networks (Goodfellow et al., 2014 , Yi et al., 2019) generate synthetic images through an adversarial training process involving two neural networks: a generator that produces candidate images and a discriminator that attempts to distinguish generated images from real ones. For image data, the generator and the discriminator are normally a CNN or a vision transformer (ViT).</p>
+<p>Through this competition, steered by an adversarial loss function, the generator learns to produce images that closely resemble the empirical distribution of the training data. GANs are capable of modeling complex, high-dimensional image distributions and producing sharp, visually realistic images, making them attractive for applications where perceptual quality is important. Common noise-to-image GANs (generating images from pure noise, i.e. sampling from the image distribution) include StyleGAN (Karras et al., 2019 , Karras et al., 2020a), while two of the most popular image-to-image GANs (translating an existing image from one domain to another) are CycleGAN (two domains) (Zhu et al., 2017) and StarGAN (multiple domains) (Choi et al., 2018). CycleGAN can be trained with unpaired images (e.g. T2-weighted images from one cohort of subjects and T1-weighted images from another cohort), while models such as pix2pix require paired and registered images. Once a GAN is trained, it can very quickly generate new images. However, GANs are known to be difficult to train, sensitive to hyperparameter choices, and vulnerable to issues such as mode collapse, where the model generates a limited number of images.</p>
+<h3>4. Diffusion models</h3>
+<p>Diffusion models have recently been demonstrated to be a powerful alternative to GANs for image generation (Ho et al., 2020 , Kazerouni et al., 2023). These models learn a gradual denoising process that transforms random noise into a synthetic image through a sequence of small steps. By reversing a noise-adding process learned from real data, diffusion models can generate highly realistic images while offering more stable training dynamics than adversarial methods (due to better behaved loss functions). Similar to GANs, the denoiser in a diffusion model can be a CNN or a ViT. Diffusion models are currently the state-of-the-art for image generation from text prompts. Image-to-image diffusion models include Palette (requires paired images) (Saharia et al., 2022) and CycleDiff (works with unpaired images) (Zou et al., 2026). Diffusion models excel at modeling high-dimensional distributions, making them particularly well suited for capturing anatomical variability. However, diffusion models are computationally intensive, typically requiring thousands of iterative denoising steps to generate a single image, which can constrain their practical deployment. In addition, recent studies have suggested that diffusion models may exhibit a higher risk of memorization compared to GANs (Somepalli et al., 2023 , Carlini et al., 2023 , Akbar et al., 2025 , Dar et al., 2025).</p>
+<h3>5. Normalizing flow</h3>
+<p>Normalizing flow models (Rezende &amp; Mohamed, 2015 , Kobyzev et al., 2020) generate synthetic images by learning a sequence of invertible transformations that map a simple probability distribution (e.g., Gaussian noise) to the distribution of real images. Because these transformations are exactly reversible, normalizing flows allow explicit computation of likelihoods and offer strong theoretical guarantees. Their mathematical tractability makes them appealing for applications requiring explicit probabilistic interpretation. However, normalizing flows often face scalability challenges when applied to high-resolution, three-dimensional neuroimaging data. The quality and diversity of the synthetic images may also be limited relative to GANs and diffusion models when modeling highly complex anatomical structures.</p>
+<h3>Figure 2.</h3>
+<p>Figure 2. Generating diffusion MRI scalar maps (such as FA, fractional anisotropy) from a T1-weighted MR image, using a 2D CycleGAN (image-to-image generation). The human connectome project dataset was used for training the CycleGAN. Image included in Gu et al. (2018), available under CC license.</p>
+<h3>Figure 3.</h3>
+<p>Figure 3. Qualitative results of image harmonization on ABIDE II data, a diffusion model was used to translate images from one MR scanner (site) to look like images from another scanner (site). The far-left column shows samples of target image domains (reference of radiomic texture), and the top row shows samples of source image domain (reference of anatomical details). The red dash squares highlight the harmonization case where the target image domain equals the source image domain. It could be easily noted that the source images have been harmonized to the target image domain with corresponding textures and contrasts and have anatomical details preserved. Image included in Lan et al. (2025), available under CC license.</p>
+<h3>Figure 4.</h3>
+<p>Figure 4. Anomaly detection by comparison of real image from patient and a healthy synthetic image of the same patient. First row: original image. Second row: reconstruction image (synthetic). Third row: anomaly map in voxel-wise level displayed as a heatmap, calculated as difference between real and synthetic image. Fourth row: ground truth segmentation. From left to right, it shows the detection performance of glioblastoma (GBM), multiple sclerosis (MS) and cerebral infarction (CI). Image included in Luo et al. (2023), available under CC license.</p>
+<h3>Table 1.</h3>
+<p>Applications of synthetic neuroimaging data, along with challenges of each application.</p>
+<h3>Table 2.</h3>
+<p>Overview of different deep learning-based models for generating synthetic images. The generation can start from noise, from another image, or from a text prompt. It is also possible to steer the generation using age or disease type, if a conditional model is used.</p>
+<h3>Table 4.</h3>
+<p>A list of currently shared synthetic neuroimaging datasets, along with the training data used, the generative model used, the performed evaluations and the used sharing platform.</p>
+<h3>References</h3>
+<p>Abramian, D., &amp; Eklund, A. (2019). Refacing: reconstructing anonymized facial features using GANs. In 2019 IEEE 16th international symposium on biomedical imaging (ISBI 2019) (pp. 1104-1108). IEEE.</p>
+<p>Akbar, M. U., Wang, W., &amp; Eklund, A. (2025). Beware of diffusion models for synthesizing medical images-A comparison with GANs in terms of memorizing brain MRI and chest x-ray images. Machine Learning: Science and Technology, 6(1), 015022. https://doi.org/10.48550/arXiv.2305.07644</p>
+<p>Akbar, M., Larsson, M., Blystad, I., &amp; Eklund, A. (2024). Brain tumor segmentation using synthetic MR images-A comparison of GANs and diffusion models. Scientific Data, 11(1), 259. https://doi.org/10.1038/s41597-024-03073-x</p>
+<p>Arora, A., &amp; Arora, A. (2022). Synthetic patient data in health care: A widening legal loophole. The Lancet, 399(10335), 1601-1602. https://doi.org/10.1016/S0140-6736(22)00232-X</p>
+<p>Arora, A., Wagner, S. K., Carpenter, R., Jena, R., &amp; Keane, P. A. (2025). The urgent need to accelerate synthetic data privacy frameworks for medical research. The Lancet Digital Health, 7(2), e157-e160. https://doi.org/10.1016/S2589-7500(24)00196-1</p>
+<p>Barr, A. A., Karmur, B. S., Winder, A. J., Guo, E., Lysack, J. T., Scott, J. N., Bhatt, R., &amp; Sutherland, G. R. (2025). Expert validation of synthetic cervical spine radiographs generated with a denoising diffusion probabilistic model. arXiv:2510.22166.</p>
+<p>Bashyam, V. M., Doshi, J., Erus, G., Srinivasan, D., Abdulkadir, A., Singh, A., Varol, E., Cieslak, M., Davatzikos, C., &amp; iSTAGING and PHENOM Consortia. (2022). Deep generative medical image harmonization for improving cross-site generalization in deep learning predictors. Journal of Magnetic Resonance Imaging, 55(3), 908-916. https://doi.org/10.1002/jmri.27908</p>
+<p>Beduschi, A. (2024). Synthetic data protection: Towards a paradigm change in data regulation? Big Data &amp; Society, 11(1). https://doi.org/10.1177/20539517241232277</p>
+<p>Bentzen, H. B., Castro, R., Fears, R., Griffin, G., Ter Meulen, V., &amp; Ursin, G. (2021). Remove obstacles to sharing health data with researchers outside of the European Union. Nature Medicine, 27(8), 1329-1333. https://doi.org/10.1038/s41591-021-01460-0</p>
+<p>Bluethgen, C., Chambon, P., Delbrouck, J. B., Van Der Sluijs, R., Połacin, M., Zambrano Chaves, J. M., &amp; Chaudhari, A. S. (2025). A vision-language foundation model for the generation of realistic chest x-ray images. Nature Biomedical Engineering, 9(4), 494-506. https://doi.org/10.1038/s41551-025-01359-y Boraschi, D., van der Schaar, M., Costa, A., &amp; Milne, R. (2025). Governing synthetic data in medical research: The time is now. The Lancet Digital Health, 7(4), e233-e234. https://doi.org/10.1016/j.landig.2025.01.012</p>
+<p>Borji, A. (2019). Pros and cons of GAN evaluation measures. Computer Vision and Image Understanding, 179, 41-65. https://doi.org/10.1016/j.cviu.2018.10.009</p>
+<p>Brakewood, B., &amp; Poldrack, R. A. (2013). The ethics of secondary data analysis: considering the application of Belmont principles to the sharing of neuroimaging data. NeuroImage, 82, 671-676. https://doi.org/10.1016/j.neuroimage.2013.02.040</p>
+<p>Carlini, N., Hayes, J., Nasr, M., Jagielski, M., Sehwag, V., Tramèr, F., &amp; Wallace, E. (2023). Extracting training data from diffusion models. In 32nd USENIX Security Symposium (USENIX Security 23) (pp. 5253-5270). USENIX Association.</p>
+<p>Choi, Y., Choi, M., Kim, M., Ha, J. W., Kim, S., &amp; Choo, J. (2018). StarGAN: Unified generative adversarial networks for multi-domain image-to-image translation. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (pp. 8789-8797). IEEE.</p>
+<p>Choudhury, S., Fishman, J. R., McGowan, M. L., &amp; Juengst, E. T. (2014). Big data, open science and the brain: Lessons learned from genomics. Frontiers in Human Neuroscience, 8, 239. https://doi.org/10.3389/fnhum.2014.00239</p>
+<p>Collins, G. S., Moons, K. G. M., Dhiman, P., Riley, R. D., Beam, A. L., Van Calster, B., Ghassemi, M., Liu, X., Reitsma, J. B., van Smeden, M., Boulesteix, A.-L., Camaradou, J. C., Celi, L. A., Denaxas, S., Denniston, A. K., Glocker, B., Golub, R. M., Harvey, H., Heinze, G., … Logullo, P. (2024). TRIPOD+AI statement: Updated guidance for reporting clinical prediction models that use regression or machine learning methods. BMJ, 385, e078378. https://doi.org/10.1136/bmj-2023-078378</p>
+<p>Dai, X., Lei, Y., Fu, Y., Curran, W. J., Liu, T., Mao, H., &amp; Yang, X. (2020). Multimodal MRI synthesis using unified generative adversarial networks. Medical Physics, 47(12), 6343-6354. https://doi.org/10.1002/mp.14539</p>
+<p>Dar, S. U. H., Seyfarth, M., Ayx, I., Papavassiliu, T., Schoenberg, S. O., Siepmann, R. M., &amp; Engelhardt, S. (2025). Unconditional latent diffusion models memorize patient imaging data. Nature Biomedical Engineering, 1-15. https://doi.org/10.1038/s41551-025-01468-8</p>
+<p>Eke, D. O., Bernard, A., Bjaalie, J. G., Chavarriaga, R., Hanakawa, T., Hannan, A. J., Hill, S. L., Martone, M. E., McMahon, A., Ruebel, O., Crook, S., Thiels, E., &amp; Pestilli, F. (2022). International data governance for neuroscience. Neuron, 110(4), 600-612. https://doi.org/10.1016/j.neuron.2021.11.017</p>
+<p>Eke, D., Aasebø, I. E. J., Akintoye, S., Knight, W., Karakasidis, A., Mikulan, E., Ochang, P., Ogoh, G., Oostenveld, R., Pigorini, A., Stahl, B. C., White, T., &amp; Zehl, L. (2021). Pseudonymisation of neuroimages and data protection: Increasing access to data while retaining scientific utility. NeuroImage: Reports, 1(4), 100053. https://doi.org/10.1016/j.ynirp.2021.100053</p>
+<p>Extance, A. (2025, September 10). AI-generated medical data can sidestep usual ethics review, universities say. Nature. https://doi.org/10.1038/d41586-025-02911-1</p>
+<p>Fernandez, V., Pinaya, W. H. L., Borges, P., Graham, M. S., Tudosiu, P. D., Vercauteren, T., &amp; Cardoso, M. J. (2024). Generating multi-pathological and multi-modal images and labels for brain MRI. Medical Image Analysis, 97, 103278. https://doi.org/10.1016/j.media.2024.103278</p>
+<p>Fischl, B. (2012). FreeSurfer. NeuroImage, 62(2), 774-781. https://doi.org/10.1016/j.neuroimage.2012.01.021</p>
+<p>Foraker, R., Morrow, J. D., Johnson, J. A., Wilcox, A. B., Forster, A. J., &amp; Payne, P. R. O. (2025). Understanding synthetic data: Artificial datasets for real-world evidence. BMJ Evidence-Based Medicine. Advance online publication. https://doi.org/10.1136/bmjebm-2024-113617</p>
+<p>Fu, J., Tzortzakakis, A., Barroso, J., Westman, E., Ferreira, D., Moreno, R., &amp; Alzheimer&#x27;s Disease Neuroimaging Initiative. (2023). Fast three-dimensional image generation for healthy brain aging using diffeomorphic registration. Human Brain Mapping, 44(4), 1289-1308. https://doi.org/10.1002/hbm.26165</p>
+<p>Giouroukou, K., Marias, K., Tsiknakis, M., &amp; Klontzas, M. E. (2026). Rethinking privacy in medical imaging AI: From metadata and pixel-level identification risks to federated learning and synthetic data challenges. Radiology: Artificial Intelligence, 8(1), e250273. https://doi.org/10.1148/ryai.250273</p>
+<p>Giuffrè, M., &amp; Shung, D. L. (2023). Harnessing the power of synthetic data in healthcare: Innovation, application, and privacy. npj Digital Medicine, 6, 186. https://doi.org/10.1038/s41746-023-00927-3</p>
+<p>Goodfellow, I. J., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., &amp; Bengio, Y. (2014). Generative adversarial nets. In Advances in Neural Information Processing Systems, 27.</p>
+<p>Gorgolewski, K. J., Auer, T., Calhoun, V. D., Craddock, R. C., Das, S., Duff, E. P., Flandin, G., Ghosh, S. S., Glatard, T., Halchenko, Y. O., Handwerker, D. A., Hanke, M., Keator, D., Li, X., Michael, Z., Maumet, C., Nichols, B. N., Nichols, T. E., Pellman, J., … Poldrack, R. A. (2016). The brain imaging data structure, a format for organizing and describing outputs of neuroimaging experiments. Scientific Data, 3, 160044. https://doi.org/10.1038/sdata.2016.44</p>
+<p>Gu, X., Knutsson, H., Nilsson, M., &amp; Eklund, A. (2018). Generating diffusion MRI scalar maps from T1 weighted images using generative adversarial networks, arXiv 1810.02683 arXiv:1810.02683</p>
+<p>Han, C., Rundo, L., Araki, R., Nagano, Y., Furukawa, Y., Mauri, G., Muramatsu, C., &amp; Hayashi, H. (2019). Combining noise-to-image and image-to-image GANs: Brain MR image augmentation for tumor detection. IEEE Access, 7, 156966-156977. https://doi.org/10.1109/ACCESS.2019.2947606</p>
+<p>Han, C., Rundo, L., Murao, K., Noguchi, T., Shimahara, Y., Milacski, Z. Á., ... &amp; Satoh, S. I. (2021). MADGAN: Unsupervised medical anomaly detection GAN using multiple adjacent brain MRI slice reconstruction. BMC bioinformatics</p>
+<p>Hedlund, J., Eklund, A., &amp; Lundström, C. (2020). Key insights in the AIDA community policy on sharing of clinical imaging data for research in Sweden. Scientific Data, 7(1), 331. https://doi.org/10.1038/s41597-020-00674-0</p>
+<p>Ho, J., Jain, A., &amp; Abbeel, P. (2020). Denoising diffusion probabilistic models. In Advances in Neural Information Processing Systems, 33 (pp. 6840-6851).</p>
+<p>Huang, H., He, R., Sun, Z., &amp; Tan, T. (2018). IntroVAE: Introspective variational autoencoders for photographic image synthesis. In Advances in Neural Information Processing Systems, 31.</p>
+<p>Iglesias, J. E., Billot, B., Balbastre, Y., Magdamo, C., Arnold, S. E., Das, S., &amp; Fischl, B. (2023). SynthSR: A public AI tool to turn heterogeneous clinical brain scans into high-resolution T1-weighted images for 3D morphometry. Science Advances, 9(5), eadd3607. https://doi.org/10.1126/sciadv.add3607</p>
+<p>Jack, C. R., Jr., Bernstein, M. A., Fox, N. C., Thompson, P., Alexander, G., Harvey, D., Borowski, B., Britson, P. J., Whitwell, J. L., Ward, C., Dale, A. M., Felmlee, J. P., Gunter, J. L., Hill, D. L., Killiany, R., Schuff, N., Fox-Bosetti, S., Lin, C., Studholme, C., … Weiner, M. W. (2008). The Alzheimer&#x27;s disease neuroimaging initiative (ADNI): MRI methods. Journal of Magnetic Resonance Imaging, 27(4), 685-691. https://doi.org/10.1002/jmri.21049</p>
+<p>Jenkinson, M., Beckmann, C. F., Behrens, T. E. J., Woolrich, M. W., &amp; Smith, S. M. (2012). FSL. NeuroImage, 62(2), 782-790. https://doi.org/10.1016/j.neuroimage.2011.09.015</p>
+<p>Jwa, A. S., &amp; Poldrack, R. A. (2022). Addressing privacy risk in neuroscience data: from data protection to harm prevention. Journal of law and the biosciences, 9(2), lsac025. https://doi.org/10.1093/jlb/lsac025</p>
+<p>Jwa, A. S., Koyejo, O., &amp; Poldrack, R. A. (2024). Demystifying the likelihood of reidentification in neuroimaging data: A technical and regulatory analysis. Imaging neuroscience (Cambridge, Mass.), 2, imag-2-00111. https://doi.org/10.1162/imag_a_00111</p>
+<p>Karras, T., Laine, S., &amp; Aila, T. (2019). A style-based generator architecture for generative adversarial networks. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (pp. 4401-4410). IEEE.</p>
+<p>Karras, T., Laine, S., Aittala, M., Hellsten, J., Lehtinen, J., &amp; Aila, T. (2020a). Analyzing and improving the image quality of StyleGAN. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (pp. 8110-8119). IEEE. https://doi.org/10.1109/CVPR42600.2020.00813</p>
+<p>Karras, T., Aittala, M., Hellsten, J., Laine, S., Lehtinen, J., &amp; Aila, T. (2020b). Training generative adversarial networks with limited data. In Advances in Neural Information Processing Systems, 33 (pp. 12104-12114).</p>
+<p>Kazerouni, A., Aghdam, E. K., Heidari, M., Azad, R., Fayyaz, M., Hacihaliloglu, I., &amp; Merhof, D. (2023). Diffusion models in medical imaging: A comprehensive survey. Medical Image Analysis, 88, 102846. https://doi.org/10.1016/j.media.2023.102846</p>
+<p>Kim, J., &amp; Shin, Y. (2026). Anomaly detection in brain MRI: a comprehensive review. Biomedical Engineering Letters, 1-17.</p>
+<p>Kingma, D. P., &amp; Welling, M. (2014). Auto-encoding variational bayes. In International Conference on Learning Representations (ICLR).</p>
+<p>Kobyzev, I., Prince, S. J., &amp; Brubaker, M. A. (2020). Normalizing flows: An introduction and review of current methods. IEEE Transactions on Pattern Analysis and Machine Intelligence, 43(11), 3964-3979. https://doi.org/10.1109/TPAMI.2020.2992934</p>
+<p>Konz, N., et al. (2026). Fréchet radiomic distance (FRD): A versatile metric for comparing medical imaging datasets. Medical Image Analysis, 110, 103943. https://doi.org/10.1016/j.media.2026.103943</p>
+<p>Kossen, T., Hirzel, M. A., Madai, V. I., Boenisch, F., Hennemuth, A., Hildebrand, K., &amp; Frey, D. (2022). Toward sharing brain images: Differentially private TOF-MRA images with segmentation labels using generative adversarial networks. Frontiers in Artificial Intelligence, 5, 813842. https://doi.org/10.3389/frai.2022.813842</p>
+<p>Koul, A., Duran, D., &amp; Hernandez-Boussard, T. (2025). Synthetic data, synthetic trust: navigating data challenges in the digital revolution. The Lancet. Digital health, 7(11), 100924. https://doi.org/10.1016/j.landig.2025.100924</p>
+<p>LaMontagne, P. J., Benzinger, T. L., Morris, J. C., Keefe, S., Hornbeck, R., Xiong, C., &amp; Marcus, D. (2019). OASIS-3: Longitudinal neuroimaging, clinical, and cognitive dataset for normal aging and Alzheimer disease. medRxiv. https://doi.org/10.1101/2019.12.13.19014902</p>
+<p>Lan, H., Varghese, B. A., Sheikh-Bahaei, N., Sepehrband, F., Toga, A. W., Choupan, J., &amp; Alzheimer&#x27;s Disease Neuroimaging Initiative. (2025). Diffusion based multi-domain neuroimaging harmonization method with preservation of anatomical details. NeuroImage, 121297. https://doi.org/10.1016/j.neuroimage.2025.121297</p>
+<p>Legido-Quigley, C., Wewer Albrechtsen, N. J., Bæk Blond, M., Corrales Compagnucci, M., Ernst, M., Herrgård, M. J., Minssen, T., Ottosson, F., Pociot, F., Rossing, P., &amp; Sulek, K. (2025). Data sharing restrictions are hampering precision health in the European Union. Nature Medicine, 31(2), 360-361. https://doi.org/10.1038/s41591-024-03437-1</p>
+<p>Lei, Y., Harms, J., Wang, T., Liu, Y., Shu, H. K., Jani, A. B., &amp; Yang, X. (2019). MRI-only based synthetic CT generation using dense cycle consistent generative adversarial networks. Medical Physics, 46(8), 3565-3581. https://doi.org/10.1002/mp.13617</p>
+<p>Lerner, M., Medin, J., Jamtheim Gustafsson, C., Alkner, S., Siversson, C., &amp; Olsson, L. E. (2021). Clinical validation of a commercially available deep learning software for synthetic CT generation for brain. Radiation Oncology, 16(1), 66. https://doi.org/10.1186/s13014-021-01794-6</p>
+<p>Li, Q., Yu, Z., Wang, Y., &amp; Zheng, H. (2020). TumorGAN: A multi-modal data augmentation framework for brain tumor segmentation. Sensors, 20(15), 4203. https://doi.org/10.3390/s20154203</p>
+<p>Li O, Hao Y, Wang Z, et al. Model Inversion Attacks Through Target-Specific Conditional Diffusion Models. arXiv 2024. Preprint posted online July 16, 2024; doi:10.48550/arXiv.2407.11424.</p>
+<p>Litjens, G., Kooi, T., Bejnordi, B. E., Setio, A. A. A., Ciompi, F., Ghafoorian, M., ... &amp; Sánchez, C. I. (2017). A survey on deep learning in medical image analysis. Medical image analysis, 42, 60-88.</p>
+<p>Luo, G., Xie, W., Gao, R., Zheng, T., Chen, L., &amp; Sun, H. (2023). Unsupervised anomaly detection in brain MRI: Learning abstract distribution from massive healthy brains. Computers in biology and medicine, 154, 106610.</p>
+<p>Liu, M., Maiti, P., Thomopoulos, S., Zhu, A., Chai, Y., Kim, H., &amp; Jahanshad, N. (2021). Style transfer using generative adversarial networks for multi-site MRI harmonization. In International Conference on Medical Image Computing and Computer-Assisted Intervention (MICCAI) (pp. 313-322). Springer.</p>
+<p>Mallardi, G., Calefato, F., Lanubile, F., Logroscino, G., &amp; Tafuri, B. (2025). Diffusion models for neuroimaging data augmentation: Assessing realism and clinical relevance. Journal of Medical Systems, 49(1), 161. https://doi.org/10.1007/s10916-025-02195-0</p>
+<p>Maluleke, V. H., Thakkar, N., Brooks, T., Weber, E., Darrell, T., Efros, A. A., Kanazawa, A., &amp; Guillory, D. (2022). Studying bias in GANs through the lens of race. In S. Avidan, G. Brostow, M. Cissé, G. M. Farinella, &amp; T. Hassner (Eds.), Computer Vision -ECCV 2022 (Lecture Notes in Computer Science, Vol. 13673, pp. 344-360). Springer. https://doi.org/10.1007/978-3-031-19778-9_20</p>
+<p>Markiewicz, C. J., Gorgolewski, K. J., Feingold, F., Blair, R., Halchenko, Y. O., Miller, E., Hardcastle, N., Wexler, J., Esteban, O., Goncalves, M., Jwa, A., &amp; Poldrack, R. A. (2021). The OpenNeuro resource for sharing of neuroscience data. eLife, 10, e71774. https://doi.org/10.7554/eLife.71774</p>
+<p>Matthews, P. M., &amp; Sudlow, C. (2015). The UK Biobank. Brain, 138(12), 3463-3465. https://doi.org/10.1093/brain/awv335</p>
+<p>Menze, B. H., Jakab, A., Bauer, S., Kalpathy-Cramer, J., Farahani, K., Kirby, J., &amp; Van Leemput, K. (2014). The multimodal brain tumor image segmentation benchmark (BRATS). IEEE Transactions on Medical Imaging, 34(10), 1993-2024. https://doi.org/10.1109/TMI.2014.2377694</p>
+<p>Milham, M. P., Craddock, R. C., Son, J. J., Fleischmann, M., Clucas, J., Xu, H., Koo, B., Krishnakumar, A., Biswal, B. B., Castellanos, F. X., Colcombe, S., Di Martino, A., Zuo, X. N., &amp; Klein, A. (2018). Assessment of the impact of shared brain imaging data on the scientific literature. Nature communications, 9(1), 2818. https://doi.org/10.1038/s41467-018-04976-1</p>
+<p>Mo, S., Cho, M., &amp; Shin, J. (2020). Freeze the discriminator: A simple baseline for fine-tuning GANs. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW). IEEE.</p>
+<p>Modanwal, G., Vellal, A., Buda, M., &amp; Mazurowski, M. A. (2020). MRI image harmonization using cycle-consistent generative adversarial network. In Medical Imaging 2020: Computer-Aided Diagnosis (Vol. 11314, pp. 259-264). SPIE. https://doi.org/10.1117/12.2551187</p>
+<p>Mongan, J., Moy, L., &amp; Kahn, C. E., Jr. (2020). Checklist for Artificial Intelligence in Medical Imaging (CLAIM): A guide for authors and reviewers. Radiology: Artificial Intelligence, 2(2), e200029. https://doi.org/10.1148/ryai.2020200029</p>
+<p>Murtaza, H., Ahmed, M., Khan, N. F., Murtaza, G., Zafar, S., &amp; Bano, A. (2023). Synthetic data generation: State of the art in health care domain. Computer Science Review, 48, 100546. https://doi.org/10.1016/j.cosrev.2023.100546</p>
+<p>Nisevic, M., Milojevic, D., &amp; Spajic, D. (2025). Synthetic data in medicine: Legal and ethical considerations for patient profiling. Computational and structural biotechnology journal, 28, 190-198. https://doi.org/10.1016/j.csbj.2025.05.026</p>
+<p>Office of Civil Rights (OCR), U.S. Department of Health and Human Services (HHS). (2012). Guidance regarding methods for de-identification of protected health Information in accordance with the Health Insurance Portability and Accountability Act (HIPAA) Privacy Rule. Office of Human Research Protections (OHRP), U.S. Department of Health and Human Services (HHS).</p>
+<p>Coded private information or specimens use in research, guidance.</p>
+<p>Peng, Z., Wang, X., Chen, S., Rao, H., &amp; Shen, C. (2025). Federated learning for diffusion models. IEEE Transactions on Cognitive Communications and Networking, 11(6), 4093-4109. https://doi.org/10.1109/TCCN.2025.3537820</p>
+<p>Penny, W. D., Friston, K. J., Ashburner, J. T., Kiebel, S. J., &amp; Nichols, T. E. (Eds.). (2011). Statistical Parametric Mapping: The Analysis of Functional Brain Images. Academic Press. https://doi.org/10.1016/B978-0-12-372560-8.X5000-1</p>
+<p>Perera, M. V., &amp; Patel, V. M. (2023). Analyzing bias in diffusion-based face generation models. In 2023 IEEE International Joint Conference on Biometrics (IJCB) (pp. 1-10). IEEE. https://doi.org/10.1109/IJCB57857.2023.10449200</p>
+<p>Pinaya, W. H., Tudosiu, P. D., Dafflon, J., Da Costa, P. F., Fernandez, V., Nachev, P., &amp; Cardoso, M. J. (2022). Brain imaging generation with latent diffusion models. In MICCAI Workshop on Deep Generative Models (pp. 117-126). Springer.</p>
+<p>Poldrack, R. A., Markiewicz, C. J., Appelhoff, S., Ashar, Y. K., Auer, T., Baillet, S., Bansal, S., Beltrachini, L., Benar, C. G., Bertazzoli, G., Bhogawar, S., Blair, R. W., Bortoletto, M., Boudreau, M., Brooks, T. L., Calhoun, V. D., Castelli, F. M., Clement, P., Cohen, A. L., Cohen-Adad, J., … Gorgolewski, K. J. (2024). The past, present, and future of the brain imaging data structure (BIDS). Imaging neuroscience (Cambridge, Mass.), 2, 1-19. https://doi.org/10.1162/imag_a_00103</p>
+<p>Poldrack, R. A., &amp; Gorgolewski, K. J. (2014). Making big data open: Data sharing in neuroimaging. Nature Neuroscience, 17, 1510-1517. https://doi.org/10.1038/nn.3818</p>
+<p>Poline, J. B., Breeze, J. L., Ghosh, S., Gorgolewski, K., Halchenko, Y. O., Hanke, M., &amp; Kennedy, D. N. (2012). Data sharing in neuroimaging research. Frontiers in Neuroinformatics, 6, 9. https://doi.org/10.3389/fninf.2012.00009</p>
+<p>Rezende, D., &amp; Mohamed, S. (2015). Variational inference with normalizing flows. In International Conference on Machine Learning (ICML) (pp. 1530-1538). PMLR.</p>
+<p>Ricard, J. A., Parker, T. C., Dhamala, E., Kwasa, J., Allsop, A., &amp; Holmes, A. J. (2023). Confronting racially exclusionary practices in the acquisition and analyses of neuroimaging data. Nature neuroscience, 26(1), 4-11. https://doi.org/10.1038/s41593-022-01218-y</p>
+<p>Rusak, F., Santa Cruz, R., Lebrat, L., Hlinka, O., Fripp, J., Smith, E., &amp; Alzheimer&#x27;s Disease Neuroimaging Initiative. (2022). Quantifiable brain atrophy synthesis for benchmarking of cortical thickness estimation methods. Medical Image Analysis, 82, 102576. https://doi.org/10.1016/j.media.2022.102576</p>
+<p>Saharia, C., Chan, W., Chang, H., Lee, C., Ho, J., Salimans, T., &amp; Norouzi, M. (2022). Palette: Image-to-image diffusion models. In ACM SIGGRAPH 2022 Conference Proceedings (pp. 1-10). ACM. https://doi.org/10.1145/3528233.3530757</p>
+<p>Salimans, T., Goodfellow, I., Zaremba, W., Cheung, V., Radford, A., &amp; Chen, X. (2016). Improved techniques for training GANs. In Advances in Neural Information Processing Systems, 29.</p>
+<p>Schwarz, C. G., Kremers, W. K., Wiste, H. J., Gunter, J. L., Vemuri, P., Spychalla, A. J., Kantarci, K., Schultz, A. P., Sperling, R. A., Knopman, D. S., Petersen, R. C., Jack, C. R., Jr., &amp; Alzheimer&#x27;s Disease Neuroimaging Initiative. (2021). Changing the face of neuroimaging research: Comparing a new MRI de-facing technique with popular alternatives. NeuroImage, 231, 117845. https://doi.org/10.1016/j.neuroimage.2021.117845</p>
+<p>Shi, Y., &amp; Wang, G. (2025a). Few-shot generation of brain tumors for secure and fair data sharing. arXiv:2504.00150.</p>
+<p>Shi, L., Wu, M., Zhang, H., Zhang, Z., Tao, M., &amp; Qu, Q. (2025b). A Closer Look at Model Collapse: From a Generalization-to-Memorization Perspective. arXiv preprint arXiv:2509.16499.</p>
+<p>Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., &amp; Gal, Y. (2024). AI models collapse when trained on recursively generated data. Nature, 631(8022), 755-759. https://doi.org/10.1038/s41586-024-07566-y</p>
+<p>Solak, N., Ferreira, A., Luijten, G., Puladi, B., Alves, V., &amp; Egger, J. (2025). GBM-Reservoir: Brain tumor (Glioblastoma Multiforme) MRI dataset collection with ground truth segmentation masks. Data in Brief, 58, 111287. https://doi.org/10.1016/j.dib.2024.111287</p>
+<p>Somepalli, G., Singla, V., Goldblum, M., Geiping, J., &amp; Goldstein, T. (2023). Diffusion art or digital forgery? Investigating data replication in diffusion models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR) (pp. 6048-6058). IEEE.</p>
+<p>Susser, D., Schiff, D. S., Gerke, S., Cabrera, L. Y., Cohen, I. G., Doerr, M., Harrod, J., Kostick-Quenet, K., McNealy, J., Meyer, M. N., Price, W. N., II, &amp; Wagner, J. K. (2024). Synthetic health data: Real ethical promise and peril. The Hastings Center Report, 54(5), 8-13. https://doi.org/10.1002/hast.4911</p>
+<p>Tan, Y. F., Noman, F., Phan, R. C. W., Ombao, H., &amp; Ting, C. M. (2025). Graph-regularized manifold-aware conditional Wasserstein GAN for brain functional connectivity generation. Human Brain Mapping, 46(12), e70322. https://doi.org/10.1002/hbm.70322</p>
+<p>Tronchin, L., Löfstedt, T., Soda, P., &amp; Guarrasi, V. (2026). Beyond a single mode: GAN ensembles for diverse medical data generation. Computer Methods and Programs in Biomedicine, 109234. https://doi.org/10.1016/j.cmpb.2026.109234</p>
+<p>Tudosiu, P. D., Pinaya, W. H., Ferreira Da Costa, P., Dafflon, J., Patel, A., Borges, P., &amp; Cardoso, M. J. (2024). Realistic morphology-preserving generative modelling of the brain. Nature Machine Intelligence, 6(7), 811-819. https://doi.org/10.1038/s42256-024-00864-0</p>
+<p>Van Essen, D. C., Smith, S. M., Barch, D. M., Behrens, T. E., Yacoub, E., Ugurbil, K., &amp; WU-Minn HCP Consortium. (2013). The WU-Minn Human Connectome Project: An overview. NeuroImage, 80, 62-79. https://doi.org/10.1016/j.neuroimage.2013.05.041</p>
+<p>Van Timmeren, J. E., Cester, D., Tanadini-Lang, S., Alkadhi, H., &amp; Baessler, B. (2020). Radiomics in medical imaging-&quot;how-to&quot; guide and critical reflection. Insights into imaging, 11(1), 91.</p>
+<p>Vokinger, K. N., Stekhoven, D. J., &amp; Krauthammer, M. (2020). Lost in anonymization-A data anonymization reference classification merging legal and technical considerations. The Journal of Law, Medicine &amp; Ethics, 48(1), 228-231. https://doi.org/10.1177/1073110520917025</p>
+<p>Wang, J., Chen, Y., Wu, Y., Shi, J., &amp; Gee, J. (2020). Enhanced generative adversarial network for 3D brain MRI super-resolution. In Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV) (pp. 3627-3636). IEEE.</p>
+<p>Wang, Y., Wu, C., Herranz, L., Van de Weijer, J., Gonzalez-Garcia, A., &amp; Raducanu, B. (2018). Transferring GANs: Generating images from limited data. In Proceedings of the European Conference on Computer Vision (ECCV) (pp. 218-234). Springer.</p>
+<p>Deslandes Whitney, C., &amp; Norman, J. (2024). Real risks of fake data: Synthetic data, diversity-washing and consent circumvention. In Proceedings of the 2024 ACM Conference on Fairness, Accountability, and Transparency (FAccT &#x27;24)(pp. 1-12). ACM. https://doi.org/10.1145/3630106.3659002</p>
+<p>Wu, Z., Chen, X., Xie, S., Shen, J., &amp; Zeng, Y. (2023). Super-resolution of brain MRI images based on denoising diffusion probabilistic model. Biomedical Signal Processing and Control, 85, 104901. https://doi.org/10.1016/j.bspc.2023.104901</p>
+<p>Yan, W., Qu, G., Hu, W., Abrol, A., Cai, B., Qiao, C., ... &amp; Calhoun, V. D. (2022). Deep learning in neuroimaging: Promises and challenges. IEEE Signal Processing Magazine, 39(2), 87-98.</p>
+<p>Ran, Y., Qin, W., Qin, C., Li, X., Liu, Y., Xu, L., ... &amp; Han, D. (2024). A high-quality dataset featuring classified and annotated cervical spine X-ray atlas. Scientific data, 11(1), 625.</p>
+<p>Yi, X., Walia, E., &amp; Babyn, P. (2019). Generative adversarial network in medical imaging: A review. Medical Image Analysis, 58, 101552. https://doi.org/10.1016/j.media.2019.101552</p>
+<p>Zhang, J., He, X., Qing, L., Gao, F., &amp; Wang, B. (2022). BPGAN: Brain PET synthesis from MRI using generative adversarial network for multi-modal Alzheimer&#x27;s disease diagnosis. Computer Methods and Programs in Biomedicine, 217, 106676. https://doi.org/10.1016/j.cmpb.2022.106676</p>
+<p>Zhang, J., Zhao, L., Yu, K., Min, G., Al-Dubai, A. Y., &amp; Zomaya, A. Y. (2023). A novel federated learning scheme for generative adversarial networks. IEEE Transactions on Mobile Computing, 23(5), 3633-3649. https://doi.org/10.1109/TMC.2023.3323080</p>
+<p>Zhang, S., &amp; Metaxas, D. (2024). On the challenges and perspectives of foundation models for medical image analysis. Medical Image Analysis, 91, 102996. https://doi.org/10.1016/j.media.2023.102996</p>
+<p>Zhang, Z., Yan, C., &amp; Malin, B. A. (2022). Membership inference attacks against synthetic health data. Journal of Biomedical Informatics, 125, 103977. https://doi.org/10.1016/j.jbi.2021.103977</p>
+<p>Zhu, J. Y., Park, T., Isola, P., &amp; Efros, A. A. (2017). Unpaired image-to-image translation using cycle-consistent adversarial networks. In Proceedings of the IEEE International Conference on Computer Vision (ICCV) (pp. 2223-2232). IEEE.</p>
+<p>Zou, S., Huang, Y., Yi, R., Zhu, C., &amp; Xu, K. (2026). CycleDiff: Cycle diffusion models for unpaired image-to-image translation. IEEE Transactions on Image Processing. https://doi.org/10.1109/TIP.2026.3529387</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
