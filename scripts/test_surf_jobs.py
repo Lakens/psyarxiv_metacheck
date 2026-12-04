@@ -15,7 +15,7 @@ import urllib.request
 import uuid
 
 SERVER = "https://metacheckserve.metacheck.src.surf-hosted.nl/api"
-OSF = "https://api.osf.io/v2/preprints"
+PSYARXIV = "https://www.psyarxiv.org/api/v1"
 DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
 MODULES = "repo_check,code_check,data_check"
 
@@ -52,11 +52,15 @@ def wait_for(job_id, minutes=6):
 
 
 def word_file_of(osf_id):
-    # the preprint's primary file on OSF, downloaded
-    pre = json.load(urllib.request.urlopen(f"{OSF}/{osf_id}/", timeout=60))["data"]
-    url = pre["relationships"]["primary_file"]["links"]["related"]["href"]
-    info = json.load(urllib.request.urlopen(url, timeout=60))["data"]
-    return info["attributes"]["name"], urllib.request.urlopen(info["links"]["download"], timeout=300).read()
+    # the preprint's file, from PsyArXiv's own API, downloaded
+    base, _, v = osf_id.partition("_v")
+    rec = json.load(urllib.request.urlopen(f"{PSYARXIV}/preprints/{base}", timeout=60))
+    if v.isdigit() and int(v) != rec["version"]:
+        versions = json.load(urllib.request.urlopen(f"{PSYARXIV}/preprints/{base}/versions",
+                                                      timeout=60))["versions"]
+        rec = next(x for x in versions if x["version"] == int(v))
+    file_url = "https://www.psyarxiv.org" + rec["fileUrl"]
+    return rec["fileName"], urllib.request.urlopen(file_url, timeout=300).read()
 
 
 def report_line(label, status):

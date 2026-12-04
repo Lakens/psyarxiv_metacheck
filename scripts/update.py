@@ -1,7 +1,7 @@
-# The scheduled run: lists PsyArXiv preprints on the OSF, sends each one's file
-# to the SURF server for metacheck's checks, and saves the results in data/.
-# GitHub runs it every hour (.github/workflows/update.yml). Uses only the
-# Python standard library.
+# The scheduled run: lists PsyArXiv preprints with PsyArXiv's own API, sends
+# each one's file to the SURF server for metacheck's checks, and saves the
+# results in data/. GitHub runs it every hour (.github/workflows/update.yml).
+# Uses only the Python standard library.
 #
 #   python scripts/update.py [--minutes 50] [--max 0] [--data-dir data] [--site-dir .]
 #   python scripts/update.py --redo jc6rp_v1 qgef5_v2   (check these again; their
@@ -13,14 +13,17 @@
 # version that is its newest when it is checked; the reports on its older
 # versions stay.
 #
-# Each preprint, named by its OSF id with its version (e.g. jc6rp_v1):
+# Each preprint, named by its PsyArXiv id with its version (e.g. jc6rp_v1, as
+# the OSF's ids did; PsyArXiv's own API gives the id and the version apart, so
+# this script joins them the same way):
 #   <site-dir>/<id>/index.html  the server's checklist report, so its address
-#                     ends in the id as the OSF's does; the font and logo it
+#                     ends in the id as PsyArXiv's did; the font and logo it
 #                     carries are linked to the site's identical copies
-#   <data-dir>/papers/<id>.json.gz  the OSF details and everything the server
-#                     returned except the report page (saved above), with the
-#                     paper as converted (`paper`: its full text, sections,
-#                     references, tables), which metacheck can read again
+#   <data-dir>/papers/<id>.json.gz  the PsyArXiv details and everything the
+#                     server returned except the report page (saved above),
+#                     with the paper as converted (`paper`: its full text,
+#                     sections, references, tables), which metacheck can read
+#                     again
 #
 # Other files in the data folder:
 #   index.json        one line per checked preprint, for the list of reports
@@ -55,8 +58,10 @@ import uuid
 
 from test_surf_jobs import post_job, SERVER
 
-OSF = "https://api.osf.io/v2"
-LIST = OSF + "/preprints/?filter[provider]=psyarxiv&page[size]=100"
+# PsyArXiv's own read-only API (no key); moved here from next.psyarxiv.org,
+# which now redirects to this address, on 2026-12-04.
+PSYARXIV_SITE = "https://www.psyarxiv.org"
+PSYARXIV = PSYARXIV_SITE + "/api/v1"
 UA = "psyarxiv_metacheck (github.com/Lakens/psyarxiv_metacheck)"
 # Two sites send preprints to the SURF server (this one and medrxiv_metacheck),
 # each only when the server is idle. After its own job ends, a run waits
@@ -80,7 +85,9 @@ MODULES = ("power,marginal,prereg_check,ref_pubpeer,ref_retraction,"
            "repo_check,code_check,data_check,codebook_check,ethics_check")
 FILE_TYPES = {"pdf": "application/pdf",
               "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
-MAX_BYTES = 50 * 1024 ** 2      # the server refuses larger files (api.R MAX_UPLOAD_BYTES)
+MAX_BYTES = 50 * 1024 ** 2      # the server refuses larger files (api.R MAX_UPLOAD_BYTES);
+                                # PsyArXiv's API does not give a file's size beforehand, so
+                                # this is checked after the file is downloaded
 JOB_WAIT_MINUTES = 85           # the server stops a job after 70 minutes (60, and 10 for its report)
 MAX_TRIES = 2                   # a preprint whose job fails is tried this often
 BACKFILL_LIMIT = 1000           # older preprints sent to the server, at most
@@ -244,25 +251,27 @@ def get(url, raw=False, tries=4):
         except urllib.error.HTTPError as e:
             if e.code == 404 or i == tries - 1:
                 raise
-            time.sleep(60 if e.code == 429 else 10)   # 429: the OSF asks to slow down
+            time.sleep(60 if e.code == 429 else 10)   # 429: asked to slow down
         except (urllib.error.URLError, TimeoutError):
             if i == tries - 1:
                 raise
             time.sleep(10)
 
 
-def list_all(url):
-    # every preprint of a listing, following its pages
+def list_all(query):
+    # every preprint matching a /preprints listing query, following its pages
     out = []
-    while url:
-        page = get(url)
-        out += page["data"]
-        url = page["links"].get("next")
-    return out
+    page_no = 1
+    while True:
+        page = get(f"{PSYARXIV}/preprints?{query}&per_page=100&page={page_no}")
+        out += page["results"]
+        if len(page["results"]) < 100:
+            return out
+        page_no += 1
 
 
 def entry(p, source):
-    return {"id": p["id"], "published": p["attributes"]["date_published"], "source": source}
+    return {"id": f'{p["id"]}_v{p["version"]}', "published": p["versionPostedAt"], "source": source}
 
 
 def load(path, default):
@@ -388,44 +397,38 @@ def known(state, index, osf_id):
 
 
 def list_new(state, index):
-    # preprints published since the newest one listed, newest first, before
-    # the preprints already waiting
+    # preprints posted since the newest one listed, newest first, before the
+    # preprints already waiting. PsyArXiv's date filter takes whole days, not
+    # a moment, so this asks for every preprint from the day of the newest
+    # one listed onwards and drops those already known (also catches a
+    # preprint whose version went up since, which keeps the same date)
     if state["newest"] is None:
-        page = get(LIST)["data"]
-        state["newest"] = max(p["attributes"]["date_published"] for p in page)
+        page = get(f"{PSYARXIV}/preprints?per_page=1&sort=newest")
+        state["newest"] = page["results"][0]["versionPostedAt"]
         state["backfill_day"] = state["newest"][:10]
-        new = page
-    else:
-        new = list_all(LIST + "&filter[date_published][gt]=" + state["newest"])
+        return
+    new = list_all(f"from={state['newest'][:10]}&sort=newest")
+    new = [p for p in new if p["versionPostedAt"] > state["newest"]]
     if not new:
         return
-    state["newest"] = max([state["newest"]] + [p["attributes"]["date_published"] for p in new])
-    new = [p for p in new if not known(state, index, p["id"])]
-    new.sort(key=lambda p: p["attributes"]["date_published"], reverse=True)
+    state["newest"] = max(p["versionPostedAt"] for p in new)
+    new = [p for p in new if not known(state, index, f'{p["id"]}_v{p["version"]}')]
+    new.sort(key=lambda p: p["versionPostedAt"], reverse=True)
     state["queue"] = [entry(p, "new") for p in new] + state["queue"]
 
 
 def list_older_day(state, index):
-    # all preprints published on the next older day, newest first, after the
+    # all preprints posted on the next older day, newest first, after the
     # preprints already waiting; False when there is no older day left
     day = dt.date.fromisoformat(state["backfill_day"])
     if day < FIRST_DAY:
         return False
-    nxt = day + dt.timedelta(days=1)
-    found = list_all(LIST + f"&filter[date_published][gte]={day}T00:00:00"
-                     f"&filter[date_published][lt]={nxt}T00:00:00")
-    found = [p for p in found if not known(state, index, p["id"])]
-    found.sort(key=lambda p: p["attributes"]["date_published"], reverse=True)
+    found = list_all(f"from={day}&to={day}&sort=newest")
+    found = [p for p in found if not known(state, index, f'{p["id"]}_v{p["version"]}')]
+    found.sort(key=lambda p: p["versionPostedAt"], reverse=True)
     state["queue"] += [entry(p, "older") for p in found]
     state["backfill_day"] = str(day - dt.timedelta(days=1))
     return True
-
-
-def authors_of(osf_id):
-    data = get(f"{OSF}/preprints/{osf_id}/bibliographic_contributors/?embed=users&page[size]=100")["data"]
-    data.sort(key=lambda c: c["attributes"].get("index", 0))
-    return [c["embeds"]["users"]["data"]["attributes"]["full_name"]
-            for c in data if "data" in c.get("embeds", {}).get("users", {})]
 
 
 def run_job(name, data, ctype, downloaded=None):
@@ -818,41 +821,89 @@ def fail(state, osf_id, error, rerun=False):
     return "failed"
 
 
+def record_of(base, version=None):
+    # the full PsyArXiv record of a preprint: its current version, or (when
+    # given) a specific older one, found in its list of versions. None when
+    # that version does not exist.
+    rec = get(f"{PSYARXIV}/preprints/{base}")
+    # a preprint whose source is the OSF (not PsyArXiv itself) leaves fileName
+    # and contentType out of the top level; its own entry in "versions" has
+    # them, so they are taken from there
+    if "fileName" not in rec:
+        cur = next((v for v in rec.get("versions") or [] if v["version"] == rec["version"]), {})
+        rec = {**rec, "fileName": cur.get("fileName"), "contentType": cur.get("contentType")}
+    if version is None or rec["version"] == version:
+        return rec
+    versions = get(f"{PSYARXIV}/preprints/{base}/versions")["versions"]
+    for v in versions:
+        if v["version"] == version:
+            # a past version's own record, shaped like the current one's; a
+            # version entry calls its date postedAt, not versionPostedAt, and
+            # has no osfUrl of its own (only osfFileUrl, for its file)
+            return {**rec, **v, **v["metadata"], "versionPostedAt": v["postedAt"], "osfUrl": None}
+    return None
+
+
+def preprint_of(rec, osf_id, name):
+    # the preprint dict save_result() and the index need, from a PsyArXiv record
+    a = [{"name": au["name"],
+          "orcid": f'https://orcid.org/{au["orcid"]}' if au.get("orcid") else None,
+          "orcid_verified": au.get("orcidVerified"),
+          "affiliation": au.get("affiliation"), "affiliation_ror": au.get("affiliationRor")}
+         for au in rec.get("authors") or []]
+    doi = rec.get("doi")
+    return {
+        "id": rec["id"], "version": rec["version"], "osf_id": osf_id,
+        "url": rec.get("osfUrl") or f"https://osf.io/preprints/psyarxiv/{osf_id}/",
+        "doi": f"https://doi.org/{doi}" if doi else None,
+        "article_doi": rec.get("publicationDoi"), "base_doi": rec.get("baseDoi"),
+        "title": rec.get("title"), "authors": [au["name"] for au in a], "author_details": a,
+        "published": rec.get("versionPostedAt"), "file": name,
+        "data_status": rec.get("dataStatus"), "data_links": rec.get("dataLinks"),
+        "prereg_status": rec.get("preregStatus"), "prereg_links": rec.get("preregLinks"),
+        "materials_status": rec.get("materialsStatus"), "materials_links": rec.get("materialsLinks"),
+        "has_coi": rec.get("hasCoi"), "coi_statement": rec.get("coiStatement"),
+        "subjects": [s["name"] for s in rec.get("subjects") or []], "tags": rec.get("tags"),
+    }
+
+
 def check_one(item, state, index, papers_dir, site_dir):
     # returns "done", "skipped", "failed", or "busy" (the server became busy
     # during the download; nothing changed)
     if item["source"] == "rerun":
         return recheck_one(item, state, index, papers_dir, site_dir)
     osf_id = item["id"]
+    base, version = split_id(osf_id)
+    redo = item["source"] == "redo"         # --redo: this version, whatever else is there
     try:
-        rec = get(f"{OSF}/preprints/{osf_id}/")["data"]
+        rec = record_of(base, version if redo else None)
     except urllib.error.HTTPError as e:
         if e.code in (404, 410):
-            state["skipped"][osf_id] = "not on the OSF"
+            state["skipped"][osf_id] = "not on PsyArXiv"
             return "skipped"
         raise
-    a = rec["attributes"]
-    if a.get("date_withdrawn"):
+    if rec is None:
+        state["skipped"][osf_id] = "not on PsyArXiv"
+        return "skipped"
+    if rec["state"] == "withdrawn":
         state["skipped"][osf_id] = "withdrawn"
         return "skipped"
-    redo = item["source"] == "redo"         # --redo: this version, whatever else is there
-    if not a.get("is_latest_version") and not redo:
+    if not redo and rec["version"] != version:
         state["skipped"][osf_id] = "not the newest version"
         return "skipped"
-    base, version = split_id(osf_id)
     if reported(index, osf_id) and not redo:
         return "skipped"
 
-    finfo = get(rec["relationships"]["primary_file"]["links"]["related"]["href"])["data"]
-    name = finfo["attributes"]["name"]
+    file_url = rec.get("fileUrl")
+    name = rec.get("fileName") or ""
     ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
-    if ext not in FILE_TYPES:
+    if not file_url or ext not in FILE_TYPES:
         state["skipped"][osf_id] = f"file type .{ext}" if ext else "file without a type"
         return "skipped"
-    if (finfo["attributes"].get("size") or 0) > MAX_BYTES:
+    data = get(PSYARXIV_SITE + file_url, raw=True)
+    if len(data) > MAX_BYTES:
         state["skipped"][osf_id] = "file larger than 50 MB"
         return "skipped"
-    data = get(finfo["links"]["download"], raw=True)
 
     # asked again just before sending, so the other site cannot have sent a job
     # during the download; when it did, this preprint stays first in the queue
@@ -875,12 +926,7 @@ def check_one(item, state, index, papers_dir, site_dir):
             state.setdefault("not_stored", {})[osf_id] = str(e)[:300]
             print(f"{osf_id}: not stored on pCloud: {e}", flush=True)
     state["tries"].pop(osf_id, None)
-    preprint = {
-        "id": base, "version": version, "osf_id": osf_id,
-        "url": rec["links"].get("html"), "doi": rec["links"].get("preprint_doi"),
-        "article_doi": a.get("doi"), "title": a.get("title"),
-        "authors": authors_of(osf_id), "published": a.get("date_published"), "file": name,
-    }
+    preprint = preprint_of(rec, osf_id, name)
     save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir)
     return "done"
 
@@ -1373,9 +1419,11 @@ def write_index_and_tally(data_dir, index, checked=()):
     papers = sorted(index.values(), key=lambda p: p["published"] or "", reverse=True)
     save(os.path.join(data_dir, "index.json"), {"papers": papers})
     update_module_lists(data_dir, index, checked)
-    total = get(LIST.replace("page[size]=100", "page[size]=1"))["links"]["meta"]["total"]
+    # PsyArXiv's own listing has one row per preprint (its current version),
+    # unlike the OSF's, which had one per version
+    total = get(f"{PSYARXIV}/preprints?per_page=1&state=all")["total"]
     save(os.path.join(data_dir, "tally.json"), {
-        "preprints": total,       # every version the OSF lists counts once
+        "preprints": total,       # every preprint counts once, any version
         "reports": len(index),    # every version checked counts once
         "updated": dt.date.today().isoformat(),
     })
@@ -1489,7 +1537,7 @@ def main():
     global CURRENT_JOB
     CURRENT_JOB = os.path.join(args.data_dir, "current_job.json")
     sent = 0
-    listed_at = 0.0      # when the OSF's list was last read
+    listed_at = 0.0      # when PsyArXiv's list was last read
     changed = False
     said = None          # the last waiting message printed, so it is printed once
     # data/redo.txt: preprints to check again first, one identifier per line
@@ -1523,7 +1571,7 @@ def main():
     try:
         while time.time() < stop_at and (args.max == 0 or sent < args.max):
             try:
-                # the OSF's list at most every 2 minutes (the server is asked
+                # PsyArXiv's list at most every 2 minutes (the server is asked
                 # every POLL_SECONDS while it is busy)
                 if time.time() - listed_at >= 120 or not state["queue"]:
                     list_new(state, index)
@@ -1531,8 +1579,8 @@ def main():
                 older = (not state["queue"] and state["backfill_sent"] < BACKFILL_LIMIT
                          and list_older_day(state, index))
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
-                # the OSF did not answer as expected: try again in 5 minutes
-                print("The OSF could not be read; trying again in 5 minutes:", e, flush=True)
+                # PsyArXiv did not answer as expected: try again in 5 minutes
+                print("PsyArXiv could not be read; trying again in 5 minutes:", e, flush=True)
                 if not pause(stop_at, 300):
                     break
                 continue
@@ -1567,7 +1615,7 @@ def main():
             except ServerDown:
                 raise
             except (urllib.error.URLError, TimeoutError, KeyError, TypeError, ValueError) as e:
-                # an OSF answer that could not be read: tried again later
+                # a PsyArXiv answer that could not be read: tried again later
                 outcome = fail(state, item["id"], f"{type(e).__name__}: {e}", rerun=item["source"] == "rerun")
             if outcome == "busy":       # the server became busy during the download
                 continue
