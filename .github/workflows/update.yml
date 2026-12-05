@@ -52,10 +52,15 @@ jobs:
       # PCLOUD_TOKEN and PCLOUD_HOST (set by scripts/pcloud_login.py in
       # medrxiv_metacheck): each preprint's file and the files the server
       # downloaded for it are stored on pCloud; without them, nothing is
+      # MASTODON_TOKEN and MASTODON_SERVER: each new preprint is announced on
+      # Mastodon, with its report as a reply (scripts/mastodon_posts.py);
+      # without them, nothing is posted
       - name: Check preprints
         env:
           PCLOUD_TOKEN: ${{ secrets.PCLOUD_TOKEN }}
           PCLOUD_HOST: ${{ secrets.PCLOUD_HOST }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_SERVER: ${{ secrets.MASTODON_SERVER }}
         run: python3 scripts/update.py --minutes 50 --max "${{ inputs.max || '0' }}" --push
 
       # what is left: the run's last changes to data/state.json, and

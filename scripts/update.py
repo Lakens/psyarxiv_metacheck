@@ -56,6 +56,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
+import mastodon_posts
 from test_surf_jobs import post_job, SERVER
 
 # PsyArXiv's own read-only API (no key); moved here from next.psyarxiv.org,
@@ -401,20 +402,24 @@ def list_new(state, index):
     # preprints already waiting. PsyArXiv's date filter takes whole days, not
     # a moment, so this asks for every preprint from the day of the newest
     # one listed onwards and drops those already known (also catches a
-    # preprint whose version went up since, which keeps the same date)
+    # preprint whose version went up since, which keeps the same date).
+    # Returns PsyArXiv's records of the preprints posted since, for the
+    # announcements on Mastodon (mastodon_posts.py).
     if state["newest"] is None:
         page = get(f"{PSYARXIV}/preprints?per_page=1&sort=newest")
         state["newest"] = page["results"][0]["versionPostedAt"]
         state["backfill_day"] = state["newest"][:10]
-        return
+        return []
     new = list_all(f"from={state['newest'][:10]}&sort=newest")
     new = [p for p in new if p["versionPostedAt"] > state["newest"]]
     if not new:
-        return
+        return []
+    posted_since = new
     state["newest"] = max(p["versionPostedAt"] for p in new)
     new = [p for p in new if not known(state, index, f'{p["id"]}_v{p["version"]}')]
     new.sort(key=lambda p: p["versionPostedAt"], reverse=True)
     state["queue"] = [entry(p, "new") for p in new] + state["queue"]
+    return posted_since
 
 
 def list_older_day(state, index):
@@ -1497,6 +1502,20 @@ def store(osf_id, state, index, state_path, index_path):
             raise NotStored("GitHub refused the commit that lists the refused preprint")
 
 
+def store_posts(state_path, state):
+    # commits and pushes data/posted.json right after something was posted on
+    # Mastodon, so a run that is stopped later cannot post it a second time.
+    # The state goes with it, so the preprints just listed are not lost. When
+    # GitHub cannot be reached, it goes with the next commit.
+    save(state_path, state)
+    try:
+        if stage():
+            git("commit", "-q", "-m", "Record the Mastodon posts")
+            push()
+    except NotStored as e:
+        print("The Mastodon posts could not be stored yet; they go with the next commit:", e, flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--minutes", type=float, default=50,
@@ -1529,6 +1548,10 @@ def main():
     state = load(state_path, {"newest": None, "backfill_day": None, "backfill_sent": 0,
                               "queue": [], "tries": {}, "skipped": {}, "failed": {}})
     index = {p["id"]: p for p in load(os.path.join(args.data_dir, "index.json"), {"papers": []})["papers"]}
+    # Mastodon: the announcements whose report page is on the website by now
+    # (the previous run's pages were published when it ended) get their reply
+    if mastodon_posts.run(args.data_dir, index, replies=True) and args.push:
+        store_posts(state_path, state)
 
     stop_at = time.time() + args.minutes * 60
     n = refresh_pages(args.site_dir, args.data_dir)
@@ -1574,8 +1597,11 @@ def main():
                 # PsyArXiv's list at most every 2 minutes (the server is asked
                 # every POLL_SECONDS while it is busy)
                 if time.time() - listed_at >= 120 or not state["queue"]:
-                    list_new(state, index)
+                    posted_since = list_new(state, index)
                     listed_at = time.time()
+                    # Mastodon: each new preprint is announced when it is listed
+                    if mastodon_posts.run(args.data_dir, index, new=posted_since) and args.push:
+                        store_posts(state_path, state)
                 older = (not state["queue"] and state["backfill_sent"] < BACKFILL_LIMIT
                          and list_older_day(state, index))
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:

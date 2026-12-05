@@ -23,6 +23,8 @@
 #     Metacheck that failed twice (rerun_failed; the earlier report stays),
 #     one kind per reason
 #   - keys removed from a result (the authors may want to know)
+#   - posting on Mastodon fails (data/posted.json, `problem`; see
+#     mastodon_posts.py)
 # What each issue reported is kept in the issue itself, in a line the issue
 # page does not show. The single issue "Problems with the runs" of the earlier
 # version of this script is kept as a record of what was reported before.
@@ -183,6 +185,13 @@ def run_problems(now, data_dir):
         out.append(("run:quiet", f"No new report for {QUIET_HOURS} hours", newest.isoformat(),
                     f"No new report for {ago(newest, now)} (the last was made {short(newest)}). "
                     f"{len(state.get('queue', []))} preprints are waiting; {server()}."))
+    # posting on Mastodon fails (the key is refused, the server does not
+    # answer); the posts wait and are tried again each run (mastodon_posts.py)
+    problem = load(os.path.join(data_dir, "posted.json"), {}).get("problem")
+    if problem:
+        out.append(("run:mastodon", "Posting on Mastodon fails", problem["since"],
+                    f"Since {short(when(problem['since']))} the posts on Mastodon fail; they wait and are "
+                    f"tried again in each run. The last error: {code(problem['error'])}"))
     return out
 
 
