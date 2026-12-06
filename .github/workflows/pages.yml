@@ -1,6 +1,6 @@
 # Publishes the website on GitHub Pages: the landing page and its files, the
 # report pages (<id>/index.html), the page of findings per check (modules/),
-# the page of totals (totals/),
+# the page of totals (totals/), the RSS feed (feed.xml),
 # and the small data files these pages read. The full results in data/papers/ stay in the repository only: GitHub
 # Pages publishes at most 1 GB, counted at full size, while the repository
 # stores its files compressed.
@@ -47,6 +47,10 @@ jobs:
           for d in *_v*/; do
             if [ -f "${d}index.html" ]; then mkdir -p "_site/$d" && cp "${d}index.html" "_site/$d"; fi
           done
+          # the RSS feed of the newest reports (scripts/make_feed.py); a
+          # failure leaves the feed out but still publishes the site
+          python3 scripts/make_feed.py data/index.json index.html _site/feed.xml \
+            || echo "::warning::The RSS feed was not made"
           du -sh _site
 
       - uses: actions/configure-pages@v5
