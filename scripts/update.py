@@ -396,23 +396,29 @@ def queue_reruns(state, index, papers_dir):
 # checked again by itself, as with --redo: at the start of a run, when its
 # check is at least AGAIN_HOURS old, and at most AGAIN_TRIES times. It is
 # recognised by NO_ANSWER in the summary of the repository or preregistration
-# check; other reasons a repository could not be read (private, not found, a
-# request limit) are not passing ones and are left as they are.
+# check; other reasons a repository could not be read (private, not found)
+# are not passing ones and are left as they are. A key that reached its
+# request limit counts as no answer ("API rate limit exhausted"; Daniel,
+# 6 December 2026): the SURF server's OSF key reached the OSF's limit that
+# day while seven sites sent checks. AGAIN_SEARCH is raised when NO_ANSWER
+# gets new wording: the stored results are then searched again once.
 # state.json keeps them under `again`: {id: {"tries", "checked", "why"}}; an
 # entry goes when a later check has no such line, and stays, with all its
 # tries used, when the platform never answered (watch.py reports those).
-NO_ANSWER = "did not answer"
+NO_ANSWER = ("did not answer", "API rate limit exhausted")
 AGAIN_HOURS = 6
 AGAIN_TRIES = 2
+AGAIN_SEARCH = 2                # 1: "did not answer" only (5 December 2026)
 
 
 def unanswered(modules):
     # the lines of the repository and preregistration checks' summaries that
-    # say a platform did not answer
+    # say a platform did not answer, or a key reached its request limit
     out = []
     for name in ("repo_check", "prereg_check"):
         text = str((modules.get(name) or {}).get("summary_text") or "")
-        out += [line.strip(" -")[:300] for line in text.splitlines() if NO_ANSWER in line]
+        out += [line.strip(" -")[:300] for line in text.splitlines()
+                if any(words in line for words in NO_ANSWER)]
     return out
 
 
@@ -434,11 +440,15 @@ def plan_again(state, osf_id, modules, checked=None):
 
 def queue_again(state, index, papers_dir):
     # puts the preprints noted by plan_again() at the front of the queue, as
-    # --redo does. The first time (no `again` in the state yet), the results
-    # stored before are searched for them. Returns how many were added.
-    if "again" not in state:
-        state["again"] = {}
+    # --redo does. The first time (no `again` in the state yet), and when
+    # AGAIN_SEARCH was raised, the results stored before are searched for
+    # them. Returns how many were added.
+    if state.get("again_search", 1 if "again" in state else 0) < AGAIN_SEARCH:
+        state.setdefault("again", {})
+        state["again_search"] = AGAIN_SEARCH
         for osf_id in index:
+            if osf_id in state["again"]:
+                continue
             result = load_result(papers_dir, osf_id) or {}
             if unanswered(result.get("modules") or {}):
                 state["again"][osf_id] = {"tries": 0, "checked": result.get("checked"),

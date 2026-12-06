@@ -71,11 +71,12 @@ def site_failures(state):
         k = error_kind(why)
         out.append((f"rerun-failed:{k}", f"New checks with the current Metacheck that failed: {k}",
                     osf_id, f"[{osf_id}]({SITE}{osf_id}/) (its earlier report stays): {why}"))
-    # a repository's platform did not answer, also when the preprint was
-    # checked again (update.py, queue_again()); its report lacks that repository
+    # a repository's platform did not answer, or a key reached its request
+    # limit, also when the preprint was checked again (update.py,
+    # queue_again()); its report lacks that repository
     for osf_id, note in sorted((state.get("again") or {}).items()):
         if note.get("tries", 0) >= AGAIN_TRIES:
-            out.append(("no-answer", "A repository's platform did not answer, also when checked again",
+            out.append(("no-answer", "A repository's platform did not answer (or a key reached its limit), also when checked again",
                         osf_id, f"[{osf_id}]({SITE}{osf_id}/): {note.get('why')}"))
     return out
 # ─────────────────────────────────────────────────────────────────────────────
