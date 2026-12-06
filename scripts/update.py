@@ -770,9 +770,56 @@ def has_old_label(html):
     return any(pattern.search(html) for pattern, _ in OLD_LABEL)
 
 
+# A check shown as one line (for information, fine, not applicable) said only
+# what was found ("We found 1 preregistration."), while its details, such as
+# the preregistration's link, are folded under "More detail" by the same title
+# (Daniel, 5 December 2026). The line's title becomes a link to them, as
+# metacheck does itself once scienceverse/metacheck#762 is in its version.
+# Matched by title, as written in the page: a check whose folded details have
+# a title of their own keeps its line as it is.
+ROW_TITLE = re.compile(r'(<div class="t">\s*<p>)(.*?)(</p>)', re.S)
+FOLD_TITLE = re.compile(r"<details>(\s*<summary>\s*)(.*?)(\s*</summary>)", re.S)
+
+
+def same_title(s):
+    return " ".join(s.split())
+
+
+def link_details(html):
+    more = html.find('<div class="more">')
+    if more < 0 or 'href="#detail-' in html:
+        return html
+    folds, k = {}, 0
+    for m in FOLD_TITLE.finditer(html, more):
+        k += 1
+        while f'id="detail-{k}"' in html:
+            k += 1
+        folds.setdefault(same_title(m.group(2)), []).append((m, f"detail-{k}"))
+    used = []
+
+    def link(m):
+        waiting = folds.get(same_title(m.group(2)))
+        if not waiting:
+            return m.group(0)
+        fold, id_ = waiting.pop(0)
+        used.append((fold, id_))
+        return f'{m.group(1)}<a href="#{id_}">{m.group(2)}</a>{m.group(3)}'
+
+    top = ROW_TITLE.sub(link, html[:more])
+    rest = html[more:]
+    for fold, id_ in sorted(used, key=lambda u: u[0].start(), reverse=True):
+        at = fold.start() - more
+        rest = rest[:at] + f'<details id="{id_}">' + rest[at + len("<details>"):]
+    return top + rest
+
+
+def needs_detail_links(html):
+    return link_details(html) != html
+
+
 def decorate_page(html, paper):
     # this site's changes to the server's report page
-    return relabel(add_way_back(add_full_text(drop_converter_note(html), paper)))
+    return link_details(relabel(add_way_back(add_full_text(drop_converter_note(html), paper))))
 
 
 def refresh_pages(site_dir, data_dir):
@@ -783,7 +830,7 @@ def refresh_pages(site_dir, data_dir):
         with open(path, encoding="utf-8", newline="") as f:
             html = f.read()
         if ('id="back-to-main"' in html and 'class="logo-home"' in html and 'id="full-text"' in html
-                and not has_old_label(html)):
+                and not has_old_label(html) and not needs_detail_links(html)):
             continue
         osf_id = os.path.basename(os.path.dirname(path))
         paper = load_result(os.path.join(data_dir, "papers"), osf_id, {}).get("paper")
