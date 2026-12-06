@@ -388,6 +388,78 @@ def queue_reruns(state, index, papers_dir):
     return len(todo)
 
 
+# A repository's platform sometimes does not answer while a paper is checked
+# (the OSF gave "HTTP 500" for both repositories of y56mv_v1 on 4 December
+# 2026, and answered normally the next day; 8 of the first 1,994 results).
+# Metacheck then says so in the report ("the OSF API did not answer"), and
+# the report describes none of that repository's files. Such a preprint is
+# checked again by itself, as with --redo: at the start of a run, when its
+# check is at least AGAIN_HOURS old, and at most AGAIN_TRIES times. It is
+# recognised by NO_ANSWER in the summary of the repository or preregistration
+# check; other reasons a repository could not be read (private, not found, a
+# request limit) are not passing ones and are left as they are.
+# state.json keeps them under `again`: {id: {"tries", "checked", "why"}}; an
+# entry goes when a later check has no such line, and stays, with all its
+# tries used, when the platform never answered (watch.py reports those).
+NO_ANSWER = "did not answer"
+AGAIN_HOURS = 6
+AGAIN_TRIES = 2
+
+
+def unanswered(modules):
+    # the lines of the repository and preregistration checks' summaries that
+    # say a platform did not answer
+    out = []
+    for name in ("repo_check", "prereg_check"):
+        text = str((modules.get(name) or {}).get("summary_text") or "")
+        out += [line.strip(" -")[:300] for line in text.splitlines() if NO_ANSWER in line]
+    return out
+
+
+def plan_again(state, osf_id, modules, checked=None):
+    # after a check: notes the preprint for another check when a platform did
+    # not answer, and drops the note when all answered
+    again = state.setdefault("again", {})
+    found = unanswered(modules)
+    if not found:
+        again.pop(osf_id, None)
+        return
+    note = again.setdefault(osf_id, {"tries": 0})
+    note["checked"] = checked or dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    note["why"] = found[0]
+    print(f"{osf_id}: a platform did not answer; "
+          + (f"checked again in {AGAIN_HOURS} hours or later" if note["tries"] < AGAIN_TRIES
+             else "not checked again (all tries used)"), flush=True)
+
+
+def queue_again(state, index, papers_dir):
+    # puts the preprints noted by plan_again() at the front of the queue, as
+    # --redo does. The first time (no `again` in the state yet), the results
+    # stored before are searched for them. Returns how many were added.
+    if "again" not in state:
+        state["again"] = {}
+        for osf_id in index:
+            result = load_result(papers_dir, osf_id) or {}
+            if unanswered(result.get("modules") or {}):
+                state["again"][osf_id] = {"tries": 0, "checked": result.get("checked"),
+                                          "why": unanswered(result["modules"])[0]}
+    waiting = {q["id"] for q in state["queue"]}
+    now = dt.datetime.now(dt.timezone.utc)
+    n = 0
+    for osf_id, note in state["again"].items():
+        if note["tries"] >= AGAIN_TRIES or osf_id in waiting or osf_id not in index:
+            continue
+        checked = dt.datetime.fromisoformat(note.get("checked") or "2000-01-01T00:00:00+00:00")
+        if checked.tzinfo is None:
+            checked = checked.replace(tzinfo=dt.timezone.utc)
+        if now - checked < dt.timedelta(hours=AGAIN_HOURS):
+            continue
+        note["tries"] += 1
+        state["queue"].insert(0, {"id": osf_id, "published": None, "source": "redo"})
+        n += 1
+    return n
+
+
 def known(state, index, osf_id):
     # waiting, skipped, failed, or reported
     if osf_id in state["skipped"] or osf_id in state["failed"]:
@@ -980,6 +1052,7 @@ def check_one(item, state, index, papers_dir, site_dir):
     state["tries"].pop(osf_id, None)
     preprint = preprint_of(rec, osf_id, name)
     save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir)
+    plan_again(state, osf_id, result.get("modules") or {})
     return "done"
 
 
@@ -1080,6 +1153,7 @@ def recheck_one(item, state, index, papers_dir, site_dir):
     save_result(osf_id, result, old["preprint"], stored, index, papers_dir, site_dir,
                 extra={"rerun_of": {"metacheck_version": old.get("metacheck_version"),
                                     "checked": old.get("checked")}})
+    plan_again(state, osf_id, result.get("modules") or {})
     return "done"
 
 
@@ -1549,11 +1623,16 @@ def store(osf_id, state, index, state_path, index_path):
             raise NotStored("GitHub refused the commit that lists the refused preprint")
 
 
-def store_posts(state_path, state):
-    # commits and pushes data/posted.json right after something was posted on
-    # Mastodon, so a run that is stopped later cannot post it a second time.
-    # The state goes with it, so the preprints just listed are not lost. When
-    # GitHub cannot be reached, it goes with the next commit.
+def post_news(args, index, state_path, state, new=(), replies=False):
+    # Mastodon (mastodon_posts.py): the preprints PsyArXiv's list just gave
+    # (`new`) are announced; with `replies`, the announcements whose report
+    # page is on the website get their reply. What was posted
+    # (data/posted.json) is committed and pushed right away, so a run that is stopped later
+    # cannot post it a second time. The state goes with it, so the preprints
+    # just listed are not lost. When GitHub cannot be reached, it goes with
+    # the next commit.
+    if not (mastodon_posts.run(args.data_dir, index, new=new, replies=replies) and args.push):
+        return
     save(state_path, state)
     try:
         if stage():
@@ -1595,10 +1674,9 @@ def main():
     state = load(state_path, {"newest": None, "backfill_day": None, "backfill_sent": 0,
                               "queue": [], "tries": {}, "skipped": {}, "failed": {}})
     index = {p["id"]: p for p in load(os.path.join(args.data_dir, "index.json"), {"papers": []})["papers"]}
-    # Mastodon: the announcements whose report page is on the website by now
-    # (the previous run's pages were published when it ended) get their reply
-    if mastodon_posts.run(args.data_dir, index, replies=True) and args.push:
-        store_posts(state_path, state)
+    # the announcements whose report page is on the website by now (the
+    # previous run's pages were published when it ended) get their reply
+    post_news(args, index, state_path, state, replies=True)
 
     stop_at = time.time() + args.minutes * 60
     n = refresh_pages(args.site_dir, args.data_dir)
@@ -1638,6 +1716,11 @@ def main():
     n = queue_reruns(state, {**held, **index}, papers_dir)
     if n:
         print(f"{n} preprints with an older result are waiting to be checked again.", flush=True)
+    # the preprints checked while a repository's platform did not answer
+    n = queue_again(state, {**held, **index}, papers_dir)
+    if n:
+        print(f"{n} preprints are checked again first: a repository's platform did not answer "
+              "when they were checked.", flush=True)
     try:
         while time.time() < stop_at and (args.max == 0 or sent < args.max):
             try:
@@ -1646,9 +1729,8 @@ def main():
                 if time.time() - listed_at >= 120 or not state["queue"]:
                     posted_since = list_new(state, index)
                     listed_at = time.time()
-                    # Mastodon: each new preprint is announced when it is listed
-                    if mastodon_posts.run(args.data_dir, index, new=posted_since) and args.push:
-                        store_posts(state_path, state)
+                    # each new preprint is announced when it is listed
+                    post_news(args, index, state_path, state, new=posted_since)
                 older = (not state["queue"] and state["backfill_sent"] < BACKFILL_LIMIT
                          and list_older_day(state, index))
             except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
