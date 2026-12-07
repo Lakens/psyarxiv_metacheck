@@ -532,6 +532,13 @@ def run_job(name, data, ctype, downloaded=None):
               "modules": MODULES, "run_code": "true", "crossref": "true"}
     if pcloud_on():
         fields["keep_files"] = "true"
+    # the sites' own OSF key (OSF_PAT, a GitHub secret; Daniel, 7 December
+    # 2026): the OSF requests of the check count against its account, not
+    # against the server's key, which stays for the website's visitors (the
+    # server's key reached the OSF's limit on 6 and 7 December). The server
+    # keeps it in memory for this job only (surf-research-cloud, api.R)
+    if os.environ.get("OSF_PAT"):
+        fields["key_osf"] = os.environ["OSF_PAT"]
     try:
         job = post_job(fields, file=(name, data, ctype), downloaded=downloaded)
     except urllib.error.HTTPError as e:
