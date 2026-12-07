@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_2.outputs.page_url || steps.deployment_3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,5 +55,28 @@ jobs:
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
+      # GitHub's publishing step fails now and then on GitHub's side ("Deployment
+      # failed, try again later", or the uploaded files not yet found: "Fetching
+      # artifact metadata failed"; actions/deploy-pages issues #418 and #451):
+      # 22 of 138 publishes of the seven sites on 6 December 2026. It is tried
+      # up to three times within this run (Daniel, 7 December 2026). Only the
+      # publishing is tried again, not the upload: a second upload in the same
+      # run makes the files' lookup fail. The run fails only when all three do.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before publishing again
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - id: deployment_2
+        name: Publish again (second try)
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before publishing a last time
+        if: steps.deployment_2.outcome == 'failure'
+        run: sleep 90
+      - id: deployment_3
+        name: Publish again (third try)
+        if: steps.deployment_2.outcome == 'failure'
         uses: actions/deploy-pages@v4
