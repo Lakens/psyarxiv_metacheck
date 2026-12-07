@@ -1,40 +1,84 @@
-// Metacheck reports for PsyArXiv: on a PsyArXiv preprint page, a button in
-// the bottom right corner that opens Metacheck's report on that preprint, when
-// the site https://lakens.github.io/psyarxiv_metacheck/ has one (it
-// reads the site's data/index.json). Nothing is shown otherwise.
+// Metacheck reports: on a preprint's page, a button in the bottom right corner
+// that opens Metacheck's report on that preprint, when the server's Metacheck
+// site has one (it reads the site's data/index.json). Nothing is shown otherwise.
 //
-// Pages: osf.io/preprints/psyarxiv/<id>, next.psyarxiv.org/preprints/<id>,
-// and OSF's short links osf.io/<id>; <id> with or without its version ending
-// (jc6rp_v1 or jc6rp). These sites change the address without loading a new
-// page, so the address is checked every second.
+// Servers and their pages:
+//   PsyArXiv, MetaArXiv, SocArXiv, EdArXiv: osf.io/preprints/<server>/<id>
+//     (PsyArXiv also www.psyarxiv.org/preprint/<id>/v<version>, where osf.io's
+//     PsyArXiv pages now lead, and /preprints/<id>); OSF's short links
+//     osf.io/<id> do not say the server, so all four lists are searched.
+//     <id> with or without its version ending (jc6rp_v1 or jc6rp).
+//   medRxiv: www.medrxiv.org/content/<DOI prefix>/<id>v<version>
+//   EcoEvoRxiv: ecoevorxiv.org/repository/view/<id>/ (no version in the address)
+//   SportRxiv: sportrxiv.org/index.php/server/preprint/view/<id> (idem)
+// Without a version in the address, the newest version checked is shown.
+// These sites can change the address without loading a new page, so the
+// address is checked every second.
 (function () {
   "use strict";
 
-  var SITE = "https://lakens.github.io/psyarxiv_metacheck/";
+  var SITES = {
+    psyarxiv:   "https://lakens.github.io/psyarxiv_metacheck/",
+    metaarxiv:  "https://lakens.github.io/metaarxiv_metacheck/",
+    socarxiv:   "https://lakens.github.io/socarxiv_metacheck/",
+    edarxiv:    "https://lakens.github.io/edarxiv_metacheck/",
+    medrxiv:    "https://lakens.github.io/medrxiv_metacheck/",
+    ecoevorxiv: "https://lakens.github.io/ecoevorxiv_metacheck/",
+    sportrxiv:  "https://lakens.github.io/sportrxiv_metacheck/"
+  };
+  var OSF_SERVERS = ["psyarxiv", "metaarxiv", "socarxiv", "edarxiv"];
 
-  // The preprint in an address: {base: "jc6rp", version: 1}, version null
-  // when the address has none; null when the address is not a preprint's.
+  // The preprint in an address: {servers: [...], base: "jc6rp", version: 1},
+  // version null when the address has none; null when the address is not a
+  // preprint's. servers lists the sites whose list may hold it.
   function preprintId(href) {
     var u;
     try { u = new URL(href); } catch (e) { return null; }
-    var path = u.pathname, m = null;
-    if (u.hostname === "osf.io") {
-      m = path.match(/^\/preprints\/psyarxiv\/([a-z0-9]+)(?:_v(\d+))?(?:\/|$)/i) ||
-          path.match(/^\/([a-z0-9]{5})(?:_v(\d+))?\/?$/i);
-    } else if (u.hostname === "next.psyarxiv.org") {
-      m = path.match(/^\/preprints\/([a-z0-9]+)(?:_v(\d+))?(?:\/|$)/i);
+    var path = u.pathname, host = u.hostname, m, servers;
+    if (host === "osf.io") {
+      m = path.match(/^\/preprints\/([a-z]+)\/([a-z0-9]+)(?:_v(\d+))?(?:\/|$)/i);
+      if (m) {
+        var s = m[1].toLowerCase();
+        if (OSF_SERVERS.indexOf(s) < 0) return null;
+        return make([s], m[2], m[3]);
+      }
+      m = path.match(/^\/([a-z0-9]{5})(?:_v(\d+))?\/?$/i);
+      return m ? make(OSF_SERVERS.slice(), m[1], m[2]) : null;
     }
-    if (!m) return null;
-    return { base: m[1].toLowerCase(), version: m[2] ? parseInt(m[2], 10) : null };
+    // PsyArXiv's own site (December 2026: osf.io's PsyArXiv pages lead there):
+    // /preprint/<id>/v<version>, /preprints/<id>_v<version>, /<id>_v<version>
+    if (host === "www.psyarxiv.org" || host === "psyarxiv.org" || host === "next.psyarxiv.org") {
+      m = path.match(/^\/preprints?\/([a-z0-9]+)(?:_v(\d+))?(?:\/v(\d+))?(?:\/|$)/i);
+      if (m) return make(["psyarxiv"], m[1], m[2] || m[3]);
+      m = path.match(/^\/([a-z0-9]{5})(?:_v(\d+))?\/?$/i);
+      return m ? make(["psyarxiv"], m[1], m[2]) : null;
+    }
+    if (host === "www.medrxiv.org" || host === "medrxiv.org") {
+      m = path.match(/^\/content\/(?:10\.\d+\/)?(\d{4}\.\d{2}\.\d{2}\.\d{6,})(?:v(\d+))?(?:[./?#]|$)/);
+      return m ? make(["medrxiv"], m[1], m[2]) : null;
+    }
+    if (host === "ecoevorxiv.org" || host === "www.ecoevorxiv.org") {
+      m = path.match(/^\/repository\/view\/(\d+)(?:\/|$)/);
+      return m ? make(["ecoevorxiv"], m[1], null) : null;
+    }
+    if (host === "sportrxiv.org" || host === "www.sportrxiv.org") {
+      m = path.match(/^\/index\.php\/server\/preprint\/view\/(\d+)(?:\/|$)/);
+      return m ? make(["sportrxiv"], m[1], null) : null;
+    }
+    return null;
+  }
+  function make(servers, base, version) {
+    return { servers: servers, base: String(base).toLowerCase(), version: version ? parseInt(version, 10) : null };
   }
 
-  // The report for a preprint in the site's list: that version's when there
+  // The report for a preprint in one site's list: that version's when there
   // is one, else the newest version checked. {paper, exact} or null. Versions
   // without a report page (report_page false: the server could not make it)
   // are passed over.
   function findReport(papers, id) {
     var same = (papers || []).filter(function (p) {
-      return (p.base_id || String(p.id).split("_v")[0]) === id.base && p.report_page !== false;
+      var base = p.base_id || String(p.id).split("_v")[0];
+      return String(base).toLowerCase() === id.base && p.report_page !== false;
     });
     if (!same.length) return null;
     if (id.version !== null) {
@@ -59,35 +103,47 @@
   // for the tests (node), which have no page
   if (typeof document === "undefined") {
     if (typeof module !== "undefined") {
-      module.exports = { preprintId: preprintId, findReport: findReport, noneApplied: noneApplied };
+      module.exports = { SITES: SITES, preprintId: preprintId, findReport: findReport, noneApplied: noneApplied };
     }
     return;
   }
 
-  var index = null;      // the site's list, read once per page
+  var lists = {};        // per server, its site's list, read once per page
   var shownFor = null;   // the address the button is for
   var hidden = {};       // addresses where the button was closed
 
-  function list() {
-    if (!index) {
-      index = fetch(SITE + "data/index.json")
+  function list(server) {
+    if (!lists[server]) {
+      lists[server] = fetch(SITES[server] + "data/index.json")
         .then(function (r) { return r.ok ? r.json() : { papers: [] }; })
         .then(function (d) { return d.papers || []; })
-        .catch(function () { index = null; return []; });
+        .catch(function () { lists[server] = null; return []; });
     }
-    return index;
+    return lists[server];
+  }
+
+  // The first server (in id.servers' order) whose list has a report: {site, found} or null.
+  function lookup(id) {
+    return Promise.all(id.servers.map(list)).then(function (all) {
+      for (var i = 0; i < all.length; i++) {
+        var found = findReport(all[i], id);
+        if (found) return { site: SITES[id.servers[i]], found: found };
+      }
+      return null;
+    });
   }
 
   function removeButton() {
-    var old = document.getElementById("metacheck-psyarxiv-button");
+    var old = document.getElementById("metacheck-report-button");
     if (old) old.remove();
   }
 
-  function showButton(found, href) {
+  function showButton(hit, href) {
     removeButton();
+    var found = hit.found, site = hit.site;
     var p = found.paper, grey = noneApplied(p);
     var host = document.createElement("div");
-    host.id = "metacheck-psyarxiv-button";
+    host.id = "metacheck-report-button";
     // a shadow root keeps the page's styles out of the button, and the button's out of the page
     var root = host.attachShadow({ mode: "open" });
     var colour = grey ? "#8A8884" : "#2F6F1C", dark = grey ? "#6E6C68" : "#1E4A10";
@@ -103,10 +159,10 @@
       "<div class='box'><a target='_blank' rel='noopener'><img alt=''><span></span></a>" +
       "<button type='button' aria-label='Hide' title='Hide'>×</button></div>";
     var a = root.querySelector("a");
-    a.href = SITE + p.id + "/";
+    a.href = site + p.id + "/";
     a.title = grey ? "None of the Metacheck modules applied to this preprint"
                    : "Open Metacheck's report on this preprint";
-    root.querySelector("img").src = SITE + "images/logo.png";
+    root.querySelector("img").src = site + "images/logo.png";
     root.querySelector("span").textContent =
       found.exact ? "Metacheck report" : "Metacheck report (version " + p.version + ")";
     root.querySelector("button").addEventListener("click", function () {
@@ -122,10 +178,9 @@
     shownFor = href;
     var id = preprintId(href);
     if (!id || hidden[href]) { removeButton(); return; }
-    list().then(function (papers) {
+    lookup(id).then(function (hit) {
       if (location.href !== href) return;          // the page changed meanwhile
-      var found = findReport(papers, id);
-      if (found) showButton(found, href); else removeButton();
+      if (hit) showButton(hit, href); else removeButton();
     });
   }
 
