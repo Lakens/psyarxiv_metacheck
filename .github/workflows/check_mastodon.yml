@@ -1,0 +1,34 @@
+# Checks the Mastodon key (MASTODON_TOKEN, MASTODON_SERVER) without posting:
+# asks the server which account the key belongs to. Started by hand (Actions
+# tab, "Run workflow"), for instance after setting a new key, so one need not
+# wait for the next update run (mastodon_posts.py posts during those). Prints
+# only the account's name and the server's answer, never the key.
+name: Check the Mastodon key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the server whose key it is
+        env:
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          MASTODON_SERVER: ${{ secrets.MASTODON_SERVER }}
+        run: |
+          if [ -z "$MASTODON_TOKEN" ] || [ -z "$MASTODON_SERVER" ]; then
+            echo "::error::MASTODON_TOKEN or MASTODON_SERVER is empty"; exit 1
+          fi
+          echo "The key has ${#MASTODON_TOKEN} characters."
+          code=$(curl -s -o answer.json -w "%{http_code}" -H "Authorization: Bearer $MASTODON_TOKEN" \
+                 "${MASTODON_SERVER%/}/api/v1/accounts/verify_credentials")
+          if [ "$code" = "200" ]; then
+            echo "The key works: it belongs to @$(jq -r .acct answer.json) on $MASTODON_SERVER."
+          else
+            echo "::error::The server answered $code: $(jq -r '.error // empty' answer.json)"; exit 1
+          fi
