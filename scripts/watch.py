@@ -363,24 +363,65 @@ def main():
         if not actions:
             print("Nothing new.")
         return
+    told = []                                           # for Discord: (label, link)
     for what, target, text, label in actions:
+        link = None
         if what == "create":
             try:
                 gh("label", "create", LABEL, "-R", REPO, "--description", "Kept by scripts/watch.py",
                    "--color", "B60205")
             except RuntimeError:
                 pass                                    # it exists already
-            gh("issue", "create", "-R", REPO, "--title", target, "--label", LABEL, "--body-file", "-", data=text)
+            link = gh("issue", "create", "-R", REPO, "--title", target, "--label", LABEL, "--body-file", "-",
+                      data=text).strip()
         elif what == "comment":
-            gh("issue", "comment", target, "-R", REPO, "--body-file", "-", data=text)
+            link = gh("issue", "comment", target, "-R", REPO, "--body-file", "-", data=text).strip()
         elif what == "edit":
             gh("issue", "edit", target, "-R", REPO, "--body-file", "-", data=text)
         elif what == "close":
             gh("issue", "close", target, "-R", REPO, "--comment", text)
+            link = f"https://github.com/{REPO}/issues/{target}"
         if label:
             print(label)
+            told.append((label, link))
     if not actions:
         print("Nothing new.")
+    tell_discord(told)
+
+
+# ── Discord ──────────────────────────────────────────────────────────────────
+# With the secret DISCORD_WEBHOOK (a channel's webhook address: the channel's
+# settings, Integrations, Webhooks, "Copy Webhook URL"), what a run reported
+# (a new issue, new cases on an open one, an issue closed because the problem
+# is over) is also posted to that channel, in one message with the links to
+# the issues. GitHub's emails about the issues were easy to miss: "Posting on
+# Mastodon fails" (#16) was open for two days before anyone saw it (Daniel,
+# 7 December 2026). Without the secret nothing is sent. A message Discord
+# refuses is printed and does not stop the run.
+DISCORD_LIMIT = 1900                                    # Discord takes 2,000 characters
+
+
+def tell_discord(told):
+    hook = os.environ.get("DISCORD_WEBHOOK", "").strip()
+    if not hook or not told:
+        return
+    lines = [f"**psyarxiv_metacheck**: what the watch found ({SITE})"]
+    for label, link in told:
+        lines.append(f"- {label}" + (f": <{link}>" if link else ""))
+    text = ""
+    for line in lines:
+        if len(text) + len(line) + 1 > DISCORD_LIMIT:
+            text += "\n- … and more: see the open issues"
+            break
+        text += ("\n" if text else "") + line
+    req = urllib.request.Request(hook, data=json.dumps({"content": text, "allowed_mentions": {"parse": []}}).encode(),
+                                 headers={"Content-Type": "application/json", "User-Agent": AGENT}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30):
+            pass
+        print("Posted to Discord.")
+    except (OSError, ValueError) as e:
+        print(f"Discord did not take the message: {e}")
 
 
 if __name__ == "__main__":

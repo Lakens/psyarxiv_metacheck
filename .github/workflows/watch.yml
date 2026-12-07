@@ -2,7 +2,8 @@
 # of problem: a run that stopped, no new report for a day, a module error,
 # preprints that failed for one reason, keys removed from results. A later
 # case of the same kind is a comment on its open issue; closing an issue means
-# the problem is addressed. GitHub emails the repository's owner about each.
+# the problem is addressed. GitHub emails the repository's owner about each,
+# and with the secret DISCORD_WEBHOOK each is also posted to a Discord channel.
 # Separate from "Update the reports", so it goes on when that one stops.
 name: Watch the runs
 
@@ -30,4 +31,6 @@ jobs:
       - name: Check the runs
         env:
           GH_TOKEN: ${{ github.token }}
+          # what a run reports also goes to this Discord channel (watch.py, tell_discord())
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: python3 scripts/watch.py
