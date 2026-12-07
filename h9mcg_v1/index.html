@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Marginal information functions for item
+response theory models with sequential dependence of responses</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Marginal information functions for item response theory models with
+sequential dependence of responses
+</p>
+<p class="meta">
+2026-12-07 · Metacheck 0.5.2.3 · DOI
+10.58150/iea_timss_2023_g8_data_edition_1
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>3</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>12</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(3)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Repository Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We could not check 1 repository: <a href="https://figshare.com/s/41e491c6a38325beabb8" class="uri">https://figshare.com/s/41e491c6a38325beabb8</a> (private
+share link (figshare.com/s/…) cannot be resolved without a
+browser).</li>
+<li>We found 0 files in 1 repository.</li>
+<li>We found 0 README files and 0 repositories without READMEs.</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<h4 id="repositories-that-could-not-be-checked">Repositories that could
+not be checked</h4>
+<p>These repositories are linked in the paper, but their contents could
+not be retrieved, so nothing below describes them. When the reason is
+that the platform did not answer, running the check again later may
+work.</p>
+<ul>
+<li><a href="https://figshare.com/s/41e491c6a38325beabb8" class="uri">https://figshare.com/s/41e491c6a38325beabb8</a>: private
+share link (figshare.com/s/…) cannot be resolved without a browser</li>
+</ul>
+<h4 id="whose-deposits">Whose Deposits</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Cited in
+</th>
+<th style="text-align:left;">
+Whose
+</th>
+<th style="text-align:left;">
+Why
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://figshare.com/s/41e491c6a38325beabb8" target="_blank">figshare.com/s/41e491c6a38325beabb8</a>
+</td>
+<td style="text-align:left;">
+text
+</td>
+<td style="text-align:left;">
+the authors’, for this paper
+</td>
+<td style="text-align:left;">
+the paper says it was made for this study
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="repositories">Repositories</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Platform
+</th>
+<th style="text-align:left;">
+Error
+</th>
+<th style="text-align:right;">
+All Files
+</th>
+<th style="text-align:right;">
+Data Files
+</th>
+<th style="text-align:right;">
+Code Files
+</th>
+<th style="text-align:right;">
+READMEs
+</th>
+<th style="text-align:right;">
+Archives
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://figshare.com/s/41e491c6a38325beabb8" target="_blank">figshare.com/s/41e491c6a38325beabb8</a>
+</td>
+<td style="text-align:left;">
+figshare
+</td>
+<td style="text-align:left;">
+private share link (figshare.com/s/…) cannot be resolved without a
+browser
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+</tbody>
+</table>
+<p>README files were found in all repositories.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Code Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://figshare.com/s/41e491c6a38325beabb8" class="uri">https://figshare.com/s/41e491c6a38325beabb8</a> (could not
+be listed: private share link (figshare.com/s/…) cannot be resolved
+without a browser).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://figshare.com/s/41e491c6a38325beabb8" class="uri">https://figshare.com/s/41e491c6a38325beabb8</a>: could not
+be listed (private share link (figshare.com/s/…) cannot be resolved
+without a browser), so none of its files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Data Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found no files to analyse.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://figshare.com/s/41e491c6a38325beabb8" class="uri">https://figshare.com/s/41e491c6a38325beabb8</a> (could not
+be listed: private share link (figshare.com/s/…) cannot be resolved
+without a browser).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full-1" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://figshare.com/s/41e491c6a38325beabb8" class="uri">https://figshare.com/s/41e491c6a38325beabb8</a>: could not
+be listed (private share link (figshare.com/s/…) cannot be resolved
+without a browser), so none of its files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>You cited 1 reference with comments in PubPeer.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(12)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a simulation study named in the title or abstract;
+simulations), so we do not expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>A simulation study showed that ignoring sequential dependence can
+lead to biased estimates of item parameters and information functions,
+whereas the AR(1)-GRM provided accurate estimates and improved latent
+trait recovery.</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>Ethical approval was therefore not required.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 37 references with DOIs. You cited 1 reference with
+comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Reference
+</th>
+<th style="text-align:right;">
+Comments
+</th>
+<th style="text-align:left;">
+Commenters
+</th>
+<th style="text-align:left;">
+PubPeer Link
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Vehtari, A., Gelman, A., &amp; Gabry, J. (2017). Practical Bayesian
+model evaluation using leave-one- out cross-validation and WAIC.
+Statistics and Computing, 27(5), 1413-1432. <a href="https://doi.org/10.1007/s11222-016-9696-4" class="uri">https://doi.org/10.1007/s11222-016-9696-4</a>
+</td>
+<td style="text-align:right;">
+2
+</td>
+<td style="text-align:left;">
+Pariana parvispica, Mycale laxissima
+</td>
+<td style="text-align:left;">
+<a href="https://pubpeer.com/publications/7A547C33C337D7E0F921C0017BFB71" target="_blank">link</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 37 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 37 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Responses to items in Likert-type psychological scales are often influenced by responses to the preceding items, a phenomenon known as sequential dependence. Sequential dependence violates the local independence assumption of conventional item response theory (IRT) models such as the graded response model (GRM), and ignoring it may distort the evaluation of measurement precision based on the item and test information functions (IIF and TIF). However, how information functions should be evaluated in IRT models that incorporate sequential dependence has not been established. We propose the SD(1)-IRT framework, a class of IRT models with first-order sequential dependence in which each response depends directly on the response to the preceding item, and, within this framework, formulate the AR(1)-GRM, which extends the GRM with an autoregressive effect of the preceding response centered on its model-implied conditional expectation. Because item information in SD(1)-IRT models depends on the preceding responses, we propose the marginal IIF and TIF (mIIF and mTIF), which marginalize the information over the preceding responses and thus do not depend on a particular response history. A simulation study showed that ignoring sequential dependence can lead to biased estimates of item parameters and information functions, whereas the AR(1)-GRM provided accurate estimates and improved latent trait recovery. In an application to two attitude scales from TIMSS 2023, the AR(1)-GRM showed better predictive accuracy than the GRM, and the GRM yielded higher test information than the mTIF of the AR(1)-GRM. These results indicate that ignoring sequential dependence can lead to overestimation of measurement precision and that the mIIF and mTIF provide a basis for evaluating precision in SD(1)-IRT models.</p>
+<h3>1. Introduction</h3>
+<p>Psychological constructs such as attitudes, abilities, and personality traits are measured using scales and tests, in which respondents answer multiple items and their responses are combined into a score.</p>
+<p>Such measurement underlies a wide range of research and practice, from personality assessment (e.g., Costa &amp; McCrae, 1992) to the evaluation of academic motivation (e.g., Vallerand et al., 1992). The quality of the resulting measurement determines what can be concluded from the data.</p>
+<p>Item response theory (IRT) provides a model-based approach to such measurement (Baker &amp; Kim, 2004; Lord, 1980; van der Linden, 2016). IRT models specify the probability of each response as a function of a respondent&#x27;s latent trait and the properties of the item, so that respondents and items are placed on a common scale and characterized separately. For items with ordered response categories, such as those used in Likert-type scales, the graded response model (GRM; Samejima, 1969) is among the most widely used.</p>
+<p>Within the IRT framework, measurement precision is expressed by the item information function (IIF) and the test information function (TIF), which describe how much information an item or a test provides about the latent trait at each level of the latent trait (Lord, 1980). Here, a test refers broadly to any instrument composed of multiple items, including psychological scales, and the terms &quot;test&quot; and &quot;scale&quot; are used interchangeably in this article. Unlike reliability coefficients in classical test theory, which summarize a scale by a single number, information functions can show that a test measures precisely in one region and imprecisely in another. This property makes them central to test construction, where they are used to decide which items to retain and which to add so that the test provides adequate precision over the intended range of the trait.</p>
+<p>In standard IRT models, the IIF and the TIF have two convenient properties that rest on the assumption of local independence, which states that responses to different items are independent conditional on the latent trait (Lord, 1980). First, the information provided by an item depends only on the latent trait and the item properties, not on the other items in the test. Second, the information provided by a test is the sum of the information provided by its items.</p>
+<p>The assumption of local independence is often violated in practice. Such violations, referred to as local dependence, have been documented across a range of settings and have various causes (Yen, 1993), such as items sharing a common stimulus (Wainer et al., 2007; Wainer &amp; Kiely, 1987) or items whose content overlaps. When local dependence is present, these convenient properties no longer hold: the information provided by an item can depend on the other items, and the IIFs and the TIF computed as in standard IRT models may no longer accurately describe the precision of measurement.</p>
+<p>One form of local dependence arises from the sequential nature of responding. The tendency for previous responses to influence the current one, independent of item content, is referred to as sequential dependence. It has been documented in a variety of behavioral sequences (Freyd &amp; Finke, 1984; Holland &amp; Lockhead, 1968; Vinson et al., 2019). Sequential dependence can be positive, in which responses tend to repeat the preceding ones, or negative, in which they tend to diverge from them. In questionnaire responses, positive sequential dependence has been reported (de Jong et al., 2012; Ozkok et al., 2019; Shimada &amp; Katahira, 2023). Shimada and Katahira (2023) found first-order sequential dependence, in which only the immediately preceding response affects the current one.</p>
+<p>Several IRT models that account for sequential dependence have been proposed. Tang et al. (2020) proposed the threshold-autoregressive IRT model for polytomous items, in which the effect of the preceding response differs across its response categories. Myszkowski and Storme (2024) proposed a model for dichotomous responses in which the response to an item depends on the response to the preceding item. These models make it possible to estimate item parameters and latent traits while accounting for sequential dependence.</p>
+<p>Little attention, however, has been paid to the precision of measurement under IRT models that account for sequential dependence. That sequential dependence bears on measurement precision is already known from classical test theory, where it alters both the true reliability of a scale and its estimate (Shimada &amp; Katahira, 2023). A comparable influence would be expected in IRT, but how sequential dependence affects the information functions, and how precision should be evaluated once it is taken into account, remain open questions. Myszkowski and Storme (2024) addressed the first of these questions, showing that the IIF depends on the preceding response. Their result, however, was derived for dichotomous responses, whereas questionnaire scales typically use polytomous response formats, and it is in such scales that sequential dependence has most often been reported. More fundamentally, an information function that depends on the preceding response is defined conditional on that response, and therefore takes a different form for each response category. This motivates the development of an information function that provides a single value at each level of the latent trait, without conditioning on a particular response history.</p>
+<p>A natural way to address this problem is to average the conditional information functions over the distribution of the preceding responses, yielding a single function of the latent trait. A comparable approach has been taken for another form of local dependence. Testlet models address the dependence among items sharing a common stimulus by introducing a random effect, referred to as the testlet effect (Bradlow et al., 1999; Scott &amp; Ip, 2002; Wainer et al., 2007). The information function under such a model is conditional on this effect, and Ip (2010) obtained a single information function by averaging the conditional one over its distribution, so that measurement precision could be evaluated in a form comparable to that of a standard IRT model.</p>
+<p>The present study applies this idea to sequential dependence in polytomous responses, where the quantity averaged over is not a testlet effect but the preceding responses themselves. We first propose the SD(1)-IRT framework, a class of IRT models that incorporate first-order sequential dependence, so that the information functions defined below apply to any model of this kind. Within this framework, we formulate the AR(1)-GRM, in which sequential dependence is represented by a single parameter.</p>
+<p>Its simplicity makes it a convenient starting point for deriving and examining the information functions.</p>
+<p>We then define the marginal IIF and TIF for models in this framework.</p>
+<p>The remainder of this article is organized as follows. Section 2 reviews the GRM, the IRT model that serves as the foundation of this study, and its information functions. Section 3 proposes the SD(1)-IRT framework and introduces the AR(1)-GRM, obtained by extending the GRM with a first-order autoregressive effect of the preceding response, and then describes how the preceding response is centered on its model-implied conditional expectation. It also describes the treatment of reverse-scored items. Section 4 proposes a method for evaluating the information functions of SD(1)-IRT models.</p>
+<p>Section 5 presents a simulation study to examine the performance of the proposed model and method.</p>
+<p>Section 6 analyzes real questionnaire data to demonstrate the practical utility of the proposed model and method. Section 7 summarizes the SD(1)-IRT framework and its information functions and discusses their advantages, applicability, and limitations.</p>
+<h3>2. IRT models and their information functions</h3>
+<p>&gt;IRT models and their information functions</p>
+<h3>2.1 Graded response model (GRM)</h3>
+<p>In the GRM (Samejima, 1969), the probability that a respondent selects a category higher than 𝑐 for item 𝑗, that is, the cumulative response function, is expressed as where logit -1 (𝑥) = 1 1+exp(-𝑥) .</p>
+<p>Here, 𝑌 𝑗 ∈ {1, … , 𝐶} denotes a respondent&#x27;s response to item 𝑗 ∈ {1, … , 𝐽} with 𝐶 response categories. The parameter 𝛼 𝑗 (𝛼 𝑗 &gt; 0) is the discrimination parameter for item 𝑗. The parameter 𝛽 𝑗𝑐 is the threshold parameter corresponding to category 𝑐 of item 𝑗, and the set of threshold parameters for item 𝑗, {𝛽 𝑗1 , … , 𝛽 𝑗,𝐶-1 }, is constrained such that 𝛽 𝑗1 &lt; 𝛽 𝑗2 &lt; ⋯ &lt; 𝛽 𝑗,𝐶-1.</p>
+<p>The parameter 𝜃 represents the respondent&#x27;s latent trait, which is the construct intended to be measured by the psychological scale and the model. From Equation (1), the probability that a respondent selects category 𝑐 for item 𝑗, that is, the category response function, is given by where 𝑃(𝑌 𝑗 &gt; 𝐶|𝜃) = 0, 𝑃(𝑌 𝑗 &gt; 0|𝜃) = 1.</p>
+<p>Let 𝑈 𝑗 ∈ {1, … , 𝐶} denote the response to item 𝑗 , and let 𝐔 = (𝑈 1 , … , 𝑈 𝐽 ) denote the response pattern across all 𝐽 items. There are 𝐿 𝐽 = 𝐶 𝐽 possible response patterns, and the 𝑙 -th of them is written as 𝐔 𝑙 = (𝑈 𝑙1 , … , 𝑈 𝑙𝐽 ), 𝑙 = 1, … , 𝐿 𝐽 . The category response functions in Equations ( 1) and ( 2) give 𝑃(𝑈 𝑗 | 𝜃), and under local independence, the probability that a particular response pattern 𝐔 𝑙 is observed from a respondent with latent trait 𝜃 is given by ( 3 ) Equation ( 3) follows from the assumption that responses are independent across items given the latent trait 𝜃, that is, the assumption of local independence.</p>
+<p>Thus, in the GRM, the probability of a response pattern can be expressed as a simple product of the item category response functions once the latent trait (𝜃) is given. This property holds generally for standard IRT models, including the generalized partial credit model (GPCM; Muraki, 1992).</p>
+<h3>2.2 Information functions of IRT models</h3>
+<p>The information function in IRT models is a measure of how precisely the items of a scale measure a given level of the latent trait. There are two types of information functions: the IIF and the TIF.</p>
+<p>The IIF indicates the measurement precision of each item with respect to the latent trait (𝜃). In general, the IIF in IRT models is defined as the negative of the expected value of the second derivative of the log-likelihood function. For polytomous IRT models, including the GRM, the IIF is given by</p>
+<p>For more details on this, see de Ayala (2009), Muraki (1993), and Samejima (1969). Because Equation ( 1) is based on the logistic function, its derivative satisfies 𝜕𝑃(𝑌 𝑗 &gt; 𝑐|𝜃)/𝜕𝜃 = 𝛼 𝑗 𝑃(𝑌 𝑗 &gt; 𝑐|𝜃)(1 -𝑃(𝑌 𝑗 &gt; 𝑐|𝜃)). Therefore, the IIF of the GRM is given by</p>
+<p>Equation ( 5) indicates that items with higher discrimination tend to provide more information near their category thresholds.</p>
+<p>The TIF is a measure of the measurement precision of the entire set of items, that is, the scale, at a given level of the latent trait (𝜃). Under the assumption of local independence, the TIF is obtained by summing the IIFs across items (de Ayala, 2009):</p>
+<p>From Equations ( 5) and ( 6), it is evident that the TIF increases as the number of items with high IIFs increases. In particular, in the GRM, the TIF tends to be larger when the scale includes more items with high discrimination parameters.</p>
+<h3>3. IRT models accounting for sequential dependence (SD(1)-IRT models)</h3>
+<p>In this study, we refer to the class of IRT models that incorporate first-order sequential dependence as the SD(1)-IRT framework, where SD(1) denotes first-order sequential dependence, and to its members as SD(1)-IRT models. Within this framework, the category response function of an item depends not only on the latent trait but also directly on the response to the immediately preceding item; earlier responses may enter indirectly, as in the centered formulation introduced in Section 3.1.2.</p>
+<h3>3.1 AR(1)-GRM</h3>
+<h3>3.1.1 Simple modeling</h3>
+<p>As a first step in formulating the SD(1)-IRT framework, we extend the GRM by adding a first-order autoregressive (AR( 1)) process to the responses. This approach is frequently adopted in existing measurement models that represent sequential dependence (Myszkowski &amp; Storme, 2024; Ozkok et al., 2019). In the GRM with an added AR(1) process, namely the AR(1)-GRM, the cumulative response probability for item 𝑗 for a given respondent is expressed as</p>
+<p>For the first item, which has no preceding response, the sequential term is omitted, and the item follows the GRM. The parameters 𝛼 𝑗 , 𝛽 𝑗𝑐 , and 𝜃 are defined as in the GRM, whereas the AR(1)-GRM additionally includes the AR(1) term. The parameter 𝑠 is the AR(1) parameter (hereafter, the AR parameter), representing the effect of the response to the previous item on the response to the current item, that is, first-order sequential dependence. When 𝑠 is positive, higher response categories on the previous item increase the probability of higher response categories on the current item. When 𝑠 is negative, the opposite pattern holds. When 𝑠 = 0 , the AR(1)-GRM reduces to the GRM. From Equation ( 7), the category response function is obtained as 𝑃(𝑌 𝑗 = 𝑐|𝜃, 𝑌 𝑗-1 ) = 𝑃(𝑌 𝑗 &gt; 𝑐-1|𝜃, 𝑌 𝑗-1 ) -𝑃(𝑌 𝑗 &gt; 𝑐|𝜃, 𝑌 𝑗-1 ), where 𝑃(𝑌 𝑗 &gt; 𝐶|𝜃, 𝑌 𝑗-1 ) = 0, 𝑃(𝑌 𝑗 &gt; 0|𝜃, 𝑌 𝑗-1 ) = 1.</p>
+<p>As shown in Equations ( 7) and ( 8), determining the category response function of the AR(1)-GRM requires both the latent trait 𝜃 and the response to the previous item 𝑌 𝑗-1 . This property contrasts with the GRM, in which the category response function is dependent solely on the latent trait 𝜃.</p>
+<p>Although the AR(1)-GRM formulated above provides a simple and seemingly reasonable representation of sequential dependence, caution is required when interpreting the item parameters and the latent trait in this model. In particular, when sequential dependence of responses is present (i.e., 𝑠 ≠ 0), the interpretation of the item threshold parameters 𝛽 𝑗𝑐 in Equation ( 7), and hence of the latent trait 𝜃 relative to them, becomes problematic.</p>
+<p>In IRT models generally, the location of the latent trait scale is indeterminate (Baker &amp; Kim, 2004), and the mean of the distribution of 𝜃 is often fixed at zero (i.e., a standard normal distribution) to identify it. The thresholds 𝛽 𝑗𝑐 are then expressed on the same scale as 𝜃 and can be interpreted as locations on the latent trait continuum.</p>
+<p>However, in the AR(1)-GRM with 𝑠 ≠ 0, the interpretation of 𝛽 𝑗𝑐 differs from that in the standard</p>
+<p>GRM. Specifically, the linear predictor of the cumulative response probability in Equation (7) can be rewritten as 𝛼 𝑗 (𝜃 -𝛽 𝑗𝑐 ) + 𝑠𝑌 𝑗-1 = 𝛼 𝑗 (𝜃 -𝛽 𝑗𝑐 ) + 𝑠(𝑌 𝑗-1 -𝔼[𝑌 𝑗-1 ]) + 𝑠𝔼[𝑌 𝑗-1 ] = 𝛼 𝑗 {𝜃 -(𝛽 𝑗𝑐 -𝑠𝔼[𝑌 𝑗-1 ] 𝛼 𝑗 )} + 𝑠(𝑌 𝑗-1 -𝔼[𝑌 𝑗-1 ]) ( 9 ) = 𝛼 𝑗 (𝜃 -𝛽 𝑗𝑐 * ) + 𝑠(𝑌 𝑗-1 -𝔼[𝑌 𝑗-1 ]), where 𝔼[𝑌 𝑗-1 ] denotes the expectation of 𝑌 𝑗-1 . Because 𝑠(𝑌 𝑗-1 -𝔼[𝑌 𝑗-1 ]) has zero expectation, this term does not shift the linear predictor on average, and the reparameterized threshold 𝛽 𝑗𝑐 * can be interpreted as the threshold for a respondent whose previous response equals its expectation. The original threshold parameter is related to it by 𝛽 𝑗𝑐 = 𝛽 𝑗𝑐 * + 𝑠𝔼[𝑌 𝑗-1 ]/𝛼 𝑗 . Because the response categories are coded 1, … , 𝐶, 𝔼[𝑌 𝑗-1 ] lies between 1 and 𝐶 and is therefore positive, and 𝛽 𝑗𝑐 is shifted away from 𝛽 𝑗𝑐 * ; for example, when 𝑠 &gt; 0, 𝛽 𝑗𝑐 is located above 𝛽 𝑗𝑐 * by 𝑠𝔼[𝑌 𝑗-1 ]/𝛼 𝑗 . In other words, 𝛽 𝑗𝑐 represents the threshold for a respondent whose previous response is 𝑌 𝑗-1 = 0, a response that cannot occur under this coding. As a result, 𝛽 𝑗𝑐 cannot be interpreted as a pure item threshold, and item parameters obtained in this way are not directly comparable with those from the standard GRM.</p>
+<p>Because 𝜃 is interpreted relative to the thresholds, this shift also affects the interpretation of 𝜃. In the AR(1)-GRM in Equation ( 7), a respondent whose 𝜃 equals 𝛽 𝑗𝑐 responds above category 𝑐 with probability logit⁻¹(𝑠𝑌 𝑗-1 ), which exceeds 0.5 for every possible previous response when 𝑠 &gt; 0. The location of 𝜃 relative to the items therefore cannot be read from 𝛽 𝑗𝑐 as in the standard GRM.</p>
+<h3>3.1.2 Modeling via centering of past responses</h3>
+<p>To address this issue, we center the previous response on its conditional expectation given 𝜃 and the preceding responses, and use the resulting deviation as a predictor in the AR(1)-GRM. Although several choices are possible for this centering reference, we adopt the model-based expectation, that is, the conditional expectation under the AR(1)-GRM itself. Specifically, we define the cumulative response function of the AR(1)-GRM with conditionally centered responses as where 𝜇 𝑗-1 is the model-implied expectation of 𝑌 𝑗-1 , defined recursively from the first item: ) = ∑ 𝑐𝑃(𝑌 𝑘 = 𝑐|𝜃, 𝐘 1:𝑘-1 ) 𝐶 𝑐=1 , where 𝒀 1:𝑘 = (𝑌 1 , … , 𝑌 𝑘 ) denotes the vector of responses to the first 𝑘 items.</p>
+<p>The expectation in Equation (11) is the conditional expectation of 𝑌 𝑘 given 𝜃 and the preceding responses 𝐘 1:𝑘-1 under the model itself. Here, 𝑃(𝑌 𝑘 = 𝑐|𝜃, 𝐘 1:𝑘-1 ) is the category response function of item 𝑘, obtained from its cumulative response function in Equation (10) as 𝑃(𝑌 𝑘 &gt; 𝑐-1|𝜃, 𝐘 1:𝑘-1 ) -𝑃(𝑌 𝑘 &gt; 𝑐|𝜃, 𝐘 1:𝑘-1 ) , where 𝑃(𝑌 𝑘 &gt; 0|𝜃, 𝐘 1:𝑘-1 ) = 1 and 𝑃(𝑌 𝑘 &gt; 𝐶|𝜃, 𝐘 1:𝑘-1 ) = 0, in the same manner as in Equation (8). Because the cumulative response function of item 𝑘 contains 𝜇 𝑘-1 , the expectations are evaluated recursively from the first item. The first item has no preceding response (𝐘 1:0 is empty); the sequential term therefore vanishes, and the item follows the GRM. For item 2, 𝜇1 = 𝐸[𝑌 1 |𝜃] is computed from the GRM for item 1. For each subsequent item 𝑗 = 3, … , 𝐽 , 𝜇 𝑗-1 is computed from the response probabilities of item 𝑗 -1, which are given by Equation (10) with the observed response 𝑌 𝑗-2 and the expectation 𝜇 𝑗-2 obtained in the previous step. Because 𝜇 𝑘 is conditioned on all observed preceding responses 𝐘 1:𝑘-1 , it is obtained directly by this recursion without marginalizing over earlier responses. Although only the immediately preceding response enters the sequential dependence term explicitly, the response probability of item 𝑗 depends on the entire response history (𝐘 1:𝑗-1 ) through 𝜇 𝑗-1 . The same definition of the expectation is used throughout this article, for data generation, likelihood evaluation, and the computation of the information functions. Note that, because 𝜇 𝑗-1 also depends on 𝜃, the cumulative response function 𝑃(𝑌 𝑗 &gt; 𝑐|𝜃, 𝒀 1:𝑗-1 ) is not necessarily a monotone function of 𝜃 in the intended direction, that is, increasing for forwardkeyed items and decreasing for reverse-scored items, even when 𝛼 𝑗 &gt; 0.</p>
+<p>For a forward-keyed item, the slope of the cumulative logit, logit(𝑃(𝑌 𝑗 &gt; 𝑐|𝜃, 𝑌 1:𝑗-1 )), with respect to 𝜃 is the effective slope 𝛼 𝑗 -𝑠𝜕𝜇 𝑗-1 /𝜕𝜃 (see Section 4.1.1). This slope depends on 𝜃 and on the preceding responses, and it vanishes or becomes negative when 𝑠𝜕𝜇 𝑗-1 /𝜕𝜃 is equal to or greater than 𝛼 𝑗 . In the SD(1)-IRT models, 𝛼 𝑗 is therefore the baseline slope of the cumulative logit with respect to 𝜃, which coincides with the discrimination parameter of the GRM only in the absence of sequential dependence.</p>
+<p>There are two rationales for using the conditional expectation 𝔼[𝑌 𝑗-1 | 𝜃, 𝐘 1:𝑗-2 ] in Equation ( 11 that is not explained by 𝜃 or by the earlier responses, and it does not shift the mean of the linear predictor conditional on 𝜃.</p>
+<p>The second rationale concerns the form of sequential dependence. In Equation ( 10), 𝑌 𝑗-1 -𝜇 𝑗-1 is the difference between the observed response and its model-implied conditional expectation, that is, a residual (prediction error). Carrying this residual over to the next item represents sequential dependence as the carryover of the part of a response that is not explained by the respondent&#x27;s latent trait or by the earlier responses, which is consistent with the notion of sequential dependence in responses. The use of residuals to represent sequential dependence is also found in measurement models for continuous responses, such as autoregressive confirmatory factor analysis (Ozkok et al., 2019). In longitudinal data analysis as well, many representative models incorporate dynamic effects among residuals (Asparouhov &amp; Muthén, 2023; Curran et al., 2014; Usami et al., 2019).</p>
+<p>For these reasons, we recommend the centering approach described in this section. Accordingly, in the following sections, &quot;AR(1)-GRM&quot; refers to the AR(1)-GRM with centered past responses as defined in Equations ( 10) and ( 11).</p>
+<p>Figure 1 illustrates the category response functions of the AR(1)-GRM under positive sequential dependence. The curves are drawn for the second item (𝑗 = 2) with three response categories (𝐶 = 3).</p>
+<p>At any fixed value of 𝜃, the probability of selecting the highest category (𝑐 = 3) is larger when the preceding response was high (𝑌1 = 3) than when it was low (𝑌1 = 1), and the probability of selecting the lowest category (𝑐 = 1) shows the opposite pattern. This difference arises because the sequential dependence term 𝑠 (𝑌 1 -𝔼[𝑌 1 | 𝜃]) increases with the preceding response when 𝑠 &gt; 0. It is positive when the preceding response exceeds its conditional expectation, which shifts the curve toward higher categories relative to the GRM, and negative when it falls below, which shifts the curve toward lower categories. Thus, respondents with the same latent trait 𝜃 may have different response probabilities depending on their preceding response. This is a property that does not arise in the GRM.</p>
+<h3>====================================</h3>
+<p>Insert Figure 1 around here ====================================</p>
+<h3>3.2 Threshold AR(1)-GRM</h3>
+<p>The AR(1)-GRM assumes that the magnitude and sign of the AR effect are constant regardless of the response category of the preceding item. However, the effect of the preceding response may differ across its response categories. Building on the threshold-autoregressive IRT (TAR-IRT) model ( Tanget al., 2020), we extend the AR(1)-GRM by incorporating category-specific effects of the preceding response, and we refer to this model as the threshold AR(1)-GRM (TAR(1)-GRM). The TAR(1)-GRM expresses the cumulative response function as where 𝟏 ( ⋅ ) is the indicator function and 𝑠 𝑐′ ∈ {𝑠 1 , … , 𝑠 𝐶 } denotes the category-specific AR parameter for category 𝑐′, representing the effect of the preceding response 𝑌 𝑗-1 being in category 𝑐′ on the current response 𝑌 𝑗 .</p>
+<p>The category response function is obtained as in Equation ( 8). Other existing models also account for category-specific AR effects of past responses (e.g., de Jong et al., 2012). However, because these models similarly treat category-specific effects, we focus on the TAR(1)-GRM as a representative example in the following analyses.</p>
+<p>In Equation ( 12), the category-specific effects 𝑠 𝑐 require a constraint to be identified. This is the same problem as entering a categorical predictor into a regression model with a separate coefficient for every category together with an intercept: the 𝑠 𝑐 play the role of these coefficients, and the thresholds that of the intercept. As in regression, the problem is resolved by a constraint on the coefficients. Tang et al. (2020) used dummy coding, which fixes the effect of a reference category at zero; in this study, we instead impose the sum-to-zero constraint ∑ 𝑠 𝑐 𝐶 𝑐=1 = 0, which corresponds to effect coding and expresses each 𝑠 𝑐 as a deviation from the average over categories.</p>
+<p>The centering approach for past responses discussed in Section 3.1.2 is also applied to the TAR(1)-GRM. The raw sequential term 𝑠 𝑐 shifts the effective threshold by an amount reflecting its average level, which, as in the AR(1)-GRM, makes the thresholds difficult to compare with those of the standard GRM. Accordingly, instead of Equation ( 12), we define the cumulative response function of the TAR(1)-GRM with conditionally centered responses as when the preceding response is centered on its conditional expectation, falls within it. The model of de Jong et al. (2012), developed in marketing research, has the former form: the response probability is conditional on the preceding response category within a multinomial logit formulation. Models yet to be developed, such as an extension of the GPCM (Muraki, 1992) incorporating sequential dependence, would also fall within the framework. The information functions defined in the next section apply to any model of this kind.</p>
+<h3>3.3 Formalizing responses to reverse-scored items</h3>
+<p>In SD(1)-IRT models, an important issue is how to formulate responses to reverse-scored items. This is because sequential dependence shifts responses away from their expected values in the same direction regardless of whether the item is forward-keyed or reverse-scored. For example, when s &gt; 0, a respondent who selected a higher category than expected on the preceding item (i.e., 𝑌 𝑗-1 &gt; 𝜇 𝑗-1 ) is more likely to select a higher category than expected on the current item, whether the current item is forward-keyed or reverse-scored. By contrast, respondents with high levels of the latent trait are expected to select higher categories on forward-keyed items but lower categories on reverse-scored items. Thus, while the direction of the sequential dependence effect is constant for both forward-keyed and reverse-scored items, the direction of the effect of the latent trait and item parameters reverses depending on whether the item is forward-keyed or reverse-scored.</p>
+<p>We formalize responses to reverse-scored items under SD(1)-IRT models by considering three points. First, for reverse-scored items we reverse the sign of the entire term 𝛼 𝑗 (𝜃 -𝛽 𝑗𝑐 ), so that the direction of association with the latent trait is opposite to that for forward-keyed items. Second, we reverse the indices of the threshold parameters 𝛽 𝑗𝑐 . Third, the sequential dependence term is defined on the observed responses and takes the same form regardless of whether the item is reverse-scored.</p>
+<p>Accordingly, the cumulative response functions are expressed as if item 𝑗 is reverse -scored where 𝑓(𝜃, 𝒀 1:𝑗-1 ) denotes the sequential dependence term in the model: 𝑓(𝜃, 𝐘 1:𝑗-1 ) = 𝑠(𝑌 𝑗-1 -𝜇 𝑗-1 ) in the AR(1)-GRM and 𝑓(𝜃, 𝒀 1:𝑗-1 ) = 𝑠 𝑌 𝑗-1 -𝔼[𝑠 𝑌 𝑗-1 |𝜃, 𝐘 1:𝑗-2 ] in the TAR(1)-GRM.</p>
+<p>The index reversal in Equation ( 14) ensures that the threshold parameters retain a common interpretation across forward-keyed and reverse-scored items. When the sequential term 𝑓(𝜃, 𝐘 1:𝑗-1 ) is zero, setting the linear predictor to zero shows that the cumulative response probability equals 0.5 at 𝜃 = 𝛽 𝑗,𝐶-𝑐 for reverse-scored items, just as it equals 0.5 at 𝜃 = 𝛽 𝑗𝑐 for forward-keyed items.</p>
+<p>In general, the cumulative response probability equals 0.5 at the value of θ at which the entire linear predictor, including 𝑓(𝜃, 𝒀 1:𝑗-1 ), equals zero; because this depends on the preceding responses and, through 𝜇 𝑗-1 , on 𝜃 itself, this value varies with the response history. Each estimated threshold can therefore be read as a location on the 𝜃 scale for a respondent whose sequential term is zero, regardless of item type. Reversing the sign of 𝜃 alone, that is, using 𝛼 𝑗 (-𝜃 -𝛽 𝑗𝑐 ), would place this point at 𝜃 = -𝛽 𝑗𝑐 , so that the thresholds of reverse-scored items would carry the opposite sign from those of forward-keyed items. Practitioners would then have to remember which items are reversescored and mentally flip the sign of each estimate, an error-prone step that becomes increasingly burdensome as the number of reverse-scored items grows.</p>
+<p>In the absence of sequential dependence, reversing the sign of the term 𝛼 𝑗 (𝜃 -𝛽 𝑗𝑐 ) and the indices of the thresholds ensures that Equation ( 14) is equivalent to the common practice of reverse-coding the responses to reverse-scored items (𝑌 𝑗 → 𝐶 + 1 -𝑌 𝑗 ) before fitting the GRM: both yield the same likelihood and, therefore, identical parameter estimates, and the threshold parameters of forwardkeyed and reverse-scored items are placed on a common scale. With sequential dependence, however, defining the sequential dependence term on the observed responses has a consequence for pairs of adjacent items with opposite keying. The association between the observed responses induced by 𝜃 is positive for pairs with the same keying and negative for pairs with opposite keying, whereas the sequential dependence term acts in the same way for all pairs. For pairs with opposite keying, positive sequential dependence therefore runs counter to the association induced by 𝜃; equivalently, when the responses are reverse-coded, the coefficient of the sequential dependence term in the AR(1)-GRM is 𝑠 for pairs with the same keying and -𝑠 for pairs with opposite keying, so that Equation ( 14) is not equivalent to reverse-coding the responses first and then fitting the AR(1)-GRM or the TAR(1)-GRM.</p>
+<p>We follow Equation ( 14) throughout this article, because it keeps the thresholds of all items on a common scale without recoding the data in advance and defines sequential dependence on the responses as actually given by the respondents.</p>
+<h3>3.4 Response pattern probabilities in SD(1)-IRT models</h3>
+<p>As in the standard GRM discussed in Section 2.1, once the category response functions of an SD( 1</p>
+<h3>4. Information functions in SD(1)-IRT models</h3>
+<p>In this section, we discuss the information functions of SD(1)-IRT models. In particular, we show that the information in SD(1)-IRT models depends on past responses. We then propose a marginalization procedure to obtain information functions that do not depend on past responses.</p>
+<h3>4.1 IIF for SD(1)-IRT models</h3>
+<h3>4.1.1 Conditional IIF (cIIF)</h3>
+<p>As is evident from the model assumptions, the information in SD(1)-IRT models is a function not only of the latent trait being measured but also of past responses (Myszkowski &amp; Storme, 2024). The IIF conditioned on past responses is referred to as the conditional IIF (cIIF). The cIIF of an SD(1)-IRT model is given by</p>
+<p>Here, 𝜕/𝜕𝜃 denotes the derivative with respect to 𝜃 with the item parameters and the preceding responses 𝐔 1:𝑗-1 held fixed. Because, in the AR(1)-GRM, 𝜇 𝑗-1 in Equation ( 10) is itself a function of 𝜃 , the derivative includes the dependence of 𝑃(𝑌 𝑗 = 𝑐|𝜃, 𝐔 1:𝑗-1 ) on 𝜃 through 𝜇 𝑗-1.</p>
+<p>Consequently, for forward-keyed items, the slope of the cumulative logit, logit(𝑃(𝑌 𝑗 &gt; 𝑐|𝜃, 𝐔 1:𝑗-1 )) , with respect to 𝜃 is 𝛼 𝑗 -𝑠𝜕𝜇 𝑗-1 /𝜕𝜃 rather than 𝛼 𝑗 ; we refer to this quantity as the effective slope.</p>
+<p>The derivative for the TAR(1)-GRM likewise includes the 𝜃-dependence of the centering term in Equation ( 13).</p>
+<p>Because 𝜇 𝑗-1 is defined recursively, the derivative in Equation ( 17) need not be derived analytically for each model; it can be evaluated numerically by the central difference, {𝑃(𝑌 𝑗 = 𝑐 | 𝜃 + ℎ, 𝐔 1:𝑗-1 ) -𝑃(𝑌 𝑗 = 𝑐 | 𝜃 -ℎ, 𝐔 1:𝑗-1 )}/ ( 2ℎ ) , whose error is 𝑂 ( ℎ 2 ) (Nocedal &amp; Wright, 2006, Section 8.1), with 𝜇 𝑗-1 recomputed recursively at 𝜃 ± ℎ. This requires only the ability to evaluate the category response function, and it therefore applies to any SD(1)-IRT model. We adopt this approach with ℎ = 10 -5.</p>
+<p>Because, with conditionally centered responses, the category response function of item j depends on the entire response history 𝑈 1:𝑗-1 , the item information also depends on 𝑈 1:𝑗-1 . Consequently, item 𝑗 has up to 𝐿 𝑗-1 = 𝐶 𝑗-1 distinct information curves (one for the first item, up to 𝐶 for the second, and up to 𝐶² for the third). Figure 2 shows examples of the cIIF for the AR(1)-GRM with 𝐶 = 3 categories.</p>
+<p>However, the interpretation and application of the cIIF require caution for two reasons. First, the cIIF is more complex than the IIF in standard IRT, because each item has up to 𝐶 𝑗-1 distinct cIIF curves rather than one, which may limit its practical usefulness. Because the cIIF is conditioned on the preceding responses, respondents with the same latent trait level 𝜃 may nevertheless have different information values. Thus, the cIIF is a function of both the latent trait and the preceding responses and is not easily interpretable. In practice, researchers are typically interested primarily in the latent trait 𝜃, whereas sequential dependence is treated as a nuisance component to be controlled.</p>
+<p>Accordingly, practitioners generally prefer an item information measure expressed solely as a function of 𝜃.</p>
+<p>Second, the cIIF in the SD(1)-IRT framework is difficult to compare with the IIF of standard IRT models such as the GRM. As with the first issue, this difficulty arises because the cIIF is conditioned on the preceding responses. Whereas the information in standard IRT models is a function solely of the latent trait 𝜃, the information in SD(1)-IRT models cannot be computed without specifying the preceding responses 𝐔 1:𝑗-1 in addition to 𝜃. In principle, one can compute as many cIIFs as there are possible response patterns of the preceding items (i.e., 𝐿 𝑗-1 = 𝐶 𝑗-1 for item 𝑗; see Figure 2). However, it is difficult to determine which conditioning pattern should be used for a fair comparison of information.</p>
+<h3>4.1.2 Marginal IIF (mIIF)</h3>
+<p>For these reasons, it is desirable to derive from the cIIF an average IIF that does not depend on the preceding responses. To this end, we adopt a marginalization approach. Ip (2010) proposed computing an average IIF in testlet models, which address a representative form of local dependence, by integrating the cIIF over the distribution of the testlet effect. We adapt this marginalization idea to the SD(1)-IRT framework and apply it to the cIIF, thereby obtaining an IIF that does not depend on past responses.</p>
+<p>We present the procedure for obtaining the marginal IIF (mIIF) in SD(1)-IRT models. Specifically, the mIIF is computed as</p>
+<p>Here, the mIIF is obtained as a weighted sum of the cIIF over all 𝐿 𝑗-1 = 𝐶 𝑗-1 possible partial response patterns of the first 𝑗 -1 items, where the weights are the corresponding response-pattern probabilities given in Equation ( 16). Because the centering term makes the cIIF of item 𝑗 depend on the entire preceding response history 𝐔 1:𝑗-1 , and not only on the immediately preceding response, the average must be taken over all patterns of the first 𝑗 -1 items. The pattern probabilities</p>
+<h3>4.2 Conditional and marginal TIF for SD(1)-IRT models</h3>
+<h3>4.2.1 Conditional TIF (cTIF)</h3>
+<p>The TIF of an SD(1)-IRT model also depends on the response pattern up to the (𝐽 -1)-th item. We refer to this as the conditional TIF (cTIF). The cTIF is expressed as</p>
+<p>As with the cIIF, obtaining the cTIF requires specifying a particular response pattern of the first 𝐽 -1 items, 𝐔 𝑙,1:𝐽-1 . Because the log-likelihood of a response pattern decomposes, by the chain rule, into item-level terms conditional on 𝜃 and the preceding responses, the cTIF is obtained by summing the cIIFs across items, each conditioned on the corresponding partial pattern 𝐔 𝑙,1:𝑗-1 (Equation ( 19)).</p>
+<p>Here, &quot;conditional&quot; indicates that each cIIF is evaluated given the responses preceding that item along the path, and the cTIF accumulates the conditional information of the items. It is therefore not the Fisher information of the test conditional on 𝐔 1:𝐽-1 treated as given data, in which the responses to items 1, … , 𝐽 -1 would be fixed. In Equation ( 19), by contrast, only the responses preceding each item are treated as given, whereas the response to the item itself is treated as random, as in Equation ( 17), so that all 𝐽 items contribute to the cTIF. As the cTIF depends on 𝐔 1:𝐽-1 , there are up to 𝐿 𝐽-1 = 𝐶 𝐽-1 distinct cTIF curves, one for each response pattern of the first 𝐽 -1 items. Figure 3 shows an example of cTIF curves of the AR(1)-GRM for a scale with 𝐽 = 3 and 𝐶 = 3, where 𝐶 𝐽-1 = 3 3-1 = 9 cTIF curves are displayed.</p>
+<h3>====================================</h3>
+<p>Insert Figure 3 around here ==================================== However, the cTIF is even more difficult to interpret than the cIIF, because the number of possible cTIFs becomes enormous in realistic settings. Because measurement precision increases with the number of items (Brown, 1910; Spearman, 1910), psychological scales tend to include many items.</p>
+<p>For example, major Big Five personality inventories typically measure a single trait using 10 or more items (Costa &amp; McCrae, 1992; John et al., 1991). In such cases, the total number of response patterns up to the (𝐽 -1)-th item, 𝐿 𝐽-1 = 𝐶 𝐽-1 , becomes extremely large (e.g., 59 = 1,953,125 for 𝐽 = 10 items with 𝐶 = 5 categories). Consequently, it is difficult to determine which of the many candidate cTIFs corresponding to different response histories should be interpreted. Moreover, direct comparison of these cTIFs with the TIF from standard IRT models is even more difficult than in the case of the cIIF.</p>
+<h3>4.2.2 Marginal TIF (mTIF)</h3>
+<p>Therefore, it is necessary to obtain a TIF that does not depend on the response history. Accordingly, analogous to the mIIF in the SD(1)-IRT models, we propose a procedure for computing the marginal TIF (mTIF). Specifically, the mTIF is given by 𝐼 ( 𝜃 ) = 𝔼 𝐔 1:𝐽-1 [𝐼(𝜃|𝐔 1:𝐽-1 )] = ∑ 𝐼(𝜃|𝐔 𝑙,1:𝐽-1 )𝑃(𝐔 𝑙,1:𝐽-1 |𝜃)</p>
+<p>In standard IRT models, the additivity of the TIF in Equation ( 6) follows from local independence.</p>
+<p>In SD(1)-IRT models, the chain rule plays an analogous role: the log-likelihood decomposes into itemlevel terms conditional on 𝜃 and the preceding responses. The cTIF is therefore additive across items (Equation ( 19)). Taking the expectation of both sides over 𝐔 1:𝐽-1 given 𝜃 and using the linearity of expectation, the mTIF becomes ∑ 𝔼 𝐔 version 0.8.0 (Gabry et al., 2024). The CmdStan version was 2.38.0.</p>
+<p>We ran four HMC chains, each with 4,000 iterations, of which the first 1,000 were used for warmup. We set the prior distribution of the discrimination parameter ( 𝛼 𝑗) to LogNormal(0, 0.4 2 ) , threshold parameter (𝛽 𝑗𝑐 ) to Normal(0, 1 2 ), and latent trait (𝜃) to Normal(0, 1 2 ). In the AR(1)-GRM, Normal(0, 1 2 ) was set as the prior distribution for the AR parameter (s). The posterior mean (expected a posteriori, EAP) was used as the point estimate of each parameter. If 𝑅 ̂ for any parameter of either model exceeded 1.01 in a replication (Vehtari et al., 2021), that replication was excluded. All Stan and R code used in this study, including both the simulation reported in this section and the real data analysis reported in Section 6, is available at https://figshare.com/s/41e491c6a38325beabb8.</p>
+<h3>5.2 Results</h3>
+<p>Figure 4 presents the simulation results for the information functions. The true information functions themselves differed across conditions. Without reverse-scored items, the true information was lower when 𝑠 = 0.5 and higher when 𝑠 = -0.5 than when 𝑠 = 0 . Reverse-scored items reduced this difference, and reversed it when half of the items were reverse-scored.</p>
+<p>The AR(1)-GRM recovered the true information functions accurately across all conditions. When the AR parameter was zero (𝑠 = 0), the GRM also recovered them almost exactly, regardless of the proportion of reverse-scored items. The following paragraphs therefore focus on the bias of the GRM when 𝑠 ≠ 0.</p>
+<p>When the AR parameter was positive (𝑠 = 0.5), the GRM substantially overestimated information around the center of the latent trait scale when no items or one sixth of the items were reverse-scored.</p>
+<p>When half of the items were reverse-scored, the mean information curve of the GRM was close to the true curve. When the AR parameter was negative (𝑠 = -0.5), the direction of the bias depended on whether reverse-scored items were present. In the absence of reverse-scored items, the GRM underestimated the information functions, whereas with reverse-scored items it overestimated them.</p>
+<p>This pattern mirrors the bias in the discrimination parameters reported below.</p>
+<p>Figure 5 presents the bias and RMSE of the item discrimination parameters (𝛼 𝑗 ). The AR(1)-GRM recovered the true discrimination parameters across all conditions, with biases close to zero and small RMSEs that were nearly constant across conditions.</p>
+<p>Without reverse-scored items, the direction of the bias in the GRM followed the sign of the AR parameter. The GRM estimated the discrimination parameters with little bias when 𝑠 = 0 , overestimated them when 𝑠 = 0.5, and underestimated them when 𝑠 = -0.5.</p>
+<p>The presence of reverse-scored items altered this pattern. When 𝑠 = 0.5 , the overestimation became smaller as the proportion of reverse-scored items increased, and the bias was close to zero when half of the items were reverse-scored. When 𝑠 = -0.5, the direction of the bias reversed: the GRM overestimated the discrimination parameters when reverse-scored items were included. This overestimation was smaller when half of the items were reverse-scored than when one sixth were. In contrast to the bias, the RMSE of the GRM was larger when reverse-scored items were included than when they were not, for both values of 𝑠, and was largest when one sixth of the items were reversescored. Even when the bias was close to zero, the RMSE of the GRM was about three times that of the AR(1)-GRM, suggesting that the errors in individual items were large but canceled out when averaged across items.</p>
+<p>Figure 6 presents the bias and RMSE of the item threshold parameters (𝛽 𝑗𝑐 ). The AR(1)-GRM recovered the true threshold parameters across all conditions, with biases close to zero and small RMSEs. Without reverse-scored items, the GRM showed a systematic pattern across categories. When 𝑠 = 0.5 , the thresholds for the lowest categories were biased upward and those for the highest categories downward. When 𝑠 = -0.5 , the opposite pattern was observed. When reverse-scored items were included, the biases were smaller in magnitude than those without reverse-scored items.</p>
+<p>As with the discrimination parameters, however, the RMSE of the GRM was larger when reversescored items were included, particularly for the lowest and highest categories, and was largest when one sixth of the items were reverse-scored.</p>
+<p>Figures 7 and 8 show the bias and RMSE of the AR parameter (𝑠) and the latent trait estimates (𝜃), respectively. The bias in the AR parameter was negligible across all conditions, with all values within ±0.01, and its RMSE was small (at most approximately 0.05). Similarly, both models recovered the latent traits with negligible bias, regardless of the true value of s or the proportion of reverse-scored items. The RMSE of the latent trait estimates, however, differed between the models. The two models yielded nearly identical RMSEs when 𝑠 = 0, whereas the AR(1)-GRM yielded smaller RMSEs than the GRM in all conditions with 𝑠 ≠ 0.</p>
+<h3>==================================== Insert Figures 4-8 around here ====================================</h3>
+<h3>5.3 Mechanisms underlying the results</h3>
+<p>Sequential dependence changes the true information itself. The sequential dependence term changes both the category response probabilities and the effective slopes, even when the item parameters are held fixed. In particular, positive sequential dependence can reduce the absolute value of the effective slope for adjacent items with the same keying, whereas negative sequential dependence can increase it. This is consistent with the finding that, without reverse-scored items, the true information was lower when 𝑠 = 0.5 and higher when 𝑠 = -0.5 than when 𝑠 = 0 . For adjacent items with opposite keying, these effects on the effective slope are reversed (Section 3.3), which is consistent with the finding that reverse-scored items reduced this difference and, when half of the items were reversescored, reversed it.</p>
+<p>The bias in the discrimination parameters contributes to the bias in the information functions estimated by the GRM. Under the GRM, the IIF is a function of 𝛼 𝑗 and 𝛽 𝑗𝑐 alone, and its magnitude is governed primarily by 𝛼 𝑗 .</p>
+<p>When 𝑠 &gt; 0, adjacent responses are positively associated beyond what is explained by 𝜃 . Because the GRM has no term to represent this association, it attributes the association to 𝜃 instead, yielding overestimated discrimination parameters and, consequently, overestimated information functions. When 𝑠 &lt; 0 and no items are reverse-scored, adjacent responses are negatively associated beyond what is explained by 𝜃, and the discrimination parameters and information functions are correspondingly underestimated.</p>
+<p>The presence of reverse-scored items modifies the direction and magnitude of the bias in the discrimination parameters. In effect, the GRM analyzes responses after those to the reverse-scored items have been reverse-coded (Section 3.3). As shown in Section 3.3, for the reverse-coded responses, the coefficient of the sequential dependence term is 𝑠 for adjacent items with the same keying and -𝑠 for adjacent items with opposite keying, because reverse-coding an item reverses the sign of the deviation of its response from the conditional expectation. Reverse-scored items therefore introduce adjacent pairs whose dependence, beyond what is explained by 𝜃, has the opposite sign to that of the other pairs. Because the GRM attributes the dependence between adjacent responses to 𝜃 , the discrimination parameters of items in pairs with opposite keying are biased in the opposite direction to those of items in pairs with the same keying: when 𝑠 &gt; 0, the former are underestimated while the latter remain overestimated, and when 𝑠 &lt; 0, the former are overestimated while the latter remain underestimated. The bias averaged across items therefore decreased or reversed in sign when reversescored items were included, whereas the errors in individual items remained large, as reflected in the larger RMSE of the GRM.</p>
+<p>The bias in the threshold parameters also arises from the bias in the discrimination parameters. In the GRM, the probability of choosing each category is determined jointly by 𝛼 𝑗 and 𝛽 𝑗𝑐 (Equations ( 1) and ( 2 lies below the center. Because the observed proportions are fixed, an overestimated 𝛼 𝑗 therefore tends to be accompanied by lowest and highest thresholds biased toward the center, and an underestimated 𝛼 𝑗 by thresholds biased away from it. This was the pattern observed in the simulation: when the GRM overestimated the discrimination parameters (𝑠 = 0.5, no reverse-scored items), the lowest and highest thresholds were biased toward the center, and when it underestimated them (𝑠 = -0.5, no reversescored items), the thresholds were biased away from the center.</p>
+<p>The presence of reverse-scored items also reduces the mean bias in the threshold parameters.</p>
+<p>Because the bias in the thresholds arises as a compensation for the bias in 𝛼 𝑗 under the observed category proportions, the lowest and highest thresholds of each item are displaced in the direction corresponding to the bias in its own discrimination parameter. When reverse-scored items are included, the discrimination parameters are overestimated for some items and underestimated for others, as described above, so that these displacements partly cancel out when averaged across items, whereas the errors in individual items are large, as reflected in the larger RMSE of the GRM.</p>
+<p>Because the AR(1)-GRM explicitly models the sequential dependence, the association between adjacent responses beyond what is explained by 𝜃 is captured by the AR parameter rather than by the discrimination parameters. This is why the AR(1)-GRM recovered the item parameters and the information functions accurately across all conditions.</p>
+<h3>6. Illustration with real data 6.1 Datasets</h3>
+<p>To evaluate the effectiveness of the proposed methods and to compare the information functions of the SD(1)-IRT models with those of the GRM, we analyzed data from the Trends in International</p>
+<h3>Mathematics and Science Study (TIMSS) 2023 (IEA International Association for the Evaluation of Educational Achievement &amp; TIMSS and PIRLS International Study Center at Boston College, 2024).</h3>
+<p>TIMSS is an international large-scale assessment of mathematics and science achievement conducted every four years, in which students complete a background questionnaire in addition to achievement tests (von Davier et al., 2024). We used the Grade 8 student questionnaire data from Jordan.</p>
+<p>Among the attitudinal scales included in the questionnaire, we analyzed two scales measuring students&#x27; attitudes toward science: Students Value Science (Value) and Students Like Learning Science The two scales differ in whether they contain reverse-scored items: the Value scale consists entirely of forward-keyed items, whereas the second and third items of the Like scale are reverse-scored. This contrast was expected to allow us to examine the role of reverse-scored items suggested by the simulation results in Section 5. We analyzed respondents who provided complete responses to all items of each scale, yielding 𝑁 = 5,431 for the Value scale and 𝑁 = 5,481 for the Like scale. Although the respondents actually responded to both scales, along with other questionnaire items, in a fixed order within a single administration, we treated the response data for each scale as a separate dataset.</p>
+<h3>6.2 Analysis settings</h3>
+<p>As in the simulation study, parameter estimation was performed using the HMC method, and the convergence criteria for each model&#x27;s parameters were identical to those adopted in the simulation.</p>
+<p>The parameters common across all models (𝛼 𝑗 , 𝛽 𝑗𝑐 , 𝜃) were assigned the same prior distributions as those in the simulation. We placed a standard normal prior on 𝑠 in the AR(1)-GRM and a joint standard normal prior subject to the sum-to-zero constraint on the category-specific effects 𝑠 𝑐 in the TAR(1)-GRM.</p>
+<p>To evaluate the relative fit of each model, we used the expected log pointwise predictive density (elpd), a measure of out-of-sample predictive accuracy for which larger values indicate better prediction. The elpd was estimated by Pareto-smoothed importance sampling leave-one-out crossvalidation (PSIS-LOO; Vehtari et al., 2017), which approximates leave-one-out cross-validation without refitting the model for each held-out unit, and was implemented in the R package &quot;loo&quot; (Vehtari et al., 2026).</p>
+<p>To evaluate predictive accuracy for new respondents, we used respondent-level PSIS-LOO, leaving out the entire response vector of one respondent at a time. This respondent-level approach follows precedent in the IRT literature; for example, Chang et al. (2023) defined leave-one-out data points on a per-person rather than a per-item basis. Leaving out an entire respondent, however, changes the distribution of that respondent&#x27;s latent trait from its full-data posterior to its prior, so that importance sampling based on the likelihood conditional on 𝜃 may yield unstable weights (Vehtari et al., 2017).</p>
+<p>To improve the stability of PSIS-LOO, we integrated the respondent-specific latent trait out of the likelihood before computing the importance weights.</p>
+<p>Let 𝜓 denote the model parameters other than 𝜃 . For respondent 𝑖 , the marginal likelihood is the standard normal distribution. Because the integrand becomes sharply peaked when the discrimination parameters are large, we used a large number of nodes, 𝑄 = 81. This was applied separately at each posterior draw of 𝜓 , following the marginal-likelihood approach to leave-onecluster-out cross-validation proposed by Merkle et al. (2019). The resulting respondent-level marginal log-likelihoods no longer depend on 𝜃 and were used to compute the importance weights in place of the log-likelihoods conditional on 𝜃. For comparability, the same respondent-level marginalization was applied to the GRM.</p>
+<h3>6.3 Results</h3>
+<p>Across both datasets, the Pareto 𝑘 ̂ diagnostic, which assesses the reliability of the importancesampling approximation (Vehtari et al., 2017), was uniformly good: all 𝑘 ̂ values were below the conventional threshold of 0.7, and no respondent exceeded this threshold under any of the three models.</p>
+<p>The elpd estimates reported below are therefore considered reliable.</p>
+<p>Table 1 presents the elpd estimates of each model for the two datasets, and Table 2 presents the paired differences in elpd between the models. On both scales, the two SD(1)-IRT models showed higher elpd than the GRM, indicating that accounting for sequential dependence of responses improved predictive accuracy. The differences were about 1,000 for the Like scale and about 380 for the Value scale, each at least nine times the standard error of the paired difference.</p>
+<p>Between the two SD(1)-IRT models, the TAR(1)-GRM showed a higher elpd than the AR(1)-GRM for the Like scale, although this difference was small relative to the improvement of the SD(1)-IRT models over the GRM. For the Value scale, the two models did not differ appreciably, suggesting that category-specific AR effects did not improve prediction beyond that achieved with the single AR parameter in this dataset.</p>
+<h3>====================================</h3>
+<p>Insert Tables 1-2 around here</p>
+<h3>====================================</h3>
+<p>Table 3 presents the estimated AR parameters. The AR parameter of the AR(1)-GRM was substantially positive for both scales (0.71 for the Like scale and 0.59 for the Value scale), indicating positive sequential dependence in both datasets, which is consistent with the higher elpd of the SD(1)-IRT models over the GRM on both scales (Table 2). The category-specific parameters of the TAR(1)-GRM increased monotonically with the response category on both scales. When 𝑠 𝑐 is linear in 𝑐, the centered category-specific effect 𝑠 𝑌 𝑗-1 -𝔼 [ 𝑠 𝑌 𝑗-1 | 𝜃, 𝐘 1:𝑗-2 ] reduces to 𝑠(𝑌 𝑗-1 -𝜇 𝑗-1 ) , so that the TAR(1)-GRM is equivalent to the AR(1)-GRM. For the Value scale, the increments between adjacent categories were nearly constant (0.64, 0.51, and 0.65), which is consistent with the absence of a difference in elpd between the two models. For the Like scale, in contrast, the increment between the third and fourth categories (1.12) was about twice those between the lower categories (0.56 and 0.58); that is, 𝑠 𝑐 was not linear in 𝑐, which the AR(1)-GRM cannot represent. This is consistent with the higher elpd of the TAR(1)-GRM.</p>
+<h3>====================================</h3>
+<p>Insert Table 3 around here ==================================== Figure 9 presents the estimated item parameters of the three models for the two scales. For most items, the GRM yielded slightly larger discrimination parameters than the two SD(1)-IRT models in both scales, consistent with the simulation results under positive sequential dependence (Section 5.2).</p>
+<p>The threshold parameters were similar across the three models. For the Like scale, the two reversescored items (items 2 and 3) showed markedly lower discrimination parameters (about 0.3) and a wider range of threshold parameters (roughly from -2 to 4) than the forward-keyed items in all three models, consistent with the inverse relation between discrimination and thresholds described in Section 5.3.</p>
+<p>Figures 10 and 11 present the mIIFs and mTIFs of the three models for the Value and Like scales, respectively. For item 1, the mIIFs of the three models were similar, because the response to the first item does not depend on any preceding response. For most of the remaining items, the GRM yielded larger mIIFs than the two SD(1)-IRT models in both scales, and these differences accumulated at the test level: the peak of the mTIF of the GRM was approximately 45% higher than those of the SD(1)-IRT models. This difference is not attributable solely to the slightly larger discrimination parameters of the GRM (Figure 9). As described after Equation ( 17), the effective slope under positive sequential dependence can be smaller in absolute value than 𝛼 𝑗 when an item and its preceding item have the same keying, because part of the information about 𝜃 carried by the response to item 𝑗 is already contained in the preceding responses. The GRM, which ignores this dependence, therefore overstates the measurement precision of the test. For the Like scale, the two reverse-scored items (items 2 and 3) provided relatively little information about the latent trait compared with the forward-keyed items under all three models. Item 2, however, provided more information under the SD(1)-IRT models than under the GRM. This pattern is consistent with the mechanism described in Section 5.3: for a reversescored item that follows a forward-keyed item, positive sequential dependence increases the absolute value of the effective slope. The real data thus provide partial support for the interaction between sequential dependence and reverse-scored items observed in the simulation.</p>
+<p>Figure 12 shows the relationships among the latent trait estimates obtained from the three models.</p>
+<p>The three models yielded similar estimates for both scales, with correlations exceeding .99 in all pairs.</p>
+<p>==================================== Insert Figures 9-12 around here ==================================== 7. Discussion 7.1 Summary</p>
+<p>This study made two contributions. First, we proposed the SD(1)-IRT framework, a class of IRT models in which the response to an item depends on the response to the preceding item, and formulated the AR(1)-GRM as a model within this framework. Second, we proposed the mIIF and mTIF as a method for evaluating the measurement precision of models that account for sequential dependence.</p>
+<p>The simulation showed that ignoring sequential dependence can lead to biased estimates of item parameters and information functions, and to larger errors in the estimates of item parameters and latent traits, as reflected in the RMSE, even when the average bias is small, whereas the AR(1)-GRM recovered both the item parameters and the information functions accurately across all conditions.</p>
+<p>In the analysis of two TIMSS scales, positive sequential dependence was found in both, which is consistent with previous reports of positive sequential dependence in questionnaire responses (de Jong et al., 2012; Shimada &amp; Katahira, 2023). Model comparison based on PSIS-LOO favored the SD(1)-IRT models over the GRM in both scales, indicating that introducing sequential dependence improved predictive accuracy beyond the GRM. The AR(1)-GRM and the TAR(1)-GRM showed comparable predictive accuracy for the Value scale, whereas the TAR(1)-GRM was favored over the AR(1)-GRM for the Like scale. The GRM considerably overestimated the IIFs and the TIF relative to the SD(1)-IRT models in both scales, whereas the item parameter estimates differed little across the three models.</p>
+<p>The effect of sequential dependence appeared more clearly in the information functions than in the item parameters.</p>
+<h3>7.2 Implications for practice</h3>
+<p>Among the SD(1)-IRT models, the AR(1)-GRM has practical advantages over the TAR(1)-GRM. It requires a single parameter 𝑠 to represent sequential dependence, whereas the TAR(1)-GRM requires 𝐶 -1 free parameters (𝑠 𝑐 ) under the sum-to-zero constraint. The single parameter 𝑠 also has a direct interpretation as the extent to which a deviation of the preceding response from its conditional expectation shifts the current response, and its sign indicates whether the dependence is positive or negative. In the Value scale, the increments between adjacent category-specific parameters of the TAR(1)-GRM were nearly constant, indicating that the additional flexibility of the TAR(1)-GRM was not needed; the two models showed comparable predictive accuracy for this scale. For the Like scale, the TAR(1)-GRM showed a higher elpd, but the improvement was small relative to that of either up to 𝐶 𝐽-1 response patterns, which becomes prohibitive for longer scales. A practical strategy is to fit both the GRM and the AR(1)-GRM, examine the estimated AR parameter and the difference in predictive accuracy, and compute the mIIF and mTIF only when sequential dependence is found to be substantial.</p>
+<h3>7.3 Limitations and future directions</h3>
+<p>Several limitations of the present study should be noted. First, the empirical findings are limited to the two scales analyzed here, both administered to Grade 8 students in a single country. The magnitude of sequential dependence and its consequences for the information functions may differ for scales that differ in content, number of items, response format, or respondent population. The proportion of reverse-scored items is one such characteristic. The Like scale contained only two reverse-scored items out of nine, and these items had markedly low discrimination parameters and provided relatively little information about the latent trait. Nevertheless, Item 2 showed a pattern consistent with the interaction between sequential dependence and reverse-scored items observed in the simulation. Applying the proposed models to a wider range of scales, including those with a higher proportion of wellfunctioning reverse-scored items, is needed to examine this interaction more fully and to assess the generality of the present findings.</p>
+<p>Second, the computation of the mIIF and mTIF requires enumerating all response patterns up to the preceding item. For the mIIF of item 𝑗, the number of patterns is 𝐶 𝑗-1 , and for the mTIF it is 𝐶 𝐽-1.</p>
+<p>The latter was 65,536 for the scales analyzed here (𝐽 = 9, 𝐶 = 4), but it grows rapidly with the length of the scale: a 12-item scale with five categories would require approximately 4.9 × 10 7 patterns.</p>
+<p>Approximation methods, or algorithms that exploit the structure of marginalization, would be needed to make the evaluation of measurement precision feasible for longer scales.</p>
+<p>Third, the SD(1)-IRT framework assumes that the items are administered in a fixed order.</p>
+<p>Randomizing the item order is one of the techniques available in web-based administration (Callegaro et al., 2015), and modeling responses obtained under such designs requires an extension of the present framework. When the order is randomized across respondents, different pairs of items become adjacent for different respondents. The mIIF and mTIF would then have to be marginalized over the 𝐽! possible orders as well as over the response patterns within each order.</p>
+<p>Fourth, the models formulated here are based on the GRM, with a unidimensional latent trait and first-order dependence, although the SD(1)-IRT framework itself accommodates any model in which the response probability is conditional on the preceding response or, with centering, on the entire response history. The framework can therefore be developed in at least three directions. (i) Sequential dependence could be incorporated into other polytomous IRT models, such as the GPCM (Muraki, 1992), or into models that treat the response categories as nominal, as in the multinomial logit formulation of de Jong et al. (2012). (ii) Multidimensional IRT models (Reckase, 2009) would allow sequential dependence to operate across items measuring different traits, which is of practical relevance: in large-scale assessments such as TIMSS, respondents complete several scales in succession, and dependence may arise across the boundaries between scales. In the present analysis, the two scales were treated as separate datasets, and dependence between them was not modeled. (iii)</p>
+<p>The framework could be extended to SD(𝑘)-IRT models, in which the response depends on the 𝑘 preceding responses. The procedure for obtaining the mIIF and mTIF carries over to these extensions with little or no modification. It applies unchanged to (i) and (iii), because the cIIF depends only on the category response function of the model, and the marginalization is taken over the same set of response patterns. In the multidimensional case (ii), some adaptation would be needed to accommodate the dependence among the latent traits, but the same marginalization over response patterns would remain the core of the procedure.</p>
+<h3>7.4 Conclusion</h3>
+<p>The present study provides a basis for measurement under sequential dependence. Standard IRT models are invariant to the order in which items are administered, and order has therefore played no role in the evaluation of measurement precision; as interest in the temporal structure of responding grows, this invariance leaves an aspect of the data unused.</p>
+<p>The SD(1)-IRT framework specifies how responses depend on what preceded them, the AR(1)-GRM offers a parsimonious model within this framework, and the mIIF and mTIF quantify the precision of measurement under such dependence. Several lines of development can build on this basis, including models that represent sequential dependence in other forms, scales in which the order of items is treated as a design element, and adaptive assessment systems in which measurement precision is evaluated as responses accumulate. theory models with sequential dependence of responses&quot; Figure 1. Category response functions of the AR(1)-GRM under positive sequential dependence. Note. Curves are shown for the second item with 𝐶 = 3 𝛼1 = 1 𝛼2 = 1 𝛽1 = ( -1 , 1 ) 𝛽2 = ( -0.5 , 0.5 ) and 𝑠 = 1. Dashed lines represent the GRM (𝑠 = 0). Tables for &quot;Marginal information functions for item response theory models with sequential dependence of responses&quot; Note. Δelpd is the elpd of the first model minus that of the second model, so that positive values favor the first model. SE is the standard error of Δelpd, calculated from the respondent-level differences. Note. EAP is the expected a posteriori estimate, and CI is the credible interval.</p>
+<h3>Acknowledgments</h3>
+<p>During the preparation of this work, the authors used Claude (Anthropic; Claude Opus 5.5 and Claude Sonnet 5.5) and ChatGPT (OpenAI; GPT-6.2) to assist with writing and checking the R and Stan code used for the simulation and the real-data analysis, and to improve the English of the manuscript. The authors reviewed and verified all code and text and take full responsibility for the content of the article.</p>
+<h3>Funding</h3>
+<p>This work was supported by JSPS KAKENHI Grant Number JP25KJ0269 and JST A-STEP Grant Number JPMJTR26R3, Japan.</p>
+<p>This study analyzed simulated data and publicly available, de-identified secondary data from the TIMSS 2023 International Database. Ethical approval was therefore not required.</p>
+<h3>Data availability</h3>
+<p>The R and Stan code, the simulation results, and the results of the real-data analysis are available at https://figshare.com/s/41e491c6a38325beabb8. The TIMSS 2023 data are available from the IEA (https://doi.org/10.58150/IEA_TIMSS_2023_G8_DATA_EDITION_1) and are not redistributed by the authors.</p>
+<h3>Declaration of conflicting interest</h3>
+<p>The authors declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.</p>
+<h3>Consent for publication</h3>
+<p>Not applicable.</p>
+<p>information of the full response pattern 𝐔 = 𝐔 1:𝐽 equals ∑ 𝔼 𝐔 1:𝑗-1 𝐽 𝑗=1 [𝐼 𝑗 (𝜃 | 𝐔 1:𝑗-1 )] = ∑ 𝐼 𝑗 𝐽 𝑗=1 ( 𝜃 ) , where 𝐼 𝑗 (𝜃 | 𝐔 1:𝑗-1 ) is the Fisher information of 𝑈 𝑗 given 𝜃 and 𝐔 1:𝑗-1 . Applying the same argument to the first 𝑗 items shows that the Fisher information of the partial response pattern 𝐔 1:𝑗 equals the sum of the mIIFs of items 1, … , 𝑗. Thus, the mIIF of item 𝑗 represents the increment in Fisher information obtained by adding item 𝑗 to the preceding 𝑗 -1 items. The black dashed line in Figure 3 illustrates the resulting mTIF curve.</p>
+<h3>5.1 Settings</h3>
+<p>To confirm the appropriateness of the proposed method for calculating the mIIF and mTIF of SD(1)-IRT models, we conducted a Monte Carlo simulation. This simulation also allows us to identify potential issues that may arise when calculating the IIF and TIF of the standard GRM in cases where sequential dependence is present. For this purpose, we focus on the AR(1)-GRM.</p>
+<p>We generated data from the AR(1)-GRM. In the simulation, two factors were manipulated. The first factor was the value of the AR parameter (s), which was set at three levels: 𝑠 ∈ {-0.5,0,0.5}. The second factor was the proportion of reverse-scored items, which was set at three levels: {0, 1/6, 1/2}.</p>
+<p>In each replication, the positions of the reverse-scored items were drawn at random, and the same positions were used for all respondents within that replication. Item discrimination parameters ( 𝛼 𝑗) were generated from LogNormal(0, 0.4 2 ), item threshold parameters (𝛽 𝑗𝑐 ) from Normal(0, 1 2 ), and latent traits ( 𝜃 ) from Normal(0, 1 2 ). For each item, the generated threshold parameters were sorted in ascending order so that the order constraint 𝛽 𝑗1 &lt; ⋯ &lt; 𝛽 𝑗,𝐶-1 was satisfied. The number of respondents was 𝐼 = 500, the number of items was 6 (𝐽 = 6), and the number of response categories was 5 (𝐶 = 5). One hundred replications were conducted for each condition.</p>
+<p>We computed three types of information functions in each replication. The first type was calculated using the true parameter values (𝛼 𝑗 , 𝛽 𝑗𝑐 , 𝑠) . The second type was computed using the parameter estimates obtained by fitting the AR(1)-GRM to the data. The third type was based on the parameter estimates from the GRM. By examining these functions, we aimed to determine whether the AR(1)-GRM can appropriately estimate the true mIIF and mTIF, and to assess how ignoring the sequential dependence of responses might affect the evaluation of these functions.</p>
+<p>We also evaluated the recovery of the parameters (𝛼 𝑗 , 𝛽 𝑗𝑐 , 𝜃, and 𝑠) using the bias and the root mean square error (RMSE) of the estimates, computed over all items (or respondents) and replications in each condition. This simulation was performed using R version 4.3.3 (R Core Team, 2024). Parameters of each SD(1)-IRT model over the GRM. The AR(1)-GRM therefore serves as a parsimonious and interpretable baseline model for sequential dependence. More elaborate models can be evaluated against it.</p>
+<p>The overestimation of the TIF has consequences in two respects. The first concerns marginal reliability. The inverse of the TIF can be used to approximate the conditional error variance (Samejima, 1994). An overestimated TIF can therefore lead to inflated reliability estimates, which parallels the finding of Shimada and Katahira (2023) that sequential dependence inflates reliability estimates in classical test theory.</p>
+<p>The second is test construction. Information functions are routinely used to decide which items to retain and which to add, so that the test provides adequate precision in the range of 𝜃 of interest. In standard IRT, the TIF is invariant to the order in which items are administered, and order has therefore played no role in these decisions. In SD(1)-IRT models, however, the information provided by an item depends on the preceding items and the responses to them, so that measurement precision depends not only on which items are included but also on how they are arranged. The keying of the items is one aspect of this arrangement: in the simulation, the true information changed with the proportion of reverse-scored items, increasing under positive sequential dependence and decreasing under negative sequential dependence (Figure 4). Decisions about the number and placement of reverse-scored items, which are usually made on other grounds, may therefore also affect measurement precision. The mIIF and mTIF make it possible to evaluate such effects of the item set, order, and keying, provided that the item parameters and the AR parameter are invariant across the configurations being compared.</p>
+<p>Including reverse-scored items in a scale does not necessarily protect the GRM against the effects of sequential dependence. In the simulation, the presence of reverse-scored items reduced or reversed the average bias in the discrimination parameters of the GRM, but the RMSE of the GRM was instead larger when reverse-scored items were included. Because sequential dependence acts in opposite directions on adjacent items with the same and opposite keying (Section 3.3), the bias of the GRM is likely to differ across items, and a small average bias does not necessarily indicate that its item parameters are accurate. This point is of practical relevance because many psychological scales include reverse-scored items.</p>
+<p>These findings do not imply that the SD(1)-IRT models should always be preferred to the GRM. In the simulation, the latent trait estimates showed little bias in either model across all conditions, but the AR(1)-GRM yielded smaller RMSEs than the GRM whenever sequential dependence was present. In the real data, by contrast, the three models yielded nearly identical latent trait estimates, and the item parameter estimates differed little across the three models, although the GRM considerably overestimated the TIF. Even so, when individual estimates are used, as in individual assessment or selection, accounting for sequential dependence can improve their accuracy. It can also improve the evaluation of measurement precision. Computing the mIIF and mTIF, however, requires enumerating</p>
+<h3>References</h3>
+<p>Asparouhov, T., &amp; Muthén, B. (2023). Residual Structural Equation Models. Structural Equation Modeling: A Multidisciplinary Journal, 30(1), 1-31. https://doi.org/10.1080/10705511.2022.2074422</p>
+<p>Baker, F. B., &amp; Kim, S.-H. (Eds.). (2004). Item Response Theory: Parameter Estimation Techniques, Second Edition (2nd ed.). CRC Press. https://doi.org/10.1201/9781482276725</p>
+<p>Bradlow, E. T., Wainer, H., &amp; Wang, X. (1999). A Bayesian random effects model for testlets. Psychometrika, 64(2), 153-168. https://doi.org/10.1007/BF02294533</p>
+<p>Brown, W. (1910). Some Experimental Results in the Correlation of Mental Abilities. British Journal of Psychology, 1904-1920, 3(3), 296-322. https://doi.org/10.1111/j.2044-8295.1910.tb00207.x</p>
+<p>Callegaro, M., Lozar Manfreda, K., &amp; Vehovar, V. (2015). Web survey methodology. SAGE.</p>
+<p>Chang, J. C., Chow, C. C., &amp; Porcino, J. (2023). Autoencoded sparse Bayesian in-IRT factorization, calibration, and amortized inference for the Work Disability Functional Assessment Battery. In F. Ruiz, J. Dy, &amp; J.-W. van de Meent (Eds.), Proceedings of the 26th International Conference on Artificial Intelligence and Statistics (Vol. 206, pp. 3961-3976). PMLR. https://proceedings.mlr.press/v206/chang23a.html</p>
+<p>Costa, P. T. Jr., &amp; McCrae, R. R. (1992). Revised NEO Personality Inventory (NEO-PI-R) and NEO Five Factor Inventory Professional Manual. Psychological Assessment Resources.</p>
+<p>Curran, P. J., Howard, A. L., Bainter, S., Lane, S. T., &amp; McGinley, J. S. (2014). The Separation of Between-person and Within-person Components of Individual Change Over Time: A Latent Curve Model with Structured Residuals. Journal of Consulting and Clinical Psychology, 82(5), 879-894. https://doi.org/10.1037/a0035297</p>
+<p>de Ayala, R. J. (2009). The theory and practice of item response theory (pp. xv, 448). The Guilford Press.</p>
+<p>de Jong, M. G., Lehmann, D. R., &amp; Netzer, O. (2012). State-Dependence Effects in Surveys. Marketing Science, 31(5), 838-854. https://doi.org/10.1287/mksc.1120.0722</p>
+<p>Freyd, J. J., &amp; Finke, R. A. (1984). Representational momentum. Journal of Experimental Psychology: Learning, Memory, and Cognition, 10(1), 126-132. https://doi.org/10.1037/0278-7393.10.1.126</p>
+<p>Gabry, J., Češnovar, R., Johnson, A., &amp; Bronder, S. (2024). cmdstanr: R Interface to &quot;CmdStan.&quot; https://mc-stan.org/cmdstanr/</p>
+<p>Holland, M. K., &amp; Lockhead, G. R. (1968). Sequential effects in absolute judgments of loudness. Perception &amp; Psychophysics, 3(6), 409-414. https://doi.org/10.3758/BF03205747</p>
+<p>IEA International Association for the Evaluation of Educational Achievement &amp; TIMSS and PIRLS International Study Center at Boston College. (2024). TIMSS 2023 international database: Trends in international mathematics and science study_grade 8 (Version 1) [Data set].</p>
+<p>International Association for the Evaluation of Educational Achievement. https://doi.org/10.58150/IEA_TIMSS_2023_G8_DATA_EDITION_1</p>
+<p>Ip, E. H. (2010). Interpretation of the three-parameter testlet response model and information function. Applied Psychological Measurement, 34(7), 467-482. https://doi.org/10.1177/0146621610364975</p>
+<p>John, O. P., Donahue, E. M., &amp; Kentle, R. L. (1991). Big five inventory (BFI). https://doi.org/10.1037/t07550-000</p>
+<p>Lord, F. M. (1980). Applications of item response theory to practical testing problems. L. Erlbaum Associates. https://books.google.co.jp/books?id=_qu8YGkdTvwC</p>
+<p>Merkle, E. C., Furr, D., &amp; Rabe-Hesketh, S. (2019). Bayesian Comparison of Latent Variable Models: Conditional Versus Marginal Likelihoods. Psychometrika, 84(3), 802-829. https://doi.org/10.1007/s11336-019-09679-0</p>
+<p>Muraki, E. (1992). A generalized partial credit model: Application of an EM algorithm. Applied Psychological Measurement, 16(2), 159-176. https://doi.org/10.1177/014662169201600206</p>
+<p>Muraki, E. (1993). Information functions of the generalized partial credit model. Applied Psychological Measurement, 17(4), 351-363. https://doi.org/10.1177/014662169301700403</p>
+<p>Myszkowski, N., &amp; Storme, M. (2024). Modeling Sequential Dependencies in Progressive Matrices: An Auto-Regressive Item Response Theory (AR-IRT) Approach. Journal of Intelligence, 12(1), 7. https://doi.org/10.3390/jintelligence12010007</p>
+<p>Nocedal, J., &amp; Wright, S. J. (2006). Numerical Optimization. Springer. https://doi.org/10.1007/978-0-387-40065-5</p>
+<p>Ozkok, O., Zyphur, M. J., Barsky, A. P., Theilacker, M., Donnellan, M. B., &amp; Oswald, F. L. (2019). Modeling Measurement as a Sequential Process: Autoregressive Confirmatory Factor Analysis (AR-CFA). Frontiers in Psychology, 10, 2108. https://doi.org/10.3389/fpsyg.2019.02108</p>
+<p>R Core Team. (2024). R: A Language and Environment for Statistical Computing. R Foundation for Statistical Computing. https://www.R-project.org/</p>
+<p>Reckase, M. D. (2009). Multidimensional Item Response Theory Models. In M. D. Reckase (Ed.), Multidimensional Item Response Theory (pp. 79-112). Springer. https://doi.org/10.1007/978-0-387-89976-3_4</p>
+<p>Samejima, F. (1969). Estimation of Latent Ability Using a Response Pattern of Graded Scores. Psychometrika, 34(S1), 1-97. https://doi.org/10.1007/BF03372160</p>
+<p>Samejima, F. (1994). Estimation of reliability coefficients using the test information function and its modifications. Applied Psychological Measurement, 18(3), 229-244. https://doi.org/10.1177/014662169401800304</p>
+<p>Scott, S. L., &amp; Ip, E. H. (2002). Empirical Bayes and Item-Clustering Effects in a Latent Variable Hierarchical Model: A Case Study From the National Assessment of Educational Progress. Journal of the American Statistical Association, 97(458), 409-419. https://doi.org/10.1198/016214502760046961</p>
+<p>Shimada, D., &amp; Katahira, K. (2023). Sequential dependencies of responses in a questionnaire survey and their effects on the reliability and validity of measurement. Behavior Research Methods, 55(6), 3241-3259. https://doi.org/10.3758/s13428-022-01943-z</p>
+<p>Spearman, C. (1910). Correlation Calculated from Faulty Data. British Journal of Psychology, 1904- 1920, 3(3), 271-295. https://doi.org/10.1111/j.2044-8295.1910.tb00206.x</p>
+<p>Tang, X., Karabatsos, G., &amp; Chen, H. (2020). Detecting local dependence: A threshold- autoregressive item response theory (TAR-IRT) approach for polytomous items. Applied Measurement in Education, 33(4), 280-292. https://doi.org/10.1080/08957347.2020.1789136</p>
+<p>Usami, S., Murayama, K., &amp; Hamaker, E. L. (2019). A unified framework of longitudinal models to examine reciprocal relations. Psychological Methods, 24(5), 637-657. https://doi.org/10.1037/met0000210</p>
+<p>Vallerand, R. J., Pelletier, L. G., Blais, M. R., Briere, N. M., Senecal, C., &amp; Vallieres, E. F. (1992). The Academic Motivation Scale: A Measure of Intrinsic, Extrinsic, and Amotivation in Education. Educational and Psychological Measurement, 52(4), 1003-1017. https://doi.org/10.1177/0013164492052004025</p>
+<p>van der Linden, W. J. (2016). Handbook of item response theory: Models. CRC Press, Taylor &amp; Francis Group. https://books.google.co.jp/books?id=wseg0QEACAAJ</p>
+<p>Vehtari, A., Gabry, J., Magnusson, M., Yao, Y., Bürkner, P.-C., Paananen, T., &amp; Gelman, A. (2026). loo: Efficient leave-one-out cross-validation and WAIC for Bayesian models [Manual]. https://mc-stan.org/loo/</p>
+<p>Vehtari, A., Gelman, A., &amp; Gabry, J. (2017). Practical Bayesian model evaluation using leave-one- out cross-validation and WAIC. Statistics and Computing, 27(5), 1413-1432. https://doi.org/10.1007/s11222-016-9696-4</p>
+<p>Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., &amp; Bürkner, P.-C. (2021). Rank-Normalization, Folding, and Localization: An Improved Rˆ for Assessing Convergence of MCMC (with Discussion). Bayesian Analysis, 16(2), 667-718. https://doi.org/10.1214/20-BA1221</p>
+<p>Vinson, D. W., Dale, R., &amp; Jones, M. N. (2019). Decision contamination in the wild: Sequential dependencies in online review ratings. Behavior Research Methods, 51(4), 1477-1484. https://doi.org/10.3758/s13428-018-1175-8</p>
+<p>von Davier, M., Kennedy, A., Reynolds, K., Fishbein, B., Khorramdel, L., Aldrich, C., Bookbinder, A., Bezirhan, U., &amp; Yin, L. (2024). TIMSS 2023 international results in mathematics and science. Boston College, TIMSS &amp; PIRLS International Study Center. https://doi.org/10.6017/lse.tpisc.timss.rs6460</p>
+<p>Wainer, H., Bradlow, E. T., &amp; Wang, X. (2007). Testlet response theory and its applications (pp. xi, 267). Cambridge University Press. https://doi.org/10.1017/CBO9780511618765</p>
+<p>Wainer, H., &amp; Kiely, G. L. (1987). Item Clusters and Computerized Adaptive Testing: A Case for Testlets. Journal of Educational Measurement, 24(3), 185-201. https://doi.org/10.1111/j.1745-3984.1987.tb00274.x</p>
+<p>Yen, W. M. (1993). Scaling Performance Assessments: Strategies for Managing Local Item Dependence. Journal of Educational Measurement, 30(3), 187-213. https://doi.org/10.1111/j.1745-3984.1993.tb00423.x</p>
+<p>) as the centering reference. The first concerns the choice of the reference itself. In IRT models, the expected response is a function of 𝜃, and the centering reference should also depend on 𝜃. A reference that ignores 𝜃, such as the unconditional expectation 𝔼[𝑌 𝑗-1 ] or the sample mean 𝑌 ̅ 𝑗-1 , leaves a 𝜃driven component in the centered term: respondents with high 𝜃 would tend to show positive values and those with low 𝜃 negative values, regardless of any sequential dependence. Because 𝜃 already enters the model through 𝛼 𝑗 (𝜃 -𝛽 𝑗𝑐 ), such a term would confound the trait effect with the sequential effect. Furthermore, centering on the expectation conditional on the preceding responses 𝐘 1:𝑗-2 makes𝑌 𝑗-1 -𝔼[𝑌 𝑗-1 | 𝜃, 𝐘 1:𝑗-2 ]the prediction error of 𝑌 𝑗-1 given all the information the model already uses. This term has zero mean conditional on 𝜃 and the preceding responses, and hence, by the law of total expectation, conditional on 𝜃 alone. The sequential effect 𝑠 therefore acts only on the part of 𝑌 𝑗-1</p>
+<p>where 𝔼 [ 𝑠 𝑌 𝑗-1 | 𝜃, 𝐘 1:𝑗-2 ] = ∑ 𝑠 𝑐 𝐶 𝑐=1 𝑃(𝑌 𝑗-1 = 𝑐 | 𝜃, 𝐘 1:𝑗-2 ) . Here, 𝑃(𝑌 𝑗-1 = 𝑐 | 𝜃, 𝐘 1:𝑗-2 ) is the category response function of item 𝑗 -1, obtained from its cumulative response function in Equation (13) as 𝑃(𝑌 𝑗-1 = 𝑐|𝜃, 𝐘 1:𝑗-2 ) = 𝑃(𝑌 𝑗-1 &gt; 𝑐-1|𝜃, 𝐘 1:𝑗-2 ) -𝑃(𝑌 𝑗-1 &gt; 𝑐|𝜃, 𝐘 1:𝑗-2 ), in the same manner as in Equation (8). Because the cumulative response function of item 𝑗 -1 itself contains the expectation for item 𝑗 -2, the expectation is evaluated recursively, starting from item 1, which has no sequential dependence term and follows the GRM. Centering both models in the same manner places the threshold parameters of the GRM, the AR(1)-GRM, and the TAR(1)-GRM on a common scale, enabling a fair comparison of the threshold parameters across the three models. The sum-tozero constraint is also required for Equation (13): adding a common constant to all 𝑠 𝑐 increases both 𝑠 𝑌 𝑗-1 and its conditional expectation 𝔼[𝑠 𝑌 𝑗-1 |𝜃, 𝑌 1:𝑗-2 ] by that constant, leaving the centered term unchanged, so that the common level of the 𝑠 𝑐 is not identified by the likelihood.The SD(1)-IRT framework is not restricted to the AR(1)-GRM and the TAR(1)-GRM. Any model whose category response function can be written as 𝑃(𝑌 𝑗 = 𝑐 | 𝜃, 𝑌 𝑗-1 ) , or as 𝑃(𝑌 𝑗 = 𝑐 | 𝜃, 𝐘 1:𝑗-1 )</p>
+<p>)-IRT model, 𝑃(𝑌 𝑗 = 𝑐 | 𝜃, 𝐘 1:𝑗-1 ) , are specified, the probability of observing any response pattern across all items is determined. Let 𝐔 1:𝑘 = (𝑈 1 , … , 𝑈 𝑘 ) denote the response pattern of the first 𝑘 items, of which there are 𝐿 𝑘 = 𝐶 𝑘 distinct patterns, and let 𝐔 𝑙,1:𝑘 denote the 𝑙-th of them, so that 𝐔 𝑙 = 𝐔 𝑙,1:𝐽 ; the pattern 𝐔 𝑙,1:0 is empty. The probability that a particular response pattern 𝐔 𝑙 is observed from a respondent is given by 𝑃(𝐔 𝑙 |𝜃) = ∏ 𝑃(𝑈 𝑙𝑗 |𝜃, 𝐔 𝑙,1:𝑗-1 ).By the chain rule, the response-pattern probability is a product of the category response functions of the items, each conditional on 𝜃 and the preceding responses; the first factor is 𝑃(𝑈 𝑙1 | 𝜃). Similarly, the probability of observing the partial response pattern 𝐔 𝑙,1:𝑗′ of the first 𝑗′ items (𝑗′ ≤ 𝐽) is expressed as 𝑃(𝐔 𝑙,1:𝑗 ′ |𝜃) = ∏ 𝑃(𝑈 𝑙𝑗 |𝜃, 𝐔 𝑙,1</p>
+<p>𝑃(𝐔 𝑙,1:𝑗-1 | 𝜃) are obtained by multiplying the category response probabilities of items 1, … , 𝑗 -1, each conditional on the responses preceding it. The mIIF is thus the average of the conditional information over the response histories generated by the preceding items under the model. It therefore differs from the Fisher information computed from the history-marginalized response probability 𝑃(𝑈 𝑗 = 𝑐|𝜃) , and it is not a property of item 𝑗 in isolation. The black dashed line in Figure 2 illustrates the resulting mIIF curve. ==================================== Insert Figure 2 around here ==================================== The mIIF enables evaluation of the IIF in SD(1)-IRT models independently of the responses to the preceding items. Because it is a function solely of 𝜃 and, like the IIF in standard IRT models, represents the contribution of an item to the test information, it can be compared directly with the IIF of standard IRT models, to which it reduces in the absence of sequential dependence. Unlike the standard IIF, however, it depends on which items precede item 𝑗 and in what order.</p>
+<p>(𝜃 | 𝐔 1:𝑗-1 )]. Because 𝐼 𝑗 (𝜃 | 𝐔 1:𝑗-1 ) depends only on the first 𝑗 -1 responses, each term equals the mIIF in Equation (18). Consequently, the mTIF equals the sum of the mIIFs, and the two ways of computing the mTIF coincide exactly. In addition, the mTIF equals the Fisher information of the joint distribution of the full response pattern. By the chain rule, log 𝑃 (𝐔 1:𝐽 | 𝜃) = ∑ log 𝑃 𝐽 𝑗=1 (𝑈 𝑗 | 𝜃, 𝐔 1:𝑗-1 ) , and the score of each term has zero conditional mean given the preceding responses and 𝜃. The item-level scores are therefore uncorrelated, and the Fisher model were estimated using the Hamiltonian Monte Carlo (HMC) method with the package &quot;cmdstanr&quot;</p>
+<p>)), and, because the latent trait follows a standard normal distribution, the observed category proportions constrain this combination. Consider the highest category, whose threshold 𝛽 𝑗,𝐶-1 lies above the center of the scale. With a flatter response curve (smaller 𝛼 𝑗 ), respondents far below the threshold can select this category with non-negligible probability, and because respondents below an upper threshold far outnumber those above it, this spillover contributes substantially to the proportion of the category. To reproduce the same observed proportion, the threshold must therefore lie farther from the center. With a steeper curve (larger 𝛼 𝑗 ), the spillover is smaller, and the threshold can lie closer to the center. The same holds, in mirror image, for the lowest category, whose threshold 𝛽 𝑗1</p>
+<p>( Like). Each scale consists of nine items (𝐽 = 9) with a four-point response format (𝐶 = 4) ranging from &quot;1: Agree a lot&quot; to &quot;4: Disagree a lot&quot;, and the items are presented in a fixed order. Because we analyzed the responses in their original coding, in which smaller values indicate stronger agreement, higher values of 𝜃 indicate a less positive attitude toward science; accordingly, the negatively worded items were treated as reverse-scored items. Reversing the coding of all responses yields an equivalent model with the direction of 𝜃 reversed; the elpd is unchanged, and the information functions are mirrored about 𝜃 = 0.</p>
+<p>𝑝(𝐘 𝑖 | 𝜓) = ∫ 𝑝(𝐘 𝑖 | 𝜃, 𝜓) 𝜙 ( 𝜃 ) 𝑑𝜃, where 𝜙 is the standard normal density, the prior of 𝜃, and 𝑝(𝐘 𝑖 | 𝜃, 𝜓) is the response-pattern probability given by Equation (15) evaluated at the observed responses of respondent 𝑖. This integral has no closed form, and we therefore approximated it by Gauss-Hermite quadrature, which replaces the integral with a weighted sum of the integrand over a set of nodes, 𝑝(𝐘 𝑖 | 𝜓) ≈ ∑ 𝑤 𝑞 𝑄 𝑞=1 𝑝(𝐘 𝑖 | 𝜃 𝑞 , 𝜓), where 𝜃 𝑞 and 𝑤 𝑞 are the nodes and weights for</p>
+<p>FiguresFigure 1. Figures for &quot;Marginal information functions for item response</p>
+<p>Figure 2. Examples of the cIIFs and the mIIF for the AR(1)-GRM under positive sequential dependence. Note. Curves are shown for a three-item scale with 𝐶 = 3 𝛼1 = 1, 𝛼2 = 1, 𝛼3 = 3 𝛽1 = ( -1 , 1 ) 𝛽2 = ( -0.5 , 0.5 ) 𝛽3 = ( -0.7 , 0.7 ) and 𝑠 = 1. Panel A shows the second item for which the cIIFs are conditional on 𝑌 1 only; Panel B shows the third item for which the cIIFs are conditional on (𝑌 1 , 𝑌 2 ). Colored lines represent the cIIFs and the black dashed line represents the mIIF.</p>
+<p>Figure 3. Examples of the cTIFs and the mTIF for the AR(1)-GRM under positive sequential dependence. Note. Parameter values are the same as in Figure 2. Colored lines represent the cTIFs conditional on each response pattern (𝑌 1 , 𝑌 2 ) and the black dashed line represents the mTIF.</p>
+<p>Figure 4. Simulation results for the information functions. Note. Panel A shows the mean mIIF across items 𝐼 ̅ ( 𝜃 ) and Panel B shows the mTIF 𝐼 ( 𝜃 ) . Rows correspond to the proportion of reverse-scored items and columns to the true value of the AR parameter 𝑠.</p>
+<p>Figure 5. Simulation results for the bias and RMSE of the discrimination parameters. Note. Points represent the bias (Panel A) and the RMSE (Panel B) of 𝛼 𝑗 and error bars represent the corresponding Monte Carlo standard errors. Rows correspond to the proportion of reverse-scored items. The dashed horizontal lines indicate zero.</p>
+<p>Figure 6. Simulation results for the bias and RMSE of the threshold parameters. Note. Points represent the bias (Panel A) and the RMSE (Panel B) of 𝛽 𝑗𝑐 and error bars represent the corresponding Monte Carlo standard errors. Rows correspond to the proportion of reverse-scored items and columns correspond to the threshold (𝑐 = 1, … ,4). The dashed horizontal lines indicate zero.</p>
+<p>Figure 7. Simulation results for the bias and RMSE of the AR parameter in the AR(1)-GRM. Note. Points represent the bias (Panel A) and the RMSE (Panel B) of 𝑠 and error bars represent the corresponding Monte Carlo standard errors. The dashed horizontal lines indicate zero.</p>
+<p>Figure 8. Simulation results for the bias and RMSE of the latent trait estimates. Note. Points represent the bias (Panel A) and the RMSE (Panel B) of 𝜃 and error bars represent the corresponding Monte Carlo standard errors. Rows correspond to the proportion of reverse-scored items. The dashed horizontal lines indicate zero.</p>
+<p>Figure 9. Estimated item parameters for the two scales. Note. Panel A shows the estimated discrimination parameters 𝛼 ̂𝑗 and Panel B shows the estimated threshold parameters 𝛽 ̂𝑗𝑐 . In Panel B rows correspond to the threshold index 𝑐. Error bars represent posterior standard deviations.</p>
+<p>Figure 12. Estimated latent traits for the two scales. Note. Each point represents the EAP estimate of 𝜃 for one respondent. Columns correspond to pairs of models and rows to the two scales. Pearson correlations are shown in each panel.</p>
+<p>Table 1. Estimated elpd of each model for the two scales Note. SE is the standard error of the elpd estimate. Boldface indicates the largest elpd value within each scale.</p>
+<p>Table 2. Paired differences in elpd between models for the two scales</p>
+<p>Table 3. Estimated AR parameters for each scale</p>
+<p>Figure 10. Information functions for the Value scale. Note. Panel A shows the information function of each item and Panel B shows that of the test. For the GRM the conventional IIF and TIF are shown; for the AR(1)-GRM and the TAR(1)-GRM the mIIF and mTIF are shown.</p>
+<p>Figure 11. Information functions for the Like scale. Note. Panel A shows the information function of each item and Panel B shows that of the test. For the GRM the conventional IIF and TIF are shown; for the AR(1)-GRM and the TAR(1)-GRM the mIIF and mTIF are shown.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
