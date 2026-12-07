@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Learning emotion categories from the structure
+of early visual and linguistic experience</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Learning emotion categories from the structure of early visual and
+linguistic experience
+</p>
+<p class="meta">
+2026-12-07 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>6</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>9</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(6)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Power Analysis Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We detected 1 potential power analysis.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We used the LLM model ‘vllm/qwen3.5:4b’ to check the contents of 9
+paragraphs that contained words suggesting they might contain power
+analyses.</p>
+<p>Some essential information could not be detected: sample_size,
+alpha_level, power, effect_size, effect_size_metric, software</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+power_<wbr>type
+</th>
+<th style="text-align:left;">
+statistical_<wbr>test
+</th>
+<th style="text-align:right;">
+sample_<wbr>size
+</th>
+<th style="text-align:right;">
+alpha_<wbr>level
+</th>
+<th style="text-align:right;">
+power
+</th>
+<th style="text-align:right;">
+effect_<wbr>size
+</th>
+<th style="text-align:left;">
+effect_<wbr>size_<wbr>metric
+</th>
+<th style="text-align:left;">
+software
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+posthoc
+</td>
+<td style="text-align:left;">
+other
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:right;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+</tbody>
+</table>
+<p>You reported a power analysis that has been classified as ‘post-hoc’.
+Calculating observed power is <a href="https://lakens.github.io/statistical_inferences/08-samplesizejustification.html#sec-posthocpower">almost
+never useful</a>. If you actually performed a sensitivity power
+analysis, label it as such explicitly.</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+text
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+How humans acquire abstract category knowledge from diverse everyday
+experiences remains an open question in cognitive science. Using
+longitudinal egocentric recordings and computational models, we found
+that visual experience during childhood supports the learnability of
+emotion categories from a t…
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 3 non-significant p values that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<table class="dt-static">
+<colgroup>
+<col style="width:10%" />
+<col style="width:90%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align:left;">
+Text
+</th>
+<th style="text-align:left;">
+Sentence
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+p = .9960
+</td>
+<td style="text-align:left;">
+Analyzing the six emotion categories with corresponding emotion words in
+the dataset revealed little evidence of generalizable mappings, as
+zero-shot classification did not exceed chance performance overall (AUC
+= .4928, 95% CI [.4875, .4980], p = .9960; accuracy = 16.88%, chance =
+16.67%, 95% CI [1…
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p = .2191
+</td>
+<td style="text-align:left;">
+Analyzing the six emotion categories with corresponding emotion words in
+the dataset revealed little evidence of generalizable mappings, as
+zero-shot classification did not exceed chance performance overall (AUC
+= .4928, 95% CI [.4875, .4980], p = .9960; accuracy = 16.88%, chance =
+16.67%, 95% CI [1…
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+p = .2703
+</td>
+<td style="text-align:left;">
+Under this word-based grouping, prototypes failed to support
+generalization when emotion words were retained (AUC = .5017, 95% CI
+[.4966, .5069], p = .2703; Supplementary Fig. 9), suggesting that
+learning from events containing emotion words is not sufficient for
+concept learning.
+</td>
+</tr>
+</tbody>
+</table>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</div>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Effect Sizes in t-tests and F-tests</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 5 t-tests and/or F-tests where effect sizes are not
+reported. Check these tests in the table below, and consider adding
+effect sizes.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We recommend checking the sentences below, and add any missing effect
+sizes.</p>
+<p>For t-tests with a reported d, coherence checks yielded 1
+indeterminate case.</p>
+<div style="max-height:8em;overflow:auto;">
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Crucially, these cross-child correlations exceeded those between the 122
+BabyView models and the architectural control (Δr = .2095, t(9) = 30.37,
+95% CI [.1956, .2213], 123 p &lt; .0001; Supplementary Fig. 2b).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Across the seven BabyView children with sufficient utterances per
+category, 244 language prototypes were more similar to SAYCam-S
+prototypes from the same emotion 245 category than to those from
+different categories (mean ∆cosine similarity = .2466, t(6) = 6.374, 246
+Cross-children similarity compar…
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+CVCL exhibited a higher performance than the untrained control (ΔAUC =
+.0299, t(6) = 5.123; 95% CI [.0181, .0380], p = .0011).
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+This difference was greater for CVCL than for the randomly initialized
+control model (∆similarity = .1078, t(6) = 4.795, 95% CI [.0678, .1482],
+p = .0015; Fig. 3b), demonstrating that caregiver language across
+distinct developmental environments exhibited shared category-specific
+structure in the mu…
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Figure 3. Generalization of emotion-related visual-linguistic
+regularities across developmental environments. (a) Cross-children
+cosine similarity between language prototypes derived from SAYCam-S and
+BabyView utterances, in CVCL’s multimodal embedding space. Similarity
+matrices were computed betwee…
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>For metascientific articles demonstrating that effect sizes are often
+not reported:</p>
+<ul>
+<li>Peng, C.-Y. J., Chen, L.-T., Chiang, H.-M., &amp; Chiang, Y.-C.
+(2013). The Impact of APA and AERA Guidelines on Effect Size Reporting.
+Educational Psychology Review, 25(2), 157–209. <a href="doi:%5B10.1007/s10648-013-9218-2" class="uri">doi:[10.1007/s10648-013-9218-2</a>](<a href="https://doi.org/10.1007/s10648-013-9218-2" class="uri">https://doi.org/10.1007/s10648-013-9218-2</a>).</li>
+</ul>
+<p>For educational material on reporting effect sizes:</p>
+<ul>
+<li><a href="https://matthewbjane.quarto.pub/guide-to-effect-sizes-and-confidence-intervals/">Guide
+to Effect Sizes and Confidence Intervals</a></li>
+</ul>
+</div>
+<div class="callout-tip" title="All detected and assessed stats" collapse="true">
+<div style="max-height:15em;overflow:auto;">
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Sentence
+</th>
+<th style="text-align:left;">
+Effect Size
+</th>
+<th style="text-align:left;">
+Reported Test
+</th>
+<th style="text-align:left;">
+Test Type
+</th>
+<th style="text-align:left;">
+d Coherence
+</th>
+<th style="text-align:left;">
+d Assumption
+</th>
+<th style="text-align:left;">
+d Coherence Note
+</th>
+<th style="text-align:left;">
+eta Coherence
+</th>
+<th style="text-align:left;">
+eta Assumption
+</th>
+<th style="text-align:left;">
+eta Coherence Note
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+Consistent with convergent representational geometry, prediction logits
+from each BabyView-trained model correlated strongly with those from the
+SAYCam-S-trained model, even after partialing out the 120 ground-truth
+emotion category of each image (mean r = .6423, t(9) = 87.69, 95% CI
+[.6276, 121 .65…
+</td>
+<td style="text-align:left;">
+r = .6423
+</td>
+<td style="text-align:left;">
+t(9) = 87.69
+</td>
+<td style="text-align:left;">
+t-test
+</td>
+<td style="text-align:left;">
+indeterminate
+</td>
+<td style="text-align:left;">
+none
+</td>
+<td style="text-align:left;">
+No parseable d effect size found.
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Crucially, these cross-child correlations exceeded those between the 122
+BabyView models and the architectural control (Δr = .2095, t(9) = 30.37,
+95% CI [.1956, .2213], 123 p &lt; .0001; Supplementary Fig. 2b).
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+t(9) = 30.37
+</td>
+<td style="text-align:left;">
+t-test
+</td>
+<td style="text-align:left;">
+indeterminate
+</td>
+<td style="text-align:left;">
+none
+</td>
+<td style="text-align:left;">
+No parseable d effect size found.
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Across the seven BabyView children with sufficient utterances per
+category, 244 language prototypes were more similar to SAYCam-S
+prototypes from the same emotion 245 category than to those from
+different categories (mean ∆cosine similarity = .2466, t(6) = 6.374, 246
+Cross-children similarity compar…
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+t(6) = 6.374
+</td>
+<td style="text-align:left;">
+t-test
+</td>
+<td style="text-align:left;">
+indeterminate
+</td>
+<td style="text-align:left;">
+none
+</td>
+<td style="text-align:left;">
+No parseable d effect size found.
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+CVCL exhibited a higher performance than the untrained control (ΔAUC =
+.0299, t(6) = 5.123; 95% CI [.0181, .0380], p = .0011).
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+t(6) = 5.123
+</td>
+<td style="text-align:left;">
+t-test
+</td>
+<td style="text-align:left;">
+indeterminate
+</td>
+<td style="text-align:left;">
+none
+</td>
+<td style="text-align:left;">
+No parseable d effect size found.
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+This difference was greater for CVCL than for the randomly initialized
+control model (∆similarity = .1078, t(6) = 4.795, 95% CI [.0678, .1482],
+p = .0015; Fig. 3b), demonstrating that caregiver language across
+distinct developmental environments exhibited shared category-specific
+structure in the mu…
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+t(6) = 4.795
+</td>
+<td style="text-align:left;">
+t-test
+</td>
+<td style="text-align:left;">
+indeterminate
+</td>
+<td style="text-align:left;">
+none
+</td>
+<td style="text-align:left;">
+No parseable d effect size found.
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+Figure 3. Generalization of emotion-related visual-linguistic
+regularities across developmental environments. (a) Cross-children
+cosine similarity between language prototypes derived from SAYCam-S and
+BabyView utterances, in CVCL’s multimodal embedding space. Similarity
+matrices were computed betwee…
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+t(6) = 5.123
+</td>
+<td style="text-align:left;">
+t-test
+</td>
+<td style="text-align:left;">
+indeterminate
+</td>
+<td style="text-align:left;">
+none
+</td>
+<td style="text-align:left;">
+No parseable d effect size found.
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+<td style="text-align:left;">
+NA
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+</div>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Repository Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We could not check 1 repository: <a href="https://github.com/ecco-laboratory/LearningEmotionCategories" class="uri">https://github.com/ecco-laboratory/LearningEmotionCategories</a>
+(invalid or inaccessible GitHub repository).</li>
+<li>We found 0 files in 1 repository.</li>
+<li>The paper links to or names a repository registered at re3data.org
+(Databrary), which we list but cannot read.</li>
+<li>We found 0 README files and 0 repositories without READMEs.</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<h4 id="repositories-that-could-not-be-checked">Repositories that could
+not be checked</h4>
+<p>These repositories are linked in the paper, but their contents could
+not be retrieved, so nothing below describes them. When the reason is
+that the platform did not answer, running the check again later may
+work.</p>
+<ul>
+<li><a href="https://github.com/ecco-laboratory/LearningEmotionCategories" class="uri">https://github.com/ecco-laboratory/LearningEmotionCategories</a>:
+invalid or inaccessible GitHub repository</li>
+</ul>
+<h4 id="repositories-we-recognise-but-cannot-read">Repositories we
+recognise but cannot read</h4>
+<p>The paper links to or names a repository registered at re3data.org
+that metacheck does not read. We list it, but cannot check its files or
+whose deposit it is. Data under controlled access cannot be opened; the
+paper should say how readers apply for them.</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Found
+</th>
+<th style="text-align:left;">
+Access
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://nyu.databrary.org/volume/564" target="_blank">Databrary</a>
+</td>
+<td style="text-align:left;">
+linked
+</td>
+<td style="text-align:left;">
+controlled access
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="whose-deposits">Whose Deposits</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Cited in
+</th>
+<th style="text-align:left;">
+Whose
+</th>
+<th style="text-align:left;">
+Why
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/ecco-laboratory/LearningEmotionCategories" target="_blank">github.com/ecco-laboratory/LearningEmotionCategories</a>
+</td>
+<td style="text-align:left;">
+text
+</td>
+<td style="text-align:left;">
+the authors’, for this paper
+</td>
+<td style="text-align:left;">
+a link in the main text, not shown to be anyone else’s
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://nyu.databrary.org/volume/564" target="_blank">nyu.databrary.org/volume/564</a>
+</td>
+<td style="text-align:left;">
+text
+</td>
+<td style="text-align:left;">
+the authors’, for this paper
+</td>
+<td style="text-align:left;">
+a link in the main text, not shown to be anyone else’s
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://doi.org/10.5281/zenodo.5143773" target="_blank">doi.org/10.5281/zenodo.5143773</a>
+</td>
+<td style="text-align:left;">
+reference list
+</td>
+<td style="text-align:left;">
+others’ code
+</td>
+<td style="text-align:left;">
+a deposit more than 3 years older than the paper, by others
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="repositories">Repositories</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Platform
+</th>
+<th style="text-align:left;">
+Error
+</th>
+<th style="text-align:right;">
+All Files
+</th>
+<th style="text-align:right;">
+Data Files
+</th>
+<th style="text-align:right;">
+Code Files
+</th>
+<th style="text-align:right;">
+READMEs
+</th>
+<th style="text-align:right;">
+Archives
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/ecco-laboratory/LearningEmotionCategories" target="_blank">github.com/ecco-laboratory/LearningEmotionCategories</a>
+</td>
+<td style="text-align:left;">
+github
+</td>
+<td style="text-align:left;">
+invalid or inaccessible GitHub repository
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+<td style="text-align:right;">
+0
+</td>
+</tr>
+</tbody>
+</table>
+<p>README files were found in all repositories.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Code Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://github.com/ecco-laboratory/LearningEmotionCategories" class="uri">https://github.com/ecco-laboratory/LearningEmotionCategories</a>
+(could not be listed: invalid or inaccessible GitHub repository).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://github.com/ecco-laboratory/LearningEmotionCategories" class="uri">https://github.com/ecco-laboratory/LearningEmotionCategories</a>:
+could not be listed (invalid or inaccessible GitHub repository), so none
+of its files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Data Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found no files to analyse.</li>
+<li>We could not list every file of 1 repository, so the checks did not
+see all its files: <a href="https://github.com/ecco-laboratory/LearningEmotionCategories" class="uri">https://github.com/ecco-laboratory/LearningEmotionCategories</a>
+(could not be listed: invalid or inaccessible GitHub repository).</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="repositories-not-listed-in-full-1" class="fold">
+<h4>Repositories not listed in full</h4>
+<p>The checks below did not see every file of this repository, because
+it could not be listed in full:</p>
+<ul>
+<li><a href="https://github.com/ecco-laboratory/LearningEmotionCategories" class="uri">https://github.com/ecco-laboratory/LearningEmotionCategories</a>:
+could not be listed (invalid or inaccessible GitHub repository), so none
+of its files were checked.</li>
+</ul>
+</div>
+</details>
+</div>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We found no imprecise <em>p</em> values, <em>p</em>-values of exactly
+zero or impossible <em>p</em> values out of 35 detected.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(9)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to analyse an open resource, which needs no ethics
+statement of its own.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>The EmoSet dataset is publicly available at <a href="https://vcc.tech/EmoSet" class="uri">https://vcc.tech/EmoSet</a>.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 18 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 18 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 18 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Early in life, children organize heterogeneous sensory inputs into a manageable number of abstract categories. How they accomplish this feat remains unknown. Here, we tested whether emotion categories are learnable from early visual inputs, and whether co-occurring speech improves learning efficiency. Using self-supervised vision models trained on longitudinal egocentric recordings (194 hours from a single child and more than 1,500 hours across 37 children), we found that visual regularities supported emotion category learning from a tractable number of labeled examples, with no benefit from language alignment. Classification based on emotion words failed to support cross-modal transfer, but speech accompanying scenes carried category information that generalized to novel emotional scenes and across households, even after removing emotion words. These findings demonstrate that visual learning from everyday experience can support the acquisition of emotion concepts, offering a computational framework for understanding how the human mind learns abstract categories from complex natural input.</p>
+<h3>Main Text</h3>
+<p>From early in life, humans are immersed in a continuous stream of complex, multimodal sensory events. A child playing on the floor may observe a sibling laugh while watching a favorite cartoon or as a caregiver encourages joint play. The same child may encounter a cluttered room and spoiled food while a caregiver comments about cleaning up the mess. Across such diverse experiences, children learn to organize everyday events into abstract categories commonly labeled as amusement and disgust. We propose that this feat is possible-that emotion categories are learnable-because the environments in which children develop contain recurring statistical regularities that make category structure recoverable across diverse instances.</p>
+<p>Psychological theories offer different explanations of how children might acquire this structure. Some views suggest that emotion concepts are learned from recurring patterns of the antecedents, evaluations, autonomic activity, and action tendencies that comprise emotional episodes 1, 2 . Others emphasize the predictive function of emotion categories, proposing that experiences are categorized in the moment to meet the current demands of a situation 3 . In such views, language does not merely facilitate concept acquisition; it acts as a top-down constraint that binds perceptually dissimilar experiences and supports the formation of ad hoc categories 4.</p>
+<p>Despite evidence for both regularities and variability in emotional events [5] [6] [7] , it remains unclear whether the statistical structure of everyday experience provides sufficient information for children to discover emotion categories, or whether linguistic and conceptual guidance is needed to make these categories learnable.</p>
+<p>Probably approximately correct learning 8 provides a way to formalize the acquisition of emotion categories. If the sensory environment contains emotion-related statistical regularities, learners should classify novel instances more accurately with experience. However, if these regularities are insufficient to support generalization, linguistic information may provide additional constraints that make learning computationally tractable. Here, we test whether emotion categories can be learned from the statistical structure of early visual experience and whether naturalistic language provides additional information that supports learning.</p>
+<p>We evaluate the computational learnability of emotion categories using longitudinal egocentric recordings of children&#x27;s everyday visual and linguistic environments from the SAYCam-S 9 (194 hours of footage acquired from a single child between 6 and 30 months of age) and BabyView 10 (1,505 hours across 37 children between 6 and 36 months of age) datasets. We used a self-supervised vision model (DINO 11 , with a ResNeXt-50 12 backbone) trained on SAYCam-S 13 and evaluated its representations against adult labels for EmoSet 14 (118k naturalistic images spanning 8 emotion categories). Self-supervised pretraining improved emotion classification relative to a randomly initialized baseline, with power-law scaling in the number of labeled examples. Replicating the same analyses on the independent BabyView dataset produced similar results.</p>
+<p>To test whether language organizes visual experience to facilitate learning, we used the Child&#x27;s View for Contrastive Learning model 15 (CVCL), which was trained to align co-occurring video frames and utterances in SAYCam-S and supports zero-shot object recognition through word-referent mappings. Aligning language with visual experience did not improve decoding of emotion categories relative to the vision-only model and required more labeled examples to reach equivalent performance. Nevertheless, caregiver utterances accompanying visually categorized scenes supported cross-modal generalization to novel emotional images, including across SAYCam-S and BabyView. Together, these findings show that early visual experience contains sufficient structure to support sample-efficient computational discrimination of emotion categories, while naturalistic language carries complementary category-relevant information that generalizes across modalities and developmental environments.</p>
+<h3>Results</h3>
+<h3>Egocentric visual experience of a single child supports the learnability of emotion categories</h3>
+<p>We first examined whether visual representations learned through self-supervised exposure to child egocentric experience support the learnability of emotion categories. To this end, we trained a linear probe on representations from a model trained on SAYCam-S via selfdistillation with no labels (DINO on a ResNeXt-50 backbone) to classify naturalistic EmoSet images into 8 emotion categories (Fig. 1a). Using the full labeled training set, the linear probe classified held-out EmoSet images substantially above chance (AUC = .8634, chance = .5, 95% CI [.8605, .8663], p &lt; .0001; accuracy = 51.74%, chance = 12.5%, 95% CI [51.08%, 52.37%], p &lt; .0001; Fig. 1b; Supplementary Fig. 1; Supplementary Table 1), indicating that DINO representations contain emotion-relevant visual structure. When trained using increasing amounts of labelled data, the linear probe performance followed a power-law scaling curve (Fig. 1c). With only one labeled image per emotion category (eight in total), the probe achieved an above-chance mean AUC of .5794 (95% CI [.5736, .5851]) on held-out images across 100 randomly sampled training sets. Performance increased to .6981 with only 0.1% of the EmoSet training set (94 images) and to .8357 with 10% of the training set (9,448 images), approaching performance achieved with the full training set. Thus, emotion categories are learnable from representations acquired purely through passive, egocentric visual experience in early childhood.</p>
+<p>To verify that this learnability reflected structure acquired from developmental visual experience rather than architectural inductive biases, we evaluated an untrained, randomly initialized ResNeXt-50 baseline. Across the full training set, the DINO-pretrained model outperformed the untrained baseline overall (ΔAUC = .1459, 95% CI [.1419, .1498], p &lt; .0001), and across all emotion categories (Fig. 1b; Supplementary Table 2). Power-law fits revealed that pretraining on child visual experience reduced the amount of labeled data required to reach an AUC of .8 by roughly five orders of magnitude-from an estimated 140.2 million images to just 2,305 images. At a conservative estimate of 2 emotional events a day, this corresponds to approximately 3.2 years of exposure. Thus, self-supervised exposure to early visual input supports sample-efficient, passive learning of emotion categories within realistic developmental bounds.</p>
+<p>We next asked whether the learnability observed in SAYCam-S was idiosyncratic to a single child or reflected visual regularities shared across children. We independently trained DINO models on head-mounted recordings from the 10 BabyView children with the most visual experience (63-132 hours each). All 10 models classified EmoSet emotion categories substantially above chance (AUC range = .8191-.8502; Supplementary Fig. 2a). Consistent with convergent representational geometry, prediction logits from each BabyView-trained model correlated strongly with those from the SAYCam-S-trained model, even after partialing out the 120 ground-truth emotion category of each image (mean r = .6423, t(9) = 87.69, 95% CI [.6276, 121 .6544], p &lt; .0001).</p>
+<p>Crucially, these cross-child correlations exceeded those between the 122 BabyView models and the architectural control (Δr = .2095, t(9) = 30.37, 95% CI [.1956, .2213], 123 p &lt; .0001; Supplementary Fig. 2b). These findings suggest that exposure to everyday visual 124 experience-without a single emotion label-is capable of producing a shared, structured 125 representation across learners. 126 Having established that childhood visual experience supports the learnability of emotion 127 categories, we next asked whether co-occurring language makes this learning more efficient. 128 Language can act as a supervisory signal that emphasizes category-relevant commonalities across visually variable experiences 16 . If so, aligning visual features with co-occurring language during learning should produce representations that differentiate emotion categories more accurately and with fewer labeled examples than representations learned from vision alone. Contrary to this prediction, linear probes trained on CVCL representations (AUC = .8485, 95% CI [.8454, .8515], p &lt; .0001) were less accurate than those trained on DINO (ΔAUC = -.0149, 95% CI [-.0167, -.0130], p &lt; .0001; Fig. 1b; Supplementary Table 3), despite sharing the same vision backbone and self-supervised training data. Performance of the CVCL-based probe increased with the size of the labeled training sample according to a power-law relationship (Fig. 1c). However, CVCL required nearly twice as many labeled examples as DINO to reach an AUC of .8 (4,515 vs. 2,305 images). We observed the same pattern for models trained on pooled experience across children in the independent BabyView dataset. The multimodal CVCL probe performed worse than the DINO probe (ΔAUC = -.0262, 95% CI [-.0282, -.0241], p &lt; .0001; Supplementary Fig. 3) and required nearly three times more examples to reach an AUC of .8 (8,742 vs. 3,153 images). Together, these results demonstrate that aligning visual representations with naturalistic linguistic input does not improve the sample efficiency of downstream category learning.</p>
+<p>The early linguistic environment supports cross-modal grounding of emotional scenes Emotion concepts are thought to be acquired by grouping perceptually diverse experiences into abstract categories. In constructionist theories 4, [17] [18] [19] [20] , language plays a critical role in this process. Some accounts propose that children learn emotion concepts by observing caregivers use the same emotion words across diverse events, allowing them to identify commonalities among experiences that differ in their perceptual and physical features 4, 21.</p>
+<p>However, emotional events may exhibit regularities in the situations, objects, appraisals, and actions that comprise them [22] [23] [24] [25] . If so, language accompanying these events may carry categoryrelevant information beyond that conveyed by explicit emotion labels. In this case, children could acquire emotion concepts through recurring cross-modal regularities distributed across everyday language.</p>
+<p>Testing whether language accompanying emotional events contains category-relevant information beyond explicit emotion words requires an external source of category labels, analogous to a teacher or an oracle in computational learning theory 8 . Large-scale visionlanguage models such as CLIP offer one potential source of teaching signals, as they capture rich visual-semantic associations from human image-text data 26 and support visual emotion classification 27 . To evaluate whether CLIP could serve as a computational proxy for an adult teacher, we assessed its ability to classify emotional images in EmoSet. A linear probe using CLIP representations achieved high classification performance on the held-out test set (AUC = .9763; accuracy = 80.27%; Fig. 1b). CLIP also supported above-chance zero-shot classification based on image similarity to emotion-word representations (AUC = .7244, 95% CI [.7201, .7286], p &lt; .0001; Fig. 2c). On this basis, we used CLIP to identify emotional scenes in SAYCam-S (Supplementary Fig. 4a), providing an independent source of category labels for examining the linguistic content of caregiver speech.</p>
+<p>We then inspected caregiver speech accompanying the 50 highest-confidence frames for each category. Caregiver utterances primarily described actions, objects, and situations in addition to explicit emotion labels (Supplementary Figs. 4b and 5; Supplementary Table 4). This linguistic pattern is consistent with accounts proposing that emotion concepts are scaffolded by event schemas or scripts 28 , in that cross-modal regularities may derive from statistical cooccurrences among situational contexts, visual cues, and caregiver speech 29, 30.</p>
+<p>To test this proposal quantitatively, we examined whether the linguistic content of utterances supported generalization to novel emotional scenes. First, we evaluated whether CVCL could classify novel EmoSet images based on their similarity in its multimodal space to either isolated emotion words or language prototypes constructed from full caregiver utterances (Fig. 2a-b). Analyzing the six emotion categories with corresponding emotion words in the dataset revealed little evidence of generalizable mappings, as zero-shot classification did not exceed chance performance overall (AUC = .4928, 95% CI [.4875, .4980], p = .9960; accuracy = 16.88%, chance = 16.67%, 95% CI [16.35%, 17.40%], p = .2191; Fig. 2c). Weak above-chance performance was observed for excitement (AUC = .5118, 95% CI [.5016, .5221], p = .0095), 185 disgust (AUC = .5404, 95% CI [.5277, .5531], p &lt; .0001), and anger (AUC = .5343, 95% CI [.5214, .5468], p &lt; .0001), whereas the remaining categories were not predicted above chance (Supplementary Fig. 6a). In contrast, language prototypes constructed from full caregiver utterances that co-occurred with emotional visual content exhibited cross-modal generalization to emotional images (AUC = .6078, 95% CI [.6026, .6130], p &lt; .0001; accuracy = 24.25%, 95% CI [23.62%, 24.89%], p &lt; .0001; Fig. 2c; Supplementary Fig. 6b). Performance exceeded classification using isolated emotion words (ΔAUC = .1150, 95% CI [.1080, .1218], p &lt; .0001), indicating that the broader semantic content of caregiver speech carries more information about emotion categories than individual emotion words.</p>
+<p>To examine the sample efficiency of cross-modal learning, we evaluated zero-shot generalization in the EmoSet test set as learners accumulated experience and updated language prototypes. Performance scaled following a power law as additional utterances were used to construct each language prototype (C = .5873, 95% CI [.5734, .6019]; α = .0406, 95% CI [.0378, .0435]; Fig. 2d). Seven of the eight emotion categories reached above-chance generalization performance-led by awe, fear, and disgust-with only excitement remaining near chance (Supplementary Fig. 7). These findings reveal that cross-modal learning is possible, although it is far less efficient than readout of visual representations acquired through self-supervised learning.</p>
+<p>Given evidence of cross-modal transfer, we examined whether generalization depended on explicit emotion vocabulary (Supplementary Fig. 8; Supplementary Table 5). Removing emotion words did not impair generalization. Prototypes constructed from utterances without emotion words slightly outperformed those constructed from the full corpus (ΔAUC = .0045, 95% CI [.0039, .0050], p &lt; .0001). In contrast, prototypes constructed from utterances containing emotion words exhibited near-chance performance, both when emotion words were retained (AUC = .5070, 95% CI [.5017, .5122]) and when they were removed (AUC = .4967, 95% CI [.4916, .5019]). Both types of prototype models performed worse than models trained on utterances without emotion words (ΔAUC = -.1052, 95% CI [-.1114, -.0991], p &lt; .0001, and ΔAUC = -.1155, 95% CI [-.1219, -.1093], p &lt; .0001, respectively), suggesting that emotionrelevant information was not concentrated in emotion words themselves.</p>
+<p>Because CLIP-derived labels are an imperfect proxy for emotional meaning, we tested whether our findings were robust to an alternative method of assigning category labels. Rather than using CLIP to identify emotional scenes, we grouped utterances based on the emotion words they contained. Under this word-based grouping, prototypes failed to support generalization when emotion words were retained (AUC = .5017, 95% CI [.4966, .5069], p = .2703; Supplementary Fig. 9), suggesting that learning from events containing emotion words is not sufficient for concept learning. Tests of prototypes with emotion words removed exhibited slightly improved performance (ΔAUCremoved -retained = .0176, 95% CI [.0121, .0233], p &lt; .0001), although the level of generalization was modest (AUC = .5192, 95% CI [.5141, .5244]).</p>
+<p>To assess whether these findings extended beyond SAYCam-S, we repeated the analyses using a CVCL model trained on data from BabyView and constructed language prototypes from BabyView utterances (Supplementary Fig. 10). Although isolated emotion words supported above-chance generalization to EmoSet (AUC = .5381, 95% CI [.5329, .5432], p &lt; .0001), performance was again better using prototypes derived from full utterances (AUC = .5674, 95% CI [.5623, .5724]; ΔAUC = .0294, 95% CI [.0231, .0358], p &lt; .0001). Removing emotion words further improved performance (AUC = .5789, 95% CI [.5739, .5839]; ΔAUC = .0115, 95% CI [.0099, .0131], p &lt; .0001). Moreover, prototypes constructed from utterances without emotion words (AUC = .5666, 95% CI [.5615, .5716]) outperformed those constructed from emotionword-containing utterances, whether utterances were grouped according to their paired visual predictions (ΔAUC = .0184, 95% CI [.0132, .0238], p &lt; .0001) or the emotion words they contained (ΔAUC = .0081, 95% CI [.0016, .0144], p = .0320). These findings suggest that regularities in everyday caregiver speech-even in the absence of emotion labels-provide rich cross-modal cues.</p>
+<h3>Shared visual-linguistic regularities support cross-modal generalization across developmental environments</h3>
+<p>Although we found that caregiver language in SAYCam-S supported cross-modal generalization independently of explicit emotion words, these mappings could reflect structure shared across developmental environments or idiosyncratic regularities of a single household. To distinguish between these possibilities, we compared language prototypes derived independently from SAYCam-S and BabyView (with emotion words removed) within CVCL&#x27;s multimodal embedding space. Across the seven BabyView children with sufficient utterances per category, 244 language prototypes were more similar to SAYCam-S prototypes from the same emotion 245 category than to those from different categories (mean ∆cosine similarity = .2466, t(6) = 6.374, 246 Cross-children similarity compared between prototypes from the same versus different categories. Each point represents, for one BabyView child, the cosine similarity to the SAYCam-S prototype from the same emotion category relative to the average similarity to SAYCam-S prototypes from the other categories (n = 7 children). Lines connect points from the same BabyView child across models. (c) UMAP visualization of language prototypes from SAYCam-S utterances (circles) and BabyView utterances pooled across 19 children (squares), together with EmoSet images (small dots), in CVCL&#x27;s multimodal embedding space. Representations of language prototypes and EmoSet images were centered within each dataset before visualization. (d) Performance of CVCL-random and CVCL in predicting EmoSet categories from language prototypes derived separately from each of the seven BabyView children. Each point represents AUC for one child, and lines connect the same child across models. The dashed line indicates chance performance. CVCL exhibited a higher performance than the untrained control (ΔAUC = .0299, t(6) = 5.123; 95% CI [.0181, .0380], p = .0011).</p>
+<p>95% CI [.1715, .3091], p = .0004; Fig. 3a). This difference was greater for CVCL than for the randomly initialized control model (∆similarity = .1078, t(6) = 4.795, 95% CI [.0678, .1482], p = .0015; Fig. 3b), demonstrating that caregiver language across distinct developmental environments exhibited shared category-specific structure in the multimodal embedding space.</p>
+<p>Next, we tested whether the multimodal space learned from a single child&#x27;s experience could map utterances from other children&#x27;s environments onto novel emotional scenes (Fig. 3c).</p>
+<p>Using SAYCam-S-trained CVCL, language prototypes derived from BabyView classified EmoSet images above chance (AUC = .5664, 95% CI [.5624, .5703], p &lt; .0001; Supplementary Table 6) and outperformed an untrained baseline (ΔAUC = .0727, 95% CI [.0671, .0782], p &lt; .0001; Supplementary Fig. 11a; Supplementary Table 7). The same pattern held when prototypes were constructed separately for individual BabyView children (Fig. 3d). Conversely, a CVCL model trained on pooled experience across BabyView children classified EmoSet images above chance using language prototypes derived from SAYCam-S (AUC = .5969, 95% CI [.5929, .6008], p &lt; .0001), again outperforming an untrained baseline (ΔAUC = .1291, 95% CI [.1236, .1346], p &lt; .0001; Supplementary Fig. 11b). Together, these findings show that the visuallinguistic mappings supporting emotion concept grounding reflect regularities shared across everyday developmental environments, albeit in the presence of variation across individuals.</p>
+<h3>Discussion</h3>
+<p>How humans acquire abstract category knowledge from diverse everyday experiences remains an open question in cognitive science. Using longitudinal egocentric recordings and computational models, we found that visual experience during childhood supports the learnability of emotion categories from a tractable number of labeled examples. Aligning visual and linguistic inputs did not improve visual category discrimination, although caregiver language contained emotion-related information that generalized to novel visual scenes and exhibited category structure shared across developmental environments. These findings suggest that visual and linguistic inputs may contribute different kinds of information to emotion concept development. Our findings align with and extend previous research showing emotion-related regularities in visual signals. Large-scale cross-cultural studies have shown that facial expressions are systematically associated with social contexts across millions of online videos 6 , and neural networks trained on large-scale object recognition datasets can be adapted to classify emotion categories from visual scenes, indicating that emotion schemas are embedded in the visual system 31, 32 . Here, we show that such representations can be learned from everyday visual inputs available to a single child. Moreover, our fitted power-law scaling curves estimate that a linear readout of these representations could achieve an AUC of .80 with approximately 2,300 labeled examples. The gradual improvement in classification with increasing labeled experience is consistent with behavioral evidence showing that emotion knowledge develops throughout early childhood 33.</p>
+<p>The learnability of emotion categories from visual experience has implications for theories of emotion development. Psychological constructionist accounts propose that emotions are constructed ad hoc, through predictions informed by prior conceptual knowledge and ongoing sensory inputs 3, 4 . Here, we show that representations supporting discrimination of emotion categories can emerge from self-supervised learning from visual experience without emotion labels or linguistic supervision during representation learning. This provides computational support for statistical learning accounts of emotional development 34 . However, it does not imply that passive learning is the only process involved in learning about emotions.</p>
+<p>Active exploration and social interaction may also help children identify category-relevant information. For example, discussions about emotional experiences are associated with children&#x27;s emotion knowledge 35, 36 , and children may actively seek explanations from caregivers about why people experience different emotions 37 . Understanding how these active social processes contribute to statistical learning during everyday experience is an important direction for future research.</p>
+<p>Although prototypes derived from caregiver utterances supported generalization to novel emotional scenes, aligning visual and linguistic inputs did not improve emotion category discrimination. These findings distinguish between accounts that posit language contains information about emotional events 38, 39 and those that suggest language processing plays a causal role in category learning 4, 18 . They are consistent with evidence that the use of emotion labels does not facilitate learning novel emotion categories 40 , and cross-cultural evidence that speakers of languages without lexical distinctions between certain emotion categories nevertheless show comparable categorical perception of these emotions to speakers of a language with such distinctions 41 . The information conveyed by utterances in our study is notable because caregivers often talk about the actions, objects, people, and situations that comprise emotional events rather than explicitly naming emotions. Such descriptions may contribute to category learning by conveying recurring features of emotional situations without directly labeling emotions. The similarity of category-specific language representations across SAYCam-S and BabyView further suggests that linguistic regularities are not unique to a single household. Although our findings do not establish that children use these recurrent signals to acquire emotion concepts, they identify an important early source of information.</p>
+<p>Several limitations of the present study point to directions for future research. First, computational learnability does not establish that children acquire emotion categories through similar mechanisms. Future work could incorporate active exploration 42 and social interaction into computational models and test whether models trained on individual children&#x27;s experiences predict those children&#x27;s own categorization behavior. Second, although we found shared emotion-related structure across the sampled environments, they reflect a restricted range of sociocultural contexts, and sampling choices in computational and neural studies can shape what can be inferred about emotion categories and function 43, 44 . Examining more diverse environments will be important for identifying universals and culturally specific structures 45.</p>
+<p>Finally, our models focused on visual and linguistic inputs, whereas children&#x27;s everyday experiences also include auditory 46 and bodily signals 47 . Additional studies of these modalities are needed to provide a comprehensive account of how emotion knowledge is acquired.</p>
+<p>In sum, early visual experience contains statistical regularities that support the learnability of emotion categories, while caregiver language provides complementary categoryrelevant information beyond explicit labels. By formally testing learnability from naturalistic developmental experience, this work offers a computational account of how abstract categories may emerge from the structure of everyday experience.</p>
+<h3>Methods</h3>
+<p>We used computational models trained on childhood visual and linguistic experience to examine whether emotion categories are learnable from early environments and whether language provides additional category-relevant information. We first evaluated visual representations learned from egocentric video using emotion-labeled images from EmoSet. We then examined whether pretrained vision-language models could align these images with individual emotion words, and whether caregiver utterances associated with visually categorized scenes supported cross-modal generalization to novel emotional images. Finally, we tested whether the linguistic regularities identified in SAYCam-S generalized across children and developmental environments using BabyView data.</p>
+<h3>Datasets</h3>
+<h3>SAYCam-S.</h3>
+<p>To ask whether emotion-relevant representations can emerge from visual and linguistic experience in a single child, we used data from SAYCam-S 9 , a longitudinal egocentric audiovisual dataset collected from one child&#x27;s everyday environment. The child wore a head-mounted camera for approximately two hours per week between six months and two and a half years of age, producing child-perspective video with transcribed speech annotations.</p>
+<h3>BabyView. To test whether emotion-related representations generalized beyond</h3>
+<p>SAYCam to a larger sample of children, we used data from BabyView 10 . At the time of data retrieval (April 21, 2026), the dataset included head-mounted recordings and speech transcripts from 37 children spanning approximately six months to three years of age, providing broader coverage of everyday environments.</p>
+<h3>EmoSet.</h3>
+<p>To assess whether different visual and multimodal representations contain information relevant to emotion categories, we used EmoSet-118K 14 , a large-scale visual emotion dataset containing 118,102 images designed to be approximately balanced across eight emotion categories: amusement, anger, awe, contentment, disgust, excitement, fear, and sadness.</p>
+<p>The emotion label for each image was validated by ten human annotators, who judged whether the image elicited its assigned emotion, and images were retained if at least seven of ten annotators voted &#x27;yes&#x27; to the assigned emotion.</p>
+<p>BabyView is substantially larger than SAYCam-S, we trained with a batch size of 64 for up to 50 epochs (instead of batch size 8 for 400 epochs as in the original CVCL schedule), corresponding to a comparable number of utterance-frame pair exposures. All other training details matched the original CVCL model.</p>
+<h3>Untrained ResNeXt50.</h3>
+<p>We also evaluated an untrained ResNeXt50 as an architectural control. The model had the same architecture as DINO-ResNeXt50 and the vision backbone of CVCL, but with randomly initialized weights, allowing us to assess whether decoding performance reflects learned representations rather than architectural structure alone.</p>
+<h3>CVCL-random.</h3>
+<p>As an untrained multimodal control, we evaluated a counterpart of CVCL. In this model, the vision encoder was the pretrained, frozen DINO-ResNeXt50-SAYCam-S or DINO-ResNeXt50-BabyView model described above, while the text encoder and cross-modal projections were randomly initialized and left untrained. This model therefore preserved the learned visual representations but lacked learned vision-language alignment. CLIP. As a pretrained multimodal reference model, we used contrastive language-image pre-training (CLIP 26 ) with a ViT-B/16 architecture implemented in OpenCLIP 49 and pretrained on LAION-2B 50 . Like CVCL, CLIP learns a multimodal embedding space through contrastive learning, but it is trained on billions of internet image-text pairs rather than on child egocentric video. Including CLIP allowed us to compare representations learned from developmentally grounded multimodal experience with those learned from large-scale web-based image-text data.</p>
+<h3>Linear probe training</h3>
+<p>We used linear probes to test whether information about emotion categories is present in the visual representations of different models. For each model, we froze the pretrained encoder and trained a linear classifier to predict EmoSet emotion categories from the extracted image features. For the DINO-ResNeXt50 model, we used the pooled output of the final convolutional backbone. For CVCL and CLIP, we used the representation produced by the vision encoder after projection into the shared image-text embedding space. During training of the linear probes, we froze all pretrained model weights and optimized only the final linear classification layer. Linear probes were trained on the predefined EmoSet training split (n = 94,481; 80%) and evaluated on the combined validation and test splits (n = 23,621; 20%). All images were resized to 224 × 224 pixels using bicubic interpolation and normalized using ImageNet mean and standard deviation values. For all models, extracted image features were L2-normalized prior to classification. To enable comparison across models with different feature dimensionalities (ResNeXt50: 2048; CVCL and CLIP: 512), we additionally projected image feature vectors to a 512-dimensional space using a fixed random Gaussian projection before classification. For each model, the projection matrix was randomly initialized once and remained fixed throughout training. The linear probe itself consisted of a single fully connected layer mapping image features to eight emotion categories. Probes were trained using cross-entropy loss and the Adam optimizer for 100 epochs, with a batch size of 64 and a learning rate of 0.0005.</p>
+<h3>Linear probe evaluation</h3>
+<p>For each model, analyses were repeated across three random seeds, which showed consistent results (Supplementary Figs. 1 and 12). Overall performance for each probe was summarized using macro accuracy and one-vs-rest area under the receiver operating characteristic curve (AUC), each computed as the unweighted mean across emotion categories.</p>
+<p>To assess category-specific performance, we also computed per-class AUC. To test whether performance exceeded chance, we generated a permutation null distribution by shuffling emotion labels across images 10,000 times while keeping model predictions and predicted probabilities fixed. One-sided p-values were computed as the proportion of permuted metrics greater than or equal to the observed metric. Uncertainty in each metric was estimated using nonparametric bootstrapping across images with 10,000 resamples. For each metric, we computed 95% confidence intervals from the 2.5th and 97.5th percentiles of the bootstrap distribution. To compare performance between models, we calculated differences in macro and per-class AUC.</p>
+<p>We estimated confidence intervals for the differences using 10,000 bootstrap resamples, with the same resampled images used for both models to preserve the paired structure of the comparison. Statistical significance was assessed using a paired permutation test with 10,000 iterations. In each iteration, the predicted probabilities from two models were randomly exchanged for each image, and the AUC difference was recalculated to generate a null distribution. One-sided pvalues were computed as the proportion of permuted AUC differences greater than or equal to the observed difference.</p>
+<h3>Sample efficiency of linear probes</h3>
+<p>To assess sample efficiency, we trained linear probes using varying proportions of the EmoSet training set (0.1%, 0.3%, 1%, 3%, 10%, 30%, and 100%). We characterized the relationship between generalization performance and training sample size by fitting a power-law function: 1 -AUC(𝐷) = 𝐿 + 𝐶𝐷 !&quot; , where D is the number of labeled training images, L is the asymptotic error, C is a scaling constant, and α is the scaling exponent. Parameters were estimated using bounded nonlinear least squares implemented in SciPy, with L constrained between zero and the minimum observed error, C constrained to nonnegative values, and α constrained between 10 -6 and 5.</p>
+<h3>Zero-shot classification of emotional scenes using emotion words</h3>
+<p>To evaluate whether pretrained vision-language models can align emotional images with emotion concept words, we conducted zero-shot classification with CVCL and CLIP. Each EmoSet image (from the combined validation and test splits; n =17,305 across six categories) was compared directly with a set of emotion category labels using the image-text similarity scores produced by each pretrained model.</p>
+<p>For each EmoSet category, we selected the category label or synonymous emotion words that were available in the vocabulary used during CVCL training (Supplementary Fig. 5). The final word sets were fun and funny for amusement; mad for anger; gross, yuck, and nasty for disgust; excited, exciting, and happy for excitement; scared, scary, and afraid for fear; and sad for sadness. Because we did not identify suitable alternative emotion words for awe and contentment, we excluded these categories and evaluated zero-shot classification across the remaining six EmoSet categories.</p>
+<p>For each image, we computed cosine similarity between the image and candidate emotion-word vectors in the multimodal embedding space. We obtained continuous category scores by taking the maximum similarity across synonyms related to each emotion category. We then used a softmax function across the six emotion categories to convert scores to probabilities.</p>
+<p>We predicted the emotion category with the highest probability and quantified performance using accuracy and AUC. We computed the macro average across categories to summarize performance. Statistical analyses followed the same permutation and bootstrapping procedures used for the linear-probe analysis.</p>
+<h3>Assignment of visual emotion category to utterances</h3>
+<p>For each video frame, we assigned an emotion label using linear probes trained on CLIP.</p>
+<p>We focused on frames for which all three random seeds produced the same predicted emotion category, and we averaged category probabilities across seeds for each seed-agreed frame.</p>
+<p>Because a single utterance can span multiple frames and neighboring frames are often visually similar, we represented each utterance by the associated frame with the highest probability for the predicted category and assigned this category to the utterance. In the primary analysis, we only retained utterances whose representative frame had a probability larger than 0.5 for the predicted category. As a supplementary analysis, we repeated the analyses without the probability threshold and found similar results (Supplementary Fig. 13).</p>
+<p>For SAYCam-S, we used the transcript data from child S in the SAYCam corpus that were used in the training of CVCL 15 . Applying the procedure above resulted in 31,495 SAYCam-S training utterances (983 amusement, 653 anger, 59 awe, 8,942 contentment, 6,338 disgust, 156 excitement, 14,126 fear, and 238 sadness). For BabyView, we analyzed utterances from the 19 English-speaking children. Applying the procedure above resulted in 251,080 BabyView utterances (19,005 amusement, 9,830 anger, 261 awe, 58,106 contentment, 65,904 disgust, 6,339 excitement, 81,251 fear, and 10,384 sadness).</p>
+<h3>Visualization of language accompanying emotional scenes</h3>
+<p>We visualized language spoken during each predicted visual emotion category across the full SAYCam-S data. For each predicted category, we selected the top 50 utterances whose representative frames had the highest probability for the predicted category. To identify words that were relatively characteristic of each predicted emotion class, rather than words that were frequent overall, we computed each token&#x27;s frequency scores relative to other predicted emotion categories. Token frequencies were computed across utterances associated with a target emotion category and across utterances associated with all other emotion categories. For each word w, we calculated the log-transformed ratio between its relative frequency within the target emotion category and across other emotion categories: where positive values indicate that a word occurred more frequently than expected relative to the corpus baseline.</p>
+<p>We generated word clouds from these frequency ratios to visualize the naturalistic linguistic contexts associated with different predicted visual emotion categories.</p>
+<h3>Cross-modal generalization from language in childhood environments to independent emotional scenes</h3>
+<p>To test whether regularities in the linguistic environment associated with different visual emotion categories generalized cross-modally to independent emotion images, we constructed a language prototype for each category from SAYCam-S training utterances and evaluated its similarity to EmoSet images using CVCL-random, CVCL or CLIP.</p>
+<p>To construct eight prototype models, we averaged the locations of utterances assigned to each emotion category across SAYCam-S in CVCL&#x27;s multimodal embedding space. We examined the contribution of explicit emotion words and their surrounding linguistic contexts by constructing language prototypes from three subsets of utterances: 1) all utterances associated with qualifying visual predictions, 2) utterances containing emotion concept words, and 3) utterances without emotion concept words. For the first two subsets, we separately constructed prototypes with emotion words retained and removed, resulting in five models in total. The number of utterances contributing to each prototype varied across emotion categories and subsets (Supplementary Table 8). As a supplementary analysis, we constructed language prototypes by grouping utterances by the emotion categories of the words they contained, rather than by the visual predictions of their paired frames.</p>
+<p>For each EmoSet image, we calculated the cosine similarity (one minus the dot product divided by the norm) between its location in the multimodal space and each language prototype, producing a scalar value per emotion category. The similarity scores were then converted to probabilities using a softmax across categories. Performance metrics and statistics were calculated in the same way as in the zero-shot classification analysis with emotion concept words.</p>
+<p>To assess the sample efficiency of cross-modal generalization, we chronologically ordered SAYCam-S utterances and constructed language prototypes from progressively larger cumulative subsets. We evaluated generalization at five checkpoints: the minimum number of utterances required to include at least one utterance per emotion category (n = 558 across eight categories), and 3%, 9%, 30%, and 100% of the qualifying utterances (total n = 31,495). Powerlaw fits were obtained using the same procedures as for the linear-probe analysis.</p>
+<h3>Generalization across datasets</h3>
+<p>To test the generalizability of the learned visual-linguistic mapping across developmental environments, we first examined whether language associated with different visual emotion categories exhibited similar organization across SAYCam-S and BabyView. Using SAYCam-Strained CVCL, we constructed one language prototype per emotion category for SAYCam-S and for each BabyView child by averaging the representations of utterances assigned to that category in the multimodal embedding space. We included seven BabyView children who had at least five utterances in each of the eight emotion categories. To remove dataset-wide differences in the embedding space and focus on relative differences among emotion categories, we centered the eight prototypes separately for SAYCam-S and each BabyView child by subtracting their mean prototype. We then calculated cosine similarity between every SAYCam-S prototype and every prototype from each BabyView child, producing an 8 ´ 8 cross-children similarity matrix for each BabyView child. Cross-children similarity was quantified as the difference between the mean cosine similarity of matching emotion categories along the diagonal and the mean similarity of all nonmatching category pairs off the diagonal. We assessed statistical significance using one-sample t-tests against zero. Ninety-five percent confidence intervals were estimated using 10,000 bootstrap iterations in which BabyView children were resampled with replacement.</p>
+<p>We then tested whether emotion-related linguistic structure sampled from BabyView could be mapped onto novel emotional images in the multimodal space learned from SAYCam-S. Language prototypes for each emotion category were constructed both from BabyView</p>
+<h3>Data availability</h3>
+<p>The EmoSet dataset is publicly available at https://vcc.tech/EmoSet. The SAYCam and BabyView datasets are available to authorized users of Databrary at https://nyu.databrary.org/volume/564 and https://nyu.databrary.org/volume/1882, respectively.</p>
+<h3>Code availability</h3>
+<p>The code supporting the findings of this study will be made publicly available upon publication at https://github.com/ecco-laboratory/LearningEmotionCategories.</p>
+<h3>DINO-ResNeXt50-SAYCam-S.</h3>
+<p>To test whether information about emotion categories can be read out from visual representations learned through self-supervised exposure to child egocentric experience, we evaluated a model pretrained on 194 hours of SAYCam-S 13 . The model uses a ResNeXt-50 12 architecture trained with DINO 11 (Distillation with No Labels), a self-supervised learning approach that learns consistent representations across augmented views of the same image.</p>
+<h3>DINO-ResNeXt50-BabyView.</h3>
+<p>We additionally trained DINO models on egocentric video from the BabyView dataset 10 . One model was trained on pooled recordings from 37 children, comprising 1,505 hours of video. To examine the consistency of learned representations across individual children&#x27;s experiences, we also trained separate models on recordings from the 10 children with the most available video data (all &gt; 60 hours). All BabyView DINO models used the same architecture, self-supervised objective, and training hyperparameters as the SAYCam-trained DINO model, except for a smaller batch size per GPU (80 vs. 128) due to memory constraints. Inspection of the training losses indicated that the BabyView models had plateaued by the end of training.</p>
+<h3>CVCL-SAYCam.</h3>
+<p>We next evaluated the Child&#x27;s View for Contrastive Learning (CVCL) model, a multimodal model trained on temporally aligned SAYCam-S video frames and speech 15 . CVCL was trained on 61 hours of transcribed video comprising 600,000 frames and 37,500 utterances, spanning six to 25 months of age. It uses the DINO-ResNeXt50-SAYCam-S model described above as the vision encoder and learns to align images and utterances in a shared multimodal space.</p>
+<h3>CVCL-BabyView.</h3>
+<p>We additionally trained the CVCL model on BabyView using the same multimodal architecture and contrastive objective. The vision encoder was the frozen DINO-ResNeXt50-BabyView model pretrained on pooled recordings from all 37 children.</p>
+<p>Because the speech transcripts provided with BabyView were generated using the English-only distil-large-v3 model 48 and validated for families reporting exclusively English use at home, we restricted multimodal training to 19 children from these families. This subset comprised 553 hours of video and approximately 336,000 temporally aligned utterance-frame pairs. Because utterances pooled across children and from utterances of individual BabyView children. We evaluated the similarity of these prototypes to EmoSet images using SAYCam-S-trained CVCL and performance metrics were computed following the same procedure as in the analysis of SAYCam-S-derived language prototypes. Finally, we tested the reciprocal direction using a CVCL model trained on BabyView.</p>
+<p>We constructed language prototypes from SAYCam-S utterances and compared them with EmoSet images in the multimodal space learned from BabyView.</p>
+<p>Information on obtaining authorized access is available at https://databrary.org/about/agreement.</p>
+<h3>Supplementary Information for</h3>
+<p>Learning emotion categories from the structure of early visual and linguistic experience Supplementary Table 1. Performance of linear probes on held-out EmoSet images. Model Class AUC 95% CI p value (one-sided) Untrained ResNeXt50 macro 0.7175 [0.7136, 0.7214] 0.0001 Untrained ResNeXt50 excitement 0.6876 [0.6789, 0.6961] 0.0001 Untrained ResNeXt50 awe 0.7984 [0.7888, 0.8077] 0.0001 Untrained ResNeXt50 amusement 0.7216 [0.7128, 0.7302] 0.0001 Untrained ResNeXt50 contentment 0.7018 [0.6924, 0.7108] 0.0001 Untrained ResNeXt50 anger 0.6511 [0.6395, 0.6624] 0.0001 Untrained ResNeXt50 fear 0.7642 [0.7541, 0.7740] 0.0001 Untrained ResNeXt50 disgust 0.6805 [0.6687, 0.6918] 0.0001 Untrained ResNeXt50 sadness 0.7351 [0.7249, 0.7452] 0.0001 CVCL-SAYCam-S macro 0.8485 [0.8454, 0.8515] 0.0001 CVCL-SAYCam-S excitement 0.8601 [0.8540, 0.8663] 0.0001 CVCL-SAYCam-S awe 0.8827 [0.8754, 0.8899] 0.0001 CVCL-SAYCam-S amusement 0.8134 [0.8060, 0.8205] 0.0001 CVCL-SAYCam-S contentment 0.8089 [0.8016, 0.8162] 0.0001 CVCL-SAYCam-S anger 0.8295 [0.8200, 0.8389] 0.0001 CVCL-SAYCam-S fear 0.8485 [0.8407, 0.8560] 0.0001 CVCL-SAYCam-S disgust 0.9159 [0.9097, 0.9217] 0.0001 CVCL-SAYCam-S sadness 0.8292 [0.8208, 0.8375] 0.0001 CVCL-BabyView macro 0.8395 [0.8363, 0.8426] 0.0001 CVCL-BabyView excitement 0.8366 [0.8299, 0.8431] 0.0001 CVCL-BabyView awe 0.8775 [0.8701, 0.8848] 0.0001 CVCL-BabyView amusement 0.8210 [0.8140, 0.8277] 0.0001 CVCL-BabyView contentment 0.7951 [0.7872, 0.8026] 0.0001 CVCL-BabyView anger 0.8220 [0.8125, 0.8315] 0.0001 CVCL-BabyView fear 0.8444 [0.8364, 0.8521] 0.0001 CVCL-BabyView disgust 0.8949 [0.8880, 0.9015] 0.0001 CVCL-BabyView sadness 0.8247 [0.8159, 0.8333] 0.0001 DINO-ResNeXt50-SAYCam-S macro 0.8634 [0.8605, 0.8663] 0.0001 DINO-ResNeXt50-SAYCam-S excitement 0.8693 [0.8635, 0.8749] 0.0001 DINO-ResNeXt50-SAYCam-S awe 0.8916 [0.8845, 0.8986] 0.0001 DINO-ResNeXt50-SAYCam-S amusement 0.8395 [0.8328, 0.8461] 0.0001 DINO-ResNeXt50-SAYCam-S contentment 0.8201 [0.8130, 0.8271] 0.0001 DINO-ResNeXt50-SAYCam-S anger 0.8507 [0.8419, 0.8591] 0.0001 DINO-ResNeXt50-SAYCam-S fear 0.8627 [0.8553, 0.8700] 0.0001 DINO-ResNeXt50-SAYCam-S disgust 0.9233 [0.9174, 0.9289] 0.0001 DINO-ResNeXt50-SAYCam-S sadness 0.8502 [0.8423, 0.8578] 0.0001 DINO-ResNeXt50-BabyView macro 0.8657 [0.8629, 0.8685] 0.0001 DINO-ResNeXt50-BabyView excitement 0.8672 [0.8613, 0.8729] 0.0001 DINO-ResNeXt50-BabyView awe 0.8943 [0.8876, 0.9010] 0.0001 DINO-ResNeXt50-BabyView amusement 0.8485 [0.8422, 0.8548] 0.0001 DINO-ResNeXt50-BabyView contentment 0.8199 [0.8127, 0.8268] 0.0001 DINO-ResNeXt50-BabyView anger 0.8565 [0.8483, 0.8646] 0.0001 DINO-ResNeXt50-BabyView fear 0.8700 [0.8629, 0.8769] 0.0001 DINO-ResNeXt50-BabyView disgust 0.9231 [0.9174, 0.9284] 0.0001 DINO-ResNeXt50-BabyView sadness 0.8463 [0.8384, 0.8540] 0.0001 CLIP macro 0.9763 [0.9753, 0.9772] 0.0001 CLIP excitement 0.9805 [0.9789, 0.9821] 0.0001 CLIP awe 0.9810 [0.9788, 0.9830] 0.0001 CLIP amusement 0.9539 [0.9510, 0.9568] 0.0001 CLIP contentment 0.9527 [0.9497, 0.9555] 0.0001 CLIP anger 0.9884 [0.9867, 0.9901] 0.0001 CLIP fear 0.9806 [0.9785, 0.9825] 0.0001 CLIP disgust 0.9930 [0.9917, 0.9941] 0.0001 CLIP sadness 0.9801 [0.9779, 0.9823] 0.0001 Supplementary Table 2. Comparison of linear probe performance between models trained on childhood visual experience and an untrained model. Class ΔAUC 95% CI p value (one-sided) DINO-ResNeXt50-SAYCam-S vs. Untrained ResNeXt50 macro 0.1459 [0.1419, 0.1498] 0.0001 excitement 0.1816 [0.1726, 0.1907] 0.0001 awe 0.0932 [0.0855, 0.1010] 0.0001 amusement 0.1179 [0.1086, 0.1273] 0.0001 contentment 0.1184 [0.1085, 0.1282] 0.0001 anger 0.1996 [0.1866, 0.2123] 0.0001 fear 0.0984 [0.0893, 0.1079] 0.0001 disgust 0.2429 [0.2310, 0.2545] 0.0001 sadness 0.1150 [0.1039, 0.1263] 0.0001 DINO-ResNeXt50-BabyView vs. Untrained ResNeXt50 macro 0.1482 [0.1444, 0.1518] 0.0001 excitement 0.1796 [0.1710, 0.1884] 0.0001 awe 0.0959 [0.0881, 0.1037] 0.0001 amusement 0.1270 [0.1179, 0.1359] 0.0001 contentment 0.1181 [0.1092, 0.1272] 0.0001 anger 0.2054 [0.1932, 0.2177] 0.0001 fear 0.1058 [0.0971, 0.1145] 0.0001 disgust 0.2426 [0.2312, 0.2546] 0.0001 sadness 0.1111 [0.1009, 0.1210] 0.0001 Supplementary Table 3. Comparison of linear probe performance between models trained on childhood visual experience alone and visual-linguistic experience. Class ΔAUC 95% CI p value (two-sided) DINO-ResNeXt50-SAYCam-S vs. CVCL-SAYCam-S macro 0.0149 [0.0130, 0.0167] 0.0001 excitement 0.0091 [0.0054, 0.0129] 0.0001 awe 0.0089 [0.0048, 0.0130] 0.0001 amusement 0.0261 [0.0211, 0.0310] 0.0001 contentment 0.0112 [0.0060, 0.0166] 0.0001 anger 0.0212 [0.0142, 0.0277] 0.0001 fear 0.0142 [0.0092, 0.0191] 0.0001 disgust 0.0074 [0.0036, 0.0111] 0.0001 sadness 0.0210 [0.0150, 0.0270] 0.0001 DINO-ResNeXt50-BabyView vs. CVCL-BabyView macro 0.0262 [0.0241, 0.0282] 0.0001 excitement 0.0306 [0.0262, 0.0352] 0.0001 awe 0.0168 [0.0127, 0.0209] 0.0001 amusement 0.0275 [0.0223, 0.0325] 0.0001 contentment 0.0248 [0.0196, 0.0300] 0.0001 anger 0.0345 [0.0270, 0.0418] 0.0001 fear 0.0256 [0.0204, 0.0308] 0.0001 disgust 0.0282 [0.0238, 0.0326] 0.0001 sadness 0.0215 [0.0154, 0.0277] 0.0001 Supplementary Table 4. Distribution of visual emotion predictions and emotion concept words in SAYCam-S and their agreement. Emotion category Emotional frames (n) Proportion of emotional frames (%) Utterances containing emotion words (n) Proportion of utterances containing emotion words (%) Visionlanguage agreement (%) excitement 1,001 0.17 152 0.41 7.89 amusement 9,631 1.62 103 0.28 7.77 anger 3,787 0.64 7 0.02 28.57 fear 156,997 26.43 64 0.17 62.5 disgust 62,073 10.45 18 0.05 61.11 sadness 1,512 0.25 64 0.17 15.62 contentment 84,614 14.25 n/a n/a n/a awe 371 0.06 n/a n/a n/a Supplementary Table 5. Cross-modal generalization performance of CVCL-random, SAYCam-S-trained CVCL, and CLIP using emotion words and SAYCam-S-derived utterance prototypes. Model Condition Macro AUC 95% CI p value (onesided) CVCL-random emotion words 0.4665 [0.4611, 0.4716] 1 CVCL-random non-emotion-word utterances 0.4775 [0.4722, 0.4827] 0.8494 CVCL-random emotion-word utterances without emotion words 0.4975 [0.4923, 0.5028] 0.6582 CVCL-random emotion-word utterances with emotion words 0.5095 [0.5042, 0.5148] 0.4684 CVCL-random all utterances without emotion words 0.4786 [0.4735, 0.4836] 0.8214 CVCL-random all utterances with emotion words 0.4785 [0.4734, 0.4837] 0.8403 CVCL emotion words 0.4928 [0.4875, 0.4980] 0.996 CVCL non-emotion-word utterances 0.6123 [0.6072, 0.6174] 0.0001 CVCL emotion-word utterances without emotion words 0.4967 [0.4916, 0.5019] 0.4723 CVCL emotion-word utterances with emotion words 0.507 [0.5017, 0.5122] 0.4325 CVCL all utterances without emotion words 0.6123 [0.6071, 0.6174] 0.0001 CVCL all utterances with emotion words 0.6078 [0.6026, 0.6130] 0.0001 CLIP emotion words 0.7244 [0.7201, 0.7286] 0.0001 CLIP non-emotion-word utterances 0.7394 [0.7350, 0.7437] 0.0001 CLIP emotion-word utterances without emotion words 0.6171 [0.6121, 0.6220] 0.0085 CLIP emotion-word utterances with emotion words 0.6584 [0.6538, 0.6629] 0.014 CLIP all utterances without emotion words 0.7467 [0.7424, 0.7510] 0.0001 CLIP all utterances with emotion words 0.7527 [0.7483, 0.7568] 0.0001 Supplementary Table 6. Cross-modal generalization performance of CVCL-random, SAYCam-S-trained CVCL, and CLIP using BabyView-derived utterance prototypes. Model Class AUC 95% CI p value (one-sided) CVCL-random macro 0.4937 [0.4896, 0.4978] 0.9987 CVCL-random excitement 0.4881 [0.4791, 0.4973] 0.9922 CVCL-random awe 0.5400 [0.5287, 0.5510] 0.0001 CVCL-random amusement 0.5252 [0.5154, 0.5351] 0.0001 CVCL-random contentment 0.4911 [0.4809, 0.5013] 0.9501 CVCL-random anger 0.4820 [0.4694, 0.4946] 0.9979 CVCL-random fear 0.4896 [0.4776, 0.5015] 0.9627 CVCL-random disgust 0.4672 [0.4540, 0.4805] 1.0000 CVCL-random sadness 0.4666 [0.4553, 0.4780] 1.0000 CVCL macro 0.5664 [0.5624, 0.5703] 0.0001 CVCL excitement 0.4421 [0.4324, 0.4517] 1.0000 CVCL awe 0.6632 [0.6523, 0.6736] 0.0001 CVCL amusement 0.5441 [0.5340, 0.5538] 0.0001 CVCL contentment 0.5347 [0.5243, 0.5455] 0.0001 CVCL anger 0.4989 [0.4863, 0.5115] 0.5614 CVCL fear 0.6392 [0.6282, 0.6500] 0.0001 CVCL disgust 0.6363 [0.6241, 0.6484] 0.0001 CVCL sadness 0.5727 [0.5607, 0.5846] 0.0001 CLIP macro 0.6583 [0.6545, 0.6620] 0.0001 CLIP excitement 0.7234 [0.7158, 0.7311] 0.0001 CLIP awe 0.5783 [0.5681, 0.5884] 0.0001 CLIP amusement 0.6238 [0.6136, 0.6342] 0.0001 CLIP contentment 0.6000 [0.5897, 0.6103] 0.0001 CLIP anger 0.6852 [0.6726, 0.6983] 0.0001 CLIP fear 0.5782 [0.5667, 0.5898] 0.0001 CLIP disgust 0.7568 [0.7467, 0.7668] 0.0001 CLIP sadness 0.7206 [0.7106, 0.7303] 0.0001 Supplementary Table 7. Comparison of cross-modal generalization performance between SAYCam-S-trained CVCL and CVCL-random using BabyView-derived language prototypes. Class ΔAUC (CVCL -random) 95% CI p value (one-sided) macro 0.0727 [0.0671, 0.0782] 0.0001 excitement -0.0460 [-0.0582, -0.0336] 1.0000 awe 0.1232 [0.1096, 0.1368] 0.0001 amusement 0.0188 [0.0039, 0.0336] 0.0114 contentment 0.0436 [0.0281, 0.0592] 0.0001 anger 0.0169 [0.0006, 0.0331] 0.0414 fear 0.1495 [0.1344, 0.1651] 0.0001 disgust 0.1690 [0.1507, 0.1871] 0.0001 sadness 0.1061 [0.0894, 0.1230] 0.0001 Supplementary Table 8. Number of SAYCam-S utterances used to construct language prototypes across six emotion categories in different conditions. Condition Total utterances (n) Excitement Amusement Anger Fear Disgust Sadness non-emotionword utterances 22,257 150 976 646 13,959 6,295 231 emotion-word utterances 237 6 7 7 167 43 7 all utterances 22,494 156 983 653 14,126 6,338</p>
+<h3>References</h3>
+<p>Russell, J. A. &amp; Barrett, L. F. Core affect, prototypical emotional episodes, and other things called emotion: dissecting the elephant. J. Pers. Soc. Psychol. 76, 805-819 (1999).</p>
+<p>Scherer, K. R. &amp; Moors, A. The emotion process: Event appraisal and component differentiation. Annu. Rev. Psychol. 70, 719-745 (2019).</p>
+<p>Barrett, L. F. The theory of constructed emotion: an active inference account of interoception and categorization. Soc. Cogn. Affect. Neurosci. 12, 1833-1833 (2017).</p>
+<p>Hoemann, K., Xu, F. &amp; Barrett, L. F. Emotion words, emotion concepts, and emotional development in children: A constructionist hypothesis. Dev. Psychol. 55, 1830-1849 (2019).</p>
+<p>Scherer, K. R. &amp; Wallbott, H. G. Evidence for universality and cultural variation of differential emotion response patterning. J. Pers. Soc. Psychol. 66, 310-328 (1994).</p>
+<p>Cowen, A. S. et al. Sixteen facial expressions occur in similar contexts worldwide. Nature 589, 251-257 (2021).</p>
+<p>Cowen, A. S. et al. How emotion is experienced and expressed in multiple cultures: a large- scale experiment across North America, Europe, and Japan. Front. Psychol. 15, 1350631 (2024).</p>
+<p>Valiant, L. G. A theory of the learnable. Commun. ACM 27, 1134-1142 (1984).</p>
+<p>Sullivan, J., Mei, M., Perfors, A., Wojcik, E. &amp; Frank, M. C. SAYCam: A large, longitudinal audiovisual dataset recorded from the infant&#x27;s perspective. Open Mind (Camb.) 5, 20-29 (2021).</p>
+<p>Long, B. L. et al. The BabyView dataset: High-resolution egocentric videos of infants&#x27; and young children&#x27;s everyday experiences. in Proceedings of Cognitive Computational Neuroscience 2025 (Cognitive Computational Neuroscience, Novato, California, USA, 2025). doi:10.32470/vbbjtb0.</p>
+<p>Caron, M. et al. Emerging properties in self-supervised vision transformers. in 2021 IEEE/CVF International Conference on Computer Vision (ICCV) (IEEE, 2021). doi:10.1109/iccv48922.2021.00951.</p>
+<p>Xie, S., Girshick, R., Dollar, P., Tu, Z. &amp; He, K. Aggregated residual transformations for deep neural networks. in 2017 IEEE Conference on Computer Vision and Pattern Recognition (CVPR) (IEEE, 2017). doi:10.1109/cvpr.2017.634.</p>
+<p>Orhan, A. E. &amp; Lake, B. M. Learning high-level visual representations from a child&#x27;s perspective without strong inductive biases. Nat. Mach. Intell. 6, 271-283 (2024).</p>
+<p>Yang, J. et al. EmoSet: A large-scale visual emotion dataset with rich attributes. in 2023 IEEE/CVF International Conference on Computer Vision (ICCV) 20326-20337 (IEEE, 2023).</p>
+<p>Vong, W. K., Wang, W., Orhan, A. E. &amp; Lake, B. M. Grounded language acquisition through the eyes and ears of a single child. Science 383, 504-511 (2024).</p>
+<p>Althaus, N. &amp; Plunkett, K. Categorization in infancy: labeling induces a persisting focus on commonalities. Dev. Sci. 19, 770-780 (2016).</p>
+<p>Lindquist, K. A. Emotions emerge from more basic psychological ingredients: A modern psychological constructionist model. Emot. Rev. 5, 356-368 (2013).</p>
+<p>Lindquist, K. A., MacCormack, J. K. &amp; Shablack, H. The role of language in emotion: predictions from psychological constructionism. Front. Psychol. 6, 444 (2015).</p>
+<p>Lindquist, K. A. &amp; Gendron, M. What&#x27;s in a word? Language constructs emotion perception. Emot. Rev. 5, 66-71 (2013).</p>
+<p>Barrett, L. F. The conceptual act theory: A précis. Emot. Rev. 6, 292-297 (2014).</p>
+<p>Hoemann, K. et al. Developing an understanding of emotion categories: Lessons from objects. Trends Cogn. Sci. 24, 39-51 (2020).</p>
+<p>Lazarus, R. S. Cognition and motivation in emotion. Am. Psychol. 46, 352-367 (1991).</p>
+<p>Frijda, N. H. Emotion, cognitive structure, and action tendency. Cogn. Emot. 1, 115-143 (1987).</p>
+<p>Scherer, K. R. The dynamic architecture of emotion: Evidence for the component process model. Cogn. Emot. 23, 1307-1351 (2009).</p>
+<p>Cowen, A. S. &amp; Keltner, D. Semantic space theory: A computational approach to emotion. Trends Cogn. Sci. 25, 124-136 (2021).</p>
+<p>Radford, A. et al. Learning Transferable Visual Models From Natural Language Supervision. in Proceedings of the 38th International Conference on Machine Learning 8748-8763 (PMLR, 2021).</p>
+<p>Bondielli, A. &amp; Passaro, L. C. Leveraging CLIP for Image Emotion Recognition. in Proceedings of the Fifth Workshop on Natural Language for Artificial Intelligence (NL4AI 2021) (CEUR-WS, 2021).</p>
+<p>Russell, J. A. In defense of a prototype approach to emotion concepts. J. Pers. Soc. Psychol. 60, 37-47 (1991).</p>
+<p>Saffran, J. R., Aslin, R. N. &amp; Newport, E. L. Statistical learning by 8-month-old infants. Science 274, 1926-1928 (1996).</p>
+<p>Ruba, A. L., Pollak, S. D. &amp; Saffran, J. R. Acquiring complex communicative systems: Statistical learning of language and emotion. Top. Cogn. Sci. 14, 432-450 (2022).</p>
+<p>Kragel, P. A., Reddan, M. C., LaBar, K. S. &amp; Wager, T. D. Emotion schemas are embedded in the human visual system. Sci. Adv. 5, eaaw4358 (2019).</p>
+<p>Gao, C., Ajith, S. &amp; Peelen, M. V. Object representations drive emotion schemas across a large and diverse set of daily-life scenes. Commun. Biol. 8, 697 (2025).</p>
+<p>Widen, S. C. &amp; Russell, J. A. Children acquire emotion categories gradually. Cogn. Dev. 23, 291-312 (2008).</p>
+<p>Ruba, A. L. &amp; Repacholi, B. M. Beyond language in infant emotion concept development. Emot. Rev. 12, 255-258 (2020).</p>
+<p>Dunn, J., Brown, J. &amp; Beardsall, L. Family talk about feeling states and children&#x27;s later understanding of others&#x27; emotions. Dev. Psychol. 27, 448-455 (1991).</p>
+<p>Tenenbaum, H. R., Alfieri, L., Brooks, P. J. &amp; Dunne, G. The effects of explanatory conversations on children&#x27;s emotion understanding. Br. J. Dev. Psychol. 26, 249-263 (2008).</p>
+<p>Frazier, B. N., Gelman, S. A. &amp; Wellman, H. M. Preschoolers&#x27; search for explanatory information within adult-child conversation. Child Dev. 80, 1592-1611 (2009).</p>
+<p>Lagattuta, K. H. &amp; Wellman, H. M. Differences in early parent-child conversations about negative versus positive emotions: implications for the development of psychological understanding. Dev. Psychol. 38, 564-580 (2002).</p>
+<p>Nencheva, M. L., Tamir, D. I. &amp; Lew-Williams, C. Caregiver speech predicts the emergence of children&#x27;s emotion vocabulary. Child Dev. 94, 585-602 (2023).</p>
+<p>Hoemann, K., Gendron, M. &amp; Barrett, L. F. Assessing the power of words to facilitate emotion category learning. Affect. Sci. 3, 69-80 (2022).</p>
+<p>Sauter, D. A., LeGuen, O. &amp; Haun, D. B. M. Categorical perception of emotional facial expressions does not require lexical categories. Emotion 11, 1479-1483 (2011).</p>
+<p>Twomey, K. E. &amp; Westermann, G. Curiosity-based learning in infants: a neurocomputational approach. Dev. Sci. 21, e12629 (2018).</p>
+<p>McVeigh, K. et al. What can machine learning discover about the nature of emotion? Trends Cogn. Sci. S1364-6613(26)00212-3 (2026).</p>
+<p>Soderberg, K. M., Ma, Y., Riels, K. M. &amp; Kragel, P. A. Systematic sampling of emotional experience is needed to model human brain function. Trends Open 1, 651-661 (2026).</p>
+<p>Harris, P. L. &amp; Cheng, L. Evidence for similar conceptual progress across diverse cultures in children&#x27;s understanding of emotion. Int. J. Behav. Dev. 46, 238-250 (2022).</p>
+<p>Flom, R. &amp; Bahrick, L. E. The development of infant discrimination of affect in multimodal and unimodal stimulation: The role of intersensory redundancy. Dev. Psychol. 43, 238-252 (2007).</p>
+<p>Faig, K. E., Smith, K. E. &amp; Dimitroff, S. J. Somatovisceral influences on emotional development. Emot. Rev. 15, 127-144 (2023).</p>
+<p>Gandhi, S., von Platen, P. &amp; Rush, A. M. Distil-Whisper: Robust knowledge distillation via large-scale pseudo labelling. arXiv [cs.CL] (2023) doi:10.48550/arXiv.2311.00430.</p>
+<p>Ilharco, G. et al. OpenCLIP. (Zenodo, 2021). doi:10.5281/ZENODO.5143773.</p>
+<p>Schuhmann, C. et al. LAION-5B: An open large-scale dataset for training next generation image-text models. in Advances in Neural Information Processing Systems 35 25278-25294 (Neural Information Processing Systems Foundation, Inc. (NeurIPS), San Diego, California, USA, 2022).</p>
+<p>Figure 1. Learnability of emotion categories from visual-linguistic experience of a single child. (a) UMAP visualization of EmoSet image representations across models. Each point represents one image colored by emotion category. (b) Performance of linear probes trained to predict emotion categories of EmoSet images from representations of an untrained ResNeXt50, CVCL, DINO-ResNeXt50 trained on SAYCam-S, and CLIP. Bars show area under the receiver operating characteristic curve (AUC). Error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. (c) Relationship between performance and number of labeled EmoSet training samples. Both axes are logarithmic. Points show mean performance across 100 randomly sampled training subsets for one-shot learning (one example per class; D = 8) and three randomly sampled subsets for each of the remaining training set sizes (0.1%, 0.3%, 1%, 3%, 10%, 30%, and 100% of the full EmoSet training set; N = 94,481). Dashed curves show power-law fits of the form 1 -AUC(D) = L + C D -α.</p>
+<p>Figure 2. Cross-modal generalization from the early linguistic environment to novel emotional scenes. (a) Schematic of language prototype construction from early visual and linguistic experience. SAYCam-S utterances were grouped according to the emotion categories predicted from their paired frames using a CLIP-based probe. Utterance representations were averaged within each predicted visual emotion category to obtain language prototypes. (b) Schematic of cross-modal generalization to EmoSet images using emotion concept words or language prototypes. Emotion words and EmoSet images were encoded by the text and vision encoders of the same visionlanguage model, respectively. Their representations in CVCL&#x27;s multimodal embedding space, together with the language prototypes constructed in (a), are visualized using UMAP after centering each set of representations separately. Classification was based on cosine similarities between the raw image and language representations. (c) Performance of CVCL-random, CVCL trained on SAYCam-S, and CLIP in predicting EmoSet categories from wordand utterance-level representations. Analyses were restricted to the six emotion categories for which emotion words were available in CVCL&#x27;s vocabulary to enable direct comparisons between concept words and language prototypes. Bars show AUC, error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. (d) Relationship between overall cross-modal generalization performance across eight categories and the cumulative number of SAYCam-S utterances used to construct language prototypes. Both axes are logarithmic. Dashed curves show power-law fits.</p>
+<p>Figure 3. Generalization of emotion-related visual-linguistic regularities across developmental environments. (a) Cross-children cosine similarity between language prototypes derived from SAYCam-S and BabyView utterances, in CVCL&#x27;s multimodal embedding space. Similarity matrices were computed between SAYCam-S and each of the seven BabyView children with at least five utterances per emotion category and averaged across children. Prototype representations were centered separately for SAYCam-S and each BabyView child before computing similarity. Darker red indicates greater positive similarity and darker blue indicates greater negative similarity. (b)Cross-children similarity compared between prototypes from the same versus different categories. Each point represents, for one BabyView child, the cosine similarity to the SAYCam-S prototype from the same emotion category relative to the average similarity to SAYCam-S prototypes from the other categories (n = 7 children). Lines connect points from the same BabyView child across models. (c) UMAP visualization of language prototypes from SAYCam-S utterances (circles) and BabyView utterances pooled across 19 children (squares), together with EmoSet images (small dots), in CVCL&#x27;s multimodal embedding space. Representations of language prototypes and EmoSet images were centered within each dataset before visualization. (d) Performance of CVCL-random and CVCL in predicting EmoSet categories from language prototypes derived separately from each of the seven BabyView children. Each point represents AUC for one child, and lines connect the same child across models. The dashed line indicates chance performance. CVCL exhibited a higher performance than the untrained control (ΔAUC = .0299, t(6) = 5.123; 95% CI [.0181, .0380], p = .0011).</p>
+<p>1 .Supplementary Figure 3 .Supplementary Figure 4 .Supplementary Figure 11. Category-specific performance of linear probes. Bars show area under the receiver operating characteristic curve (AUC) of linear probes trained to predict emotion categories of EmoSet images from representations of an untrained ResNeXt50, CVCL, DINO-ResNeXt50 trained on SAYCam-S, and CLIP. Error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. Supplementary Figure 2. Learnability and convergence of emotion-related representations across individual children&#x27;s visual experiences. (a) Performance of linear probes trained to predict EmoSet emotion categories from DINO-ResNeXt50 representations learned from each of 10 BabyView children. Each circle represents one child, plotted by the number of hours of video recordings used during pretraining and macro area under the receiver operating characteristic curve (AUC). The pink diamond indicates the SAYCam-S-trained model for comparison. (b) Pearson correlations between prediction logits from each individually trained BabyView model and those from the SAYCam-S-trained model or an untrained ResNeXt50, controlling for the ground-truth emotion category of each image. Each pair of connected points represents one BabyView child. Learnability of emotion categories from visual-linguistic experience pooled across children in BabyView. (a) Performance of linear probes trained to predict emotion categories of EmoSet images from representations of an untrained ResNeXt50, CVCL, and DINO-ResNeXt50 trained BabyView. Both BabyView models were trained on recordings pooled across children. Bars show area under the receiver operating characteristic curve (AUC). Error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. (b) UMAP visualization of EmoSet image representations across models. Each point represents one image colored by emotion category. (c) Relationship between performance and number of labeled EmoSet training samples. Both axes are logarithmic. Points show mean performance across 100 randomly sampled training subsets for one-shot learning (one example per class; D = 8) and three randomly sampled subsets for each of the remaining training set sizes (0.1%, 0.3%, 1%, 3%, 10%, 30%, and 100% of the full EmoSet training set; N = 94,481). Dashed curves are fits of the power-law form 1 -AUC(D) = L + C D -α . Examples of category-specific visual and linguistic input in SAYCam-S. (a) Example frames in SAYCam-S assigned to different emotion categories by CLIP-based linear probes. (b) Word clouds of SAYCam-S utterances accompanying the 50 highest-confidence frames for each predicted visual emotion category. Word size reflects each word&#x27;s frequency in the target category relative to its frequency across other categories. Supplementary Figure 5. Emotion words in SAYCam-S utterances. Bars show the number of utterances containing each emotion word across all data splits. The word fear was excluded from zero-shot classification because it was not present in CVCL&#x27;s training vocabulary. Supplementary Figure 6. Per-category cross-modal generalization from emotion concept words and utterance-level representations to novel emotional scenes. Performance of CVCLrandom, CVCL trained on SAYCam-S, and CLIP in predicting each of the six EmoSet emotion categories using (a) isolated emotion concept words and (b) language prototypes constructed from SAYCam-S utterances. Bars show per-category AUC, error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed lines represent chance. Supplementary Figure 7. Category-specific sample efficiency of cross-modal generalization of CVCL. Points indicate category-specific performance on EmoSet as a function of the cumulative number of SAYCam-S utterances used to construct language prototypes. Both axes are logarithmic. Dashed curves show power-law fits. Supplementary Figure 8. Cross-modal generalization from emotion concept words and utterance-level representations in SAYCam-S to novel emotional scenes. Performance of CVCL-random, CVCL trained on SAYCam-S, and CLIP in predicting EmoSet emotion categories from emotion concept words (dotted bars) and language prototypes. Language prototypes were constructed from three subsets: utterances containing emotion concept words (emotion-word utterances), utterances containing no emotion concept words (non-emotion-word utterances), and all utterances. For emotion-word utterances and all utterances, prototypes were constructed with emotion words either retained (hatched bars) or removed (solid bars). Bars show AUC, error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. Supplementary Figure 9. Cross-modal generalization from utterance prototypes defined by emotion words to novel emotional scenes. Performance of CVCL-random, SAYCam-S-trained CVCL, and CLIP in predicting EmoSet categories from language prototypes constructed from utterances containing emotion words. Utterances were grouped according to the emotion categories of the words they contained, and prototypes were constructed either with emotion words retained or with emotion words and their synonyms removed. Bars show AUC, error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. Supplementary Figure 10. Cross-modal generalization from emotion words and utterancelevel representations in BabyView to novel emotional scenes. Performance of CVCL-Babyview-random, CVCL trained on BabyView, and CLIP in predicting EmoSet categories from emotion words and BabyView-derived language prototypes. Bars show AUC, error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. Generalization of emotion-related structure across datasets and modalities. (a) Per-category performance of CVCL-random and CVCL trained on SAYCam-S in predicting EmoSet categories from BabyView-derived language prototypes pooled across 19 children. (b) Per-category performance of CVCL-random and CVCL trained on BabyView in predicting EmoSet categories from SAYCam-S-derived language prototypes. Bars show AUC, error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance. Supplementary Figure 12. Replication of linear probe analyses across random seeds. Performance of linear probes trained to predict EmoSet emotion categories from representations of an untrained ResNeXt50, CVCL, DINO-ResNeXt50 trained on SAYCam-S, and CLIP, using two additional random seeds. Bars show area under the receiver operating characteristic curve (AUC), error bars indicate 95% confidence intervals estimated by bootstrap resampling, and the black dashed line represents chance performance. Supplementary Figure 13. Results using CLIP-probe-predicted frames without a classification probability threshold. Analyses were repeated without applying the minimum classification probability threshold of 0.5 to the predicted visual emotion categories associated with utterances. (a) Performance of CVCL-random and CVCL trained on SAYCam-S in predicting EmoSet categories from emotion words and SAYCam-S-derived utterance-level language prototypes. (b) Performance of CVCL-random and CVCL in predicting EmoSet categories using BabyView-derived language prototypes pooled across 19 children. (c) Performance of CVCL-random and CVCL in predicting EmoSet categories using language prototypes derived separately from each of seven BabyView children. Each point represents one child&#x27;s macro AUC, and lines connect the same child across models. Dashed lines indicates chance performance. In a-c, bars show AUC, error bars indicate 95% confidence intervals estimated by bootstrap resampling, and black dashed lines indicate chance performance.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
