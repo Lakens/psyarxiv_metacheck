@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: What have we done? A systematic review of
+latent variable modeling approaches to study externalizing
+behaviors</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+What have we done? A systematic review of latent variable modeling
+approaches to study externalizing behaviors
+</p>
+<p class="meta">
+2026-12-08 · Metacheck 0.5.2.3 · DOI 10.1159/000508539
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Preregistration Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 2 OSF links, but no registrations. The article calls 1
+linked OSF project registered.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We found 2 OSF links, but no registrations. The article calls 1
+linked OSF project registered.</p>
+<p>The article says the study was registered, but the linked OSF page is
+a project, not a registration; a project can be changed after the fact:
+<a href="https://osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c" target="_blank">osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c</a>.</p>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-10">Repository Check</a></p>
+</div>
+<div class="d">
+<ul>
+<li>We found 0 files in 0 repositories.</li>
+<li>We did not check 1 linked preregistration or protocol as a deposit
+of data and code: <a href="https://osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c" class="uri">https://osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c</a>.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a review or meta-analysis named in the title or
+abstract; a literature search), so we do not expect an ethics
+statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>The present systematic review synthesized 183 studies which used
+latent variable models to uncover relationships between externalizing
+behaviors and cognitive, psychological, and neural variables.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-10">
+<summary>
+Repository Check
+</summary>
+<div class="fold">
+<h4 id="preregistrations-and-protocols">Preregistrations and
+protocols</h4>
+<p>The paper links these pages as a preregistration or a study protocol,
+and no data or code file was reached through them, so we did not check
+them as the paper’s repository (the table Whose Deposits gives the
+reason for each). The preregistration check reads preregistrations.</p>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Link
+</th>
+<th style="text-align:left;">
+Why
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c" target="_blank">osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c</a>
+</td>
+<td style="text-align:left;">
+the sentence calls it a preregistration, registration or protocol, and
+no data or code file was reached through it
+</td>
+</tr>
+</tbody>
+</table>
+<h4 id="whose-deposits">Whose Deposits</h4>
+<table class="dt-static">
+<thead>
+<tr>
+<th style="text-align:left;">
+Repository
+</th>
+<th style="text-align:left;">
+Cited in
+</th>
+<th style="text-align:left;">
+Whose
+</th>
+<th style="text-align:left;">
+Why
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<a href="https://osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c" target="_blank">osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c</a>
+</td>
+<td style="text-align:left;">
+text
+</td>
+<td style="text-align:left;">
+a preregistration or protocol, not a deposit
+</td>
+<td style="text-align:left;">
+the sentence calls it a preregistration, registration or protocol, and
+no data or code file was reached through it
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://osf.io/preprints/psyarxiv/e2sr7_v1" target="_blank">osf.io/preprints/psyarxiv/e2sr7_v1</a>
+</td>
+<td style="text-align:left;">
+reference list
+</td>
+<td style="text-align:left;">
+a publication, not a deposit
+</td>
+<td style="text-align:left;">
+a publication: a preprint, an article or a manuscript, not a deposit
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="https://github.com/fing-udelar/fast-krippendorff" target="_blank">github.com/fing-udelar/fast-krippendorff</a>
+</td>
+<td style="text-align:left;">
+reference list
+</td>
+<td style="text-align:left;">
+others’ code
+</td>
+<td style="text-align:left;">
+a reference by others
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="osf.io/nfgmv_v1" target="_blank">osf.io/nfgmv_v1</a>
+</td>
+<td style="text-align:left;">
+reference list
+</td>
+<td style="text-align:left;">
+a publication, not a deposit
+</td>
+<td style="text-align:left;">
+a publication: a preprint, an article or a manuscript, not a deposit
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<a href="github.com/pln-" target="_blank">github.com/pln-</a>
+</td>
+<td style="text-align:left;">
+reference list
+</td>
+<td style="text-align:left;">
+others’ code
+</td>
+<td style="text-align:left;">
+a reference by others
+</td>
+</tr>
+</tbody>
+</table>
+<p>README files were found in all repositories.</p>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 96 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 96 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 96 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Many different modeling techniques have been developed and used to identify latent constructs from observable data. Latent variable modeling approaches bring important advances to the study of externalizing psychopathology, which poses a large burden to society. The present systematic review synthesized 183 studies which used latent variable models to uncover relationships between externalizing behaviors and cognitive, psychological, and neural variables. Quantitative analyses were conducted to summarize model usage and the corresponding study designs. We found that 1) the most common approaches were latent class/profile analyses, followed by factor analyses and latent growth models; 2) Certain variables (e.g. impulsivity) are measured disproportionately often through self-report instead of cognitive performance tasks. Our results show a strong reliance on traditional methods.</p>
+<p>Finally, we provide a comprehensive overview of overlooked and promising modeling techniques, and provide decision-making tools to help researchers select modeling approaches that may help accelerate discoveries in research on externalizing behaviors.</p>
+<h3>Introduction</h3>
+<p>Some individuals engage in disinhibited and destructive behaviors (e.g. aggression, excessive risk-taking, addiction) and impose a large burden on society. Modern nosological frameworks embed such behaviors within the so-called externalizing spectrum, which encompasses a broad collection of predispositions linked to difficult behaviors that are directed towards a person&#x27;s environment or other individuals (Krueger et al., 2021). Among children, the clinical disorders characterized by these behaviors are Conduct Disorder (CD), Oppositional Defiant Disorder (ODD) or Attention Deficit (Hyperactivity) Disorder (ADD or ADHD) (Liu, 2004). These are the most common reason for parents to seek the help of a mental health professional (Danielson et al., 2021; Erskine et al., 2014). Among adults, affected individuals may be diagnosed with Antisocial Personality Disorder (Raine, 2018). People around affected individuals are often negatively impacted through victimization (Goldstein et al., 2017; Vaughn et al., 2014), resulting in far-reaching economic and social consequences (De Brito et al., 2021).</p>
+<h3>Externalizing behaviors and their correlates</h3>
+<p>Externalizing disorders and behaviors (EXT) arise out of a complex web of biopsychosocial variables. Research highlights the importance of personality and neurocognitive factors. Personality traits are arguably among the most studied sources of individual differences in relation to EXT, particularly traits typically linked to antisocial personality profiles (Brazil et al., 2018). Specifically, individuals with elevated levels of psychopathic or callous-unemotional (CU) personality traits have an increased risk of exhibiting EXT. Both concepts describe individuals who tend to show disturbances in the affective (e.g., low empathy, emotional bluntness) and interpersonal domains (e.g. manipulative tendencies, superficial charm; De Brito et al., 2021; Viding &amp; Kimonis, 2018). Psychopathic and CU-traits are overlapping but distinct constructs which differ in two ways; Firstly, whereas psychopathic traits are used to describe adults, CU-traits are typically used to describe children and adolescents. Secondly, psychopathic traits usually include a domain capturing erratic lifestyle that is often not included in measures of CU-traits (De Brito et al., 2021). Subgroups with above-average levels of psychopathic/CUtraits exist in both young and adult populations, and rates of EXT are often higher in such groups than in the general population (Castagna &amp; Kinrade, 2025; Driessen et al., 2018; Fanti et al., 2013). While most conceptualizations of psychopathy include behavioral factors by design (e.g. disinhibition), the correlation between interpersonal/emotional facets has been observed early on in children and adolescents with high levels of CU-traits and in adults with elevated psychopathic traits (De Brito et al., 2021). However, not all individuals high in psychopathic/CU-traits display high EXT (Driessen et al., 2018 , Frick et al., 2014), and personality factors alone do not provide sufficient explanation for maladaptive behaviors.</p>
+<p>There is a well-established link between externalizing behaviors and cognition as well (Blanken et al., 2017; Griffith et al., 2024; Honrath et al., 2021). Meta-analytic findings suggest both a crosssectional (Ogilvie et al., 2011) and longitudinal (Yang et al., 2022) link, indicating that higher EXT are associated with lower cognitive abilities, and that lower cognitive ability will predict future externalizing. This association varies between different domains of cognition (Griffith et al., 2024; Ruiz et al., 2023; Wallinius et al., 2016). Furthermore, the granularity at which the cognitive domain is conceptualized or measured influences the pattern of association with EXT. For example, while there is a general association between impulsivity and aggressive behaviors, the associations at the level of the subconstructs reveal distinct patterns, with higher negative urgency being related to higher levels of reactive aggression, and positive urgency being related to higher levels of proactive aggression (Hecht &amp; Latzman, 2015). Differences can be small and pose a challenging measurement problem. This is why more research in recent years has focused on additionally using neural information to help us better understand the nature of the variability (Anderson &amp; Kiehl, 2012; Seghier &amp; Price, 2018).</p>
+<p>Evidence shows that neural characteristics, such as brain volume and surface area, correlate with and are predictive of EXT (Ermer et al., 2012; Hostetler et al., 2024; Yu et al., 2023). Even though meta-analytic findings show heterogeneous associations, large individual variability (De Brito, McDonald, et al., 2021; Tully et al., 2023), and small effects (Phillips et al., 2025), some neural differences can be found already in young children (Raine, 2018). This pattern indicates that neural variables (just as cognitive and personality factors) are risk factors which may lead to expression of EXT under certain conditions (Le Berre et al., 2014; Makris et al., 2008). Each additional risk factor and their interactions compounds to a higher likelihood of EXT, and there is some evidence that understanding how different factors interact can give more precise insights into qualitative differences between individuals (Douaud et al., 2014). This requires integrating different modalities of data (e.g. cognition and neural data), which has an additive effect towards a better understanding of mental disorders (Calhoun &amp; Sui, 2016).</p>
+<p>The advantages of data integration for EXT research specifically have also become more apparent in recent years. Integration can show the first, second, or third order effects of interaction that determine to which degree and in which type of EXT an individual might engage in, and has the potential to provide an exact individual &#x27;fingerprint&#x27;, or a biopsychological profile, which then in turn relates to specific behaviors (Brazil et al., 2018; Cuthbert &amp; Insel, 2013; Friston et al., 2017; Kotov et al., 2022). This perspective is not unique to EXT research but reflects a wider trend in psychological and psychiatric research to dimensional and transdiagnostic approaches, such as the HiTOP and RDoC approaches and computational/precision psychiatry (Calhoun &amp; Sui, 2016; Kotov et al., 2022; Cheng et al., 2026). The methods used to realize these goals typically use manifest observations to make inferences about theoretical relationships between the data, using latent variable modeling approaches to do so. In the following, we will explain what these approaches have in common with each other, and why they are used in EXT research.</p>
+<h3>Latent variable modeling in externalizing behavior research</h3>
+<p>Latent variable models can translate manifestly observed behavior into an unobservable construct variable. For example, &#x27;aggressive urges&#x27; cannot be directly observed; we observe different aggressive behaviors that indirectly reflect the degree to which urges are present. This way, we infer someone&#x27;s level of aggressiveness. No single observation represents the entire construct, but in latent variable modeling one or more latent variables are assumed to be informative of the construct.</p>
+<p>The view that latent variables reflect the hidden causes behind manifest observations will be familiar to many who have taken an introductory statistics course and it is one of the most common ways to measure psychological constructs (Bollen, 2002 , Borsboom, 2008). A classical example is a factor analysis, but there are many other models which use latent variables (Bollen, 2002). Latent models can be employed for several different reasons: dimensionality or complexity reduction, identifying relationships between data points, testing theory, and others (Blei, 2014; Bollen, 2002; Hambleton et al., 1978; Wang, 2021). There are multiple advantages of latent variable models over ones which are exclusively estimated from observable ones, most of which stem from the ability to separate sources of variance. Firstly, in latent variable models the true signal is separated from the error term, which can parse variability from random noise (Cooper et al., 2019). Secondly, latent variables are often necessary to find and test relationships between psychological constructs in the first place (e.g. factor analysis).</p>
+<p>Thirdly, manifest variables are collected and measured in different ways, and may not always vary along comparable scales when data from different sources are integrated. In latent space, different scales can be estimated to a certain degree and thus more easily unified (Koch et al., 2018). Lastly, data fusion is easier in latent space as joint and unique variability of variables with different modalities can be estimated (Barkat et al., (in press); Nemati et al., 2019). Let&#x27;s say we want to investigate the interaction between aggression and attention: With latent models, we estimate the true variance of both variables from our observed data and analyze their true variance in latent space as this way the original scaling of the variable does not influence them any more (Borsboom, 2008).</p>
+<p>EXT research specifically has a long history of using latent variable modeling to investigate influences of personality, cognitive, and neural factors. Like in any other field in psychology, they define constructs (Neumann &amp; Pardini, 2014), find subgroups (Driessen et al., 2018), or find relationships between constructs (Moul et al., 2021). Additionally, there are novel developments or applications, e.g. Patrick et al., (2013), who used factor analysis to fuse psychological with neural variables. More recent advances in the development of cross-modal methods have already yielded tools that outperform classical approaches typically used to investigate the joint influence of neural, environmental, and cognitive variables on EXT (Busch et al., 2024; Paskewitz et al., 2024; Ramduny et al., 2024).</p>
+<p>While the diversity of modeling approaches has advanced EXT research, it also created fragmentation: individual researchers may not keep pace with relevant developments, and some promising methods may remain underutilized or overlooked despite their potential value. A first step towards rectifying this is to gain insight into the current state of the methodological landscape, but such a systematic overview of latent variable based methodological approaches used to study the neurocognitive and personality-based underpinnings of EXT is lacking. In this study, we sought to map this landscape. Specifically, we want to identify which methods have been used for which purpose and in which combination with different variables. Therefore, we systematically searched for a) existing latent variable modeling approaches used to study EXT, b) review which specific cognitive, psychological and neural variables have been used and how. Lastly, we wanted to highlight some alternative methods which remain underutilized in this field, make recommendations for researchers looking for the right model for their research questions.</p>
+<h3>Methods</h3>
+<h3>Search strategy</h3>
+<p>A systematic literature search was conducted on 12.12.2024 using four online databases: PubMed, Web of Science, PsycINFO and Embase.</p>
+<p>A follow-up search was carried out on 14.03.25 to add psychopathic/CU-traits. For search terms, see supplementary materials S1. A search term alert was set up during the screening process add studies on a rolling basis, which was suspended when screening and data extraction was completed on 31.07.2025. Back-and forward citation search was used on included studies. Lastly, the search was updated on 13.10.2026. Back-and forward citation search was used on included studies.</p>
+<h3>Eligibility Criteria and Study Selection</h3>
+<p>The following inclusion criteria were used for the article selection: 1.</p>
+<p>Studies assessed the associations between the behavioral EXT dimension and at least one of the following target domains: cognition, psychopathic/CU-traits, and brain measures.</p>
+<p>2. Studies had to use a latent variable modeling approach including at least one of these domains.</p>
+<p>The following exclusion criteria were used for the article selection: 1. Articles concerned case studies or clearly did not include enough participants for the chosen method.</p>
+<p>2. Studies did not examine the association between EXT and at least one of the three target domains.</p>
+<p>Gray literature was excluded. An overview of relevant dissertations can be found in the supplementary material S2.</p>
+<h3>Article Selection and quality assessment</h3>
+<p>Title and abstract screening was conducted by one researcher (ZS) on Rayyan.ai (Ouzzani et al., 2016). A random sample of 10% was screened by a second researcher, DV. Overlap of screening decisions was 99.9%, warranting no further title and abstract screening by the second researcher. Full text screening was done by ZS. A third researcher (IB) was consulted in unclear cases.</p>
+<p>For the quality assessment, each study was assessed on a scale containing 11 items rated between 0 (unsatisfactory) and 2 (fully satisfactory). We used the Newcastle-Ottawa Scale (Wells et al., 2000), a standard screening instrument for systematic reviews and meta-analyses, enriched with two additional questions used previously by Karr et al., (2018). A full list of questions can be found in the supplemental materials (S3a). All studies were assessed for quality by two researchers (ZS and DV).</p>
+<p>Researchers were blinded to each other&#x27;s ratings. Krippendorffs alpha (Hayes &amp; Krippendorff, 2007) was calculated using Fast Krippendorff (Castro, 2017).</p>
+<h3>Data Extraction and information synthesis</h3>
+<p>Data extraction included participant and study information (such as number of participants and information on demographics/recruitment), methodological and analytical information (constructs, measurement of constructs, and modeling approaches), and summary measures of results (e.g. number of factors or subgroups). We conducted frequency tests to test for over-or underrepresentation in method-variable combinations.</p>
+<h3>Transparency and openness</h3>
+<p>This study was preregistered on the Open Science Framework (https://osf.io/gf7vy/overview?view_only=e2da2631b9114da5890dc45dfc782a6c) on 18.02.2025 and followed strict PRISMA guidelines (Moher et al., 2009). The raw data, scripts, and research materials are available on the OSF repository. Additional interactive figures can be found https://zoesandle.github.io/sankey_plots_LV_review/LatentVariableSupplement.html.</p>
+<h3>Results</h3>
+<p>The literature search yielded 4797 records to be screened, 211 of which were ultimately included in this systematic review (figure 1). The included studies were published between 2000 -2026 (see figure 2), in both psychology and methodological journals. 58.3% of studies did not indicate use of their sample in any other studies, the rest used named samples (e.g. longitudinal samples or cohort studies). Of the named samples, some were used by multiple studies in our review (26.1% of overall studies) and some were not (15.6% of overall studies). The most common cohort in this systematic review was the ABCD sample (Garavan et al., 2018) with 15 uses.</p>
+<h3>Description of samples</h3>
+<p>An overview of sample demographics can be found in Table 1. In total, this systematic review included (up to) 283,231 participants. 30.36% of participants were female, 21 samples were exclusively male and four exclusively female. 19 studies did not report an exact age mean. For the ones that did report exact ages, weighted by number of participants, mean age was 25.06 (11.19), but ages were distributed according to a bimodal distribution with peaks in the &#x27;children&#x27; and &#x27;adults&#x27; age ranges. Below the age of 18, weighted mean age was 10.99 (3.76) whereas samples above the age of 18 were a mean age of 32.44 (5.03). Samples were primarily from the community (74.71%) 240,316 92.66 1 Not all samples reported gender distributions. For those samples, we assumed a 50/50 distribution. 2 Some of these samples were mixed age ranges. In those cases, half of that sample was allocated to each of the included ranges.) 3 Samples often reported multiple diagnoses. Therefore, sample numbers overlap. No percentage is calculated for the diagnosis.</p>
+<p>and often enriched specifically for lower socio-economic backgrounds, with the rest being institutional samples from prisons, youth detention centers, psychiatric hospitals, and outpatient centers. Across both community and institutional samples, parts of the samples were sometimes diagnosed (either through preexisting diagnosis or as a part of the study). The most common psychiatric diagnoses were ADHD followed by CD and ODD. Ethnic backgrounds of the samples mostly reflected their countries of origin, and 4.37% of samples were made up of predominantly ethnic minorities in their respective countries. With 89.62% samples from western backgrounds, this is slightly below average for the field of psychology (Henrich et al., 2010; Newson et al., 2018).</p>
+<h3>Quality Assessment</h3>
+<p>Overlap of quality ratings was acceptable with an average Krippendorffs alpha of 0.73. Quality in studies was generally high with an average score of 15.44 (SD = 3.18 out of a maximum of 22). For a breakdown across items see supplemental figure S3b. The most common problem was lack of reporting on missing data (42.6% of studies), although this problem has reduced in more recently published studies. 36 unique behavioral EXT variables were found (both as predictors and outcomes). A majority (54.98%) of studies investigated a single variable, 30.80% two and 11.37% three (the rest 4 and 5). A breakdown of each variable, assessment tools, reporting methods, and respective frequencies can be found in Table 2.</p>
+<h3>Measurement and modeling patterns</h3>
+<h3>Measuring externalizing behavior</h3>
+<p>In studies with only one behavioral variable, Externalizing Behavior was the most popular, whereas more specific facets (aggression, conduct problems, substance abuse) were more prominent in studies with more than one behavioral variable. Of all studies included, 71.56% assessed cognitive variables and 74 unique cognitive variables were investigated. Of these, 63.58% assessed a single cognitive variable. When studies investigate more than one cognitive variables, these variables are more likely to represents subfacets of larger constructs (e.g. Shifting and Updating rather then Executive Function), indicating a similar pattern to the behavioral variables. A breakdown of each variable, assessment tools, reporting methods, and respective frequencies can be found in Table 3.</p>
+<h3>Cognitive measures</h3>
+<p>The same tasks were often used for a variety of cognitive variables. The Stroop task (the most popular task here), for example, was used to measure 18 different variables, including executive functioning, inhibition, processing speed, working memory, impulsivity, self-regulation, and more. The</p>
+<h3>Design of studies</h3>
+<p>We observed that across studies targeting cognition and/or behavior, the more variables the study included, generally the more specific the constructs became (e.g. using planning, updating, and shifting rather than a general executive function factor). In terms of design, behavioral measures were mostly used as outcome variables, while cognitive variables were relatively more often analyzed as predictors, whereas psychopathic/CU traits were most often examined as moderators. Differences between which variables were chosen in each dimension as predictors rather than outcomes are minimal. A graph depicting the frequency of design setups can be found in supplementary figure S5.</p>
+<p>For an interactive versions of all variable overviews as well as the modeling setup network, please see our https://zoesandle.github.io/sankey_plots_LV_review/LatentVariableSupplement.html.</p>
+<h3>Description of Modeling approaches</h3>
+<p>An overview of the most common modeling approaches can be found in figure 2. It depicts model usage trends. The most used models are factor analysis (FA) and latent class/profile analysis (LCA/LPA). Both have grown perpendicular to the field. Uses of FA have shifted in recent years: fewer studies are doing exploratory and confirmatory FAs in order to investigate the structure of a construct (e.g. psychopathic traits) but rather use 82.7% of studies used a single latent variable modelling technique. The number of studies using more than one approach or innovating a new method also increased especially in the last five years, indicating a trend towards growing analytic complexity and innovation. Of the studies using combined approaches, most common combinations were factor analysis (28 times) and structural equation modeling (17 times). All studies but one used multiple methods to build on each other (e.g., using an EFA/CFA to construct latent variables whose relations are subsequently tested in a structural equation model). Only one study explicitly used two methods to test for convergence/divergence of analyses: Eadeh et al., (2021) use both a factor analysis and a network analysis to investigate cognitive deficits across different psychological disorders.</p>
+<h3>Combinations of models and variables</h3>
+<p>We conducted Chi-square and Bayesian frequency tests to quantify whether certain variable/analysis combinations were under-or overrepresented in EXT research. This was done for the behavioral and cognitive dimensions only, as there was not enough data for psychopathic/CU traits and neural variables. Tests were conducted for relative frequency distribution of usage between models, constructs, measurement tool, and reporting modality (self-vs. other report). The tests assume that each combination occurs with the same frequency, so for example a latent profile analysis for substance abuse will be used with the same relative frequency as a factor analysis with aggression. A significant pvalue in this case would mean that a combination occurs more or less often than expected (the residuals table indicates whether the combination is over-or underrepresented). Bonferroni-corrected p-values for the Chi-square tests are reported. In Chi-square tests, only 20% of the contingency table can have counts of &lt;5. For this reason, we combined some variables when conceptually possible. See supplementary material S6 for details. Four of the eight tests were significant (after Bonferroni correction; see table 4 for p-values).</p>
+<p>The significant values point to uneven representations in behavioral (externalizing) variable and assessment type, cognitive variable and model, cognitive assessment type and model, and cognitive assessment type and variable. See figure 3 for the residuals. A common rule of thumb is that residuals below minus two and above plus two are contributing to significantly uneven tables (McHugh, 2013). Although this comparison did not survive Bonferroni correction, there are some notable patterns in model use across different variables (figure 4). Despite being used substantially less often than externalizing behavior, there is more diversity in model uses in ADHD symptoms or substance use.</p>
+<p>Other variables such as criminal behavior exclusively rely on established methods. Discussion The goal of this study was to obtain an overview of analytical and methodological approaches used to uncover latent variables in externalizing behavior research. In general, our findings point out that the most dominant methods being used are latent class/profile analysis, and factor analysis (both exploratory and confirmatory). The popularity of LCA/LPA relative to FA has increased, reflecting a shift from variable-to person-centered research. Additionally, there is substantial innovation and methodological development reflected in the growing diversity of methods, which shows increased efforts to use latent variable modeling approaches to uncover specific dependencies within subgroups or mechanistic insight into cognitive processes underlying EXT. This is especially reflected in the increased use of structural equation models and computational models. This trend is also reflected in the number and type of variables under investigation, showing a trend towards broad, dimensional (symptom based) rather than categorical (diagnosis-based) research.</p>
+<p>Though method diversity within the field is growing, using multiple methods or integrating domains within the same study still isn&#x27;t the norm.</p>
+<p>The second main insight from our review pertains to measurement. There is a large amount of heterogeneity in the instruments used across different constructs and modalities. We found multiple instances of the same construct being measured with a range of tools, as well as the same tool being used to assess different constructs. Most constructs were measured through self-and other-report (except for neuroimaging data). Few analytical methods attempted to integrate these different measurement sources. However, there were some exceptions, such as the multi-trait-multi-method approach which uses SEMs to construct latent variables from indicators across domains (used in Kemp et al. (2024)), or more modern computational approaches (Busch et al., 2024).</p>
+<h3>General publication trends</h3>
+<p>Our findings are unique in EXT research, as there is no previous evaluation of methodological approaches in this subdomain, but they converge with and expand on trends observed in psychological research more broadly: Petersen et al. (2019), for example, investigated the use of LCA/LPA in child mental health research and highlighted its rising popularity. Furthermore, they also noted that a) measurement was heterogeneous b) classes are more qualitatively different from each other if they are formed from multiple rather than just one domain.</p>
+<p>Psychiatric research has also become more personcentered and more focused on prediction, which often coincides with computational modelling or machine learning, as was also pointed out by Meehan et al. (2022). However, their review did not examine latent variable models and showed and underrepresentation of disorders on the EXT spectrum: of the 228 studies in Meehan et al. (2022), only 7.1% concerned ADHD/ODD and none targeted CD.</p>
+<p>A problem identified by Meehan et al. (2022) is the lack of cross-validation or replication of results in new samples, which we can corroborate based on our own findings. The heterogeneity of constructs and measurement is also well-documented within psychology more generally (i.e. construct measurement proliferation) (Anvari et al., 2025; Wulff &amp; Mata, 2025a). In the context of the present review, this phenomenon can also be observed in the domains we targeted, as research points towards large variability in the measurement of e.g. psychopathic traits/CU traits in the psychological domain (Burghart et al., 2026), but also in the assessment of cognitive traits such as executive function (Karr et al., 2018) or impulsivity (Berg et al., 2015; Caswell et al., 2015). Not all of the problems identified in the past were corroborated by our review, such as the finding that studies on executive function studies are often underpowered (Karr et al., 2018) as can be seen by the high average N of the studies in our review.</p>
+<p>Overall, our findings are reflective of an increase in heterogeneous method use, more person-centered research, and a growing interest in child-and developmental focused research.</p>
+<h3>Notable methodological trends in EXT research</h3>
+<p>Two core implications of our results require more thorough consideration: a) construct measurement and b) analytical frameworks. Construct measurement is a challenge in any field (e.g. Ellison &amp; Williams, 2012; Wigner, 1963), but in psychology, measurement can be particularly difficult due to the inherently latent nature of the variables studied (Bollen, 2002). In EXT research, measurement problems can be especially problematic, as effect sizes are usually small and, therefore, extra sensitive to small differences in measurement/modeling choices. Moreover, EXT research in adults is often relevant in forensic psychiatry, where there can be difficult ethical trade-offs between offender rehabilitation and risk/recidivism management. These trade-offs make it highly relevant to develop measurement and assessment tools that are precise. Based on the findings of the present review, we think there are two important steps forward that can be taken with relative ease. First, the appropriateness of classical approaches to the measurement of key constructs need to be re-evaluated, especially in high-stakes settings such as forensic psychiatric clinics and penitentiaries.</p>
+<p>We found multiple occasions in which constructs were primarily assessed with instruments that are not the most suitable for obtaining measurements in the domain to which the constructs pertain. For example, executive dysfunction has been linked to reduced self-awareness (Amanzio et al., 2020), and asking individuals with such dysfunctions to self-report on their own executive functioning requires a level of self-awareness that they may not possess. Therefore, the collected self-report data (e.g. from the BRIEF) will not be a reliable index of executive functioning. Instead, using cognitive performance tasks known to tap into executive functioning is more likely to offer more reliable data. Our results also show a statistically significant overrepresentation of self-report measures is particularly pronounced in the measurement of impulsivity. This is striking given that it has been widely documented that survey and experimental measures of impulsivity are mostly uncorrelated and likely reflect different constructs (Berg et al., 2015; Caswell et al., 2015; Enticott et al., 2006; Sharma et al., 2014). We recognize that one advantage of using self-report to measure cognitive variables can be useful (e.g. for neuropsychological screening), but recommend researchers to rely more on cognitive performance tasks to capture cognitive processes. Moreover, within-domain mutual correlations are typically to be stronger than between-domain correlations (Patrick et al., 2013), further highlighting the importance of using domaincongruent instruments. If the goal is to use converging evidence from multiple sources, the multi-trait multi-method approach can be used (Koch et al., 2018).</p>
+<p>Second, the field should try to manage construct/measurement proliferation (Anvari et al., 2025) by using standardized explanations for why a new construct or measurement needs to be introduced (Elson et al., 2023). We found multiple instances of the so called &#x27;jingle-jangle&#x27; fallacy (e.g. (Wulff &amp; Mata, 2025a , 2025b) which describes the related problems of &#x27;jingles&#x27; (the same construct is assessed with different instruments), and &#x27;jangles&#x27; (the same instrument is used for different constructs).</p>
+<p>Almost all constructs and instruments we examined as part of our review suffered from this problem. For instance, executive function was measured in over forty different ways. We recommend researchers use existing tools and checklists to make their research more comparable and/or check whether they are introducing a genuinely new construct (see also Elson et al., 2023; Hommel et al., 2025).</p>
+<p>The last consideration is the appropriateness of the analytical framework. In our review, most constructs were investigated more than half the time with either a factor analysis or a latent class/profile analysis to construct a latent variable and then followed up with simple analyses of correlations or regressions to test for the associations. Results from such an analysis are not wrong, but they are often descriptive and fail to offer a clear embedding in mechanistic insights or causal explanations. They cannot uncover more complex relationships even though the added value of considering such interactions is becoming increasingly clear (Brazil et al., 2018; Patrick et al., 2013; Viding et al., 2023). We believe research would benefit from more methodological diversity in terms of modeling approaches, and looking beyond the own field into neighboring disciplines to find innovative ideas. In the following paragraph, we give some examples.</p>
+<h3>Analytical traditions and new opportunities</h3>
+<p>Finding the right analytical approach is not an easy task, but there are many examples of promising and useful approaches that have not yet been embraced in EXT research. Offering a comprehensive list of each latent variable modeling approach is beyond the scope of this paper, but we want to give some concrete suggestions for researchers that may yield substantial new leads. In figure 5a we present a decision tree that navigates between all latent variable modeling approaches which have been used by at least one study in our review. For a clickthrough (more comprehensive) version of this tree please open https://decisiontree-latentvariables-externalizing.streamlit.app/, and for a searchable database of included studies please open https://studyexplorer-latentvariables-externalizing.streamlit.app/. Second, in figure 5b we show how model space can be mapped along three different axes, and how the current landscape occupies this model space. A more detailed explanation follows.</p>
+<p>Any statistical model rests on a probabilistic interpretation and a set of assumptions which vary depending on the framework (Wild et al., 2018). Categorizations/taxonomies of modeling approaches and methodologies will never completely accurate as there are many modeling approaches which combine aspects of different frameworks. We establish three different axes along which different modeling approaches can be categorized (with the understanding that this is a schematic representation). The first of these axes is Bayesian vs frequentist. Frequentism is the most common framework used in psychology, followed by Bayesian statistics which is increasing in popularity (König &amp; Van De Schoot, 2018). This increase is due to additional possibilities offered by Bayesian statistics, such as quantifying uncertainty, being robust against small sample sizes, integrating prior information, and more. The differences between Bayesian and frequentist statistics have been discussed at length by other researchers (van de Schoot et al., 2021). The second axis we introduce is the parametric vs nonparametric one. &#x27;Parametric&#x27; describes the degree to which certain assumptions have to be Below is a table with short explanations of each approach (more detailed explanation in text), examples, and further reading.</p>
+<p>met for statistical inference to be valid. Often, analyses presuppose a fixed form, such as the shape of a regression or the number of latent factors.. Nonparametric approaches relax these assumptions. They can be both frequentist (Wasserman, 2010) and Bayesian (Gershman &amp; Blei, 2012). Bayesian nonparametric models (see also figure 5b) adapt to the complexity of the data, meaning that they circumvent this &#x27;selection problem&#x27; where various fit criteria are used to determine the optimal regression shape or number of latent factors or clusters (Chaku et al., 2022; Paskewitz et al., 2024; Preacher et al., 2013; Wendt et al., 2019). Most common modeling approaches (like e.g. factor analysis) are usually used in their frequentist parametric form but have equivalent approaches which are Bayesian and/or nonparametric (Gershman &amp; Blei, 2012; van de Schoot et al., 2021).</p>
+<p>Lastly, both the Bayesianfrequentist and the parametric -nonparametric axes describe the statistical and mathematical assumptions or computations of a modeling approach. A more philosophical difference is the one between data-driven --theory-driven approaches. Data-driven approaches are more exploratory, often correlational, whereas theory driven approaches are confirmatory and/or explicitly test causal/mechanistic explanations. A data-driven approach asks: &quot;What can we find in these data?&quot;, whereas a theory-driven approach asks: &quot;This is what I think is happening. Do the data agree?&quot;. An easy example to illustrate the difference is exploratory/confirmatory factor analysis. While an exploratory factor analysis finds factors based on correlations in the data, confirmatory factor analysis requires the researcher to specify a model and test the fit of the model to the data they have.</p>
+<p>All three of the axes presented overlap with each other. For example, a confirmatory factor analysis is typically frequentist, parametric, and theory driven. An example of a nonparametric, Bayesian, exploratory model that finds latent factors in the data would be the Indian Buffet Process (Ghahramani &amp; Griffiths, 2005; Ruiz et al., 2023). In figure 5b, we show a conceptual map of the model space along these three axes and present the frequency with which the modeling approaches in our review are represented here. The overwhelming majority of approaches used in the studies are in the frequentist, parametric, and theory-driven corner. Only a few studies use approaches which are nonparametric, Bayesian, or data driven, and some combinations remain completely unexplored. The cube on the right shows four frameworks/methodological approaches that slot into those underexplored spaces (further explanation can be found in the table below and also follows here). A detailed explanation of each is beyond the scope of this paper, and interested readers are referred to more focused articles. The purpose here is to provide a guide for further study and illustrate that we can begin to tackle some of the challenges currently facing psychological research by simply using methods which already exist (and are often more commonplace in other fields).</p>
+<p>One such method is causal modeling. Most scientists researching EXT are trained in correlational methods that cannot prove causality. However, there is an entire branch of mathematics and statistics focused on determining causal relationships: Causal modeling can estimate causal links even from cross sectional data (Pearl, 2009). It relies on modeling shared variance in a network where influence is controlled for each other variable. Causal modeling can be both Bayesian and frequentist, is typically a parametric approach, and mostly theory driven. Another uncommon but promising direction is robust statistics. Robust statistics forms another family of statistics, which includes methods that are suitable for dealing with data that may contain e.g. potentially influential outliers. One key feature of robust methods is that they are less sensitive to the influence of such deviations and outliers (Maronna et al., 2019) and can quantify the influence of abnormal patterns through an influence function. Robust statistics can also be powerful when data deviates from the normal distribution. Robust methods are mostly frequentist and can be either parametric and nonparametric. They are mostly theory driven as core aspects of robust statistics such as the influence function are bounded by statistical theory. A final example is from a family of approaches embedded within statistical/machine learning. This family of methods are becoming more and more popular currently (Meehan et al., 2022) due to their powerful predictive abilities, ability to handle high-dimensional or otherwise complex data structures, and -in the case of some methods such as a neural network -ability to model nonlinear interactions (Bzdok &amp; Meyer-Lindenberg, 2018; James et al., 2017).</p>
+<p>The term machine learning covers a very wide range of different methods, which can be frequentist, Bayesian, nonparametric and parametric, and which are mostly data-driven/predictive (although not always). All of the frameworks/methods presented are not restricted to latent approaches. Examples of latent variable modeling approaches in each of these can be found in the table in figure 5b. Within all these possibilities, there are many models and methods which accurately reflect the complexity of the relationships we try to investigate in EXT research, while still offering reasonably parsimonious explanations. In our view, a necessary step towards making significant discoveries is to adopt a more open attitude and develop more curiosity about methods that are well-established in other fields of study outside of psychological research. This would not only broaden the scope of the analytical tools used in EXT research, but also promote cross-fertilization and collaboration between fields that may have been disconnected historically. While our review identified trends and possible new avenues for future research, there are also some potential caveats that need to be considered.</p>
+<h3>Limitations</h3>
+<p>We chose latent variable modeling as most analytical frameworks for examining complex interactions use latent space in some way. This constraint in our search means that we did not included any modeling approaches without latent variables, such as ANOVAS, regressions, and many machine</p>
+<h3>Conclusion</h3>
+<p>The use of latent variable modeling approaches in researching externalizing and antisocial behavior has been instrumental in investigating foundational concepts and mechanisms in the field. New answers also produce new questions, so as our knowledge of these types of behaviors grows, so does the necessity of building better and more nuanced models and exploring new modeling approaches to understand them.</p>
+<p>Our review provides insight into this methodological diversity. Although developments are underway, the majority of studies still rely on analysis of single dimensions with single models. This hinders progress towards an integrative view of behavior, cognition, psychology and neural variables which can be tailored to the individual needs of patients and provide personalized treatment. An integrative approach can use information from many dimensions, see how they relate to each other, and find out how and more importantly why people engage in behaviors that are harmful to them, their environment, and society.</p>
+<h3>Funding</h3>
+<p>ZMS, IAB, and AV were supported by a VIDI grant awarded by the Dutch Research Council (VI.Vidi.221G.017)</p>
+<p>Supplemental Material for Latent Variable in Externalizing review S1 Search terms. TS=((&quot;latent&quot; or &quot;hidden&quot;) and (profil* or featur* or factor* or variab* or cluster* or &quot;component&quot;) or &quot;machine learning&quot; or &quot;computational model&quot; or &quot;computational modelling&quot; or &quot;reinforcement learning&quot; or &quot;RL&quot; or &quot;multi modal&quot; or &quot;data fusion&quot; or &quot;fMRI&quot; or &quot;rs-fMRI&quot; or &quot;magnetic resonance&quot; or &quot;resting state fMRI&quot;) AND TS=(&quot;cognitive control&quot; or &quot;executive function&quot; or &quot;executive functioning&quot; or &quot;attention*&quot; or &quot;disinhibit*&quot; or &quot;self-control&quot; or &quot;inhibit*&quot; or &quot;impuls*&quot; or &quot;working memory&quot; or &quot;planning&quot; or &quot;shifting&quot; or &quot;updating&quot;) AND TS=(&quot;hostile&quot; or violen* or antisocial behav* or anti-social behav* or &quot;conduct disorder&quot; or &quot;conduct problems&quot; or CD or disruptive behav* or &quot;DBD&quot; or &quot;ODD&quot; or &quot;oppositional defiant disorder&quot; or oppositional behav* or aggress* or externaliz* or &quot;anger&quot; or &quot;behavioral dysregulation&quot; or callous* or manipulative*)</p>
+<p>Follow up search on 15.03.2025 OR (psychopath* OR &quot;CU trait*&quot; OR &quot;callous-unemotional&quot; or &quot;callous unemotional&quot;) S2 Gray Literature. Author Year Name of Dissertation Model Predictor Var/IV Outcome Var/DV Eugene Wang 1999 The use of structural modeling techniques to predict violence potential in mentally ill male prisoners. * Structural Equation Model Anger; antisocial personality style; current violent offense; Ethnicity; Impulsivity Physical Aggression; Verbal Aggression Hyein Chan 2009 Children&#x27;s attentional and behavioral persistence and the development of externalizing behavior problems: A process oriented perspective spanning early childhood through the school-age years. Latent Growth Curve Analysis Effortful Control Externalizing Behavior Adam Cassidy 2010 Unity and diversity of executive functioning across childhood and adolescence: Latent factor structure and associations with subclinical emotional and behavioral problems. ** Confirmatory Factor Analysis Executive Function Psychosocial Development Ariel Williamson 2016 Self control and aggressive behavior during the transition to adolescence: findings in a Venezuelan sample. Confirmatory Factor Analysis Self Control Aggression Andrew Douglas Gill 2017 Validation of the triarchic model of psychopathy in youth. Confirmatory Factor Analysis Psychopathic Traits Disinhibited Behavior Jessica Bodie 2017 Characterizing and validating proactive and reactive aggression classes in a prospective sample. Latent Class Analysis aggressive behaviors Executive Function Danielle Oster 2017 Pathways to substance use and sexual risk behavior among college students with ADHD symptomatology. Confirmatory Factor Analysis; structural equation model Executive Function ADHD symptmoms; Substance Use Lee Propp 2020 Psychopathological and neuropsychological endophenotypes of children with disruptive behaviour. Latent Class Analysis Executive Function Conduct Problems Michelle Fenesy 2020 Executive functioning and psychopathology across development. *** Latent Profile Analysis Executive Function ADHD symptoms Nathaniel Haines 2021 Integrating trait and neurocognitive mechanisms of externalizing psychopathology: A joint modeling framework for measuring impulsive behavior. **** Bayesian Generative Model Impulsivity Externalizing Behavior S4 Full tables for variable counts in behavioral and cognitive variables. Supplementary material 4a. Table of full counts of behavioural variables. Variable N Tool N Reporting Type N Externalizing Behavior 69 Achenbach Behavioral Assessments (ASEBA) 65 Self Report 101 Aggression 58 Study Specific 21 Other Report 92 Substance Use 48 DSM-based assessment 20 Clinical Assessment 24 Conduct Problems 35 Official Records 20 Observational 11 Criminal Behavior 35 Kiddie Schedule For Affective Disorders And Schizophrenia (K-SADS) 13 Interview 7 ADHD Symptoms 29 Buss-Perry Aggression Questionnaire (BPAQ) 11 Official Records 6 Antisocial Behavior 13 Reactive-Proactive Aggression Questionnaire (RPQ) 10 Not reported 1 Disruptive Behavior 10 Strengths and Difficulties Questionnaire (SDQ) 9 Psychopathology 8 Drug Use Disorders Identification Test (DUDIT) 8 Rule-Breaking 6 Self Report Delinquency (SRD) 7 ODD 5 Disruptive Behavior Disorders Questionnaire (DBQ) 5 Behavioral Impulsivity 5 Conners Parent Rating Scale (CPRS) 5 Prison Behavior 3 Behavior Assessment System For Children Parent Rating Scale (BASC-2-PRS) 5 Risky Sexual Behavior 2 Aggression Questionnaire (AQ) 4 Behavioral Inhibition 2 Gadow &amp; Sprafkin scales (CSI-4, YI-4, AS-4) 4 Hyperactivity 2 Semi-Structured Assessment For The Genetics Of Alcoholism (SSAGA) 4 Classroom Behavior 1 Observations 3 Externalizing Behavior 1 Self Report Psychopathy Scale (SRP) 3 Workplace Deviance 1 Fagerström Test for Nicotine Dependence (FTND) 3 Sexual Violence 1 Lifetime History Of Aggression Scale (LHA) 3 Behavioral Disinhibition 1 Adult ADHD Self Report Scale (ASRS) 3 Oppositional Behavior 1 Self Reported Offending 2 Irritability 1 General Delinquency Seriousness Classification (GDSC) 2 School Suspension 1 Relational Aggression Scale 2 Intimate Partner Violence 1 Strengths And Weaknesses Of ADHD Symptoms And Normal Behavior 2 Intermittent Explosive Disorder 1 MacArthur Community Violence Risk Assessment 2 Educational Outcomes 1 Child Behavior Questionnaire (CBQ) 2 Risk Taking 1 Wender Utah Rating Scale (WURS) 2 Peer problems 1 Adolescent Health Self Report Delinquency (AHSRD) 2 Dating Abuse 1 UPPS-P 2 European School Survey Project on Alcohol and Drugs 2 The Conduct Problems Scale 2 Crime and Analogous Behaviors (CAB) 2 Antisocial Behavior Questionnaire (ABQ) 2 Disruptive Behavior Disorders Rating Scale (DBD) 2 Children&#x27;s Social Behavior Scale-Teacher Form (CSBS-T) 2 The Relational Aggression Questionnaire (RAQ) 1 Personality Assessment Inventory-Adolescent 1 Daily Drinking Questionnaire 1 Brief Young Adult Alcohol Consequences Questionnaire 1 Short Drug Abuse Screening Test 1 Forms And Functions Of Aggression Questionnaire 1 Substance Abuse Factor Scale 1 Future Likelihood Of Criminal Behavior (Designed For Transam) 1 Measure Of Criminal Attitudes And Associates 1 The Parents&#x27; And Teachers&#x27; Report Of Reactive And Proactive Behaviors 1 Offender Assessment System 1 Drug Abuse Screening Test 1 Structured Interview Based On Conflict Tactics Scale 1 Frequency Of Substance Use 1 Peer Conflict Scale (PCS) 1 MAYSI-2 Alcohol/Drug Use (ADU) Scale 1 Externalizing Spectrum Inventory (ESI) 1 Self Report Of Offending Scale (SRO) 1 Substance Use/Abuse Inventory 1 CSAP (Center For Substance Abuse Prevention) Student Survey 1 Aggression Rating Scale (ARS) 1 Behavioral Inhibition System (BIS) 1 Adult Self Report (ASR) 1 The Computerized Diagnostic Interview Schedule (ASPD) 1 Substance Use Questionnaire (SUQ) 1 Aggressive Incident Coding Scheme (AICS) 1 Latent Variable Made Up Of PAI Scores 1 Aggression, Reactivity, Fear (ARF) 1 The Problem Behavior Frequency Scale 1 Symptom Checklist-90-Revised (SCL-90R) 1 Behavior Rating Inventory Of Executive Function (BRIEF) 1 Types Of Aggression Rating Scale 1 Barratt Impulsivity Scale (BIS) 1 Children&#x27;s Aggression Scale (CAS-P &amp; CAS-T) 1 Maudsley Diagnostic Interview 1 Michigan Alcoholism Screening Test (MAST) 1 Development And Well-Being Assessment (DAWBA) 1 Short Inventory Of Problems-Revised (SIP-R) 1 Children&#x27;s Interview For Psychiatric Syndromes-Parent Version (P-CHIPS) 1 Multisite Multimodal Treatment Study Of Children With ADHD (MTA) SNAP-IV (SNAP) 1 Mini-International Neuropsychiatric Interview For Children And Adolescents (MINI-KID) 1 Youth Level Of Service/Case Management Inventory (YLS/CMI) 1 Social Skills Rating Scale (SSRS) 1 Not Reported 1 Child Symptom Inventory (CSI) 1 Conners&#x27; Adult ADHD Rating Scales (CAARS) 1 Disruptive Behavior Rating Scale-Parent And Teacher Versions (DBRS) 1 Young Adult Alcohol Problems Screening Test 1 Peer Conflict Scale-20 (PCS-20) 1 Conduct Disorder Screener (CDS) 1 Buss-Warren Aggression Questionnaire 1 Child Behavior With Peers Questionnaire 1 Child Self-Regulation And Behavior Questionnaire (CSBQ) 1 Barkley Adult ADHD Rating Scale (BAARS) 1 Diagnostic Interview For Children And Adolescents For Parents Of Preschool And Young Children (DICA) 1 Clinical Diagnostic Interview Scale (CDIS) 1 Youth Substance Use Interview 1 Behavioral Inhibition/Activation System (BIS/BAS) 1 Severity Of Alcohol Dependence Questionnaire 1 Comprehensive Addiction Severity Index 1 National Institute On Drug Abuse Quick Screen 1 National Survey On Drug Use And Health 1 Screen For Children&#x27;s Affective Reactivity-Home (SCAR-H) 1 Semi-Structured Assessment For Drug Dependence And Alcoholism 1 Weiss Functional Impairment Rating Scale-Parent Report (WFIRS-P) 1 Personality Diagnostic Questionnaire 1 Impulsive/Premeditated Aggression Scale (IPAS) 1 Modified Overt Aggression Scale 1 Drinking And Drug History Forms For Children/Youth 1 Domain Specific Risk Taking (DOSPERT) 1 Young Mania Rating Scale (YMRS) 1 Alcohol Tobacco Caffeine Use Questionnaire (ATC) 1 Risky, Impulsive, and Self-Destructive Behavior Questionnaire (RISQ) 1 Emotional and Behavioral Problem Scale 1 Inventory of Peer Relations 1 SPECTRA: Indices of Psychopathology 1 Cyber Dating Abuse Victimization and Perpetration Scale 1 Nova Scotia Modified IOWA Conners (NISC) 1 Composite International Diagnostic Interview (CIDI) 1 Delinquency Scale 1 Drugs Used 1 Instances Of Institutional Violence 1 DISCAP 1 Checkmate Plus Youth Inventory-4 (YI-4) 1 Adolescent Symptom Inventory-4 1 Substance Use Questionnaire (SUQ) 1 The Computerized Diagnostic Interview Schedule (ASPD) 1 Externalizing Spectrum Inventory (ESI) 1 Aggression Rating Scale (ARS) 1 CSAP (Center For Substance Abuse Prevention) Student Survey 1 Substance Use/Abuse Inventory 1 Self Report Of Offending Scale (SRO) 1 Sexual Crime Behavior Factors 1 Checkmate Plus Youth&#x27;s Inventory-4 (YI-4) 1 Self Report Psychopathy Scale (SRP) 1 Supplementary material 4b. Table of full counts of cognitive variables. Variable N Tool N Task N Reporting type N Impulsivity 42 Study Specific Selection of Exp. Task(s) 67 Digit Span 19 Experimental 86 Executive Function 40 UPPS-P 14 Stroop 17 Self Report 51 Inhibition 20 Barratt Impulsivity Scale (BIS) 14 Flanker Task 14 Other Report 34 Working Memory 20 Behavior Rating Inventory Of Executive Function (BRIEF) 11 Stop Signal 14 Ability Test 9 Reward Learning 16 NIH Toolbox 9 Dimensional Change Card Sort 11 Observational 5 Emotion Regulation 10 Wechsler Scales 7 Trail Making Test 9 Not reported 2 Self Control 9 Child Behavior Questionnaire 5 Continuous Performance Task 9 Ema 1 IQ 9 Delis-Kaplan Executive Function System (D-KEFS) 4 Tower of London 8 School Records 1 Shifting 9 Friedman Test Battery (Computerized) 4 List Sort 8 Cognitive Ability 8 Early Adolescent Temperament Questionnaire-Revised (EATQ-R) 4 Go/NoGo Task 8 Attention 8 Weinberger Adjustment Inventory (WAI) 4 Verbal Fluency Test 7 Processing Speed 8 Woodcock-Johnson Test 4 Block Design 7 Effortful Control 7 Shipley Institute Of Living Scale 3 Vocabulary 7 Sensation Seeking 6 Social Skills Rating Scale (SSRS) 3 Letter Number 7 Inattention 5 Cambridge Neuropsychological Test Automated Battery (CANTAB) 3 Matrix Reasoning 6 Learning/Memory 5 Child Behavior Checklist (CBCL) 3 Similarities 5 Self Regulation 4 Brief Sensation Seeking Scale (BSSS) 2 Picture Concepts 5 Planning 4 Self-Control Scale (Grasmick, 1993) 2 Coding 5 Updating 4 Executive Skills Questionnaire (ESQ) 2 Comprehension 5 Episodic Memory 4 Antisocial Process Screening Device-Youth Version (APSD) 2 Symbol Search 5 Empathy 3 Sensation Seeking Scale (SSS) 2 Pattern Comparison 5 Decision Making 3 Difficulties In Emotion Regulation Scale (DERS) 2 Word Context Test 4 Cognitive Control 3 Conners Parent Rating Scale (CPRS) 2 Sorting Test 4 Language 2 Penn Computerized Neurocognitive Battery (CNB) 2 Twenty Questions Test 4 Emotion Recognition 2 Emotion Regulation Checklist (ERC) 2 Design Fluency Test 4 Emotional Reactivity 2 Behavioral Inhibition/Activation Scales (BIS/BIAS) 2 Proverb Test 4 Cognitive Flexibility 2 Dickman Impulsivity Inventory 2 Picture Sequence Memory 4 Fluid Intelligence 2 Personality Inventory For DSM-5 -BRIEF Form-Disinhibition Scale 1 Picture Vocabulary 4 Visuospatial Processing 1 Low Self-Control Scale (LSCS) 1 Monetary Incentive Delay Task 4 Verbal Abilities 1 Griffith Empathy Measure 1 Antisaccade 4 Negative Urgency 1 Interpersonal Reactivity Index (IRI) 1 Keep Track 4 Positive Urgency 1 Study Specific 1 Letter Memory 4 Persistence 1 Delis Rating Of Executive Function (D-REF) 1 Spatial N-Back 4 Risk Taking 1 Eysenck Impulsiveness Scale 1 Number-Letter 4 Response Inhibition 1 Antisocial Process Screening Device (APSD) 1 Iowa Gambling Task 4 Response Variability 1 Gadow &amp; Sprafkin scales (CSI-4, YI-4, AS-4) 1 Delay Discounting Task 4 Arousal 1 Social-Emotional Assets And Resilience Scale (SEARS) 1 Wisconsin Card Sorting Test 4 Temperament 1 Missouri Assessment For Genetics Interview For Children (MAGIC) 1 Spatial Span 4 Incentive Salience 1 Video Observation Coding 1 Emotional N-Back 4 Negative Emotionality 1 Inattention Subscale Of ADHD Rating Scale 1 Color Word Inference Test 3 Disinhibition 1 Novelty Seeking Scale 1 Color-Shape 3 Frustration Tolerance 1 Zuckerman Sensation Seeking Scale 1 Oral Reading Recognition 3 Visuospatial Reasoning 1 Laboratory Frustration Task Observations 1 Operation-Word Span Test 3 Conitive Flexibility 1 Preschool Self-Regulation Assessment (PRSA) 1 Auditory Consonant Test 3 Sustained Attention 1 Classroom Observation 1 Category Switch 3 Complex Cognition 1 Behavior Assessment System For Children Parent Rating Scale (BASC-2-PRS) 1 Rey Auditory Verbal Learning Test 2 Social Cognition 1 Bracken School Readiness Composite Score 1 Little Man Task 2 Reward Sensitivity 1 NEPSY-II Battery 1 Porteusz Maze 2 Comprehensive Adult Student Assessment Survey (CASAS) 1 Beads Task 2 Adult Temperament Questionnaire 1 Statue 2 Strengths and Difficulties Questionnaire (SDQ) 1 Tower Of Hanoi 2 Ecological Momentary Assessment 1 Head-Toes-Knees-Shoulders Task 2 Brief Self-Control Scale (BSCS) 1 Shapes 2 Sensation Seeking Scale 1 Tapping Task 2 Behavior Regulation Index 1 Whisper 2 Early Years Toolbox 1 Lab Gift 2 Child Self-Regulation And Behavior Questionnaire (CSBQ) 1 Turtle/Rabbit 2 Task Completion And Behavior 1 Tower Task 2 Peabody Vocabulary Test 1 D2 2 Basic Empathy Scale (BES) 1 Cambridge Gambling Task 2 Maths 7 Standardised Age 1 Sustained Attention Task 2 Teacher Observation Of Classroom Adaptation-Revised (TOCA-R) 1 Attention Network Test 2 Addictions Neuroclinical Assessment (ANA) Battery 1 Probabilistic RL-Task 1 Barkley Deficits In Executive Function Scale (BDEFS) 1 Diagnostic Analysis Of Nonverbal Accuracy Scale-2 (DANVA-2) 1 Emotion Regulation Questionnaire (ERQ) 1 Doors Task 1 Cognitive Emotion Regulation Questionnaire-Short (CERQ-S) 1 Conditional Associative Learning Task 1 Behavioral Emotion Regulation Questionnaire (BERQ-S) 1 Delayed Alternation 1 Dimensions Of Temperament Scale-Revised (DOTS-R) 1 Six Boxes 1 Cognitive Emotion Regulation Questionnaire 1 Delayed Response 1 TestMyBrain Suite 1 Visual Attention 1 Emotional and Behavioral Problems scale 1 Shape School 1 Observation of Classroom Adaptation-Revised (POCA) 1 Color Word Inference Test 3 Grass/Snow 1 Day/Night 1 Bird/Dragon Task 1 Circle 1 Spatial Working Memory 1 Intradimensional/Extradimensional Set Shift 1 Reading Span 1 Finger Windows Backwards 1 Corsi Blocks 1 Conflict Control Task 1 Auditory Attention and Response Set Task 1 Faces Memory 1 Verbal Memory 1 Visuomotor Precision 1 Arrows 1 Geometric Puzzles 1 Route Finding 1 Snack Delay 1 Tongue 1 Anticipation, Conflict, Reward Task 1 Cognitive Attention Shifting Task 1 Digit-Symbol Test 1 Stoplight Task 1 Grid Task 1 Visuospatial Working Memory Task 1 Word Recall 1 Listening Recall 1 Dot Matrix 1 Mister X 1 Raven Progressive Matrices 1 Immediate Memory Task 1 Balloon Analogue Risk Task 1 Stockings of Cambridge 1 Facial Expression Labelling Task 1 Emotional Interrupt Task 1 Stars Task 1 Mr. Ant 1 Card Sort 1 Peabody Vocabulary Test 1 Multi-Source Inference Task 1 Face Emotion Perception Task Of Fearful And Calm Faces 1 Point Scoring Reaction Time Task 1 Mouse Practice Test 1 Conditional Exclusion 1 Emotion Differentiation 1 Emotion Recognition Test 1 Word Memory Test 1 Visual Object Learning 1 Verbal Reasoning 1 Finger Tapping 1 Colorado Perceptual Speed Test 1 Identical Pictures 1 Pattern Construction 1 Picture Completion 1 Word Reading 1 Passive Avoidance Task 1 Manikin Test 1 Game of Dice 1 Automated Working Memory Assessment 1 Pursuit task 1 Foraging Task 1 Toy Ranking Task 1 Penn Computerized Neurocognitive Battery (CNB) 1 Spatial Capacity Task 1 Letter-Number Sequencing 1 Verbal Capacity Task 1 Spatial Maintencance and Manipulation Task 1 Verbal Maintenance and Manipulation Task 1 Color Trails Test 1 Learning Task 1 Observation of Classroom Adaptation-Revised (POCA) 1</p>
+<h3>References</h3>
+<p>Amanzio, M., Bartoli, M., Cipriani, G. E., &amp; Palermo, S. (2020). Executive Dysfunction and Reduced Self-Awareness in Patients With Neurological Disorders. A Mini-Review. Frontiers in Psychology, 11. https://doi.org/10.3389/fpsyg.2020.01697</p>
+<p>Anderson, N. E., &amp; Kiehl, K. A. (2012). The psychopath magnetized: Insights from brain imaging. Trends in Cognitive Sciences, 16(1), 52-60. https://doi.org/10.1016/j.tics.2011.11.008</p>
+<p>Anvari, F., Alsalti, T., Oehler, L. A., Marion, Z., Hussey, I., Elson, M., &amp; Arslan, R. C. (2025). A Fragmented Field: Construct and Measure Proliferation in Psychology. Advances in Methods and Practices in Psychological Science, 8(3), 25152459251360642. https://doi.org/10.1177/25152459251360642</p>
+<p>Barkat, Y., Hamitouche, D., Parekh, D., Guo, I., &amp; Benrimoh, D. (n.d.). Title: Latent Space Data Fusion Outperforms Early Fusion in Multimodal Mental Health Digital Phenotyping Data.</p>
+<p>Berg, J. M., Latzman, R. D., Bliwise, N. G., &amp; Lilienfeld, S. O. (2015). Parsing the heterogeneity of impulsivity: A meta-analytic review of the behavioral implications of the UPPS for psychopathology. Psychological Assessment, 27(4), 1129-1146. https://doi.org/10.1037/pas0000111</p>
+<p>Blanken, L. M. E., White, T., Mous, S. E., Basten, M., Muetzel, R. L., Jaddoe, V. W. V., Wals, M., Van Der Ende, J., Verhulst, F. C., &amp; Tiemeier, H. (2017). Cognitive functioning in children with internalising, externalising and dysregulation problems: A population-based study. European Child &amp; Adolescent Psychiatry, 26(4), 445-456. https://doi.org/10.1007/s00787-016-0903-9</p>
+<p>Blei, D. M. (2014). Build, Compute, Critique, Repeat: Data Analysis with Latent Variable Models. Annual Review of Statistics and Its Application, 1(Volume 1, 2014), 203-232. https://doi.org/10.1146/annurev-statistics-022513-115657</p>
+<p>Bollen, K. A. (2002). Latent Variables in Psychology and the Social Sciences. Annual Review of Psychology, 53(Volume 53, 2002), 605-634. https://doi.org/10.1146/annurev.psych.53.100901.135239</p>
+<p>Borsboom, D. (2008). Latent Variable Theory. Measurement: Interdisciplinary Research and Perspectives, 6(1-2), 25-53. https://doi.org/10.1080/15366360802035497</p>
+<p>Brazil, I. A., van Dongen, J. D. M., Maes, J. H. R., Mars, R. B., &amp; Baskin-Sommers, A. R. (2018a). Classification and treatment of antisocial individuals: From behavior to biocognition. Neuroscience &amp; Biobehavioral Reviews, Conduct Disorders, 91, 259-277. https://doi.org/10.1016/j.neubiorev.2016.10.010</p>
+<p>Brazil, I. A., van Dongen, J. D. M., Maes, J. H. R., Mars, R. B., &amp; Baskin-Sommers, A. R. (2018b). Classification and treatment of antisocial individuals: From behavior to biocognition. Neuroscience &amp; Biobehavioral Reviews, Conduct Disorders, 91, 259-277. https://doi.org/10.1016/j.neubiorev.2016.10.010</p>
+<p>Burghart, M., Dugré, J. R., Sahm, A. H. J., &amp; Brazil, I. (2026). Are we talking about the same psychopathic traits? Mapping semantic similarity across psychopathy scales using large language models (E2sr7_v1). PsyArXiv. https://osf.io/preprints/psyarxiv/e2sr7_v1/</p>
+<p>Busch, E. L., Conley, M. I., &amp; Baskin-Sommers, A. (2024). Manifold Learning Uncovers Nonlinear Interactions between the Adolescent Brain and the Social Environment in Predicting Mental Health Problems (p. 2024.02.29.582854). bioRxiv. https://doi.org/10.1101/2024.02.29.582854</p>
+<p>Bzdok, D., &amp; Meyer-Lindenberg, A. (2018). Machine Learning for Precision Psychiatry: Opportunities and Challenges. Biological Psychiatry: Cognitive Neuroscience and Neuroimaging, 3(3), 223-230. https://doi.org/10.1016/j.bpsc.2017.11.007</p>
+<p>Calhoun, V. D., &amp; Sui, J. (2016). Multimodal Fusion of Brain Imaging Data: A Key to Finding the Missing Link(s) in Complex Mental Illness. Biological Psychiatry: Cognitive Neuroscience and Neuroimaging, 1(3), 230-244. https://doi.org/10.1016/j.bpsc.2015.12.005</p>
+<p>Cardinale, E. M., O&#x27;Connell, K., Robertson, E. L., Meena, L. B., Breeden, A. L., Lozier, L. M., VanMeter, J. W., &amp; Marsh, A. A. (2019). Callous and uncaring traits are associated with reductions in amygdala volume among youths with varying levels of conduct problems. Psychological Medicine, 49(09), 1449-1458. https://doi.org/10.1017/S0033291718001927</p>
+<p>Castagna, P. J., &amp; Kinrade, C. (2025). Comparing latent profiles of psychopathy in the general population. British Journal of Psychology, bjop.12789. https://doi.org/10.1111/bjop.12789</p>
+<p>Castro, S. (2017). krippendorff: Fast computation of the Krippendorff&#x27;s alpha measure. (Version 0.8.2) [Python; OS Independent]. https://github.com/pln- fing-udelar/fast-krippendorff</p>
+<p>Caswell, A. J., Bond, R., Duka, T., &amp; Morgan, M. J. (2015). Further evidence of the heterogeneous nature of impulsivity. Personality and Individual Differences, 76, 68-74. https://doi.org/10.1016/j.paid.2014.11.059</p>
+<p>Chaku, N., Barry, K., Fowle, J., &amp; Hoyt, L. T. (2022). Understanding patterns of heterogeneity in executive functioning during adolescence: Evidence from population-level data. Developmental Science, 25(6), e13256. https://doi.org/10.1111/desc.13256</p>
+<p>Cheng, A., Konova, A., Powers, A., Corlett, P., Levy, I., Gu, X., Huys, Q., Pushkarskya, H., Fineberg, S., Hauser, T., Bzdok, D., Harpaz-Rotem, I., Babuscio, T., Nichols, L., Zhao, Y., Sharma, M., Meeker, D., Xu, H., Rutledge, R. B., … Yip, S. W. (2026). Threading the needle: Practical considerations for merging theory-driven computational psychiatry with data-driven analytics to enhance precision health at scale. Biological Psychiatry: Cognitive Neuroscience and Neuroimaging. https://doi.org/10.1016/j.bpsc.2026.02.009</p>
+<p>Cooper, S. R., Jackson, J. J., Barch, D. M., &amp; Braver, T. S. (2019). Neuroimaging of individual differences: A latent variable modeling perspective.</p>
+<p>Neuroscience &amp; Biobehavioral Reviews, 98, 29-46. https://doi.org/10.1016/j.neubiorev.2018.12.022</p>
+<p>Cuthbert, B. N., &amp; Insel, T. R. (2013). Toward the future of psychiatric diagnosis: The seven pillars of RDoC. BMC Medicine, 11(1), 126. https://doi.org/10.1186/1741-7015-11-126</p>
+<p>Danielson, M. L., Bitsko, R. H., Holbrook, J. R., Charania, S. N., Claussen, A. H., McKeown, R. E., Cuffe, S. P., Owens, J. S., Evans, S. W., Kubicek, L., &amp; Flory, K. (2021). Community-Based Prevalence of Externalizing and Internalizing Disorders among School-Aged Children and Adolescents in Four Geographically Dispersed School Districts in the United States. Child Psychiatry &amp; Human Development, 52(3), 500-514. https://doi.org/10.1007/s10578-020-01027-z</p>
+<p>De Brito, S. A., Forth, A. E., Baskin-Sommers, A. R., Brazil, I. A., Kimonis, E. R., Pardini, D., Frick, P. J., Blair, R. J. R., &amp; Viding, E. (2021). Psychopathy. Nature Reviews Disease Primers, 7(1), 49.</p>
+<p>De Brito, S. A., McDonald, D., Camilleri, J. A., &amp; Rogers, J. C. (2021). Cortical and subcortical gray matter volume in psychopathy: A voxel-wise meta-analysis. Journal of Abnormal Psychology, 130(6), 627-640. https://doi.org/10.1037/abn0000698</p>
+<p>Douaud, G., Groves, A. R., Tamnes, C. K., Westlye, L. T., Duff, E. P., Engvig, A., Walhovd, K. B., James, A., Gass, A., Monsch, A. U., Matthews, P. M., Fjell, A. M., Smith, S. M., &amp; Johansen-Berg, H. (2014). A common brain network links development, aging, and vulnerability to disease. Proceedings of the National Academy of Sciences, 111(49), 17648-17653. https://doi.org/10.1073/pnas.1410378111</p>
+<p>Driessen, J. M. A., Fanti, K. A., Glennon, J. C., Neumann, C. S., Baskin-Sommers, A. R., &amp; Brazil, I. A. (2018). A comparison of latent profiles in antisocial male offenders. Journal of Criminal Justice, 57, 47-55. https://doi.org/10.1016/j.jcrimjus.2018.04.001</p>
+<p>Eadeh, H.-M., Markon, K. E., Nigg, J. T., &amp; Nikolas, M. A. (2021). Evaluating the Viability of Neurocognition as a Transdiagnostic Construct Using Both Latent Variable Models and Network Analysis. Research on Child and Adolescent Psychopathology, 49(6), 697-710. https://doi.org/10.1007/s10802-021-00770-8</p>
+<p>Ellison, S. L. R., &amp; Williams, A. (2012). Quantifying Uncertainty in Analytical Measurement, 3rd Edition. https://doi.org/10.25607/OBP-952</p>
+<p>Elson, M., Hussey, I., Alsalti, T., &amp; Arslan, R. C. (2023). Psychological measures aren&#x27;t toothbrushes. Communications Psychology, 1(1), 25. https://doi.org/10.1038/s44271-023-00026-9</p>
+<p>Enticott, P. G., Ogloff, J. R. P., &amp; Bradshaw, J. L. (2006). Associations between laboratory measures of executive inhibitory control and self-reported impulsivity. Personality and Individual Differences, 41(2), 285-294. https://doi.org/10.1016/j.paid.2006.01.011</p>
+<p>Ermer, E., Cope, L. M., Calhoun, V. D., Nyalakanti, P. K., &amp; Kiehl, K. A. (2012). Aberrant Paralimbic Gray Matter in Criminal Psychopathy. Journal of Abnormal Psychology, 121(3), 649-658. https://doi.org/10.1037/a0026371</p>
+<p>Erskine, H. E., Ferrari, A. J., Polanczyk, G. V., Moffitt, T. E., Murray, C. J. L., Vos, T., Whiteford, H. A., &amp; Scott, J. G. (2014). The global burden of conduct disorder and attention-deficit/hyperactivity disorder in 2010. Journal of Child Psychology and Psychiatry, 55(4), 328-336. https://doi.org/10.1111/jcpp.12186</p>
+<p>Fanti, K. A., Demetriou, C. A., &amp; Kimonis, E. R. (2013). Variants of Callous- Unemotional Conduct Problems in a Community Sample of Adolescents. Journal of Youth and Adolescence, 42(7), 964-979. https://doi.org/10.1007/s10964-013-9958-9</p>
+<p>Frick, P. J., Ray, J. V., Thornton, L. C., &amp; Kahn, R. E. (2014). Can callous-unemotional traits enhance the understanding, diagnosis, and treatment of serious conduct problems in children and adolescents? A comprehensive review. Psychological Bulletin, 140(1), 1-57. https://doi.org/10.1037/a0033076</p>
+<p>Friston, K. J., Redish, A. D., &amp; Gordon, J. A. (2017). Computational Nosology and Precision Psychiatry. Computational Psychiatry (Cambridge, Mass.), 1, 2- 23. https://doi.org/10.1162/CPSY_a_00001</p>
+<p>Garavan, H., Bartsch, H., Conway, K., Decastro, A., Goldstein, R. Z., Heeringa, S., Jernigan, T., Potter, A., Thompson, W., &amp; Zahs, D. (2018). Recruiting the ABCD sample: Design considerations and procedures. Developmental Cognitive Neuroscience, The Adolescent Brain Cognitive Development (ABCD) Consortium: Rationale, Aims, and Assessment Strategy, 32, 16-22. https://doi.org/10.1016/j.dcn.2018.04.004</p>
+<p>Gershman, S. J., &amp; Blei, D. M. (2012). A tutorial on Bayesian nonparametric models. Journal of Mathematical Psychology, 56(1), 1-12. https://doi.org/10.1016/j.jmp.2011.08.004</p>
+<p>Ghahramani, Z., &amp; Griffiths, T. (2005). Infinite latent feature models and the Indian buffet process. Advances in Neural Information Processing Systems, 18. https://proceedings.neurips.cc/paper/2005/hash/2ef35a8b78b572a47f568 46acbeef5d3-Abstract.html</p>
+<p>Goldstein, R. B., Chou, S. P., Saha, T. D., Smith, S. M., Jung, J., Zhang, H., Pickering, R. P., Ruan, W. J., Huang, B., &amp; Grant, B. F. (2017). The Epidemiology of Antisocial Behavioral Syndromes in Adulthood: Results from the National Epidemiologic Survey on Alcohol and Related Conditions-III. The Journal of Clinical Psychiatry, 78(1), 90-98. https://doi.org/10.4088/JCP.15m10358</p>
+<p>Griffith, R. L., Nowalis, S., &amp; Monroe-Gulick, A. (2024). Executive Functioning and Offending Behavior: An Updated Meta-Analysis. Criminal Justice and Behavior, 51(4), 528-551. https://doi.org/10.1177/00938548231225260</p>
+<p>Hambleton, R. K., Swaminathan, H., Cook, L. L., Eignor, D. R., &amp; Gifford, J. A. (1978). Developments in Latent Trait Theory: Models, Technical Issues, and Applications. Review of Educational Research, 48(4), 467-510. https://doi.org/10.3102/00346543048004467</p>
+<p>Hayes, A. F., &amp; Krippendorff, K. (2007). Answering the Call for a Standard Reliability Measure for Coding Data. Communication Methods and Measures, 1(1), 77-89. https://doi.org/10.1080/19312450709336664</p>
+<p>Hecht, L. K., &amp; Latzman, R. D. (2015). Revealing the nuanced associations between facets of trait impulsivity and reactive and proactive aggression. Personality and Individual Differences, 83, 192-197. https://doi.org/10.1016/j.paid.2015.04.021</p>
+<p>Henrich, J., Heine, S. J., &amp; Norenzayan, A. (2010). The weirdest people in the world? Behavioral and Brain Sciences, 33(2-3), 61-83.</p>
+<p>Hommel, B. E., Külpmann, A. I., &amp; Arslan, R. (2025). The Synthetic Nomological Net: A search engine to identify conceptual overlap in measures in the behavioral science. https://doi.org/10.31234/osf.io/nfgmv_v1</p>
+<p>Honrath, P., Kohls, G., Moore, T. M., Dogan, I., Gur, R. C., Habel, U., Konrad, K., Reetz, K., &amp; Gur, R. E. (2021). Investigating Neurocognitive Functioning in Youths With Externalizing Disorders From the Philadelphia Neurodevelopmental Cohort. Journal of Adolescent Health, 69(1), 100-107. https://doi.org/10.1016/j.jadohealth.2020.10.029</p>
+<p>Hostetler, N., Tavares, T. P., Ritchie, M. B., Oliver, L. D., Chen, V. V., Greening, S., Finger, E. C., &amp; Mitchell, D. G. V. (2024). Prefrontal cortex structural and developmental associations with callous-unemotional traits and aggression. Scientific Reports, 14(1), 4087. https://doi.org/10.1038/s41598-024-54481-3</p>
+<p>James, G., Witten, D., Hastie, T., &amp; Tibshirani, R. (2017). An Introduction to Statistical Learning with Applications in R. Springer. http://ir.mksu.ac.ke/handle/123456780/6015</p>
+<p>Karr, J. E., Areshenkoff, C. N., Rast, P., Hofer, S. M., Iverson, G. L., &amp; Garcia-Barrera, M. A. (2018). The unity and diversity of executive functions: A systematic review and re-analysis of latent variable studies. Psychological Bulletin, 144(11), 1147-1185. https://doi.org/10.1037/bul0000160</p>
+<p>Kemp, E. C., Ray, J. V., Frick, P. J., Thornton, L. C., Myers, T. D. W., Robertson, E. L., Steinberg, L., &amp; Cauffman, E. (2024). The Inventory of Callous-Unemotional Traits (ICU) self-report version: Factor structure, measurement invariance, and predictive validity in justice-involved male adolescents. Psychological Assessment, 36(9), 562-571. https://doi.org/10.1037/pas0001322</p>
+<p>Koch, T., Eid, M., &amp; Lochner, K. (2018). Multitrait-Multimethod-Analysis. In The Wiley Handbook of Psychometric Testing (pp. 781-846). John Wiley &amp; Sons, Ltd. https://doi.org/10.1002/9781118489772.ch25</p>
+<p>König, C., &amp; Van De Schoot, R. (2018). Bayesian statistics in educational research: A look at the current state of affairs. Educational Review, 70(4), 486-509. https://doi.org/10.1080/00131911.2017.1350636</p>
+<p>Kotov, R., Cicero, D. C., Conway, C. C., DeYoung, C. G., Dombrovski, A., Eaton, N. R., First, M. B., Forbes, M. K., Hyman, S. E., Jonas, K. G., Krueger, R. F., Latzman, R. D., Li, J. J., Nelson, B. D., Regier, D. A., Rodriguez-Seijas, C., Ruggero, C. J., Simms, L. J., Skodol, A. E., … Wright, A. G. C. (2022). The Hierarchical Taxonomy of Psychopathology (HiTOP) in psychiatric practice and research. Psychological Medicine, 52(9), 1666-1678. https://doi.org/10.1017/S0033291722001301</p>
+<p>Krueger, R. F., Hobbs, K. A., Conway, C. C., Dick, D. M., Dretsch, M. N., Eaton, N. R., Forbes, M. K., Forbush, K. T., Keyes, K. M., Latzman, R. D., Michelini, G., Patrick, C. J., Sellbom, M., Slade, T., South, S. C., Sunderland, M., Tackett, J., Waldman, I., Waszczuk, M. A., … Workgroup, H. U. (2021). Validity and utility of Hierarchical Taxonomy of Psychopathology (HiTOP): II. Externalizing superspectrum. World Psychiatry, 20(2), 171-193. https://doi.org/10.1002/wps.20844</p>
+<p>Le Berre, A.-P., Rauchs, G., La Joie, R., Mezenge, F., Boudehent, C., Vabret, F., Segobin, S., Viader, F., Allain, P., &amp; Eustache, F. (2014). Impaired decision- making and brain shrinkage in alcoholism. European Psychiatry, 29(3), 125- 133.</p>
+<p>Liu, J. (2004). Childhood Externalizing Behavior: Theory and Implications. Journal of Child and Adolescent Psychiatric Nursing, 17(3), 93-103. https://doi.org/10.1111/j.1744-6171.2004.tb00003.x</p>
+<p>Makris, N., Oscar-Berman, M., Jaffin, S. K., Hodge, S. M., Kennedy, D. N., Caviness, V. S., Marinkovic, K., Breiter, H. C., Gasic, G. P., &amp; Harris, G. J. (2008). Decreased volume of the brain reward system in alcoholism. Biological Psychiatry, 64(3), 192-202.</p>
+<p>Maronna, R. A., Martin, R. D., Yohai, V. J., &amp; Salibián-Barrera, M. (2019). Robust Statistics: Theory and Methods (with R). John Wiley &amp; Sons.</p>
+<p>McHugh, M. L. (2013). The Chi-square test of independence. Biochemia Medica, 23(2), 143-149. https://doi.org/10.11613/BM.2013.018</p>
+<p>Meehan, A. J., Lewis, S. J., Fazel, S., Fusar-Poli, P., Steyerberg, E. W., Stahl, D., &amp; Danese, A. (2022). Clinical prediction models in psychiatry: A systematic review of two decades of progress and challenges. Molecular Psychiatry, 27(6), 2700-2708. https://doi.org/10.1038/s41380-022-01528-4</p>
+<p>Moher, D., Liberati, A., Tetzlaff, J., Altman, D. G., &amp; PRISMA Group. (2009). Preferred reporting items for systematic reviews and meta-analyses: The PRISMA statement. PLoS Medicine, 6(7), e1000097. https://doi.org/10.1371/journal.pmed.1000097</p>
+<p>Moul, C., Robinson, O. J., &amp; Livesey, E. J. (2021). Antisocial Learning: Using Learning Window Width to Model Callous-Unemotional Traits? Computational Psychiatry, 5(1). https://doi.org/10.5334/cpsy.68</p>
+<p>Nemati, S., Rohani, R., Basiri, M. E., Abdar, M., Yen, N. Y., &amp; Makarenkov, V. (2019). A Hybrid Latent Space Data Fusion Method for Multimodal Emotion Recognition. IEEE Access, 7, 172948-172964. https://doi.org/10.1109/ACCESS.2019.2955637</p>
+<p>Neumann, C. S., &amp; Pardini, D. (2014). Factor Structure and Construct Validity of the Self-Report Psychopathy (SRP) Scale and the Youth Psychopathic Traits Inventory (YPI) in Young Men. Journal of Personality Disorders, 28(3), 419- 433. https://doi.org/10.1521/pedi_2012_26_063</p>
+<p>Newson, M., Buhrmester, M., Xygalatas, D., &amp; Whitehouse, H. (2018). Go WILD, Not WEIRD. Journal for the Cognitive Science of Religion, 6(1-2), 80-106. (Global; Scholarly; Reserach report). https://doi.org/10.1558/jcsr.38413</p>
+<p>Ogilvie, J. M., Stewart, A. L., Chan, R. C. K., &amp; Shum, D. H. K. (2011). Neuropsychological Measures of Executive Function and Antisocial Behavior: A Meta-Analysis. Criminology, 49(4), 1063-1107. https://doi.org/10.1111/j.1745-9125.2011.00252.x</p>
+<p>Ouzzani, M., Hammady, H., Fedorowicz, Z., &amp; Elmagarmid, A. (2016). Rayyan-A web and mobile app for systematic reviews. Systematic Reviews, 5(1), 210. https://doi.org/10.1186/s13643-016-0384-4</p>
+<p>Paskewitz, S., Brazil, I. A., Yildirim, I., Ruiz, S., &amp; Baskin-Sommers, A. (2024). Enhancing Within-Person Estimation of Neurocognition and the Prediction of Externalizing Behaviors in Adolescents. Computational Psychiatry, 8(1), 119-141. https://doi.org/10.5334/cpsy.112</p>
+<p>Patrick, C. J., Venables, N. C., Yancey, J. R., Hicks, B. M., Nelson, L. D., &amp; Kramer, M. D. (2013). A construct-network approach to bridging diagnostic and physiological domains: Application to assessment of externalizing psychopathology. Journal of Abnormal Psychology, 122(3), 902-916. https://doi.org/10.1037/a0032807</p>
+<p>Pearl, J. (2009). Causality. Cambridge University Press.</p>
+<p>Petersen, K. J., Qualter, P., &amp; Humphrey, N. (2019). The Application of Latent Class Analysis for Investigating Population Child Mental Health: A Systematic Review. Frontiers in Psychology, 10, 1214. https://doi.org/10.3389/fpsyg.2019.01214</p>
+<p>Phillips, N., Sharpe, B., Hyatt, C., Owens, M., Carter, N., Lynam, D., Banaschewski, T., Bokde, A. L., Barker, G., Desrivières, S., Flor, H., Grigis, A., Gowland, P., Heinz, A., Brühl, R., Martinot, J.-L., Martinot, M.-L., Artiges, E., Nees, F., … Miller, J. (2025). Structural Brain Correlates of Externalizing Traits and Symptoms in the IMAGEN Sample. Personality Disorders: Theory, Research, and Treatment, 16(1), 43-56. https://doi.org/10.1037/per0000701</p>
+<p>Preacher, K. J., Zhang, G., Kim, C., &amp; Mels, G. (2013). Choosing the Optimal Number of Factors in Exploratory Factor Analysis: A Model Selection Perspective. Multivariate Behavioral Research, 48(1), 28-56. https://doi.org/10.1080/00273171.2012.710386</p>
+<p>Raine, A. (2018). Antisocial Personality as a Neurodevelopmental Disorder. Annual Review of Clinical Psychology, 14(1), 259-289. https://doi.org/10.1146/annurev-clinpsy-050817-084819</p>
+<p>Ramduny, J., Paskewitz, S., Brazil, I. A., &amp; Baskin-Sommers, A. (2024). Integrating multi-system environmental factors to predict brain and behavior in adolescents (p. 2024.12.17.628982). bioRxiv. https://doi.org/10.1101/2024.12.17.628982</p>
+<p>Ruiz, S. G., Brazil, I. A., &amp; Baskin-Sommers, A. (2023). Distinct neurocognitive fingerprints reflect differential associations with risky and impulsive behavior in a neurotypical sample. Scientific Reports, 13(1), 11782. https://doi.org/10.1038/s41598-023-38991-0</p>
+<p>Seghier, M. L., &amp; Price, C. J. (2018). Interpreting and Utilising Intersubject Variability in Brain Function. Trends in Cognitive Sciences, 22(6), 517-530. https://doi.org/10.1016/j.tics.2018.03.003</p>
+<p>Sharma, L., Markon, K. E., &amp; Clark, L. A. (2014). Toward a theory of distinct types of &quot;impulsive&quot; behaviors: A meta-analysis of self-report and behavioral measures. Psychological Bulletin, 140(2), 374-408. https://doi.org/10.1037/a0034418</p>
+<p>Tully, J., Cross, B., Gerrie, B., Griem, J., Blackwood, N., Blair, R. J., &amp; McCutcheon, R. A. (2023). A systematic review and meta-analysis of brain volume abnormalities in disruptive behaviour disorders, antisocial personality disorder and psychopathy. Nature Mental Health, 1(3), Article 3. https://doi.org/10.1038/s44220-023-00032-0</p>
+<p>van de Schoot, R., Depaoli, S., King, R., Kramer, B., Märtens, K., Tadesse, M. G., Vannucci, M., Gelman, A., Veen, D., Willemsen, J., &amp; Yau, C. (2021). Bayesian statistics and modelling. Nature Reviews Methods Primers, 1(1), 1-26. https://doi.org/10.1038/s43586-020-00001-2</p>
+<p>Vaughn, M. G., Salas-Wright, C. P., DeLisi, M., &amp; Maynard, B. R. (2014). Violence and Externalizing Behavior Among Youth in the United States: Is There a Severe 5%? Youth Violence and Juvenile Justice, 12(1), 3-21. https://doi.org/10.1177/1541204013478973</p>
+<p>Viding, E., &amp; Kimonis, E. R. (2018). Callous-unemotional traits. In Handbook of psychopathy, 2nd ed (pp. 144-164). The Guilford Press.</p>
+<p>Viding, E., McCrory, E., Baskin-Sommers, A., De Brito, S., &amp; Frick, P. (2023). An &#x27;embedded brain&#x27; approach to understanding antisocial behaviour. Trends in Cognitive Sciences, S1364661323002097. https://doi.org/10.1016/j.tics.2023.08.013</p>
+<p>Wallinius, M., Delfin, C., Billstedt, E., Nilsson, T., Anckarsäter, H., &amp; Hofvander, B. (2016). Offenders in emerging adulthood: School maladjustment, childhood adversities, and prediction of aggressive antisocial behaviors. Law and Human Behavior, 40(5), 551.</p>
+<p>Wang, S. (2021). Recent Integrations of Latent Variable Network Modeling With Psychometric Models. Frontiers in Psychology, 12. https://doi.org/10.3389/fpsyg.2021.773289</p>
+<p>Wasserman, L. (2010). All of Nonparametric Statistics (1st ed.). Springer Publishing Company, Incorporated.</p>
+<p>Wells, G. A., Shea, B., O&#x27;Connell, D., Peterson, J., Welch, V., Losos, M., &amp; Tugwell, P. (2000). The Newcastle-Ottawa Scale (NOS) for assessing the quality of nonrandomised studies in meta-analyses. https://scholar.archive.org/work/zuw33wskgzf4bceqgi7opslsre/access/way back/http://www3.med.unipmn.it/dispense_ebm/2009- 2010/Corso%20Perfezionamento%20EBM_Faggiano/NOS_oxford.pdf</p>
+<p>Wendt, L. P., Wright, A. G. C., Pilkonis, P. A., Nolte, T., Fonagy, P., Montague, P. R., Benecke, C., Krieger, T., &amp; Zimmermann, J. (2019). The latent structure of interpersonal problems: Validity of dimensional, categorical, and hybrid models. Journal of Abnormal Psychology, 128(8), 823-839. https://doi.org/10.1037/abn0000460</p>
+<p>Wigner, E. P. (1963). The Problem of Measurement. American Journal of Physics, 31(1), 6-15. https://doi.org/10.1119/1.1969254</p>
+<p>Wild, C. J., Utts, J. M., &amp; Horton, N. J. (2018). What Is Statistics? In D. Ben-Zvi, K. Makar, &amp; J. Garfield (Eds.), International Handbook of Research in Statistics Education (pp. 5-36). Springer International Publishing. https://doi.org/10.1007/978-3-319-66195-7_1</p>
+<p>Wulff, D. U., &amp; Mata, R. (2025a). Escaping the Jingle-Jangle Jungle: Increasing Conceptual Clarity in Psychology Using Large Language Models. Current Directions in Psychological Science, 09637214251382083. https://doi.org/10.1177/09637214251382083</p>
+<p>Wulff, D. U., &amp; Mata, R. (2025b). Semantic embeddings reveal and address taxonomic incommensurability in psychological measurement. Nature Human Behaviour, 9(5), 944-954. https://doi.org/10.1038/s41562-024-02089-y Yang, Y., Shields, G. S., Zhang, Y., Wu, H., Chen, H., &amp; Romer, A. L. (2022). Child executive function and future externalizing and internalizing problems: A meta-analysis of prospective longitudinal studies. Clinical Psychology Review, 97, 102194. https://doi.org/10.1016/j.cpr.2022.102194</p>
+<p>Yu, G., Liu, Z., Wu, X., Becker, B., Zhang, K., Fan, H., Peng, S., Kuang, N., Kang, J., Dong, G., Zhao, X.-M., Schumann, G., Feng, J., Sahakian, B. J., Robbins, T. W., Palaniyappan, L., &amp; Zhang, J. (2023). Common and disorder-specific cortical thickness alterations in internalizing, externalizing and thought disorders during early adolescence: An Adolescent Brain and Cognitive Development study. Journal of Psychiatry &amp; Neuroscience : JPN, 48(5), E345-E356. https://doi.org/10.1503/jpn.220202</p>
+<p>**** Haines, N., Bell, Z., Crowell, S. E., Hahn, H., Kamara, D., McDonough-Caplan, H., Shader, T., &amp; Beauchaine, T. P. (2019). Using automated computer vision and machine learning to code facial expressions of affective valence and arousal: Implications for emotion dysregulation research. Development and Psychopathology, 31, 871-886. doi:10.1017/S0954579419000312</p>
+<p>**** Beauchaine, T. P., &amp; Haines, N. (2019). Functionalist and constructionist perspectives on emotion dysregulation. In T. P. Beauchaine &amp; S. E. Crowell (Eds.), The Oxford handbook of emotion dysregulation. New York, NY: Oxford University Press. published ahead of print. ISBN:9780190689285</p>
+<p>**** Haines, N., Vassileva, J., &amp; Ahn, W.-Y. (2018). The Outcome-Representation Learning model: A novel reinforcement learning model of the Iowa Gambling Task. Cognitive Science, 47, 1-28. doi:10.1111/cogs.12688S3 Quality Assessments.</p>
+<p>Is the research objective clearly stated? 2. Is the study population clearly specified and defined (i.e., clearly stated in-and exclusion criteria)?</p>
+<p>Is setting adequately reported (i.e., region(s) of data collection, relevant dates, period of recruitment, use in other studies)? Methodology 4. Is there a justification for sample size (i.e. power analysis)?</p>
+<p>Is the case definition adequate (i.e. diagnosis is carried out with DSM or ICD or similarly recognized and validated questionnaire)?</p>
+<p>Is missing data/dropout addresses (how is missing data handled, is it reported why data is missing)?</p>
+<p>Are the use of statistical methods adequately justified? are all tests reported? Results and Reporting 9. Are sample demographics reported adequately? 10. Are all results for all variables reported? 11. Reported Goodness of fit indices (at least 2, ideally 3)</p>
+<p>Items are from the Newcastle Ottawa Scale supplemented with items from Karr et al., 2018 (Karr et al., 2018; Wells et al., 2000)</p>
+<p>quality assessments per item S5 Network of design setups. The size of the node corresponds to the frequency of use. Nodes are described as outcome, predictor, or moderators, and from each of our four dimensions: behavior (externalizing variables), cognition, psychopathic/CU traits, and brain. An interactive version of this graph can be found here.</p>
+<p>S6 Chi square tests. Replacements: A chi square test is calculated on the basis of a contingency table. For the test to be valid, a maximum of 20% of the cells should be below a count of five (McHugh, 2013). Because of this, we grouped together some variables that were conceptually similar/removed some that were not able to be grouped and not used enough. Full code in which replacements and deletions can be seen are on the OSF repository. Residual plots can be found in the main text. Supplemental References</p>
+<p>Karr, J. E., Areshenkoff, C. N., Rast, P., Hofer, S. M., Iverson, G. L., &amp; Garcia-Barrera, M. A. (2018). The unity and diversity of executive functions: A systematic review and re-analysis of latent variable studies. Psychological Bulletin, 144(11), 1147-1185. https://doi.org/10.1037/bul0000160</p>
+<p>McHugh, M. L. (2013). The Chi-square test of independence. Biochemia Medica, 23(2), 143-149. https://doi.org/10.11613/BM.2013.018</p>
+<p>Wells, G. A., Shea, B., O&#x27;Connell, D., Peterson, J., Welch, V., Losos, M., &amp; Tugwell, P. (2000). The Newcastle- Ottawa Scale (NOS) for assessing the quality of nonrandomised studies in meta-analyses.</p>
+<p>Figure 1. PRISMA flowchart of included studies.</p>
+<p>next two most popular tasks(Digit Span and Stop Signal Tasks) were also used to measure executive functioning, impulsivity, working memory, processing speed, and more.Psychopathic/Callous Unemotional traits45.5% of studies measured psychopathic/callous unemotional traits, of which 55.21% focused on psychopathic traits and 41.67% on callous-unemotional traits, and three studies assessed both. 83.33% of studies measured these traits using a single scale. The most popular scale for adults was the Psychopathy Checklist-Revised (PCL-R), both in the original and the self-report versions (38.46%). For children and adolescents, the most popular scale was the Inventory for Callous Unemotional Traits with 45.65%. Of all studies, 38.3% of studies used data reported by others to assess psychopathic/CU traits, 37.23% used only self report and only 20.21% used the full PCL-R Interview.Brain measures 29 (13.74%) studies investigated brain-related variables, most of which were published in the last five years. Of these, 15 used task-based fMRI, 9 resting-state fMRI, 6 studies investigated brain Volume (6gray matter, 1 additionally also white matter), and single studies used white matter (Diffusion Tractography), and EEG amplitude. In terms of location, 13 studies examined the whole brain, the remaining studies investigated reward-and emotion-related areas like the ventral striatum, nucleus accumbens, caudate, other limbic areas like the amygdala, anterior and posterior cingulate cortex, as well as different frontal areas related to cognitive control and executive function (orbitofrontal-, dorsolateral and ventromedial frontal cortices). Few studies (especially ones published more recently) investigated only single few ROIs but rather broad networks.</p>
+<p>Figure 2. Model Usage trends and use percentages.</p>
+<p>FA to construct latent variables for subsequent analyses (e.g. a LCA/LPA). Person centered methods such as LCA/LPA have overtaken factor analysis in recent years. Use of structural equation modeling, computational modeling and machine learning techniques has also grown (note that most machine learning are not latent, meaning that the wider trend towards increasing use of machine learning (Bzdok &amp; Meyer-Lindenberg, 2018) is not represented here). Overall model use is shown in the figure legend (in percentage).</p>
+<p>Figure 3. Residuals for significant Chi square tests.</p>
+<p>Figure 4. Model use for different behavioral variables</p>
+<p>Figure 5. Decision Tree for model decisions/statistical frameworks.</p>
+<p>Figure 5. a) Decision tree for latent variable models, all of which are used by at least one study in our review; b) a three-dimensional map of modeling space. We use three axes: Bayesian -frequentist, parametric -nonparametric, and data-driven -theory-driven. The size and color of the circles represents how often the modeling approaches in our review fall into that area in model space (larger and red: more frequent; smaller and blue: less frequent). The cube on the right represents modeling space map with approaches that are underrepresented in EXT research.</p>
+<p>learning methods. As machine learning has become more widespread, their use in EXT research has likely also increased, but we cannot draw any conclusions about its relative popularity to latent approaches. Secondly, drawing conclusions about the relative &#x27;success&#x27; of modeling approaches is challenging -meta-analyzing effects or model fits over so many different methods is practically impossible as what constitutes a good result (assessed through fit statistics) differ between methods and often cannot be compared across different samples. Future reviews could expand on ours by a) systematically comparing different model solutions within each modeling approach (and within constructs) to find converging structures across studies similar to Karr et al. (2018) who reanalyzed data to investigate the true structure of executive functioning); b) systematically compare different modeling approaches by analyzing the same data with multiple approaches similar to Eadeh et al. (2021); c) expanding trend analysis from latent to all methods, and quantifying insights from different methodological approaches into EXT research.</p>
+<p>Table 1. Demographics.</p>
+<p>Table 2. Counts of Behavioral variables (top ten) 1.</p>
+<p>Table 3. Counts of Cognitive Variables (top ten) 1.</p>
+<p>Table 4. p-values for Chi square tests</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
