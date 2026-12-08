@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Computational Controlled Rearing: A
+Methodological Perspective</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Computational Controlled Rearing: A Methodological Perspective
+</p>
+<p class="meta">
+2026-12-08 · Metacheck 0.5.2.3
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>For 1 of 1 paper we could not tell whether it reports data about
+people or animals, and found no ethics statement.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We could not tell whether this paper reports data about people or
+animals: the signs we look for were missing or pointed both ways. If it
+does, it needs an ethics statement, and we found none.</p>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<div class="callout-tip" title="Learn More" collapse="true">
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</div>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 118 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 118 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 118 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (Stevens:
+nominal/ordinal/interval/ratio), <code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+studies in the FLoRA (FORRT Library of Replication Attempts) database
+based on the DOI. If a study in the database is found, a reminder is
+provided that a replication or reproduction of the original study
+exists, and should be cited. No reminder is given when the paper already
+cites that replication or reproduction (matched by its DOI).</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/FLoRA/" class="uri">https://forrt.org/FLoRA/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Understanding the origins of generalization behavior involves characterizing how the knowledge acquired by a learner depends on the nature of its experience. Language models (LMs) and other artificial neural networks provide us with a particularly interesting experimental setting in which to investigate this relationship: we can systematically manipulate aspects of a learner&#x27;s experience and characterize the consequences for its learned behavior. Experiments of this kind have proven particularly informative in cognitive science, natural language processing, and, more recently, AI safety. Though I think this line of research is promising, there are a number of methodological considerations that warrant attention if we are to develop a science of neural network models of language (among other faculties), and especially if we are to use insights from these models to inform our understanding of human learning. In this paper, I discuss the goals, utility, and history of this methodology, which I refer to as computational controlled rearing. Then, I lay out a number of considerations involved in designing such experiments, including the nature of our interventions on the input, the reliability of our procedures for detecting hypothesized sources of evidence, and the choice of appropriate control interventions. Finally, I discuss the nature of the conclusions one can draw from these experiments and some promising directions for future work, ending on an optimistic, albeit cautious, note.</p>
+<h3>Introduction</h3>
+<p>Reasoning about the origin and emergence of linguistic generalization necessarily involves reasoning about the input to the language learner (Bowerman, 1988; Elman, 1993; Pullum and Scholz, 2002; Pearl, 2022). What kinds of evidence are available to learners in their input, and how might they exploit this evidence to generalize to novel utterances? These questions are especially central to constructivist accounts of language acquisition, in which complex linguistic knowledge is thought to emerge from learners&#x27; analyses of the statistical properties of their linguistic (and other forms of) experience (Bates and MacWhinney, 1989; Elman et al., 1996; Goldberg, 2003 Goldberg, , 2006;; Tomasello, 2003; Ambridge and Lieven, 2011; Rowland, 2013; Behrens, 2021; Rowland et al., 2026). What makes reasoning about the linguistic input especially interesting is the variety of ways in which learners can obtain evidence for a linguistic generalization beyond their direct experience with the phenomenon in question.</p>
+<p>Consider the kinds of evidence that might be available to a learner acquiring knowledge of a linguistic construction (Pearl and Mis, 2016). In addition to encountering exemplars of the construction itself (direct positive evidence), learners might encounter exemplars of other constructions that, by virtue of sharing some structural and/or semantic properties with the construction in question, can also be informative about its usage (indirect positive evidence; Pullum and Scholz, 2002; Reali and Christiansen, 2005; Pearl and Sprouse, 2013; Pearl and Mis, 2016). For instance, utterances in which plural measure expressions are construed as singular units (e.g., five days is a long time) might be informative about the usage of the indefinite article with plural noun phrases (e.g., a beautiful five days; Misra and Mahowald 2024). Furthermore, while explicit negative evidencei.e., evidence that directly informs learners about the ungrammaticality of their utterances-has traditionally not been thought to be systematically available in children&#x27;s linguistic experience (Brown and Hanlon, 1970; Bowerman, 1988; Marcus, 1993),foot_0 properties of the linguistic input itself may constitute evidence against certain linguistic generalizations (indirect negative evidence). For instance, children&#x27;s knowledge that certain verbs do not participate in otherwise productive constructions (e.g., the use of giggle in the transitive causative construction, as in *Mommy giggled the baby) has been hypothesized to emerge from their repeated exposure to these verbs in other linguistic constructions. Under entrenchment, every encounter with a grammatical usage of a verb (e.g., The baby giggled) constitutes evidence against its use in unattested constructions (Braine and Brooks, 1995; Brooks et al., 1999; Theakston, 2004). Under statistical preemption, learners obtain such evidence specifically from encountering the verb in constructions that compete with the unattested usage in expressing the same meaning (e.g., Mommy made the baby giggle; Goldberg 1995; Brooks and Zizak 2002; Goldberg 2006; Boyd and Goldberg 2011).</p>
+<p>The identification of such sources of evidence in a learner&#x27;s input invites us to reason about the counterfactual: What would the nature of a learner&#x27;s generalizations be if a hypothesized source of evidence did not exist in their input? What if this evidence had different statistical properties (e.g., in terms of the frequency or variability of its exemplars; Bybee 1985; Goldberg 1995; Suttle and Goldberg 2011)? Or, what if the learner&#x27;s input instead contained evidence that favored a qualitatively different generalization? It is possible to investigate some of these questions by manipulating aspects of children&#x27;s linguistic experience in experimental settings (e.g., Brooks and Tomasello, 1999; Conwell and Demuth, 2007; Wonnacott et al., 2008; Arunachalam, 2017). However, the degree of control over a child&#x27;s cumulative linguistic experience that would be required to investigate many of these counterfactual scenarios is neither practically nor ethically attainable.</p>
+<p>The success of neural network-based language models (LMs) in acquiring knowledge of a wide range of linguistic phenomena (Linzen et al., 2016; Gulordava et al., 2018; Wilcox et al., 2018; Futrell et al., 2019; Warstadt and Bowman, 2020, among others), even when trained on corpora that are comparable in size to the amount of linguistic input available to children (Huebner et al., 2021; Warstadt et al., 2023; Misra and Kim, 2026), presents us with an exciting opportunity to empirically investigate many of these counterfactual scenarios. Specifically, given a hypothesis about the kinds of evidence in the input that might contribute to a learned behavior, we can train different instantiations of a given model on corpora in which this evidence has been systematically manipulated, and compare their behaviors while holding other aspects of the learner constant (Warstadt and Bowman, 2022). Borrowing from a longstanding tradition of experimental work in animal cognition, we can conceptualize these experiments as instances of controlled rearing of artificial learners (Frank, 2023; Misra and Mahowald, 2024). Because controlled rearing as a methodology has a long history in cognitive science, I qualify it with computational in the title of this paper to delineate the scope of my discussion.</p>
+<p>In the context of LMs, multiple terms have been used to describe such experiments, a prominent one being filtered corpus training (FiCT; Patil et al. 2024). My preference for the term controlled rearing is motivated by two considerations. First, it is agnostic to the nature of the interventions we make on a learner&#x27;s input. The removal of evidence from the input is just one of many ways in which we can investigate its role in learning. We might be equally interested in the consequences of altering the statistical properties of existing sources of evidence or introducing evidence for qualitatively different generalizations. Furthermore, the term need not commit us to any one modality of input-one can just as easily conceive of controlled rearing experiments with artificial learners whose experience is purely visual, where there is no corpus. Second, as alluded to above, the term draws on a rich tradition of experimental work in animal cognition, where researchers have systematically manipulated aspects of an organism&#x27;s experience to study the development of cognitive abilities (e.g., the role of self-produced movement in the development of visually guided behavior in kittens, Held and Hein 1963; the role of temporal smoothness of visual input in the development of object recognition in chicks, Wood 2016). This connection to work in animal cognition is also consistent with the conceptualization of artificial neural networks as computational analogues of the model organisms used in the study of biological cognition (McCloskey, 1991; Toneva, 2021; Kim, 2021): one of the motivations for our choice of learner is precisely the degree of experimental control it affords us over its experience.</p>
+<p>There is now a substantial body of work investigating the relationship between statistical properties of LMs&#x27; training corpora and various aspects of their learned behaviors and representations (Elazar et al., 2022; Razeghi et al., 2022; Blevins and Zettlemoyer, 2022; Kandpal et al., 2023; Jumelet et al., 2024; Merullo et al., 2025, among others). While my focus in this paper will be on studies that explicitly intervene on a learner&#x27;s input, I view these two lines of work as complementary. For instance, the observation that the co-occurrence frequencies of entities in the pre-training data are predictive of the linear decodability of factual relations between them (Merullo et al., 2025) invites a controlled rearing investigation into the role of these co-occurrences in the formation of such representations. The results of a controlled rearing experiment might, in turn, motivate further analyses of the input-e.g., in search of alternative sources of evidence that might account for a behavior that persists in the absence of a hypothesized source of evidence. The interplay between these two methodologies can therefore help us progressively refine both our characterization of the evidence in the input and our hypotheses about its role in learning.</p>
+<p>In recent years, controlled rearing has proven to be a fecund methodology for investigating the acquisition of linguistic knowledge in LMs. Such investigations have begun to shed light on how the acquisition of different linguistic phenomena interacts, and the extent to which learned generalizations reflect statistical properties of the input (I discuss several examples in the &#x27;Past and Present&#x27; section). Furthermore, the increasing sophistication of artificial neural networks as statistical learners, both within and across modalities, opens up possibilities for investigating a much broader space of hypotheses about the role of experience in learning.</p>
+<p>The basic premise of a controlled rearing experiment is relatively straightforward-all one has to do is alter aspects of a learner&#x27;s input and examine the consequences for its learned behavior. But the scientific utility of a controlled rearing experiment critically depends on how faithfully our interventions capture the evidence pertaining to our hypotheses, and the extent to which we can disentangle the effects of altering this evidence from those of other changes to the input. There are therefore a number of methodological considerations that bear directly on the nature of the conclusions we can draw from these experiments: how we operationalize and identify hypothesized sources of evidence in the input, the nature of our manipulations of this evidence, the choice of experimental controls, and the extent to which we consider competing hypotheses about the origins of a learned behavior. Insofar as we are interested in using the results of such experiments to inform our theorizing about human language acquisition, there are further considerations that</p>
+<p>Does the hypothesized evidence affect target behavior/property? Is the same effect shown by intervening on a random subset? Train Model Train Model Intervene on Control $$D_c$$ $$m_{D}$$ Original, Unmanipulated Dataset $$D$$ Intervene on Hypothesized Evidence $$m_{D_h}$$ $$D_h$$ Figure 1: An illustration of a basic controlled rearing experiment, where we train models on intervened versions (D h , D c ) of a given dataset (D) to investigate the contribution of a hypothesized source of evidence (h) to a learned property of the model, and assess if the contribution is above and beyond the effects of a comparable control intervention (c) on the training data.</p>
+<p>warrant attention (McCloskey, 1991; Baroni, 2022; Warstadt and Bowman, 2022; Misra and Kim, 2026; Futrell and Mahowald, 2026).</p>
+<p>In this paper, I discuss controlled rearing from a methodological perspective. My goals are threefold: (1) to articulate the scientific utility of controlled rearing and the kinds of questions about learning that it enables us to investigate; (2) to outline a set of methodological considerations for conducting controlled rearing experiments and discuss their implications for the nature of the conclusions we can draw from them; and (3) to discuss avenues for future research that can further enrich the kinds of questions we can investigate using this methodology. While much of my discussion will be situated in the context of the acquisition of linguistic knowledge in LMs, a number of recent studies in the broader AI literature have adopted methodologies that are very much in the spirit of controlled rearing (e.g., Wei et al., 2026; Nadkarni et al., 2026; Mayne et al., 2026; Li et al., 2025; Tice et al., 2026; O&#x27;Brien et al., 2025; Rathi and Radford, 2026; Marosi and Antal, 2026). I see considerable scope for bringing these lines of work together, both in terms of the kinds of hypotheses we formulate about learning and the methodologies we adopt to investigate them.</p>
+<h3>A Basic Controlled Rearing Experiment</h3>
+<p>Let us first formalize the general setting for a computational controlled rearing experiment (shown in Figure 1). Let b be a learned property of a model m (e.g., an aspect of its behavior or the organization of its representations) that we want to characterize, for which there exists an evaluation metric E b (m), measured over some set of evaluation stimuli. 2 Furthermore, let m D denote an instantiation of m trained on dataset D. Now, suppose we formulate a hypothesis h about a source of evidence that might contribute to the emergence of b in m D . To investigate this hypothesis, we can perform an intervention I h on D, giving us a counterfactual training dataset:</p>
+<p>As discussed in the Introduction, I h could involve removing instances of the hypothesized source of evidence, altering their statistical properties, or introducing evidence for a qualitatively different generalization, among other possibilities. On training another instantiation of the model on this dataset (m D h ), holding other aspects of the learning procedure constant, we can compare E b (m D ) and E b (m D h ). However, it is possible that the differences in behavior between the two models can merely be explained away by changes to the training data that do not pertain to h (e.g., the loss of training data; I discuss this in more detail below). To account for this possibility, we can consider a control intervention I c , where we subject D to a comparable manipulation that does not specifically target the source of evidence pertaining to h. On training a model on the resulting dataset (D c = I c (D)), we can characterize the effects of both interventions relative to the performance of the model trained on the original dataset (E b (m D )). If the source of evidence pertaining to h indeed plays the hypothesized role in learning, we would expect the effects of I h on E b to go above and beyond those of I c.</p>
+<p>Before turning to the methodological considerations involved in conducting such experiments, I briefly discuss the history of controlled rearing in cognitive science and its more recent applications in the study of artificial learners.</p>
+<h3>Past and Present</h3>
+<p>The idea of studying the origins of a cognitive ability by systematically manipulating aspects of a learner&#x27;s experience has a long history in cognitive science. 3 Some of the best known examples of this methodology come from studies of visual development in animals, including investigations of the role of self-produced movement in the development of visually guided behavior (Held and Hein, 1963), and of the effects of early visual experience on the development of orientation selectivity (Hirsch and Spinelli, 1970; Blakemore and Cooper, 1970) in kittens. Controlled rearing has also been instrumental in our understanding of the role of auditory experience in song learning in birds (Marler, 1970), and more recently, the kinds of visual experience that support the emergence of invariant object recognition in newborn chicks (Wood, 2013; Wood and Wood, 2015; Wood, 2016; Wood and Wood, 2020). Such experiments also allow us to compare the learning outcomes of biological and artificial learners under similar conditions (Quilty-Dunn and Wood, 2026). 4In the context of language acquisition, one can find several instances of experiments of this kind in the early connectionist literature. For instance, in their work on the acquisition of English past tense morphology, Plunkett and Marchman (1991, 1993) systematically manipulated properties of the distribution of regular and irregular verbs in the input to a neural network to investigate how these properties give rise to patterns of generalization observed in children. In his influential work on the &quot;importance of starting small&quot;, Elman (1993) investigated how systematically altering the complexity of the linguistic input over the course of learning affected a network&#x27;s acquisition of syntactic knowledge. Similarly, Borovsky and Elman (2006) investigated how various properties of the linguistic input (e.g., its syntactic complexity and the frequency distribution of words within semantic categories) affect the development of semantic category knowledge in neural networks, and how this in turn affects their ability to learn new words. The sophistication of today&#x27;s language models allows us to revisit many of the questions that motivated these studies, but in the context of much richer and more naturalistic learning environments (Carvalho and Lampinen, 2025).</p>
+<p>Some of the earlier applications of controlled rearing to modern LMs were motivated by questions about the kinds of evidence that support the acquisition of knowledge about negative polarity item licensing (Jumelet et al., 2021) and subject-verb agreement (Wei et al., 2021). Much of the subsequent work has been concerned with the role of indirect evidence in learning. Such investigations have provided evidence for the acquisition of linguistic constructions in the absence of direct positive evidence (Misra and Mahowald, 2024; Patil et al., 2024; Yao et al., 2025; Popadich and Steinert-Threlkeld, 2026; Luo and Steinert-Threlkeld, 2026), as well as for the role of different sources of indirect negative evidence in constraining linguistic generalization (Leong and Linzen, 2026; Wang et al., 2026). Collectively, these studies shed light on how the acquisition of one linguistic construction is supported by a learner&#x27;s experience with other constructions. More recently, Yang et al. (2026a) have conducted a systematic investigation of the acquisition of several phenomena central to arguments from the poverty of the stimulus (Chomsky, 1965; Pullum and Scholz, 2002; Legate and Yang, 2002; Pearl, 2022). They find evidence of generalization in the absence of direct positive evidence across phenomena, but also substantial differences between the data efficiency of artificial and human learners.</p>
+<p>A number of controlled rearing experiments have been motivated by hypotheses about the role of particular statistical properties of the linguistic input in learning. These include investigations of the role of the frequency and variability of exemplars in construction learning (Misra and Mahowald, 2024; Scivetti et al., 2027), the role of regularities in subject-verb co-occurrences in the acquisition of agreement (collocational bootstrapping; Hobbs and McCoy, 2026), and the contributions of the distributional properties of function words (Yang et al., 2026b) and the temporal ordering of child-directed utterances (Feng et al., 2024) to learning. Other work has investigated whether LMs&#x27; failures to acquire certain linguistic phenomena can be mitigated by introducing more direct evidence for them to rely on (Lan et al., 2026), as well as the relative learnability of linguistic data that differ in their adherence to properties of human languages (Kallini et al., 2024; Yang et al., 2025a; Xu et al., 2026a; Deng et al., 2026; Ziv et al., 2026).</p>
+<p>Controlled rearing has also begun to shed light on the kinds of evidence that support the acquisition of linguistic meaning. For instance, Scivetti et al. (2025) find that sources of indirect evidence that support the acquisition of the form of the let alone construction in LMs do not appear to be sufficient for the acquisition of its meaning. Other work has revisited longstanding hypotheses about the role of syntactic information in the acquisition of word meaning (syntactic bootstrapping; Zhu et al., 2026). These investigations into the origins of linguistic and conceptual knowledge have also begun to extend beyond textual input, including investigations of the contributions of manual and non-manual signals to learning in sign language models (Karab ükl ü et al., 2026), and of the contributions of linguistic experience to semantic category generalization in the visual modality (Xu et al., 2026b).</p>
+<p>Finally, as mentioned in the introduction, there has been a growing interest in methodologies akin to controlled rearing in the broader AI literature, motivated by questions about the origins of a variety of learned behaviors. These include questions about memorization (Wei et al., 2026), the acquisition and revision of factual knowledge (Nadkarni et al., 2026; Mayne et al., 2026), toxicity (Li et al., 2025), alignment (Tice et al., 2026), and induction of malicious behaviors through pre-training data &quot;poisoning&quot; (Zhang et al., 2025; Souly et al., 2025; Hu et al., 2026), among others. Interestingly, recent work in AI safety investigating whether LMs can be prevented from acquiring potentially harmful knowledge and capabilities by selectively filtering their pre-training data (O&#x27;Brien et al., 2025; Rathi and Radford, 2026; Chen et al., 2025) raises questions that bear a striking resemblance to longstanding questions in language acquisition: what constitutes direct evidence for a capability, and to what extent can learners acquire this capability from other aspects of their experience? Much of this work has not explicitly situated itself within the tradition of controlled rearing in cognitive science, but there is considerable scope for these lines of work to inform one another.</p>
+<p>The above discussion, while by no means exhaustive, illustrates the diversity of scientific questions that have motivated researchers to systematically intervene on a learner&#x27;s experience.</p>
+<h3>Methodological Considerations</h3>
+<p>In light of the growing interest in such investigations across research communities, I now turn to a number of methodological considerations involved in conducting controlled rearing experiments, many of which are implicit in our earlier formalization. Computational constraints might preclude us from empirically addressing all of them, but I believe it is nevertheless important to bear them in mind when interpreting the results of these experiments.</p>
+<p>When is it meaningful to perform controlled rearing? Often, the goal of a controlled rearing experiment is to identify sources of evidence in the input whose manipulation adversely affects the acquisition of a behavior b. A prerequisite for such an investigation is that the model trained on the unmanipulated corpus (m D ) exhibits this behavior to a reasonable degree. This has implications for both our choice of model m and our choice of training corpus D. For instance, while we might be interested in the origins of a certain aspect of linguistic knowledge in LMs trained on developmentally plausible amounts of input, we ought to first establish whether such LMs acquire this knowledge in the first place (Misra and Kim, 2026).</p>
+<h3>Nature of Manipulation</h3>
+<p>Given a hypothesis h about a source of evidence in the input, there are often several ways in which one can intervene on this evidence. For instance, in investigating the role of the distribution of exemplars of a construction in its acquisition, we can vary the number of distinct lexical items with which the construction occurs (its type frequency) without changing the overall frequency of the construction (its token frequency). We can also vary the relative frequencies of these lexical items within the construction, keeping both type and token frequency constant (see, e.g., Scivetti et al., 2027). In some cases, we can also manipulate properties of the input that are informative about the distributional semantics of words. For instance, Leong and Linzen (2026) systematically manipulate the arguments that verbs co-occur with in active sentences to investigate the acquisition of constraints on passivization. Furthermore, rather than removing exemplars of a construction from the input, one can manipulate them such that they constitute direct evidence for a qualitatively different generalization (e.g., a counterfactual word order; Misra and Mahowald, 2024). These manipulations can be informative about aspects of learning that are difficult to characterize solely through the removal of evidence from the input.</p>
+<h3>Detection of Phenomenon/Evidence</h3>
+<p>A major bottleneck in conducting controlled rearing experiments is the difficulty of reliably identifying instances of the source of evidence pertaining to h in D. For instance, if we want to establish that a learner can acquire a particular kind of knowledge in the absence of a hypothesized source of evidence, the burden is on us to establish that our intervention has indeed removed all instances of this evidence from the input (or at least to characterize how successful we have been in doing so). There are a number of tools and resources that can facilitate this process for LMs, ranging from general-purpose NLP toolkits like spaCy (Honnibal et al., 2020) and Stanza (Qi et al., 2020), to efforts specifically geared towards the morphosyntactic annotation of corpora of child-adult interactions (Liu and MacWhinney, 2024; Yang et al., 2025b; Padovani et al., 2026), as well as tools for searching through large-scale LM training corpora (Elazar et al., 2024). Nevertheless, even when a phenomenon lends itself to detection using syntactic parses, we are often at the whim of the parser, whose reliability in parsing instances of the phenomenon in question might not be well characterized. Recall is an especially important measure here, particularly when we are interested in what a learner can acquire in the absence of a particular source of evidence. However, depending on the nature of I h , precision might warrant just as much attention. Consider the distinction between statistical preemption and entrenchment. In investigating whether a learner&#x27;s exposure to utterances like Mommy made the baby giggle constitutes evidence against the usage *Mommy giggled the baby, we might want to selectively manipulate such utterances without inadvertently manipulating other instances of giggle (e.g., The baby giggled). Poor precision in detecting the former could make it difficult to disentangle the effects of manipulating evidence for statistical preemption from those of manipulating evidence for entrenchment. Therefore, in developing detection procedures, it can be useful to iteratively evaluate their precision and recall over manually annotated samples of the corpus, using analyses of detection errors at each iteration to inform subsequent refinements to the procedure (see Appendix C of Misra and Mahowald, 2024, for an example of iterative refinement based on recall).</p>
+<h3>Artificial Pollution</h3>
+<p>Given the difficulty of reliably detecting instances of a phenomenon in the input, how might we go about reasoning about the consequences of errors in our detection procedure? In the case of imperfect recall (as an example), one possibility is to artificially pollute D h by deliberately leaving a randomly sampled proportion of the detected instances of the phenomenon unmanipulated. By varying this proportion, we can get a sense of what our results might have looked like had the recall of our detection procedure been worse than we estimated it to be. Another possibility is to artificially pollute D h with counterfactual evidence to offset the potential effects of the evidence we fail to detect. For instance, in investigating the origins of dative alternation preferences in LMs, Yao et al. (2025) introduce exemplars of dative constructions that go against human-like preferences, in numbers comparable to their estimate of the number of datives they fail to detect. Inevitably, the utility of both approaches will depend on the extent to which the instances we use to artificially pollute D h are comparable to the undetected instances in terms of their contribution to learning. For instance, it is possible that the very properties that make certain exemplars of a construction difficult to detect also make them particularly informative to the learner.</p>
+<h3>Controls, Controls, Controls</h3>
+<p>Although the &quot;controlled&quot; in controlled rearing refers to the control we have over a learner&#x27;s experience, there is another kind of control that warrants special attention, and arguably this is the more important kind when it comes to the internal validity of our experiments. As discussed earlier, differences between E b (m D ) and E b (m D h )-i.e., our measures of b in models trained on the original and the intervened datasets, respectively-might merely be explained away by the loss of training data, in which case a reasonable control intervention (I c ) would involve removing an equivalent amount of randomly sampled data from D. However, depending on the nature of h, there might be other properties of the input that we ought to control for. Consider a hypothesis about the role of a verb&#x27;s usage in construction A in the acquisition of knowledge about its usage in construction B. In removing instances of the verb&#x27;s usage in A, we are also reducing the learner&#x27;s overall exposure to the verb. An additional control intervention in this case could involve removing an equivalent number of instances of the verb&#x27;s usage in constructions other than A and B. Similarly, in investigating the role of type frequency in the acquisition of, say, a morphological pattern (e.g., marking past tense with the suffix -ed), we might want to distinguish the effects of increasing the lexical diversity of the exemplars of the pattern from those of increasing the lexical diversity of the input more generally. Our choice of control interventions should therefore be informed by what we consider to be plausible alternative explanations for the consequences of I h . Overall, it is important to reason about the need for such control experiments in the first place, even when it might not be feasible to implement all of them.</p>
+<h3>Choice of Evaluation Measure</h3>
+<p>It is also worth reasoning about the consequences of our interventions on D for our choice of E b . For instance, in removing direct evidence of a linguistic construction from D, we might substantially alter the unigram frequencies of some of the words that participate in the construction. A reduction in the probability that an LM assigns to an instance of the construction might therefore be partly attributable to its reduced exposure to the individual words in that instance. In such cases, it might be informative to consider measures like the syntactic log-odds ratio (SLOR; Pauls and Klein 2012; Lau et al. 2017), which normalizes sentence log probabilities with respect to unigram log probabilities and sentence length (with unigram probabilities estimated separately for each training corpus). Note, however, that if E b is a measure of an LM&#x27;s preferences over minimal pairs that differ only in word order (and consist of the same tokens), such normalization will not affect the model&#x27;s preferences, since the unigram probabilities of the tokens are identical across the two variants of each pair. Whether such normalization is warranted will therefore depend on both the nature of our intervention and how we measure b. More generally, we do not need to restrict the kinds of conclusions we can draw from controlled rearing only to those concerning behavioral measures like log-probabilities. For instance, one can investigate hypotheses about the origins of the representational geometry of concepts in LMs by characterizing how this geometry changes as a consequence of interventions on the LMs&#x27; training data.</p>
+<h3>Types of Evidence</h3>
+<p>A natural starting point in investigating the origins of a model&#x27;s knowledge of a linguistic phenomenon is to intervene on instances of the phenomenon itself-i.e., its direct evidence. Such interventions are particularly informative in the context of arguments from the poverty of the stimulus (Chomsky, 1965; Pullum and Scholz, 2002; Legate and Yang, 2002; Pearl, 2022), since they allow us to investigate what kinds of linguistic generalizations a learner can arrive at in the absence of direct positive evidence (e.g., Patil et al., 2024; Yang et al., 2026a). However, as has been pointed out time and again, reasoning about the availability of evidence for a linguistic generalization solely in terms of the availability of instances of the phenomenon in question can greatly underestimate the potential richness of the linguistic input (MacWhinney, 2004; Reali and Christiansen, 2005; Pearl and Mis, 2016). What other aspects of the linguistic input could be informative about a phenomenon that is itself poorly attested in the input? And what aspects of the input might serve to constrain a learner&#x27;s generalizations about the phenomenon? In designing controlled rearing experiments, it is therefore worth making a concerted effort to reason about such sources of evidence (recall our discussion of indirect positive and negative evidence in the introduction). Furthermore, we can investigate hypotheses about the conditions under which a learner might benefit from a particular source of evidence-e.g., is the contribution of a source of indirect evidence to learning more pronounced when direct evidence is scarce? Such an effect was indeed observed in the acquisition of the AANN (Article Adjective Numeral Noun; e.g., We spent a beautiful five days in Prague) construction in LMs (Misra and Mahowald, 2024). More generally, the extent to which learners generalize beyond their experience with individual lexical items might itself depend on the distributional properties of other lexical items in their input (see Wonnacott et al. 2008 for such an investigation in the context of artificial language learning with humans).</p>
+<p>Baselines It can be quite informative to characterize the consequences of our interventions on D for learners that are considerably less expressive than neural LMs (e.g., n-gram LMs). After all, one of the motivations for using neural LMs in controlled rearing experiments is their ability to acquire complex generalizations from the input, owing in part to their ability to learn rich vector representations. But to what extent do the effects we observe in a controlled rearing experiment depend on the kinds of representations that neural LMs acquire? If the consequences of an intervention for an n-gram LM are qualitatively similar to those for a neural LM, it might well be the case that the effects of the intervention can be explained in terms of changes to relatively shallow statistics of the input. Such comparisons can be made by training n-gram LMs on the same versions of the training corpus (D, D h , and D c ), ideally using the same tokenization scheme as the neural LMs. One such comparison was conducted in Misra and Mahowald (2024), where 4-gram LMs (with backoff) showed no particular effect of any training data intervention.</p>
+<h3>Seed Variability</h3>
+<p>Finally, a somewhat mundane but nevertheless important consideration in conducting controlled rearing experiments is the variability in E b across different instantiations of m trained on the same dataset (see McCoy et al. 2020, for a striking demonstration of such variability in linguistic generalization). Indeed, it is conceivable that the difference between E b (m Dc ) and E b (m D h ) is well within the range of differences in E b one might observe across two instantiations of m trained on D itself! Therefore, whenever computationally feasible, we should train multiple instantiations of m in each experimental condition, varying both the initialization of the model&#x27;s parameters and the order in which it encounters its input. It might even be interesting to test whether access to certain sources of evidence in the input reduces the variability in learning outcomes across different instantiations of a model.</p>
+<h3>Nature of Conclusions From Controlled Rearing Experiments</h3>
+<p>What kinds of conclusions about learning can we draw from a controlled rearing experiment? Having discussed some of the methodological considerations involved in conducting these experiments, I now turn to a few considerations pertaining to the interpretation of their results, particularly in the context of questions about language acquisition.</p>
+<p>The practice of analyzing the linguistic input to formulate hypotheses about the origins of linguistic knowledge has a long tradition in the study of language acquisition. Analyses of corpora of child-directed speech have been informative about a variety of questions about learning, ranging from what kinds of distributional information are available to children acquiring knowledge of grammatical categories (Redington et al., 1998; Mintz, 2003), to the extent to which properties of children&#x27;s linguistic productions can be accounted for by statistical properties of their input (Naigles and Hoff-Ginsberg, 1998; Huttenlocher et al., 2002; Cameron-Faulkner et al., 2003; Rowland et al., 2003). A critical distinction to make in this regard is one between the availability of a particular source of evidence and its actual use by a learner (Misra and Kim, 2026).</p>
+<p>Consider, for instance, the question of how linguistic experience contributes to children&#x27;s acquisition of semantic categories (Bowerman, 1980; Waxman and Markow, 1995; Borovsky and Elman, 2006). In addition to encountering explicit statements about category membership (e.g., A goat is an animal), children encounter a variety of utterances from which relations between concepts can be inferred (e.g., Which animal did you mean? Did you mean that goat over there? ; see Wilson et al. 2023 for a characterization of such cues in child-directed speech). Another hypothesis about the origins of semantic category knowledge has to do with the distributional similarities among members of a category (e.g., goats and sheep both occurring as subjects of the verb graze). Of course, the relative frequencies and reliabilities of these cues in the input need not be indicative of their relative contributions to learning. To what extent does a learner exploit each of these sources of evidence in arriving at its knowledge of semantic categories? One can investigate this question through controlled rearing by intervening on these sources of evidence both individually and in conjunction with one another, and characterizing the consequences of these interventions for the learner&#x27;s knowledge of category membership as well as the organization of its conceptual representations.</p>
+<p>In many cases, we might be able to consider several plausible hypotheses about the origins of a learner&#x27;s knowledge of a linguistic phenomenon based on our analyses of the input. Indeed, using corpus analyses to adjudicate between competing hypotheses about learning has long been a staple of language acquisition research (Theakston et al., 2001; Rowland et al., 2003). Ideally, our controlled rearing experiments should do justice to the range of hypotheses entertained in these analyses. For instance, while establishing that a learner can acquire knowledge of a linguistic phenomenon in the absence of direct evidence can itself be an interesting theoretical result, there might be several hypotheses about what constitutes indirect evidence for this phenomenon, the relative contributions of which we can investigate through further interventions on the input. Consider also the hypotheses of entrenchment and statistical preemption discussed in the introduction. Even after establishing that a learner is sensitive to indirect negative evidence in its input, we are left with the question of what precisely constitutes such evidence for the learner. In this case, it might well be that both entrenchment and statistical preemption contribute to constraining the learner&#x27;s generalizations, but to varying degrees (see Ambridge et al. 2015 Ambridge et al. , 2018 for investigations of these hypotheses in humans, and Wang et al. 2026 for a controlled rearing investigation in LMs). 5A related set of questions that lends itself particularly well to investigation through controlled rearing concerns the relationships between linguistic constructions. In laying out questions for future research in construction grammar, Goldberg (2003, Box 1) posed the following question: &quot;Does learning one construction facilitate learning other related constructions?&quot; Through controlled rearing, one can begin to answer this question, at least in principle, by systematically characterizing the consequences of a learner&#x27;s exposure to exemplars of one construction for its acquisition of knowledge of other constructions. This also raises a number of related questions: are such relationships between constructions necessarily symmetric? What aspects of the form and meaning of two constructions determine the extent to which exposure to one facilitates the acquisition of the other? Are there constructions whose exemplars serve as particularly rich sources of indirect evidence for the acquisition of a range of other constructions? In the context of construction grammar, answers to these questions could inform our theorizing about the relationships between constructions in the constructicon (Goldberg, 1995; Diessel, 2023), 6 particularly from the perspective of how these constructions come to be acquired.</p>
+<p>Finally, to what extent can the results of computational controlled rearing experiments inform our understanding of human language acquisition? There is, of course, a class of in-principle conclusions that we can draw from these experiments (Warstadt and Bowman, 2022). For instance, demonstrating that a particular kind of linguistic or conceptual knowledge can emerge in the absence of certain kinds of experience can bear on theoretical arguments about the origins of this knowledge, even if the conditions under which it emerges in humans are quite different. While there has been considerable discussion about the various ways in which LMs can be informative about human language learning (Portelance and Jasbi, 2024; Futrell and Mahowald, 2026), a particularly interesting possibility (in the context of controlled rearing) is their use in informing the design of new experiments with human learners (Misra and Kim, 2026). This can be especially useful when there is a large space of hypotheses about the role of the input in learning, making it difficult to systematically investigate these hypotheses in experiments with children. Misra and Kim (2026) explore this possibility in the context of cross-dative generalization in children (i.e., having encountered a novel verb in one dative construction, under what conditions does a learner generalize its usage to the other?). Having established that LMs replicate a number of findings from novel verb learning experiments with children (Conwell and Demuth, 2007; Rowland and Noble, 2010; Arunachalam, 2017), they systematically manipulate the properties of the utterance through which an LM encounters a novel dative verb, and characterize the consequences of these manipulations for its generalization of the verb to the unobserved dative construction. In doing so, they arrive at two hypotheses about children&#x27;s cross-dative generalizations: one concerning the alignment between the discourse properties of the arguments and their linear ordering in the exposure utterance, and another concerning the disproportionately large effect of the properties of the first postverbal argument (recipient in double object dative constructions and theme in prepositional object dative constructions). An appeal of controlled rearing in this context is that it allows one to explore a considerably larger space of learning conditions than might be feasible in experiments with children, and use the results to inform the choice of conditions in subsequent experiments with children. Whether the hypotheses derived from these investigations hold for human learners is then itself an empirical question, ripe for analysis. Overall, findings about learning in LMs need not directly translate to findings about learning in humans for this to be a fruitful research program. By articulating explicit hypotheses about human learning based on the results of controlled rearing experiments, and subsequently testing them with humans, we can begin to characterize the circumstances under which learning in LMs and humans converges or diverges. This would put us in a considerably better position to assess the extent to which studying learning in LMs can advance our understanding of human language acquisition.</p>
+<h3>Future</h3>
+<p>Much of the work on computational controlled rearing thus far has been concerned with characterizing the consequences of interventions on a learner&#x27;s experience for its behavior. An exciting direction for future work would be to characterize the relationship between the nature of the evidence available to a learner and the mechanisms it develops for processing instances of a phenomenon. Some recent work has begun to investigate this relationship in the context of the emergence of specialized attention heads in LMs (Aoyama et al., 2026; Chen et al., 2026). There is considerable scope for such investigations in the context of linguistic phenomena as well. For instance, Yao et al. (2026) find that the mechanisms underlying subject-verb agreement in LMs continue to reorganize well after the behavior itself has stabilized. It would be interesting to characterize what aspects of a learner&#x27;s experience drive such reorganization. Similarly, given evidence for shared mechanisms underlying the processing of different filler-gap constructions in LMs (Boguraev et al., 2025; Boguraev and Mahowald, 2026), one could investigate what proper-ties of the distributions of these constructions in the input give rise to such shared mechanisms. Combining controlled rearing with methods from mechanistic interpretability would also allow us to investigate the extent to which the acquisition of qualitatively similar behaviors from different sources of evidence entails convergence at the mechanistic level (Cao and Yamins, 2024).</p>
+<p>Another direction for future work would be to investigate the extent to which the contributions of different sources of evidence to learning depend on properties of the learner itself. One can begin to characterize this relationship by subjecting models of different sizes and architectures to the same interventions on their training data (see Patil et al. 2024 for an example of controlled rearing experiments with both LSTM and Transformer LMs). In light of the discussion in the preceding paragraph, we might also be interested in the extent to which the effects of such interventions on learned mechanisms generalize across models, including different instantiations of the same model. Such investigations could contribute to the research program laid out by Kim and Wilcox (2026), who emphasize the scientific utility of constructs that recur across a diversity of artificial learners (see also Trott 2026 for a discussion on establishing correspondences between learned mechanisms across models).</p>
+<p>Barring a few exceptions (Xu et al., 2026b; Karab ükl ü et al., 2026), most computational controlled rearing experiments in the context of language acquisition have involved interventions on textual data, perhaps in part because of the relative ease with which we can manipulate this kind of input. Many of the questions we might want to ask about the acquisition of linguistic and conceptual knowledge, however, can concern the interplay between different modalities of a learner&#x27;s experience. Of particular interest here is the extent to which a learner&#x27;s ability to extract certain kinds of information from its linguistic experience depends on the nature of its extra-linguistic experience, and vice versa. For instance, can access to certain kinds of evidence in one modality obviate the need for exposure to other kinds of evidence in another modality? Furthermore, by controlling the nature of the evidence available to learners in individual modalities, we can begin to characterize the conditions under which knowledge acquired through experience in one modality can be flexibly deployed in another. In discussing the differences between the learning environments of children and contemporary LMs, Rowland et al. (2026) also emphasize the active role that children play in shaping their own learning experiences. From the perspective of controlled rearing, the prospect of developing artificial learners that more actively interact with their environments is particularly exciting, as it would allow us to investigate hypotheses not just about the contributions of different sources of evidence to learning, but also about the circumstances under which learners seek out such evidence in their environments.</p>
+<p>It is tempting to draw a connection between controlled rearing and the literature on training data attribution (TDA; Hammoudeh and Lowd 2024). In a nutshell, a question (relevant to our discussion here) that TDA methods seek to answer is the following: &quot;How would the loss incurred by a model on a particular test instance change had it been trained with (or without) a particular instance in its training data?&quot; This question might evoke exactly the kind of counterfactual reasoning that motivates controlled rearing experiments. However, the relationship between the two is somewhat non-trivial. First, many TDA methods seek to approximate the consequences of interventions on the training data precisely to circumvent the expense of retraining models. The validity of the conclusions we draw about the effects of these interventions will therefore additionally depend on the fidelity of these approximations. Second, in controlled rearing experiments, we are often interested in the consequences of jointly removing a class of instances that share some property of theoretical interest. It is possible that the removal of any individual exemplar of a linguistic construction has a negligible effect on learning, whereas the removal of all exemplars of the construction has a substantial effect (though see Koh et al. 2019; Ilyas et al. 2022 for efforts towards estimating the consequences of removing groups of training instances). Finally, recall that the kinds of interventions we can perform in controlled rearing experiments are not restricted only to the removal of instances from the training data. For instance, we might want to characterize the consequences of replacing exemplars of a linguistic construction with their counterfactual variants. Such an intervention does not readily lend itself to investigation through TDA methods concerned with attributing behavior to existing training instances.</p>
+<p>Despite these differences, a potentially fruitful direction for future work is to explore how the two methodologies can complement one another, and there are already some interesting developments in this regard. Dai et al. (2026) use influence functions to identify candidate sources of indirect evidence for a range of grammatical phenomena, and find that removing the identified sentences from an LM&#x27;s training data adversely affects its grammatical knowledge relative to several control interventions. Furthermore, their analyses of these sentences reveal structural commonalities with exemplars of the phenomena in question (like in Patil et al., 2024). TDA could thus be particularly useful in formulating hypotheses about what constitutes indirect evidence for a linguistic phenomenon, which we can subsequently test through controlled rearing.</p>
+<p>Conversely, controlled rearing can be useful in evaluating TDA methods themselves. In the context of both grammatical knowledge (e.g., NPI licensing and reflexive binding) and factual knowledge (e.g., the good old example of The capital of France is → Paris), Sindlinger et al. (2026) investigate the extent to which influence functions recover instances of a phenomenon when attributing an LM&#x27;s behavior on evaluation stimuli that it no longer succeeds on upon being reared without such instances. A limitation of their experimental design, however, is the absence of a control intervention through which one could establish that the failure of the reared LM on these stimuli cannot merely be explained away by the loss of training data. One could address this by restricting the attribution analyses to stimuli on which both m D and m Dc succeed but m D h fails (recall our discussion of control interventions). Furthermore, given our discussion of indirect evidence, the attribution of behavior to instances other than exemplars of the phenomenon is not necessarily indicative of a failure of the TDA method. Indeed, Sindlinger et al. (2026) themselves identify a number of potentially relevant properties of such instances, the contributions of which to learning could be investigated through further controlled rearing experiments. There is thus scope for future work on both how TDA can inform the design of controlled rearing experiments and how the latter can inform our evaluation and interpretation of TDA methods.</p>
+<h3>Conclusion</h3>
+<p>The recent progress in our ability to train and study artificial learners at scale has given us an opportunity to revisit a number of longstanding questions about the role of experience in statistical learning, as well as to potentially formulate new ones. Promising though I think this research program is, much of its scientific utility will depend on the care with which we design our experiments and reason about their results. As the kinds of experience we can expose our computational learners to become richer, so too will the kinds of hypotheses about learning that we can investigate through controlled rearing. My hope is that the methodological considerations discussed in this paper will be useful in designing such experiments, and that their results will in turn inform our theorizing about learning in both biological and artificial learners. me to some recent literature on controlled rearing in animal cognition; and to Najoung Kim for all the helpful conversations about good experimental design over the years and for inspiring me to &quot;lock in&quot;. Thanks to Corrine Occhino for helpful editorial suggestions. Many of the ideas in this manuscript were previously expressed in talks I gave at Analytical Connectionism (in G öteborg, Sweden), Computational Developmental Linguistics (in San Diego, CA, USA), and the International Conference on Construction Grammar (in Princeton, NJ, USA). I am grateful to the audiences at these venues, especially Adele Goldberg, Caroline Rowland, and Brian MacWhinney, for their helpful comments, suggestions, and inspiration.</p>
+<h3>Acknowledgments</h3>
+<p>I am grateful to Kyle Mahowald for working with me on the AANN paper, which got me thinking deeply (I hope!) about controlled rearing as an experimental paradigm; to Gary Lupyan for pointing</p>
+<h3>References</h3>
+<p>Ben Ambridge, Libby Barak, Elizabeth Wonnacott, Colin Bannard, and Giovanni Sala. 2018. Effects of both preemption and entrenchment in the retreat from verb overgeneralization errors: Four reanalyses, an extended replication, and a meta-analytic synthesis. Collabra: Psychology, 4(1):23.</p>
+<p>Ben Ambridge, Amy Bidgood, Katherine E. Twomey, Julian M. Pine, Caroline F. Rowland, and Daniel Freudenthal. 2015. Preemption versus entrenchment: Towards a construction-general solution to the problem of the retreat from verb argument structure overgeneralization. PLOS ONE, 10(4):e0123723.</p>
+<p>Ben Ambridge and Elena V. M. Lieven. 2011. Child Language Acquisition: Contrasting Theoretical Approaches. Cambridge University Press.</p>
+<p>Tatsuya Aoyama, Ethan Gotlieb Wilcox, and Nathan Schneider. 2026. Predicting the emergence of induction heads in language model pretraining. In Proceedings of the 43rd International Conference on Machine Learning, volume 306 of Proceedings of Machine Learning Research, pages 3164-3193. PMLR.</p>
+<p>Sudha Arunachalam. 2017. Preschoolers&#x27; acquisition of novel verbs in the double object dative. Cognitive Science.</p>
+<p>Marco Baroni. 2022. On the proper role of linguistically oriented deep net analysis in linguistic theorising. In Algebraic Structures in Natural Language, pages 1-16. CRC Press.</p>
+<p>Elizabeth Bates and Brian MacWhinney. 1989. Functionalism and the competition model. In Brian MacWhin- ney and Elizabeth Bates, editors, The Crosslinguistic Study of Sentence Processing, pages 3-73. Cambridge University Press.</p>
+<p>Heike Behrens. 2021. Constructivist approaches to first language acquisition. Journal of Child Language, 48(5):959-983.</p>
+<p>Colin Blakemore and Grahame F. Cooper. 1970. Development of the brain depends on the visual environment. Nature, 228:477-478.</p>
+<p>Terra Blevins and Luke Zettlemoyer. 2022. Language contamination helps explain the cross-lingual capabil- ities of English pretrained models. In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing. Association for Computational Linguistics.</p>
+<p>Sasha Boguraev and Kyle Mahowald. 2026. Causal drawbridges: Characterizing gradient blocking of syntactic islands in Transformer LMs. In Proceedings of the Third Conference on Language Modeling.</p>
+<p>Sasha Boguraev, Christopher Potts, and Kyle Mahowald. 2025. Causal interventions reveal shared structure across English filler-gap constructions. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pages 25021-25042, Suzhou, China. Association for Computational Linguistics.</p>
+<p>Arielle Borovsky and Jeff Elman. 2006. Language input and semantic categories: A relation between cognition and early word learning. Journal of Child Language, 33(4):759-790.</p>
+<p>Melissa Bowerman. 1980. The structure and origin of semantic categories in the language-learning child. In Mary LeCron Foster and Stanley H. Brandes, editors, Symbol as Sense, pages 277-299. Academic Press.</p>
+<p>Melissa Bowerman. 1988. The no negative evidence problem: How do children avoid constructing an overly general grammar? In John A. Hawkins, editor, Explaining Language Universals, pages 73-101. Basil Blackwell.</p>
+<p>Jeremy K. Boyd and Adele E. Goldberg. 2011. Learning what not to say: The role of statistical preemption and categorization in A-adjective production. Language, 87(1):55-83.</p>
+<p>Martin D. S. Braine and Patricia J. Brooks. 1995. Verb argument structure and the problem of avoiding an overgeneral grammar. In Michael Tomasello and William E. Merriman, editors, Beyond Names for Things: Young Children&#x27;s Acquisition of Verbs, pages 353-376. Lawrence Erlbaum Associates.</p>
+<p>Patricia J. Brooks and Michael Tomasello. 1999. How children constrain their argument structure construc- tions. Language, 75(4):720-738.</p>
+<p>Patricia J. Brooks, Michael Tomasello, Kelly Dodson, and Lisa B. Lewis. 1999. Young children&#x27;s overgeneral- izations with fixed transitivity verbs. Child Development, 70(6):1325-1337.</p>
+<p>Patricia J. Brooks and Otto Zizak. 2002. Does preemption help children learn verb transitivity? Journal of Child Language, 29(4):759-781.</p>
+<p>Roger Brown and Camille Hanlon. 1970. Derivational complexity and order of acquisition in child speech. In John R. Hayes, editor, Cognition and the Development of Language, pages 11-53. Wiley.</p>
+<p>Joan L. Bybee. 1985. Morphology: A Study of the Relation between Meaning and Form. John Benjamins.</p>
+<p>Thea Cameron-Faulkner, Elena Lieven, and Michael Tomasello. 2003. A construction based analysis of child directed speech. Cognitive Science, 27(6):843-873.</p>
+<p>Robin N. Campbell and Robert Grieve. 1982. Royal investigations of the origin of language. Historiographia Linguistica, 9(1-2):43-74.</p>
+<p>Rosa Cao and Daniel Yamins. 2024. Explanatory models in neuroscience, part 2: Functional intelligibility and the contravariance principle. Cognitive Systems Research, 85:101200.</p>
+<p>Wilka Carvalho and Andrew Lampinen. 2025. Naturalistic computational cognitive science: towards general- izable models and theories that capture the full range of natural behavior. arXiv preprint arXiv:2502.20349.</p>
+<p>Jianhui Chen, Yuzhang Luo, and Liangming Pan. 2026. Mechanistic data attribution: Tracing the training origins of interpretable LLM units. In Proceedings of the 43rd International Conference on Machine Learning, volume 306 of Proceedings of Machine Learning Research, pages 15966-15998. PMLR.</p>
+<p>Yanda Chen, Mycal Tucker, Nina Panickssery, Tony Wang, Francesco Mosconi, Anjali Gopal, Carson Denison, Linda Petrini, Jan Leike, Ethan Perez, and Mrinank Sharma. 2025. Enhancing model safety through pretraining data filtering. Anthropic Alignment Science Blog.</p>
+<p>Noam Chomsky. 1965. Aspects of the Theory of Syntax. MIT Press.</p>
+<p>Michelle M. Chouinard and Eve V. Clark. 2003. Adult reformulations of child errors as negative evidence. Journal of Child Language, 30(3):637-669.</p>
+<p>Erin Conwell and Katherine Demuth. 2007. Early syntactic productivity: Evidence from dative shift. Cognition, 103(2):163-179.</p>
+<p>William Dai, Zhenghao Herbert Zhou, Maya Viswanathan, and Robert Frank. 2026. Where&#x27;s the indirect evi- dence? Investigating grammatical generalization with influence functions. arXiv preprint arXiv:2610.22919.</p>
+<p>David DeGrazia and Jeff Sebo. 2015. Necessary conditions for morally responsible animal research. Cambridge Quarterly of Healthcare Ethics, 24(4):420-430.</p>
+<p>Iskar Deng, Nathalia Xu, and Shane Steinert-Threlkeld. 2026. Differences in typological alignment in language models&#x27; treatment of differential argument marking. In Proceedings of the 30th Conference on Computational Natural Language Learning, pages 268-283. Association for Computational Linguistics.</p>
+<p>Holger Diessel. 2023. The Constructicon: Taxonomies and Networks. Elements in Construction Grammar. Cambridge University Press.</p>
+<p>Yanai Elazar, Akshita Bhagia, Ian Helgi Magnusson, Abhilasha Ravichander, Dustin Schwenk, Alane Suhr, Evan Pete Walsh, Dirk Groeneveld, Luca Soldaini, Sameer Singh, Hannaneh Hajishirzi, Noah A. Smith, and Jesse Dodge. 2024. What&#x27;s in my big data? In International Conference on Learning Representations.</p>
+<p>Yanai Elazar, Nora Kassner, Shauli Ravfogel, Amir Feder, Abhilasha Ravichander, Marius Mosbach, Yonatan Belinkov, Hinrich Sch ütze, and Yoav Goldberg. 2022. Measuring causal effects of data statistics on language model&#x27;s &#x27;factual&#x27; predictions. arXiv preprint arXiv:2207.14251.</p>
+<p>Jeffrey L. Elman. 1993. Learning and development in neural networks: The importance of starting small. Cognition, 48(1):71-99.</p>
+<p>Jeffrey L. Elman, Elizabeth A. Bates, Mark H. Johnson, Annette Karmiloff-Smith, Domenico Parisi, and Kim Plunkett. 1996. Rethinking Innateness: A Connectionist Perspective on Development. MIT Press.</p>
+<p>Steven Y. Feng, Noah D. Goodman, and Michael C. Frank. 2024. Is child-directed speech effective training data for language models? In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 22055-22071. Association for Computational Linguistics.</p>
+<p>Michael C. Frank. 2023. Baby steps in evaluating the capacities of large language models. Nature Reviews Psychology, 2:451-452.</p>
+<p>Richard Futrell and Kyle Mahowald. 2026. How linguistics learned to stop worrying and love the language models. Behavioral and Brain Sciences, 49:e198.</p>
+<p>Richard Futrell, Ethan Wilcox, Takashi Morita, Peng Qian, Miguel Ballesteros, and Roger Levy. 2019. Neural language models as psycholinguistic subjects: Representations of syntactic state. In Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers), pages 32-42. Association for Computational Linguistics.</p>
+<p>Adele E. Goldberg. 1995. Constructions: A Construction Grammar Approach to Argument Structure. University of Chicago Press.</p>
+<p>Adele E. Goldberg. 2003. Constructions: A new theoretical approach to language. Trends in Cognitive Sciences, 7(5):219-224.</p>
+<p>Adele E. Goldberg. 2006. Constructions at Work: The Nature of Generalization in Language. Oxford University Press.</p>
+<p>Kristina Gulordava, Piotr Bojanowski, Edouard Grave, Tal Linzen, and Marco Baroni. 2018. Colorless green recurrent networks dream hierarchically. In Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long Papers), pages 1195-1205.</p>
+<p>Zayd Hammoudeh and Daniel Lowd. 2024. Training data influence analysis and estimation: A survey. Machine Learning, 113(5):2351-2403.</p>
+<p>Richard Held and Alan Hein. 1963. Movement-produced stimulation in the development of visually guided behavior. Journal of Comparative and Physiological Psychology, 56(5):872-876.</p>
+<p>H. V. B. Hirsch and D. N. Spinelli. 1970. Visual experience modifies distribution of horizontally and vertically oriented receptive fields in cats. Science, 168(3933):869-871.</p>
+<p>Claire Hobbs and R. Thomas McCoy. 2026. Collocational bootstrapping: A hypothesis about the learning of subject-verb agreement in humans and neural networks. In Proceedings of the 30th Conference on Computational Natural Language Learning, pages 90-103. Association for Computational Linguistics.</p>
+<p>Matthew Honnibal, Ines Montani, Sofie Van Landeghem, and Adriane Boyd. 2020. spaCy: Industrial-strength natural language processing in Python.</p>
+<p>Xinyan Hu, Pingbang Hu, Chloe Loughridge, Xuanli He, Nicholas Carlini, Matthew Jagielski, Javier Rando, and Yiming Zhang. 2026. Agentic backdoors via pretraining poisoning. arXiv preprint arXiv:2610.37741.</p>
+<p>Philip A. Huebner, Elior Sulem, Cynthia Fisher, and Dan Roth. 2021. BabyBERTa: Learning more grammar with small-scale child-directed language. In Proceedings of the 25th Conference on Computational Natural Language Learning, pages 624-646. Association for Computational Linguistics.</p>
+<p>Janellen Huttenlocher, Marina Vasilyeva, Elina Cymerman, and Susan Levine. 2002. Language input and child syntax. Cognitive Psychology, 45(3):337-374.</p>
+<p>Andrew Ilyas, Sung Min Park, Logan Engstrom, Guillaume Leclerc, and Aleksander Madry. 2022. Datamod- els: Predicting predictions from training data. In Proceedings of the 39th International Conference on Machine Learning.</p>
+<p>Jaap Jumelet, Lisa Bylinina, Willem Zuidema, and Jakub Szymanik. 2024. Black big boxes: Tracing adjective order preferences in large language models. arXiv preprint arXiv:2407.02136. Revised February 2026.</p>
+<p>Jaap Jumelet, Milica Denic, Jakub Szymanik, Dieuwke Hupkes, and Shane Steinert-Threlkeld. 2021. Language models use monotonicity to assess NPI licensing. In Findings of the Association for Computational Linguistics: ACL-IJCNLP 2021, pages 4958-4969. Association for Computational Linguistics.</p>
+<p>Julie Kallini, Isabel Papadimitriou, Richard Futrell, Kyle Mahowald, and Christopher Potts. 2024. Mission: Impossible language models. In Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 14691-14714. Association for Computational Linguistics.</p>
+<p>Nikhil Kandpal, Haikang Deng, Adam Roberts, Eric Wallace, and Colin Raffel. 2023. Large language models struggle to learn long-tail knowledge. In Proceedings of the 40th International Conference on Machine Learning, volume 202 of Proceedings of Machine Learning Research, pages 15696-15707. PMLR.</p>
+<p>Serpil Karab ükl ü, Kanishka Misra, Shester Gueuwou, Diane Brentari, Greg Shakhnarovich, and Karen Livescu. 2026. Targeted linguistic analysis of sign language models with minimal translation pairs. arXiv preprint arXiv:2604.27232.</p>
+<p>Najoung Kim. 2021. Compositional Linguistic Generalization in Artificial Neural Networks. Ph.D. thesis, Johns Hopkins University.</p>
+<p>Najoung Kim and Ethan Gotlieb Wilcox. 2026. Interpretability in the limit: How can understanding machines help us understand human language? PsyArXiv.</p>
+<p>Pang Wei Koh, Kai-Siang Ang, Hubert Teo, and Percy Liang. 2019. On the accuracy of influence functions for measuring group effects. In Advances in Neural Information Processing Systems, volume 32.</p>
+<p>Nur Lan, Emmanuel Chemla, and Roni Katzir. 2026. Large language models and the argument from the poverty of the stimulus. Linguistic Inquiry, 57(2):315-342.</p>
+<p>Jey Han Lau, Alexander Clark, and Shalom Lappin. 2017. Grammaticality, acceptability, and probability: A probabilistic view of linguistic knowledge. Cognitive Science, 41(5):1202-1241.</p>
+<p>Julie Anne Legate and Charles D. Yang. 2002. Empirical re-assessment of stimulus poverty arguments. The Linguistic Review, 19(1-2):151-162.</p>
+<p>Cara Su-Yi Leong and Tal Linzen. 2026. Manipulating language models&#x27; training data to study syntactic constraint learning: The case of English passivization. Journal of Memory and Language, 149:104751.</p>
+<p>Kenneth Li, Yida Chen, Fernanda Viégas, and Martin Wattenberg. 2025. When bad data leads to good models. In Proceedings of the 42nd International Conference on Machine Learning, volume 267 of Proceedings of Machine Learning Research, pages 34105-34118. PMLR.</p>
+<p>Tal Linzen, Emmanuel Dupoux, and Yoav Goldberg. 2016. Assessing the ability of LSTMs to learn syntax- sensitive dependencies. Transactions of the Association for Computational Linguistics, 4:521-535.</p>
+<p>Houjun Liu and Brian MacWhinney. 2024. Morphosyntactic analysis for CHILDES. Language Development Research, 4(1):233-258.</p>
+<p>Jing Liu, Marianne Schweitzer, and Abdellah Fourtassi. 2026. Which forms of caregiver feedback support grammar learning? A reinforcement-learning study of child-like language models. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pages 56512-56525. Association for Computational Linguistics.</p>
+<p>Jiamu Luo and Shane Steinert-Threlkeld. 2026. Exposure is optional: Learning unlike coordination in language models. arXiv preprint arXiv:2607.20251.</p>
+<p>Brian MacWhinney. 2004. A multiple process solution to the logical problem of language acquisition. Journal of Child Language, 31(4):883-914.</p>
+<p>Gary F. Marcus. 1993. Negative evidence in language acquisition. Cognition, 46(1):53-85.</p>
+<p>Peter Marler. 1970. A comparative approach to vocal learning: Song development in white-crowned sparrows. Journal of Comparative and Physiological Psychology, 71(2, Pt. 2):1-25.</p>
+<p>Mark Marosi and Peter Antal. 2026. General progress substitutes for specific training data in language models. arXiv preprint arXiv:2611.24844.</p>
+<p>Harry Mayne, Lev McKinney, Jan Dubi ński, Adam Karvonen, James Chua, and Owain Evans. 2026. Negation neglect: When models fail to learn negations in training. arXiv preprint arXiv:2605.13829.</p>
+<p>Michael McCloskey. 1991. Networks and theories: The place of connectionism in cognitive science. Psycho- logical Science, 2(6):387-395.</p>
+<p>R. Thomas McCoy, Junghyun Min, and Tal Linzen. 2020. BERTs of a feather do not generalize together: Large variability in generalization across models with similar test set performance. In Proceedings of the Third BlackboxNLP Workshop on Analyzing and Interpreting Neural Networks for NLP, pages 217-227, Online. Association for Computational Linguistics.</p>
+<p>Jack Merullo, Noah A. Smith, Sarah Wiegreffe, and Yanai Elazar. 2025. On linear representations and pretraining data frequency in language models. In International Conference on Learning Representations.</p>
+<p>Toben H. Mintz. 2003. Frequent frames as a cue for grammatical categories in child directed speech. Cognition, 90(1):91-117.</p>
+<p>Kanishka Misra and Najoung Kim. 2026. A systematic framework for generating novel experimental hypotheses from language models. arXiv preprint arXiv:2408.05086.</p>
+<p>Kanishka Misra and Kyle Mahowald. 2024. Language models learn rare phenomena from less rare phenom- ena: The case of the missing AANNs. In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing, pages 913-929, Miami, Florida, USA. Association for Computational Linguistics.</p>
+<p>Rahul Nadkarni, Yanai Elazar, Hila Gonen, and Noah A. Smith. 2026. Rewriting history: A recipe for inter- ventional analyses to study data effects on model behavior. Transactions of the Association for Computational Linguistics, 14.</p>
+<p>Letitia R. Naigles and Erika Hoff-Ginsberg. 1998. Why are some verbs learned before other verbs? effects of input frequency and structure on children&#x27;s early verb use. Journal of Child Language, 25(1):95-120.</p>
+<p>Mitja Nikolaus and Abdellah Fourtassi. 2023. Communicative feedback in language acquisition. New Ideas in Psychology, 68:100985.</p>
+<p>Mitja Nikolaus and Abdellah Fourtassi. 2026. Modelling children&#x27;s grammar learning via caregiver feedback in natural conversations. Philosophical Transactions of the Royal Society B: Biological Sciences, 381(1943):20240374.</p>
+<p>Mitja Nikolaus, Laurent Prévot, and Abdellah Fourtassi. 2023. Communicative feedback in response to children&#x27;s grammatical errors. In Proceedings of the Annual Meeting of the Cognitive Science Society, volume 45.</p>
+<p>Kyle O&#x27;Brien, Stephen Casper, Quentin Anthony, Tomek Korbak, Robert Kirk, Xander Davies, Ishan Mishra, Geoffrey Irving, Yarin Gal, and Stella Biderman. 2025. Deep ignorance: Filtering pretraining data builds tamper-resistant safeguards into open-weight LLMs. arXiv preprint arXiv:2508.06601.</p>
+<p>Francesca Padovani, Xiulin Yang, Bastian Bunzeck, Jaap Jumelet, Yevgen Matusevych, Nathan Schneider, and Arianna Bisazza. 2026. CAIT: A syntactic parsing toolkit for child-adult InTeractions. In Proceedings of the 30th Conference on Computational Natural Language Learning, pages 395-420.</p>
+<p>Abhinav Patil, Jaap Jumelet, Yu Ying Chiu, Andy Lapastora, Peter Shen, Lexie Wang, Clevis Willrich, and Shane Steinert-Threlkeld. 2024. Filtered corpus training (FiCT) shows that language models can generalize from indirect evidence. Transactions of the Association for Computational Linguistics, 12:1597-1615.</p>
+<p>Adam Pauls and Dan Klein. 2012. Large-scale syntactic language modeling with treelets. In Proceedings of the 50th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 959-968.</p>
+<p>Lisa Pearl. 2022. Poverty of the stimulus without tears. Language Learning and Development, 18(4):415-454.</p>
+<p>Lisa Pearl and Jon Sprouse. 2013. Syntactic islands and learning biases: Combining experimental syntax and computational modeling to investigate the language acquisition problem. Language Acquisition, 20:23-68.</p>
+<p>Lisa S. Pearl and Benjamin Mis. 2016. The role of indirect positive evidence in syntactic acquisition: A look at anaphoric one. Language, 92(1):1-30.</p>
+<p>Kim Plunkett and Virginia Marchman. 1991. U-shaped learning and frequency effects in a multi-layered perceptron: Implications for child language acquisition. Cognition, 38(1):43-102.</p>
+<p>Kim Plunkett and Virginia Marchman. 1993. From rote learning to system building: Acquiring verb morphology in children and connectionist nets. Cognition, 48(1):21-69.</p>
+<p>Amanda Popadich and Shane Steinert-Threlkeld. 2026. Language models generalize to human-like word order preferences. arXiv preprint arXiv:2608.05028.</p>
+<p>Eva Portelance and Masoud Jasbi. 2024. The roles of neural networks in language acquisition. Language and Linguistics Compass, 18(6):e70001.</p>
+<p>Geoffrey K. Pullum and Barbara C. Scholz. 2002. Empirical assessment of stimulus poverty arguments. The Linguistic Review, 19(1-2):9-50.</p>
+<p>Peng Qi, Yuhao Zhang, Yuhui Zhang, Jason Bolton, and Christopher D. Manning. 2020. Stanza: A Python natural language processing toolkit for many human languages. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics: System Demonstrations, pages 101-108.</p>
+<p>Jake Quilty-Dunn and Justin N. Wood. 2026. The nativist-empiricist debate is broken. Trends in Cognitive Sciences. Neil Rathi and Alec Radford. 2026. Shaping capabilities with token-level data filtering. arXiv preprint arXiv:2601.21571.</p>
+<p>Yasaman Razeghi, Robert L. Logan IV, Matt Gardner, and Sameer Singh. 2022. Impact of pretraining term frequencies on few-shot numerical reasoning. In Findings of the Association for Computational Linguis- tics: EMNLP 2022, pages 840-854, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.</p>
+<p>Florencia Reali and Morten H. Christiansen. 2005. Uncovering the richness of the stimulus: Structure dependence and indirect statistical evidence. Cognitive Science, 29(6):1007-1028.</p>
+<p>Martin Redington, Nick Chater, and Steven Finch. 1998. Distributional information: A powerful cue for acquiring syntactic categories. Cognitive Science, 22(4):425-469.</p>
+<p>Caroline Rowland. 2013. Understanding Child Language Acquisition. Routledge.</p>
+<p>Caroline F Rowland and Claire L Noble. 2010. The role of syntactic structure in children&#x27;s sentence compre- hension: Evidence from the dative. Language Learning and Development, 7(1):55-75.</p>
+<p>Caroline F. Rowland, Julian M. Pine, Elena V. M. Lieven, and Anna L. Theakston. 2003. Determinants of acquisition order in Wh-questions: Re-evaluating the role of caregiver speech. Journal of Child Language, 30(3):609-635.</p>
+<p>Caroline F. Rowland, Gert Westermann, Anna L. Theakston, Julian M. Pine, Padraic Monaghan, and Elena V. M. Lieven. 2026. Constructing language: A framework for explaining acquisition. Trends in Cognitive Sciences, 30(1):26-39.</p>
+<p>W. M. S. Russell and R. L. Burch. 1959. The Principles of Humane Experimental Technique. Methuen, London.</p>
+<p>Matthew Saxton. 1997. The contrast theory of negative input. Journal of Child Language, 24(1):139-161.</p>
+<p>Wesley Scivetti, Tatsuya Aoyama, Ethan Wilcox, and Nathan Schneider. 2025. Unpacking let alone: Human- scale models generalize to a rare construction in form but not meaning. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing, pages 27503-27514, Suzhou, China. Association for Computational Linguistics.</p>
+<p>Wesley Scivetti, Ethan Gotlieb Wilcox, and Nathan Schneider. 2027. Slot-filling machines? Type frequency and distributional skewness condition learning of abstract slots in English NPN constructions. To appear in EACL 2027.</p>
+<p>Johannes Gabriel Sindlinger, Arzu Burcu G üven, Rob van der Goot, and Anna Rogers. 2026. Under the influence -of what? A controlled evaluation of influence functions. arXiv preprint arXiv:2611.34373. Accepted at EACL 2027.</p>
+<p>Alexandra Souly, Javier Rando, Ed Chapman, Xander Davies, Burak Hasircioglu, Ezzeldin Shereen, Carlos Mougan, Vasilios Mavroudis, Erik Jones, Chris Hicks, Nicholas Carlini, Yarin Gal, and Robert Kirk. 2025. Poisoning attacks on LLMs require a near-constant number of poison samples. arXiv preprint arXiv:2510.07192.</p>
+<p>Laura Suttle and Adele E. Goldberg. 2011. The partial productivity of constructions as induction. Linguistics, 49(6):1237-1269.</p>
+<p>Anna L. Theakston. 2004. The role of entrenchment in children&#x27;s and adults&#x27; performance on grammaticality judgment tasks. Cognitive Development, 19(1):15-34.</p>
+<p>Anna L. Theakston, Elena V. M. Lieven, Julian M. Pine, and Caroline F. Rowland. 2001. The role of performance limitations in the acquisition of verb-argument structure: An alternative account. Journal of Child Language, 28(1):127-152.</p>
+<p>Cameron Tice, Puria Radmard, Samuel Ratnam, Andy Kim, David Demitri Africa, and Kyle O&#x27;Brien. 2026. Alignment pretraining: AI discourse causes self-fulfilling (Mis)alignment. In Proceedings of the 43rd International Conference on Machine Learning, volume 306 of Proceedings of Machine Learning Research, pages 121109-121197. PMLR.</p>
+<p>Michael Tomasello. 2003. Constructing a Language: A Usage-Based Theory of Language Acquisition. Harvard University Press.</p>
+<p>Mariya Toneva. 2021. Bridging Language in Machines with Language in the Brain. Ph.D. thesis, Carnegie Mellon University.</p>
+<p>Sean Trott. 2026. Mechanistic convergence and divergence across LLM instances: Axes of correspondence for generalizable interpretability research. Computational Linguistics.</p>
+<p>Yixuan Wang, Freda Shi, and Kanishka Misra. 2026. Disentangling statistical preemption from entrenchment in language models&#x27; avoidance of overgeneralization. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pages 55959-55975. Association for Computational Linguistics.</p>
+<p>Alex Warstadt and Samuel R. Bowman. 2020. Can neural networks acquire a structural bias from raw linguistic data? In Proceedings of the Annual Meeting of the Cognitive Science Society, volume 42.</p>
+<p>Alex Warstadt and Samuel R. Bowman. 2022. What artificial neural networks can tell us about human language acquisition. In Shalom Lappin and Jean-Philippe Bernardy, editors, Algebraic Structures in Natural Language, pages 17-60. CRC Press.</p>
+<p>Alex Warstadt, Aaron Mueller, Leshem Choshen, Ethan Wilcox, Chengxu Zhuang, Juan Ciro, Rafael Mos- quera, Bhargavi Paranjabe, Adina Williams, Tal Linzen, and Ryan Cotterell. 2023. Findings of the BabyLM challenge: Sample-efficient pretraining on developmentally plausible corpora. In Proceedings of the BabyLM Challenge at the 27th Conference on Computational Natural Language Learning, pages 1-34. Association for Computational Linguistics.</p>
+<p>Sandra R Waxman and Dana B Markow. 1995. Words as Invitations to form Categories: Evidence from 12-to 13-month-old Infants. Cognitive Psychology, 29(3):257-302.</p>
+<p>Jason Wei, Dan Garrette, Tal Linzen, and Ellie Pavlick. 2021. Frequency effects on syntactic rule learning in Transformers. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, pages 932-948.</p>
+<p>Johnny Tian-Zheng Wei, Ameya Godbole, Mohammad Aflah Khan, Ryan Wang, Xiaoyuan Zhu, James Flemings, Nitya Kashyap, Krishna P. Gummadi, Willie Neiswanger, and Robin Jia. 2026. Hubble: A model suite to advance the study of LLM memorization. In International Conference on Learning Representations.</p>
+<p>Ethan Wilcox, Roger Levy, Takashi Morita, and Richard Futrell. 2018. What do RNN language models learn about filler-gap dependencies? In Proceedings of the 2018 EMNLP Workshop BlackboxNLP: Analyzing and Interpreting Neural Networks for NLP, pages 211-221. Association for Computational Linguistics.</p>
+<p>Kyra Wilson, Michael C Frank, and Abdellah Fourtassi. 2023. Conceptual hierarchy in child-directed speech: Implicit cues are more reliable. Journal of Cognition and Development, 24(4):563-580.</p>
+<p>Elizabeth Wonnacott, Elissa L. Newport, and Michael K. Tanenhaus. 2008. Acquiring and processing verb argument structure: Distributional learning in a miniature language. Cognitive Psychology, 56(3):165-209.</p>
+<p>Justin N. Wood. 2013. Newborn chickens generate invariant object representations at the onset of visual object experience. Proceedings of the National Academy of Sciences, 110(34):14000-14005.</p>
+<p>Justin N. Wood. 2016. A smoothness constraint on the development of object recognition. Cognition, 153:140-145.</p>
+<p>Justin N. Wood and Samantha M. W. Wood. 2020. One-shot learning of view-invariant object representations in newborn chicks. Cognition, 199:104192.</p>
+<p>Samantha M. W. Wood and Justin N. Wood. 2015. A chicken model for studying the emergence of invariant object recognition. Frontiers in Neural Circuits, 9:7.</p>
+<p>Tianyang Xu, Tatsuki Kuribayashi, Yohei Oseki, Ryan Cotterell, and Alex Warstadt. 2026a. Can language models learn typologically implausible languages? Transactions of the Association for Computational Linguistics, 14:588-611.</p>
+<p>Tianyang Xu, Marcelo Sandoval-Castaneda, Karen Livescu, Greg Shakhnarovich, and Kanishka Misra. 2026b. Cross-Modal Taxonomic Generalization in (Vision-) Language Models. In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics., San Diego, USA. Association for Computational Linguistics.</p>
+<p>Xiulin Yang, Tatsuya Aoyama, Yuekun Yao, and Ethan Gotlieb Wilcox. 2025a. Anything goes? A crosslin- guistic study of (Im)possible language learning in LMs. In Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 26058-26077. Association for Computational Linguistics.</p>
+<p>Xiulin Yang, Arianna Bisazza, Nathan Schneider, and Ethan Gotlieb Wilcox. 2026a. A unified assessment of the poverty of the stimulus argument for neural language models. arXiv preprint arXiv:2602.09992.</p>
+<p>Xiulin Yang, Heidi R. Getz, and Ethan Gotlieb Wilcox. 2026b. Function words as statistical cues for language learning. In Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 16042-16058. Association for Computational Linguistics.</p>
+<p>Xiulin Yang, Zhuoxuan Ju, Lanni Bu, Zoey Liu, and Nathan Schneider. 2025b. UD-English-CHILDES: A collected resource of gold and silver Universal Dependencies trees for child language interactions. In Proceedings of the Eighth Workshop on Universal Dependencies (UDW, SyntaxFest 2025), pages 52-58.</p>
+<p>Qing Yao, Sasha Boguraev, Tiago Pimentel, and Kyle Mahowald. 2026. The emergence and sparsification of a syntactic circuit. In Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing, pages 16987-17012. Association for Computational Linguistics.</p>
+<p>Qing Yao, Kanishka Misra, Leonie Weissweiler, and Kyle Mahowald. 2025. Both direct and indirect evidence contribute to dative alternation preferences in language models. In Second Conference on Language Modeling.</p>
+<p>Yiming Zhang, Javier Rando, Ivan Evtimov, Jianfeng Chi, Eric Michael Smith, Nicholas Carlini, Florian Tramèr, and Daphne Ippolito. 2025. Persistent pre-training poisoning of LLMs. In International Conference on Learning Representations.</p>
+<p>Xiaomeng Zhu, R. Thomas McCoy, and Robert Frank. 2026. The structural sources of verb meanings revisited: Large language models display syntactic bootstrapping. Open Mind, 10:1609-1635.</p>
+<p>Imry Ziv, Nur Lan, and Emmanuel Chemla. 2026. Biasless language models learn unnaturally: How LLMs fail to distinguish the possible from the impossible. In Proceedings of the 19th Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers). Association for Computational Linguistics.</p>
+<p>Children nevertheless receive feedback about their linguistic productions through their interactions with caregivers(Saxton, 1997; Chouinard and Clark,</p>
+<p>2003). Recent work by Fourtassi and colleagues has investigated both the availability of communicative feedback about children&#x27;s grammatical errors(Nikolaus and Fourtassi, 2023; Nikolaus et al., 2023) and the extent to which such feedback facilitates the acquisition of grammatical knowledge in LMs(Nikolaus and Fourtassi, 2026; Liu et al., 2026). The latter work is very much in the spirit of the methodology discussed in this paper.</p>
+<p>For instance, we might be interested in the proportion of minimal pairs for which a model assigns a higher probability to the grammatical sentence than to its ungrammatical counterpart, or simply in how probable a model finds a particular linguistic usage.</p>
+<p>One can trace the idea back considerably further than cognitive science itself. Historical accounts of experiments attributed to various monarchs, from Psamtik I of Egypt to the Mughal King Akbar, describe attempts to study the origins of language by depriving children of linguistic experience-experiments that we should be quite thankful cannot be conducted today (seeCampbell and Grieve 1982 for a discussion of the historical authenticity of these accounts).</p>
+<p>There are important ethical considerations involved in conducting controlled rearing experiments with animals, particularly when these experiments involve depriving animals of certain kinds of experience during development (see DeGrazia and Sebo 2015 for a discussion of the moral permissibility of animal research). To the extent that some of the questions that motivate these experiments can be investigated using artificial learners, computational controlled rearing might also contribute to efforts towards the replacement of animals in scientific research(Russell and Burch, 1959).</p>
+<p>Disentangling the contributions of these two sources of evidence is particularly interesting in this case, since the set of utterances that constitute evidence under the statistical preemption hypothesis, as formulated for verb argument structure overgeneralization, is itself a subset of those that constitute evidence under the entrenchment hypothesis.</p>
+<p>The term constructicon refers to the network of constructions that constitutes a speaker&#x27;s knowledge of language, with constructions related to one another on the basis of shared properties of form and/or meaning.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
