@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Point null hypothesis testing: The nonsense of
+absence, presence, and beyond</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style></head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Point null hypothesis testing: The nonsense of absence, presence, and
+beyond
+</p>
+<p class="meta">
+2026-12-10 · Metacheck 0.5.2.32
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>14</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="info">For information <span class="n">(2)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>You cited 3 references with comments in PubPeer.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>We found 7 replications for 1 original you cited.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(14)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a commentary; coding of published papers), so we do
+not expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>I argue that the Bayes factor does not allow establishing the absence
+or presence of effects and that the hypotheses being tested are more
+complex than might appear.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 55 references with DOIs. You cited 3 references with
+comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Reference</th><th class="dt-right">Comments</th><th>Commenters</th><th>PubPeer Link</th></tr></thead><tbody><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td class="dt-right">7</td><td>Daryl J. Bem, Ulrich Schimmack, Campylopus pyriformis</td><td><a href="https://pubpeer.com/publications/68F1DE328BCBA966D3F495EC7045B0" target="_blank">link</a></td></tr><tr><td>Etz, A., &amp; Vandekerckhove, J. (2018). Introduction to Bayesian inference for psychology. Psychonomic Bulletin &amp; Review, 25 (1), 5-34. https://doi.org/10.3758/s13423-017-1262-3</td><td class="dt-right">4</td><td>Lydia M. Maniatis, Joachim Vandekerckhove</td><td><a href="https://pubpeer.com/publications/2D516787FB8AC387B88220A644BABB" target="_blank">link</a></td></tr><tr><td>Vehtari, A., Gelman, A., &amp; Gabry, J. (2017). Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. Statistics and Computing, 27 (5), 1413-1432. https://doi.org/10.1007/s11222-016-9696-4</td><td class="dt-right">2</td><td>Pariana parvispica, Mycale laxissima</td><td><a href="https://pubpeer.com/publications/7A547C33C337D7E0F921C0017BFB71" target="_blank">link</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 55 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 55 references with DOIs. We found 7 replications for 1
+original you cited.</p>
+<p>Check if you are aware of the replication studies, and cite them
+where appropriate.</p>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:8em;overflow:auto;"><table class="dt-static"><colgroup><col style="width:50%" /><col style="width:50%" /></colgroup><thead><tr><th>Reference</th><th>Replication</th></tr></thead><tbody><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td>Galak, J., LeBoeuf, R. A., Nelson, L. D., &amp; Simmons, J. P. (2012). Correcting the past: Failures to replicate psi. Journal of Personality and Social Psychology, 103(6), 933–948. <a href="https://doi.org/10.1037/a0029709" target="_blank">doi:10.1037/a0029709</a></td></tr><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td>Ritchie, S. J., Wiseman, R., &amp; French, C. C. (2012). Failing the Future: Three Unsuccessful Attempts to Replicate Bem’s ‘Retroactive Facilitation of Recall’ Effect. PLoS ONE, 7(3), e33423. <a href="https://doi.org/10.1371/journal.pone.0033423" target="_blank">doi:10.1371/journal.pone.0033423</a></td></tr><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td>Walleczek, J., von Stillfried, N., Schmidt, S., Wittmann, M., Kirmse, K. A., Moll, J., &amp; Kekecs, Z. (2025). Metascientific replication project with the advanced meta-experimental protocol of the transparent psi project procedures for testing the precognitive effect claimed by Bem. PLOS One, 20(11), e0335330. <a href="https://doi.org/10.1371/journal.pone.0335330" target="_blank">doi:10.1371/journal.pone.0335330</a></td></tr><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td>Barušs, I., &amp; Rabier, V. (2014). Failure to replicate retrocausal recall. Psychology of Consciousness: Theory, Research, and Practice, 1(1), 82–91. <a href="https://doi.org/10.1037/cns0000005" target="_blank">doi:10.1037/cns0000005</a></td></tr><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td>Schlitz, M., Bem, D., David, Cardena, E., Lyke, J., Grover, R., Blackmore, S., Tressoldi, P., Roney-Dougal, S., Bierman, D., Jolij, J., Lobach, E., Hartelius, G., &amp; Delorme, A. (2021). Two Replication Studies of a Time-Reversed (Psi) Priming Task and the Role of Expectancy in Reaction Times. Journal of Scientific Exploration, 35(1), 65–90. <a href="https://doi.org/10.31275/20211903" target="_blank">doi:10.31275/20211903</a></td></tr><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td>Wagenmakers, E.-J., Wetzels, R., Borsboom, D., van der Maas, H. L. J., &amp; Kievit, R. A. (2012). An Agenda for Purely Confirmatory Research. Perspectives on Psychological Science, 7(6), 632–638. <a href="https://doi.org/10.1177/1745691612463078" target="_blank">doi:10.1177/1745691612463078</a></td></tr><tr><td>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</td><td>Schlitz, M., &amp; Delorme, A. (2021). Examining implicit beliefs in a replication attempt of a time-reversed priming task. F1000Research, 10, 5. <a href="https://doi.org/10.12688/f1000research.27169.2" target="_blank">doi:10.12688/f1000research.27169.2</a></td></tr></tbody></table></div></div>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Using a point null hypothesis to express the lack of an effect is ubiquitous in the social sciences. Under the frequentist framework, researchers typically resort to null hypothesis significance testing (NHST) and p-values to test point null hypotheses. The role and nature of point null hypotheses within NHST has long been discussed in the literature; here I summarize some of the main ideas. The main goal of this paper, however, is to revisit the role of point null hypotheses and the feasibility of assessing the presence or absence of effects under the framework of Bayesian point null hypothesis testing and its</p>
+<p>Bayes factor. I argue that the Bayes factor does not allow establishing the absence or presence of effects and that the hypotheses being tested are more complex than might appear. I also argue against an often suggested rule in the Bayesian hypothesis testing literature stating that we must first establish that an effect is &#x27;present&#x27; via testing before we attempt to estimate it. The paper concludes with three constructive alternatives to the absence/presence framing of hypothesis testing: the Bayes factor used as a model comparison tool (stripped of absence/presence language), equivalence testing, and estimation and model comparison approaches.</p>
+<h3>Point null hypothesis testing: The nonsense of absence, presence, and beyond</h3>
+<p>The heavy reliance of modern science on hypothesis testing and the p-value is quite astonishing. For example, a text mining study in the biomedicine field found that an average of 2.8 and 8.9 p-values were reported on MEDLINE abstracts and PubMed Central full-text articles, respectively, between 1990 and 2015 (Chavalarias et al., 2016). In psychology, Wetzels et al. (2011) found an average of 3.4 t-tests per article across 252 articles published in 2007, illustrating a similar pattern. The scenario is seemingly not much different in other fields. Among all the hypotheses being tested, null hypotheses of no effect such as H 0 : ρ = 0 (no correlation), H 0 : π 1 -π2 = 0 (no difference between proportions), H 0 : µ 1 -µ2 = 0 (no group mean difference), or H 0 : β = 0 (no regression effect of one variable on another) are very common. In this paper I will focus on such null hypotheses of no effect, or absence of an effect. I will loosely use the expression &#x27;point null&#x27; to refer to a null hypothesis of this kind.</p>
+<p>This is what others have also referred to as a &#x27;sharp&#x27;, &#x27;precise&#x27;, or &#x27;nil&#x27; hypothesis (Cohen, 1994; Nickerson, 2000).</p>
+<p>Of particular value for this paper are well-known considerations of the role and nature of point nulls in the realm of null hypothesis significance testing (NHST) and the p-value. This is by no means a new topic (e.g., Bakan, 1966; Berkson, 1938; Cohen, 1994; Gigerenzer and Marewski, 2015; Greenland et al., 2016; Meehl, 1967; Nickerson, 2000; Rozeboom, 1960). In Part 1 of this paper I offer a brief summary of some of these well-known discussions. The summary is organized around four core questions: (1) What hypotheses are actually being tested?, (2) Can the point null hypothesis be true?, (3) Can the test be used to establish the absence of an effect?, and (4) Can the test be used to establish the presence of an effect? The same questions are revisited later in the paper under the Bayesian framework.</p>
+<p>It is widely known that NHST and its p-value are often grossly misused and misunderstood (Gigerenzer, 2004; Goodman, 2008; Greenland et al., 2016; Wasserstein and Lazar, 2016). In the quest for alternatives to NHST, Bayesian inference has been suggested to offer a better framework to test hypotheses (e.g., Kiers and Tendeiro, 2025; Kruschke, 2011 Kruschke, , 2018;; Morey and Rouder, 2011). Among the options available, the Bayes factor (Jeffreys, 1961; Kass and Raftery, 1995) is by far the most popular. The Bayes factor of H 0 against H 1 , BF01 = p(D|H 0 ) p(D|H 1 ) , is a non-negative real number indicating the relative ability of the statistical models implied by the two hypotheses to predict the observed data D. The value of reference for the Bayes factor is 1 -the observed data are equally predictable either way. When BF01 is smaller than 1, its inverse BF10 = 1 BF01 indicates that the observed data are better predicted under the model implied by H 1 than under that implied by H 0 , by a factor equal precisely to BF10 . And, very importantly, if BF01 &gt; 1 we say that the observed data are BF01 -times better predicted under the model implied by H 0 than under that implied by H 1 . Thus, unlike p-values, Bayes factors allow making relative statements about data predictability in favor of the model implied by the point null hypothesis relative to the specified alternative. This capability goes beyond what the p-value can offer. In fact, since p-values do not allow supporting the point null hypothesis, the role of point nulls in NHST is typically to be rejected in favor of the alternative hypothesis H 1 . We often think of H 1 as the &#x27;existence&#x27; or &#x27;presence&#x27; hypothesis (e.g., H 1 : ρ ̸ = 0 for a non-zero correlation, or H 1 : µ 1 -µ 2 ̸ = 0 for a group mean difference). The label &#x27;alternative&#x27; is really a misnomer from a NHST perspective because H 1 is typically the main hypothesis of interest. From a NHBT perspective, however, the point null and alternative hypotheses have a comparable status. Using the Bayes factor to test point nulls has been referred to as null hypothesis Bayesian testing (NHBT; Tendeiro and Kiers, 2019).</p>
+<p>For those unfamiliar with the Bayesian framework, consider a simple conceptual example. Suppose we wish to compare the means of two populations, assumed to be normally distributed with a common standard deviation. Let δ be the standardized difference between the two means, that is, their difference expressed in standard deviation units. We test the point null H 0 : δ = 0 against H 1 : δ ̸ = 0. Unlike NHST, NHBT requires us to state our expectation about the values of δ under each hypothesis before seeing the data, that is, we must choose a prior distribution for this parameter. Figure 1 shows prior distributions for δ under H 0 (panel A) and under H 1 (panel B). Under H 0 , the prior distribution for δ places all probability mass on the only possible value for δ, which is zero.</p>
+<p>Under H 1 , the prior distribution is spread over all possible values of δ; the default prior shown here was suggested by Rouder et al. (2009). This prior is centered at 0 and favors small to moderate differences without completely ruling out large ones. In general, for any unknown parameter under a hypothesis, we must choose a prior distribution (thus, also for the standard deviation in this example; see panel C of Figure 1 and the discussion in Part 2). These prior distributions help define the statistical models implied by each hypothesis.</p>
+<p>What the Bayes factor does is identify under which of the two statistical models the observed data are more likely, and by how much. In NHST, by contrast, the hypotheses are based on the two parameter statements (δ = 0 vs δ ̸ = 0) with no prior distributions involved, and we never consider how likely the observed data are under H 1 . The Bayesian and the frequentist hypotheses are therefore not the same, even though we write them identically. Parts 1 and 2 further elaborate on this distinction.</p>
+<p>The Bayes factor is often stated as being superior to the p-value. For example, Wagenmakers et al. (2018) list five advantages of the Bayes factor over the p-value. Unlike the p-value, the Bayes factor: takes into account the likelihood of the data under H 1 , allows quantifying evidence in favor of H 0 , allows checking the evidence as data accumulate with no need to correct for repeatedly looking at the data, does not depend on unobserved data, and is not as biased against H 0 . Interestingly, and this is at the source of what motivated this paper, one may wonder how differently the Bayes factor deals with point nulls in comparison to the p-value. For example, since the Bayes factor allows drawing support in favor of the point null, one may want to report results like this: &quot;there is evidence for the absence of the effect (BF01 &gt; ×)&quot;, where &#x27;×&#x27; is to be considered large enough. This is in fact one of the most touted advantages of the Bayes factor in any introductory exposition on the topic (e.g., Etz and Vandekerckhove, 2018; Wagenmakers et al., 2018). It therefore seems like the point of a point null of absence has been broadened by the Bayes factor. The importance of this feature, were it to hold true, cannot be overstated. In fact, some researchers have reported that one of the reasons they used Bayes factors in their inferences was precisely due to the inability of NHST to draw inferences in favor of the point null (Tendeiro et al., 2024; Wong et al., 2022). This sounds like great news for the point null hypotheses of absence, which seem to have gained a renewed scientific purpose: We can now use hypothesis testing to establish, or at least support, a theory of absence of an effect (i.e., a substantive claim that an effect does not exist), or we can reject the theory of absence and claim existence. We may even be able to use probabilities to quantify the relative likelihood of H 0 and H 1 . Simple mathematics show that from the Bayes factor and agreed-upon prior odds p(H 0 ) p(H 1 ) , we can compute the posterior probabilities p(H 0 |D) = prior odds×BF01 1+prior odds×BF01 and p(H 1 |D) = 1 1+prior odds×BF01 .</p>
+<p>Such posterior probabilities are alien to NHST. Under this new light, can one actually conceive of a true point null or alternative hypothesis? What is a Bayesian hypothesis altogether and what does it require? And what does this all imply concerning the researchers&#x27; perennial quest for the absence or presence of effects?</p>
+<p>A systematic discussion of these questions is missing in the literature. In order to fill in this gap, in Part 2 I revisit old p-value discussions under the new Bayes factor light.</p>
+<p>Specifically, I provide answers to the same four questions that were answered in Part 1 with respect to NHST. Using a common set of four criteria to judge NHST and NHBT has the benefit of allowing a direct comparison between the two frameworks. Concerning the fourth question (Can the test be used to establish the presence of an effect?), I argue against a recommendation that can be found in the Bayesian hypothesis testing literature, namely, that one must first establish the presence of an effect through point null hypothesis testing before attempting to estimate it. This theory, which I here call the &#x27;test+estimate&#x27; theory, is often credited to Harold Jeffreys and his seminal book &#x27;Theory of Probability&#x27; (Jeffreys, 1961). A closer reading of his work, however, reveals a picture difficult to reconcile with the test+estimate theory as commonly attributed to him, as I explain. Some of the considerations in this section add a new perspective to the literature. Moving forward, Part 3 briefly discusses three constructive alternatives to the absence/presence framing of hypothesis testing: the Bayes factor used as a model comparison tool, equivalence testing, and estimation and model comparison approaches. I finish the paper with a short summary and discussion.</p>
+<p>Part 1: The role of the point null in NHST Consider the following hypothetical example as a means to illustrate the ideas that follow: Susan is a researcher developing a new teaching method for early primary school children. The new method is based on heavy use of artificial intelligence (AI). Susan expects that her new teaching method (say, Method B) leads to results different from those based on the current method in use (Method A). Susan is hopeful that Method B outperforms Method A. Susan is, however, also slightly worried that the new method might actually be detrimental to learning, as the use of AI on education is still not well understood. To compare both teaching methods, Susan set up a year-long experiment. Five hundred children were randomly split into two equally sized groups A and B. Group A was taught exclusively with Method A, and group B exclusively with Method B. At the end of the school year, the efficacy of both teaching methods was measured and compared through the administration of a written achievement test. Susan decides to conduct a two-sided, equal variances, independent samples t-test to contrast the mean achievement test scores between both teaching methods.</p>
+<p>What hypotheses are actually being tested through NHST?</p>
+<p>In this example there are two theories at stake: &#x27;There is a difference between Method A and Method B&#x27; (a theory of presence) and &#x27;There is no difference&#x27; (a theory of absence). It is crucial to realize that these theories are not what Susan can test through NHST. Theories are in fact untestable statements of the real world. What Susan can do is to replace the otherwise untestable theories by much more simplified but at least testable statistical hypotheses, say, H 0 : µ B -µ A = 0 and H 1 : µ B -µ A ̸ = 0, where µ i is the i-th group mean achievement test score (i = A, B). The way this works is by making assumptions, a lot of assumptions in fact (Greenland et al., 2016; Trafimow, 2019). Trafimow (2019) introduced a taxonomy of model assumptions called the TASI. The TASI stratifies model assumptions in four layers: theoretical, auxiliary, statistical, and inferential. For Susan&#x27;s case, the theoretical assumptions subsume her understanding of how teaching, learning, and AI interplay with each other when educating young children, including causal assumptions about which factors influence learning outcomes and whether the study design supports causal inference (see e.g., Hernán, 2018; Hernán &amp; Robins, 2020). Next, one must make auxiliary assumptions that allow moving from the untestable theories towards testable models. For example, Susan assumed that the written achievement test is suitable for contrasting the two teaching methods, that all teachers in each condition teach in exactly the same way, that the learning environment is about the same in all classrooms, and so on. Furthermore, statistical assumptions need to be made to specify what test to run. Susan assumed that group means were appropriate, but medians are more robust to outliers and could perhaps be better suited. Finally, inferential assumptions are also required to render the p-value: Susan assumed normally distributed populations with equal standard deviations, and that both groups are simple random samples. As discussed for example by Greenland et al. (2016) and Trafimow (2019), NHST is based on all such assumptions. In fact, there is no such thing as &quot;testing the point null of absence against the alternative hypothesis of presence&quot;. What one achieves with the p-value is to test a statistical model implied by H 0 against the observed data. Here, a statistical model encompasses not only the parameter statement such as &#x27;µ B -µ A = 0&#x27;, but also all the assumptions required to compute the p-value. As emphasized for instance by Rozeboom (1960), Meehl (1967), and Cohen (1994), statistical tests operate only on statistical hypotheses, not on theories -and always conditional on a whole set of assumptions. Approaches to address potential failures of some of these assumptions are an active area of methodological development (Tipton &amp; Hartman, 2023). That said, statistical hypotheses are, at best, highly limited and often indirect reflections of theories.</p>
+<h3>Can the point null hypothesis be true?</h3>
+<p>Following the previous arguments, we must acknowledge that a &#x27;true point null&#x27; is a consideration of the null statistical model and not of the corresponding theory of absence of a difference between Method A and Method B. Taken literally, H 0 : µ B -µ A = 0 means that the mean achievement test score is exactly the same across the two teaching methods in whatever population one conceptualizes. Arguably, no one truly believes (µ B -µ A ) is exactly equal to 0. Maybe the difference is about 0.1, or 0.01, or even 0.0000000000001, or even less. But as a difference between two continuous random variables, 0 forms a set of measure zero (i.e., it occurs with probability 0). In other words: H 0 is always irrevocably false. This argument is almost as old as point null hypothesis testing itself (e.g., Cohen, 1994). No coin is exactly balanced, no placebo is truly effectless, no random assignment cancels everything out perfectly. Meehl (1967) dubbed such point nulls &quot;quasi-false&quot; precisely because there is almost always some non-zero effect, even if minuscule.</p>
+<p>For those who insist that at least some point nulls are true, it is nevertheless the case that the statistical model in which an arguably true point null is embedded is itself known to be false from the outset. One must always make assumptions, as previously discussed (e.g., random sampling, normality, homoscedasticity, etc.), and these are rarely if ever exactly met in practice. A conclusion about the null hypothesis is therefore always conditional on a model known to be false. Hypothesis testing is limited by construction, regardless of whether the null happens to be true.</p>
+<h3>Can NHST be used to establish the absence of an effect?</h3>
+<p>In short: No. Even if the p-value would permit supporting the point null, that would equate to supporting the chosen surrogate for our theory of absence -not the theory itself. The jump from a significance test outcome to conclusions about our theories lies beyond the realm of NHST. Theory evaluation requires accumulation of evidence across studies, not a single hypothesis test. In any case, through p-values one cannot even gather evidence in favor of the statistical point null: a p-value above the stipulated significance level merely implies failure to reject H 0 (within the hybrid NHST framework as commonly practiced). If we cannot gather evidence favoring the point null hypothesis, then it is impossible to infer about the theory of absence of an effect. Thus, testing a point null through a p-value does little to address the theory of absence, that is, the claim that there is no difference between Method A and Method B.</p>
+<h3>Can NHST be used to establish the presence of an effect?</h3>
+<p>A p-value smaller than the chosen significance level would tell Susan that data as extreme as what she observed is very unlikely were the point null true -leading her to reject H 0 in favor of H 1 . In and of itself this should actually be considered as absolutely unnoteworthy. As argued before, the point null is about always false anyway. In any case, one must be mindful not to commit the reversed conditional probability fallacy. Susan cannot conclude that H 0 is probably false given the data or, worse, that H 1 is probably true. The p-value is a probability of unobserved data under H 0 and nothing more. Thus, with a p-value, it is actually unclear what we can say about H 1 , the chosen statistical proxy of our theory of presence of a difference between Methods A and B. With NHST we do not consider the plausibility of data under H 1 . Logically, it is even more unclear what we can say about the theory of presence itself. Thus, the main message here is twofold:</p>
+<p>NHST cannot be used to establish the presence of an effect, and NHST might not even be sufficiently suited to gather evidence in favor of the theory of presence, that is, the claim that Methods A and B differ.</p>
+<h3>What hypotheses are actually being tested through NHBT?</h3>
+<p>At a first glimpse, it looks as if the Bayes factor tests the same hypotheses as the p-value. For Susan&#x27;s test, these hypotheses are</p>
+<p>Unlike the p-value, which conditions solely on H 0 and leaves H 1 unspecified, the Bayes factor requires an explicit specification of H 1 . This adds to the model assumptions one needs to make for the Bayes factor machinery to work. Specifically, Susan would need to choose a prior distribution for each model parameter under each hypothesis. For Susan&#x27;s independent samples t-test, this equates to choosing prior distributions for parameters µ A , µ B , and σ (the shared population&#x27;s standard deviation). The common practice for the Bayesian t-test is to work with the standardized difference between the means of the two groups (say, δ = (µ B -µ A )/σ) instead of modeling the group means directly. The hypotheses being tested are therefore reparameterized as H 0 : δ = 0 and H 1 : δ ̸ = 0, and we must entertain prior distributions for parameters δ and σ under either hypothesis.</p>
+<p>The most popular default Bayesian t-test in use is that proposed by Rouder et al. (2009). This test assumes a Cauchy prior distribution for the standardized effect size δ and a so-called Jeffreys prior distribution for σ; see Figure 1, panels B and C, which depict these two prior distributions. The Cauchy distribution is bell-shaped and centered at 0, like the normal distribution, but with heavier tails so that large values of δ remain plausible. This distribution has a scale parameter that controls the spread around 0 (the larger the scale parameter, the larger the spread); the default is √ 2/2 ≃ 0.707. The default Cauchy(0.707) prior distribution presupposes that small effect sizes are more likely than large effect sizes under H 1 . The Jeffreys prior distribution is a standard default choice for a scale parameter such as σ. It was derived to meet specific mathematical properties rather than to reflect any substantive knowledge about σ (Bayarri et al., 2012). Whereas the Cauchy prior distribution for δ applies only to H 1 , the Jeffreys prior distribution for σ applies to both H 0 and H 1 . Under either hypothesis, small scale values σ are more likely than large values a priori. Technically, the Jeffreys prior is improper (the area under its curve is infinite rather than 1) and places unbounded weight on arbitrarily small values of σ (the area is infinite for any interval with lower bound of 0). However, since the same Jeffreys prior is used under both H 0 and H 1 , its effect is said to cancel out (Rouder et al., 2009). Nevertheless, it is mathematically so that replacing Jeffreys prior by any other distribution affects the Bayes factor, thus an assumption is effectively made when we implicitly use the Jeffreys prior.</p>
+<p>Susan may decide to use the default prior distributions depicted in Figure 1. In this case, she must make sure that these distributions are sensible and meet her expectations, as defaults are not guaranteed to suit her problem. Half of the probability of the Cauchy(0.707) prior distribution is allocated to standardized mean differences between -0.707 and 0.707, and the other half to differences larger in magnitude. For example, if Susan expects the standardized mean difference to be very small, this default would not reflect her expectations well. Instead, a prior distribution centered at 0 but much more concentrated around 0, such as the Cauchy(0.2) distribution (50% probability on differences up to 0.2 in magnitude, a small effect by Cohen&#x27;s standards), would better reflect Susan&#x27;s expectations of δ under H 1.</p>
+<p>A comparison of the statistical model tested by the p-value with those tested by the Bayes factor suggests that they differ most notably in terms of the inferential assumptions made. The p-value conditions only on H 0 , leaving H 1 unspecified. The Bayes factor, by contrast, requires explicit prior distributions for the parameters under both hypotheses, making predictions possible under either. Under both frameworks, we assume normality, homoscedasticity, and sample randomness. But the prior distributions are a purely Bayesian assumption. Thus, strictly speaking, the Bayes factor does not operate on exactly the same statistical models as the p-value, even though we tend to write them in exactly the same way (H 0 : µ B -µ A = 0 against H 1 : µ B -µ A ̸ = 0).</p>
+<h3>Can the point null hypothesis be true?</h3>
+<p>Using the Bayes factor instead of the p-value for hypothesis testing does not change 3, the Bayes factor can still be of great value in comparing the predictions of competing models, as long as one refrains from reading the results as evidence of absence or presence.</p>
+<p>Say Susan had found that BF01 = 1000. This finding implies nothing about the veracity of the point null, as all it means is that &#x27;the observed data are 1000 times more likely under the statistical model implied by H 0 than under that implied by H 1 &#x27;. To translate this into a probability statement about H 0 , one would additionally need to specify prior odds p(H 0 ) p(H 1 ) , as Bayes&#x27; rule dictates. I may sound a bit pedantic for not having written the customary interpretation for the Bayes factor, which is that &#x27;the observed data are 1000 times more likely under H 0 than under H 1 &#x27;. My problem with this phrasing is that it shoves away all the implicit model assumptions, and these matter a lot. I fear that practitioners may equate such simplistic statements to something such as &#x27;the observed data are 1000 times more likely if δ = 0 than if δ is not 0&#x27;, which is incomplete at best.</p>
+<h3>Can NHBT be used to establish the absence of an effect?</h3>
+<p>An even worse interpretation of BF01 = 1000 would be as follows: &#x27;the observed data are 1000 times more likely if there is no effect than if there is an effect&#x27;. The statistical models tested by the Bayes factor do not equate their corresponding theories. The Bayesian point null model is still just that: A statistical model, not our theory. The Bayes factor is not better than the p-value in this regard. To be clear: Point null hypothesis testing, either using p-values or Bayes factors, cannot be used to establish a theory of absence (the substantive claim that the effect does not exist; see also Fields, 2025). This is an inescapable fate for all point null hypotheses, and for either the p-value or the Bayes factor. More generally, this is a fundamental epistemological constraint on statistical inference in general, not a peculiarity of p-values or Bayes factors (Fried, 2020; Gelman, 2022; Meehl, 1967).</p>
+<p>Unlike the p-value, the Bayes factor does permit drawing support in favor of the point null. Susan&#x27;s BF01 = 1000 does indicate that the null model is relatively much more predictive of the observed data. What one can derive from this fact should however be carefully considered. Inasmuch as H 0 and H 1 closely capture the theories of absence and presence of the effect, one could think of using inductive reasoning to infer that the effect does not exist with high probability. But now consider this thought process. Let&#x27;s test the point null against other alternative hypotheses that also operationalize the theory of presence. 1 Specifically, consider H 1 : δ = δ small . Here, δ small could be, for instance, 0.1, 0.01, or some other small value. Were we to run this test, we would find something trivial:</p>
+<p>There is always a value of δ small small enough to prevent us from rejecting the point null at any stipulated Bayes factor cutoff value (typical choices are 3, 10, 30, or 100, but these are arbitrary conventions, as discussed below). In other words, we cannot tell apart the null hypothesis that stands for the theory of absence from an alternative hypothesis that stands for the theory of presence of a small effect. This is true even if the effect were truly absent (!). While in theory the Bayes factor is consistent (which implies that BF01 increases with no bound with the sample size, under H 0 ), in practice we do not have the luxury of the infinite sample sizes that consistency requires.</p>
+<p>Entertaining a theory of absence is perfectly legitimate, as is using the point null model as one operationalization of it. A useful null model, one well supported by the data through the Bayes factor, is truly informative. For example, are the predictions under the null model good? If so, then the null model is surely useful. But from a useful null model one should not assume that things are &#x27;not there&#x27;. The Bayes factor provides no means to establish or even directly support the theory of the absence of an effect.</p>
+<h3>Can NHBT be used to establish the presence of an effect?</h3>
+<p>If Susan&#x27;s Bayes factor BF10 had turned out large enough, in all likelihood she would have rejected the point null in favor of H 1 . The question now is: What can be concluded from such a rejection? Favoring the alternative model is a statement about how the observed data are relatively better predicted under that model. For enormous effects one could feel compelled to infer that the effect is truly present. For small or modest effect sizes, however, inferring existence from hypothesis testing is much more difficult. Clearly, we cannot prove that something exists, regardless of the size of the effect. For both the Bayes factor and the p-value, a leap of faith external to the hypothesis testing procedure is required. This is problematic precisely because establishing presence is the first step required by the test+estimate theory. I suspect that the reason why clear guidance on how to take the testing step is lacking is simply that there is none. I will discuss two sorts of arguments to support my thesis.</p>
+<p>Firstly, above what Bayes factor level is one expected to reject the point null and claim the &#x27;presence&#x27; of the effect, before moving on to estimate it? Of course, thresholds are inevitable in statistical inference, this is beyond dispute. The problem here is more specific: there is no principled threshold for the particular purpose of declaring that an effect exists.</p>
+<p>Is a value of BF10 at least equal to 10 sufficient? If not, then perhaps 20, or 53, or 71.67, or maybe 100? The fact is that there is no such miraculous cutoff value available. One big hint to this state of affairs is that there are various Bayes factor labeling systems available in the literature. For example, BF10 = 9.7 can be classified as either &#x27;substantial&#x27; (Jeffreys, 1961), &#x27;positive&#x27; (Kass &amp; Raftery, 1995), or &#x27;moderate&#x27; (Lee &amp; Wagenmakers, 2014), just to mention a few of the classification scales available. How &#x27;substantial&#x27;/ &#x27;positive&#x27;/ &#x27;moderate&#x27; must the Bayes factor be before one is satisfied with the amount of relative evidence found against the point null? Above which Bayes factor threshold will one conclude that presence is established, or at least the scientific community is convinced of its presence? The absence of an answer to such simple questions does in itself undercut the test+estimate thesis. Here is a paradigmatic example. In the wake of the publication of Bem (2011)&#x27;s shocking set of studies that purportedly proved that extrasensory perception (ESP) effect exists, Rouder and Morey (2011) did a Bayesian reanalysis of Bem&#x27;s data.</p>
+<p>Rouder and Morey found some support for ESP in one condition, based on a BF10 value of about 40. This amount of evidence has been labeled as either &#x27;strong&#x27; (Kass &amp; Raftery, 1995) or &#x27;very strong&#x27; (Jeffreys, 1961; Lee &amp; Wagenmakers, 2014). Rouder and Morey claimed, however, that this level of evidence was not enough to support the thesis that ESP exists: &quot;Our interpretation of this Bayes factor is that while it is noteworthy, it is insufficient in magnitude to sway the beliefs of an appropriately skeptical reader.&quot; (Rouder &amp; Morey, 2011, p. 683). They however failed to mention what amount of evidence would have been deemed convincing enough. We can at most infer it is somewhere between 40 and ∞. Furthermore, recall that the Bayes factor is influenced by the joint prior distribution (Jeffreys, 1961; Kass and Raftery, 1995; Liu and Aitkin, 2008; Sinharay and Stern, 2002). Sidestepping the issue of whether this is a problem or a virtue (there are arguments either way), what matters here is that the Bayes factor varies with the priors chosen. Given any particular Bayes factor cutoff, we might end up in the unfortunate situation of finding Bayes factor values just below and just above the cutoff by varying the prior distributions (within reason). Thus an effect might both &#x27;exist&#x27; and &#x27;not exist&#x27;, a paradox reminiscent of Schrödinger&#x27;s cat which, in the famous thought experiment, is both alive and dead until the box is opened. Prior sensitivity checks (i.e., inspection of the effect of varying priors on the Bayes factor) can go a long way to assess the robustness of our inferences; modern statistical software makes such checks readily accessible (see for example the free software JASP; JASP Team, 2025). Nevertheless, the fundamental difficulty of establishing the presence of an effect through a Bayes factor cutoff remains.</p>
+<p>Secondly, even if the Bayes factor were to decisively favor the alternative hypothesis of &#x27;presence&#x27;, there is one subtlety that must not be ignored: Against what alternative hypothesis was the point null tested? Using software like JASP, one is typically served a default alternative statistical hypothesis that is meant to operationalize the research hypothesis of a presence of the effect of interest (note however that JASP permits adjusting the alternative hypothesis). This is the case of the default Bayesian t-test (Figure 1 displays the default prior distributions). Default priors are grounded in the literature on objective Bayesian inference, which seeks to minimize the influence of subjective prior choices (e.g., Bayarri et al., 2012; Berger &amp; Pericchi, 2001). Nevertheless, the default alternative model H 1 is just one among an infinitude of possible statistical models. It is a rather ad hoc model that was developed with specific mathematical desiderata in mind. These desiderata were not guided by questions of absence or presence of an effect. From BF10 = 1000 Susan would be able to conclude the following: &quot;The observed data are 1000 times more likely under a model that stipulates that the standardized mean group difference follows the Cauchy (0.707) distribution than under a model that stipulates that the standardized mean group difference is exactly equal to 0&quot; (I am ignoring the prior for σ for simplicity). This is as much as the Bayes factor has to say about the said &#x27;presence&#x27; of the effect, which does not necessarily equate with what researchers would arguably like to say (namely, that &quot;the observed data are 1000 times more likely in case the effect exists than if the effect does not exist&quot;).</p>
+<p>To summarize, one must realize that the Bayes factor depends strongly on how we formulate our models. While the evidential support provided by the Bayes factor is continuous in scale, those interested in using it for decision making -specifically, the requirement to first establish that something exists before attempting to estimate it -will have further difficulties to deal with. Bayes factor thresholds are in fact arbitrary for this purpose, just as much as the alpha level of NHST significance tests.</p>
+<h3>The &#x27;test+estimate&#x27; theory</h3>
+<p>Some researchers have suggested that testing and rejecting point null hypotheses of absence should actually be a prerequisite to performing estimation -a position I call the test+estimate theory. The argument is that, without first rejecting H 0 , we implicitly assume the effect exists without having first demonstrated that it does. See for example van Ravenzwaaij and Wagenmakers (2022, pp. 460-461): &quot;The [estimation] procedure that TK [Tendeiro and Kiers, 2019] propose is simple, intuitive, and has a history that dates back to Bayes and Laplace. Unfortunately, the method can also be seriously misleading, as it begs the question-it assumes the falsity of the null hypothesis, which is often the very target of inference. (. . . ) To regress from Jeffreys&#x27;s approach (i.e., first do testing, then follow it up by estimation in case the data undercut H 0 ) back to Laplace&#x27;s approach (i.e., only use estimation) requires that Jeffreys&#x27;s arguments are discussed and refuted-which is something that neither TK nor anybody else has done.&quot; One more example: &quot;(. . . ) the question at hand is not &#x27;Assuming that people can look into the future, how strong is the effect?&#x27; -rather, the pertinent question is &#x27;Can people look into the future?&#x27;. The same holds for medical clinical trials, where the question at hand is not &#x27;Assuming the new treatment works, how strong is the effect?&#x27; but instead is &#x27;Does the new treatment work?&#x27;.</p>
+<p>Note that in these examples, the parameter estimation question presupposes that the effect exists, whereas the hypothesis testing question addresses whether that supposition is warranted in the first place.&quot; (Wagenmakers et al., 2018, pp. 48-49).</p>
+<p>The test+estimate principle reads very awkwardly. This principle expects us to reject a point null that is always false just so that we can claim that something exists, then turn to the alternative model that is also always false, although it stands for something that is seemingly always true (i.e., the effect exists). This seems a remarkable procedure.</p>
+<p>Jeffreys (Jeffreys, 1961) is commonly credited as the precursor of the test+estimate theory. A closer reading of Jeffreys&#x27; book, however, reveals a picture that is difficult to reconcile with the test+estimate theory. It should be noted that literature specifically focusing on Jeffreys&#x27; book and methodology also exists, including Ly et al. (2016a Ly et al. ( , 2016b Ly et al. ( , 2020)). These sources offer a reading of Jeffreys broadly consistent with the test+estimate theory. My discussion below offers a different perspective on this influential and widely cited work.</p>
+<p>It is unquestionably true that Jeffreys defended that testing should often precede estimation: &quot;If some previous suggestion of a specific value of a parameter is to be considered at all, it must be disposed of by a significance test before any question of estimating any other value arises.&quot; (Jeffreys, 1961, p. 387). Jeffreys&#x27;s advocacy for the point null is however rooted in model simplicity and parsimony, not in questions of existence.</p>
+<p>According to Jeffreys, including a new parameter requires statistical justification -&quot;new parameters in laws, when they are suggested, must be tested one at a time unless there is specific reason to the contrary&quot; (Jeffreys, 1961, p. 342, italics in original). Jeffreys explicitly drew the limits of what the Bayes factor can establish: &quot;But a small K [BF01 ] does not establish the hypothesis q ′ [H 1 ]. It only shows that the hypothesis that one new parameter is needed (. . . ) is more probable than that the whole variation is random.&quot; (Jeffreys, 1961, p. 365). Testing, for Jeffreys, serves to justify model extension: &quot;The function of significance tests is to provide a way of arriving (. . . ) at a decision that at least one new parameter is needed to give an adequate representation of existing observations.&quot; (Jeffreys, 1961, p. 245). In sum, it is a matter of relevance over existence. Jeffreys is nevertheless often cited as suggesting otherwise. For instance, Wagenmakers et al. (2018, p. 49) summarized Jeffreys&#x27;s position in the following maxim: &quot;&#x27;Do not try to estimate something until you are sure there is something to be estimated.&#x27; &quot; The question is less whether there is something, and more whether it is worth estimating.</p>
+<p>Notably, Jeffreys himself wrote: &quot;There are cases where there is no positive evidence for a new parameter, but important consequences might follow if it was not zero, and we must remember that K &gt; 1 [BF01 &gt; 1] does not prove that it is zero, but merely that it is more likely to be zero than not. Then it is worth while to examine the alternative q ′ [H 1 ] further and see what limits can be set to the new parameter, and thence to the consequences of introducing it.&quot; (Jeffreys, 1961, p. 397). Here Jeffreys defends that estimation may be worthwhile even if testing failed to reject the point null, which is difficult to reconcile with the test+estimate theory as commonly understood.</p>
+<p>A systematic reading of Jeffreys (1961) fails to uncover explicit support for the test+estimate theory in the terms it is commonly cited today. What Jeffreys consistently emphasized was the relevance of a new parameter -whether including it improves predictions and representation of the data -rather than the existence of an effect in any absolute sense. Furthermore, as the passage above illustrates, Jeffreys himself endorsed estimation even in the absence of strong evidence against the point null. Regardless of how one reads Jeffreys, the logical difficulties with the test+estimate theory identified in the preceding sections remain. The question then becomes: if not test+estimate, what should researchers do instead? I address this next.</p>
+<h3>Part 3: Moving forward</h3>
+<p>There is no single &#x27;right&#x27; approach for dealing with point null and alternative hypotheses. Any statistical tool -the p-value, the Bayes factor, or other -has its own pros and cons. Data analysis is best approached by entertaining a combination of methods, each offering a different perspective on the problem at hand. With this in mind, I discuss three general approaches that move beyond the absence/presence framing of hypothesis testing of either NHST or NHBT, especially when used in combination. The discussion that follows is not exhaustive; other alternatives have also been proposed (as an example, consider the recent frequentist framework proposed by Trafimow et al., 2024).</p>
+<p>Approach 1: The Bayes factor, the right way Surprisingly perhaps, one viable approach is to still use Bayes factors to test point null hypotheses. The key is to conceive of the null and alternative hypotheses for what they truly are: imperfect and oversimplified statistical models that exist for the purpose of data fitting, learning, and prediction. Using the Bayes factor to compare the two models to determine under which one the observed data are more likely can then be very useful. If BF10 is large, the alternative model looks helpful for prediction and learning; if BF01 is large, constraining the parameter to 0 yields a simple and useful data-generating model.</p>
+<p>Once we strip our inferences from the absence/presence dichotomy, we are free to use the statistical models implied by the hypotheses for genuine scientific modeling. The general principle is: whatever tool you use, use it right. If it happens to be the Bayes factor, keep in mind its limitations. Specifically, BF10 does not quantify effect size (BF10 keeps increasing as the sample size increases, for any fixed non-null effect), and it does not indicate how likely either hypothesis is (for that, one needs prior odds and the resulting posterior odds). All the Bayes factor says is under which statistical model the observed data are more likely, and by how much.</p>
+<h3>Approach 2: Equivalence, non-inferiority, superiority testing</h3>
+<p>A more down-to-earth way to express &#x27;absence&#x27; is to replace the point null with an interval null H 0 : -c &lt; δ &lt; c, where δ is the parameter of interest and c is a small positive value. The question becomes whether the parameter &#x27;is small enough&#x27; rather than whether it &#x27;is there&#x27;. The alternative H 1 : δ &lt; -c or δ &gt; c stipulates that the effect is &#x27;large enough&#x27;.</p>
+<p>A Bayesian test of H 0 versus H 1 can support the &#x27;small enough&#x27; theory, the &#x27;large enough&#x27; theory, or suspend judgment -all without invoking the absence/presence dichotomy.</p>
+<p>Equivalence tests work this way, both frequentist and Bayesian (Blackwelder, 1982; Lakens, 2017; Morey &amp; Rouder, 2011; Schuirmann, 1987; van Ravenzwaaij et al., 2019; Wellek, 2010). Related procedures include non-inferiority and superiority tests, which ask whether an effect is no worse than, or better than, a specified threshold. Recently, Smiley et al.</p>
+<p>(2023) offered a thorough coverage of frequentist equivalence, non-inferiority, and superiority testing, whereas Kiers and Tendeiro (2025) did so from a Bayesian perspective.</p>
+<p>For equivalence tests to work, one must decide on the margin c, ideally based on substantive knowledge about the parameter. This requirement is conceptually related to the tradition of classifying effects as &#x27;small&#x27;, &#x27;medium&#x27;, or &#x27;large&#x27; (Cohen, 1988).</p>
+<p>Equivalence testing is now a valid and accessible analysis option; JASP offers a great interface to run equivalence tests (see Kiers and Tendeiro, 2025, and the examples therein).</p>
+<p>Approach 3: Estimation and model comparison Kiers and Tendeiro (2025) revived an idea going back to Greenwald (1975) and Wellek (2010). This idea is based on estimating the posterior distribution for the parameter of interest and then computing the probability for any parameter range of theoretical relevance. For a standardized effect size δ, we can for example compute P (-0.1 &lt; δ &lt; 0.1), P (δ &gt; .5), or P (|δ| &gt; 0.2), where P is probability. This simple approach is feasible even using JASP (Kiers &amp; Tendeiro, 2025) and provides concrete answers to relevant research questions. For example, P (|δ| &lt; 0.1) = .99 suggests the effect is most likely negligiblenot necessarily &#x27;absent&#x27;, but small enough to treat as such. Similarly, P (|δ| &gt; .2) = .96 suggests that the effect is most likely of at least small magnitude -a statement about the probability of a meaningful effect size, not a guarantee the effect exists.</p>
+<p>Once the posterior distribution has been estimated, further tools become available.</p>
+<p>For example, we can draw highest density intervals (HDIs), the Bayesian counterpart to confidence intervals, for any estimated parameter. An HDI covers the effect of interest with a predetermined probability, providing direct inferences such as &quot;the effect ranges between [lower bound] and [upper bound] with 95% probability, given the model and data&quot;. An HDI tight around 0 suggests that the parameter has a negligible magnitude (it is not relevant).</p>
+<h3>A related decision framework is Kruschke (2018)&#x27;s region of practical equivalence (ROPE).</h3>
+<p>A ROPE is a small interval around zero that defines the range of effect sizes considered negligible for practical purposes. An inference about the size of the effect can be made as follows: If the HDI falls entirely within the ROPE, the effect is considered negligible; if entirely outside, it is considered meaningful; if it overlaps, judgment is suspended. This provides a principled alternative to point null hypothesis testing without invoking the absence/presence dichotomy. Furthermore, posterior distributions are useful to check how well a model fits observed data. This is done by comparing observed data to data generated from the fitted model through the so-called posterior predictive distribution (Gelman et al., 1996 (Gelman et al., , 2013)). Detected misfit motivates model revision and theory updating -a process the Bayes factor cannot support, since it says very little about model fit. As argued earlier, concluding absence or presence of an effect from a large Bayes factor is problematic; ignoring model fit only compounds matters further.</p>
+<p>Beyond estimation, model comparison and expansion offer a principled path forward (Gelman et al., 2020; Rodgers, 2016; Vehtari et al., 2017). Rodgers (2016) argues that rather than selecting between competing models, researchers should focus on comparing and expanding models that best capture the phenomenon of interest. This approach moves naturally beyond the absence/presence dichotomy. The Bayes factor offers one way to compare the models subsumed by the hypotheses being compared, as argued before (see Approach 1). An alternative Bayesian implementation is out-of-sample predictive model comparison, that is, comparing models by how well they predict data that were not used to fit them. A standard tool is leave-one-out cross-validation (LOO): each observation is left out in turn, the model is fitted to the remaining data, and that fit is used to predict the left-out observation. Summarizing the prediction accuracy across all observations estimates how well the model predicts new, unseen data. The LOO approach requires fitting the model as many times as the sample size, which can be time consuming. Pareto-smoothed importance sampling LOO (PSIS-LOO; Vehtari et al., 2017) is an efficient algorithm that approximates LOO from a single model fit. Unlike the Bayes factor -which evaluates how a model that was not yet fit to data predicts the said data, integrating over parameter uncertainty -PSIS-LOO evaluates fitted models on future data. The PSIS-LOO thus addresses a fundamentally different and arguably more relevant question. Tutorials and software implementations are available in Vehtari et al. (2017) and the loo R package (Vehtari et al., 2024), and are integrated into the brms (Bürkner, 2017) and rstanarm 4. Requiring the rejection of point nulls to declare existence (i.e., the test+estimate theory) is both pointless and operationally ill-defined. 5. A closer reading of Jeffreys (Jeffreys, 1961) reveals a picture difficult to reconcile with the test+estimate theory as commonly attributed to him. 6. Ask &#x27;how much of something&#x27; there could possibly be instead of whether &#x27;something is there&#x27; to begin with. 7. There are better alternatives to the absence/presence framing of hypothesis testing: the Bayes factor used as a model comparison tool, equivalence testing, estimation-based approaches, and model expansion.</p>
+<p>How do these ideas translate back to Susan? Suppose Susan used the Bayesian t-test to guide her inference. Had BF10 been large, her natural next step would be to estimate the group difference -a test+estimate approach. But what if BF01 were large instead? Susan should still estimate the group difference. This is very much non-&#x27;test+estimate&#x27;. Foregoing estimation would be a spectacular waste of time and resources, not to mention a lost opportunity to actually learn something new. The most natural path forward is to always estimate, and to use the approaches discussed in Part 3 to characterize what was found.</p>
+<p>Estimation allows finding the most sensible values for the parameter of interest, conditional on the chosen statistical model and the observed data. One question that I have wondered about through the years is the following: Why do we even need hypothesis testing to start with? One explanation is that the quest for absence/presence has been institutionalized to the point of becoming unquestionable; Gigerenzer (2004) dubbed this &#x27;mindless statistics&#x27;. It is also possible that researchers do not know, or perhaps choose to ignore, many of the objections presented in this paper. Those who suggest that testing and estimation are fundamentally different and that replacing the former by the latter is untenable have yet to provide a compelling argument. The zero value has no special status beyond simplicity; it does not stand for the absence of anything.</p>
+<p>If we are really compelled to use NHBT to test a point null hypothesis of &#x27;absence&#x27; against a more general hypothesis of &#x27;presence&#x27;, we quickly bump into difficulties that are alien to estimation. For example, NHBT requires that we assign a non-zero probability to the point null, as a consequence of giving it a special status. That H 0 : µ B -µ A = 0 should be considered as likely a priori as H 1 : µ B -µ A ̸ = 0 is, from a pure absence/presence perspective, difficult to justify. Logical consistency requires ascribing a probability of exactly 0 to H 0 as a general rule, with very rare exceptions. One often mentioned exception is ESP (i.e., that humans can perceive things that have yet not happened). The now infamous paper that seemingly proved that ESP exists (Bem, 2011), which helped ignite the replication crisis in the social sciences, has been long discredited. Based on the flaws of Bem&#x27;s study, and on the broader edifice of science knowledge, we can confidently say that &quot;There is no ESP effect&quot;. I can extend this true absence to other paranormal or supernatural theories (telepathy, clairvoyance, etc.). But these to me are exceptions that social scientists do not usually deal with in their everyday research efforts. In the vast majority of cases, the effects being studied are a manifestation of an intertwined network of factors. Their absence is nonsense. Instead, we should quantify how small or large these effects are, as suggested in Part 3, and revise our theories accordingly.</p>
+<h3>Conclusion</h3>
+<h3>Fairy tales do not tell children the dragons exist. Children already know that dragons exist.</h3>
+<p>Fairy tales tell children the dragons can be killed. We should not pretend to &#x27;prove&#x27; whether things are real based on our own single studies.</p>
+<p>We are better off by picturing our findings as being one small brick more to be added to the ever growing building that is scientific knowledge. This paper has attempted to contribute to this goal, not only by identifying the limitations of point null hypothesis testing, but also by pointing toward constructive alternatives.</p>
+<h3>Notes</h3>
+<p>1 &quot;Strictly, therefore, any inferences that we draw from the data should not be the inferences from q [H 0 ] alone but from q [H 0 ] together with all the alternatives [H 1 ] that have been considered but found not to be supported by the data, with allowance for their posterior probabilities&quot; (Jeffreys, 1961, p. 365).</p>
+<h3>Figure 1</h3>
+<p>Default prior distributions of the Bayesian t-test of Rouder et al. (2009). Top: prior for the standardized groups difference δ under H 0 (panel A) and under H 1 (the Cauchy(0.707) distribution; panel B). Bottom: Jeffreys prior for the common groups standard deviation σ, used under both hypotheses (i.e., p(σ) ∝ 1/σ; panel C). These are priors for the parameters within each hypothesis, not the prior probabilities of H 0 and H 1.</p>
+<h3>Acknowledgements</h3>
+<p>I am deeply indebted to Henk Kiers, whose collaboration and stimulating discussions through the years contributed substantially to the development of the ideas presented here. This article has been accepted for publication in Multivariate Behavioral Research, published by Taylor &amp; Francis.</p>
+<h3>Disclosure -Use of generative AI</h3>
+<p>The author used Claude to improve the quality of the English text in some passages of the manuscript. The author reviewed and edited all AI-generated text and takes full responsibility for the content of the manuscript.</p>
+<h3>References</h3>
+<p>Bakan, D. (1966). The test of significance in psychological research. Psychological Bulletin, 66 (6), 423-437. https://doi.org/10.1037/h0020412</p>
+<p>Bayarri, M. J., Berger, J. O., Forte, A., &amp; García-Donato, G. (2012). Criteria for Bayesian model choice with application to variable selection. The Annals of Statistics, 40 (3), 1550-1577. https://doi.org/10.1214/12-AOS1013</p>
+<p>Bem, D. J. (2011). Feeling the future: Experimental evidence for anomalous retroactive influences on cognition and affect. Journal of Personality and Social Psychology, 100 (3), 407-425. https://doi.org/10.1037/a0021524</p>
+<p>Berger, J. O., &amp; Pericchi, L. R. (2001). Objective Bayesian methods for model selection: Introduction and comparison. In P. Lahiri (Ed.), Model selection (pp. 135-207). Institute of Mathematical Statistics. https://doi.org/10.1214/lnms/1215540968</p>
+<p>Berkson, J. (1938). Some difficulties of interpretation encountered in the application of the chi-square test. Journal of the American Statistical Association, 33 (203), 526-536. https://doi.org/10.1080/01621459.1938.10502329</p>
+<p>Blackwelder, W. C. (1982). &quot;Proving the null hypothesis&quot; in clinical trials. Controlled Clinical Trials, 3 (4), 345-353. https://doi.org/10.1016/0197-2456(82)90024-1</p>
+<p>Bürkner, P.-C. (2017). brms: An R package for Bayesian multilevel models using Stan. Journal of Statistical Software, 80 (1). https://doi.org/10.18637/jss.v080.i01</p>
+<p>Chavalarias, D., Wallach, J. D., Li, A. H. T., &amp; Ioannidis, J. P. A. (2016). Evolution of reporting p values in the biomedical literature, 1990-2015. JAMA, 315 (11), 1141. https://doi.org/10.1001/jama.2016.1952</p>
+<p>Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Psychology Press.</p>
+<p>Cohen, J. (1994). The earth is round (p&lt;.05). American Psychologist, 49 (12), 997-1003. https://doi.org/10.1037/0003-066X.49.12.997</p>
+<p>Etz, A., &amp; Vandekerckhove, J. (2018). Introduction to Bayesian inference for psychology. Psychonomic Bulletin &amp; Review, 25 (1), 5-34. https://doi.org/10.3758/s13423-017-1262-3</p>
+<p>Fields, E. C. (2025). Bayes factors cannot provide evidence for the null hypothesis (Preprint). PsyArXiv. https://doi.org/10.31234/osf.io/d6u5p_v3</p>
+<p>Fried, E. I. (2020). Lack of theory building and testing impedes progress in the factor and network literature. Psychological Inquiry, 31 (4), 271-288. https://doi.org/10.1080/1047840X.2020.1853461</p>
+<p>Gelman, A. (2022). Mismatch between scientific theories and statistical models. Behavioral and Brain Sciences, 45, e15. https://doi.org/10.1017/S0140525X21000091</p>
+<p>Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., &amp; Rubin, D. B. (2013). Bayesian data analysis (3rd ed.). CRC Press.</p>
+<p>Gelman, A., Meng, X. L., &amp; Stern, H. (1996). Posterior predictive assessment of model fitness via realized discrepancies. Statistica Sinica, 6 (4), 733-760.</p>
+<p>Gelman, A., Vehtari, A., Simpson, D., Margossian, C. C., Carpenter, B., Yao, Y., Kennedy, L., Gabry, J., Bürkner, P.-C., &amp; Modrák, M. (2020). Bayesian workflow (Preprint). arXiv. https://doi.org/10.48550/ARXIV.2011.01808</p>
+<p>Gigerenzer, G. (2004). Mindless statistics. The Journal of Socio-Economics, 33 (5), 587-606. https://doi.org/10.1016/j.socec.2004.09.033</p>
+<p>Gigerenzer, G., &amp; Marewski, J. N. (2015). Surrogate science: The idol of a universal method for scientific inference. Journal of Management, 41 (2), 421-440. https://doi.org/10.1177/0149206314547522</p>
+<p>Goodman, S. (2008). A dirty dozen: Twelve P-value misconceptions. Seminars in Hematology, 45 (3), 135-140. https://doi.org/10.1053/j.seminhematol.2008.04.003</p>
+<p>Goodrich, B., Gabry, J., Ali, I., &amp; Brilleman, S. (2024). rstanarm: Bayesian applied regression modeling via Stan (R Package Version 2.32.1). https://mc-stan.org/rstanarm</p>
+<p>Greenland, S., Senn, S. J., Rothman, K. J., Carlin, J. B., Poole, C., Goodman, S. N., &amp; Altman, D. G. (2016). Statistical tests, P values, confidence intervals, and power: A guide to misinterpretations. European Journal of Epidemiology, 31 (4), 337-350. https://doi.org/10.1007/s10654-016-0149-3</p>
+<p>Greenwald, A. G. (1975). Consequences of prejudice against the null hypothesis. Psychological Bulletin, 82 (1), 1-20. https://doi.org/10.1037/h0076157</p>
+<p>Hernán, M. A. (2018). The c-word: Scientific euphemisms do not improve causal inference from observational data. American Journal of Public Health, 108 (5), 616-619. https://doi.org/10.2105/AJPH.2018.304337</p>
+<p>Hernán, M. A., &amp; Robins, J. M. (2020). Causal inference: What if. Chapman &amp; Hall/CRC. https://miguelhernan.org/whatifbook</p>
+<p>JASP Team. (2025). JASP (Version 0.95.2) [Computer software]. https://jasp-stats.org/ Jeffreys, H. (1961). Theory of probability (3rd ed.). Oxford University Press.</p>
+<p>Kass, R. E., &amp; Raftery, A. E. (1995). Bayes factors. Journal of the American Statistical Association, 90 (430), 773-795. https://doi.org/10.2307/2291091</p>
+<p>Kiers, H. A. L., &amp; Tendeiro, J. N. (2025). Bridging null hypothesis testing and estimation: A practical guide to statistical conclusion drawing from research in psychology. Advances in Methods and Practices in Psychological Science, 8 (3). https://doi.org/10.1177/25152459251365960</p>
+<p>Kruschke, J. K. (2011). Bayesian assessment of null values via parameter estimation and model comparison. Perspectives on Psychological Science, 6 (3), 299-312. https://doi.org/10.1177/1745691611406925</p>
+<p>Kruschke, J. K. (2018). Rejecting or accepting parameter values in Bayesian estimation. Advances in Methods and Practices in Psychological Science, 1 (2), 270-280. https://doi.org/10.1177/2515245918771304</p>
+<p>Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. Social Psychological and Personality Science, 8 (4), 355-362. https://doi.org/10.1177/1948550617697177</p>
+<p>Lee, M. D., &amp; Wagenmakers, E.-J. (2014). Bayesian cognitive modeling: A practical course. Cambridge University Press.</p>
+<p>Liu, C. C., &amp; Aitkin, M. (2008). Bayes factors: Prior sensitivity and model generalizability. Journal of Mathematical Psychology, 52 (6), 362-375. https://doi.org/10.1016/j.jmp.2008.03.002</p>
+<p>Ly, A., Stefan, A., van Doorn, J., Dablander, F., van den Bergh, D., Sarafoglou, A., Kucharský, Š., Derks, K., Gronau, Q. F., Raj, A., Boehm, U., van Kesteren, E.-J., Hinne, M., Matzke, D., Marsman, M., &amp; Wagenmakers, E.-J. (2020). The Bayesian methodology of Sir Harold Jeffreys as a practical alternative to the P value hypothesis test. Computational Brain &amp; Behavior, 3 (2), 153-161. https://doi.org/10.1007/s42113-019-00070-x</p>
+<p>Ly, A., Verhagen, J., &amp; Wagenmakers, E.-J. (2016a). An evaluation of alternative methods for testing hypotheses, from the perspective of Harold Jeffreys. Journal of Mathematical Psychology, 72, 43-55. https://doi.org/10.1016/j.jmp.2016.01.003</p>
+<p>Ly, A., Verhagen, J., &amp; Wagenmakers, E.-J. (2016b). Harold Jeffreys&#x27;s default Bayes factor hypothesis tests: Explanation, extension, and application in psychology. Journal of Mathematical Psychology, 72, 19-32. https://doi.org/10.1016/j.jmp.2015.06.004</p>
+<p>Meehl, P. E. (1967). Theory-testing in psychology and physics: A methodological paradox. Philosophy of Science, 34 (2), 103-115. https://doi.org/10.1086/288135</p>
+<p>Morey, R. D., &amp; Rouder, J. N. (2011). Bayes factor approaches for testing interval null hypotheses. Psychological Methods, 16 (4), 406-419. https://doi.org/10.1037/a0024377</p>
+<p>Nickerson, R. S. (2000). Null hypothesis statistical testing: A review of an old and continuing controversy. Psychological Methods, 5 (2), 241-301. https://doi.org/10.1037/1082-989X.5.2.241</p>
+<p>Rodgers, J. L. (2016). Moving in parallel toward a modern modeling epistemology: Bayes factors and frequentist modeling methods. Multivariate Behavioral Research, 51 (1), 30-34. https://doi.org/10.1080/00273171.2015.1093459</p>
+<p>Rouder, J. N., &amp; Morey, R. D. (2011). A Bayes factor meta-analysis of Bem&#x27;s ESP claim. Psychonomic Bulletin &amp; Review, 18 (4), 682-689. https://doi.org/10.3758/s13423-011-0088-7</p>
+<p>Rouder, J. N., Speckman, P. L., Sun, D., &amp; Morey, R. D. (2009). Bayesian t tests for accepting and rejecting the null hypothesis. Psychonomic Bulletin &amp; Review, 16 (2), 225-237. https://doi.org/10.3758/PBR.16.2.225</p>
+<p>Rozeboom, W. W. (1960). The fallacy of the null-hypothesis significance test. Psychological Bulletin, 57 (5), 416-428. https://doi.org/10.1037/h0042040</p>
+<p>Schuirmann, D. J. (1987). A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability. Journal of Pharmacokinetics and Biopharmaceutics, 15 (6), 657-680. https://doi.org/10.1007/BF01068419</p>
+<p>Sinharay, S., &amp; Stern, H. S. (2002). On the sensitivity of Bayes factors to the prior distributions. The American Statistician, 56 (3), 196-201. https://doi.org/10.1198/000313002137</p>
+<p>Smiley, A. H., Glazier, J. J., &amp; Shoda, Y. (2023). Null regions: A unified conceptual framework for statistical inference. Royal Society Open Science, 10 (11), 221328. https://doi.org/10.1098/rsos.221328</p>
+<p>Tendeiro, J. N., &amp; Kiers, H. A. L. (2019). A review of issues about null hypothesis Bayesian testing. Psychological Methods, 24 (6), 774-795. https://doi.org/10.1037/met0000221</p>
+<p>Tendeiro, J. N., Kiers, H. A. L., Hoekstra, R., Wong, T. K., &amp; Morey, R. D. (2024). Diagnosing the misuse of the Bayes factor in applied research. Advances in Methods and Practices in Psychological Science, 7 (1), 1-19. https://doi.org/10.1177/25152459231213371</p>
+<p>Tipton, E., &amp; Hartman, E. (2023). Generalizability and transportability. In J. R. Zubizarreta, E. A. Stuart, D. S. Small, &amp; P. R. Rosenbaum (Eds.), Handbook of matching and weighting adjustments for causal inference (1st ed., pp. 39-60). Chapman and Hall/CRC. https://doi.org/10.1201/9781003102670-3</p>
+<p>Trafimow, D. (2019). A taxonomy of model assumptions on which P is based and implications for added benefit in the sciences. International Journal of Social Research Methodology, 22 (6), 571-583. https://doi.org/10.1080/13645579.2019.1610592</p>
+<p>Trafimow, D., Tong, T., Wang, T., Choy, S. T. B., Hu, L., Chen, X., Wang, C., &amp; Wang, Z. (2024). Improving inferential analyses predata and postdata. Psychological Methods. https://doi.org/10.1037/met0000697</p>
+<p>van Ravenzwaaij, D., Monden, R., Tendeiro, J. N., &amp; Ioannidis, J. P. A. (2019). Bayes factors for superiority, non-inferiority, and equivalence designs. BMC Medical Research Methodology, 19 (1), 71. https://doi.org/10.1186/s12874-019-0699-7</p>
+<p>van Ravenzwaaij, D., &amp; Wagenmakers, E.-J. (2022). Advantages masquerading as &quot;issues&quot; in Bayesian hypothesis testing: A commentary on Tendeiro and Kiers (2019). Psychological Methods, 27 (3), 451-465. https://doi.org/10.1037/met0000415</p>
+<p>Vehtari, A., Gabry, J., Magnusson, M., Yao, Y., Bürkner, P., Paananen, T., &amp; Gelman, A. (2024). loo: Efficient leave-one-out cross-validation and WAIC for Bayesian models (R Package Version 2.8.0.9000). https://mc-stan.org/loo/</p>
+<p>Vehtari, A., Gelman, A., &amp; Gabry, J. (2017). Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. Statistics and Computing, 27 (5), 1413-1432. https://doi.org/10.1007/s11222-016-9696-4</p>
+<p>Wagenmakers, E.-J., Marsman, M., Jamil, T., Ly, A., Verhagen, J., Love, J., Selker, R., Gronau, Q. F., Šmíra, M., Epskamp, S., Matzke, D., Rouder, J. N., &amp; Morey, R. D. (2018). Bayesian inference for psychology. Part I: Theoretical advantages and practical ramifications. Psychonomic Bulletin &amp; Review, 25 (1), 35-57. https://doi.org/10.3758/s13423-017-1343-3</p>
+<p>Wasserstein, R. L., &amp; Lazar, N. A. (2016). The ASA statement on p-values: Context, process, and purpose. The American Statistician, 70 (2), 129-133. https://doi.org/10.1080/00031305.2016.1154108</p>
+<p>Wellek, S. (2010). Testing statistical hypotheses of equivalence and noninferiority (2nd ed.). Chapman and Hall/CRC Press.</p>
+<p>Wetzels, R., Matzke, D., Lee, M. D., Rouder, J. N., Iverson, G. J., &amp; Wagenmakers, E.-J. (2011). Statistical evidence in experimental psychology: An empirical comparison using 855 t tests. Perspectives on Psychological Science, 6 (3), 291-298. https://doi.org/10.1177/1745691611406923</p>
+<p>Wong, T. K., Kiers, H., &amp; Tendeiro, J. N. (2022). On the potential mismatch between the function of the Bayes factor and researchers&#x27; expectations. Collabra: Psychology, 8 (1), 36357. https://doi.org/10.1525/collabra.36357</p>
+<p>Part 2: The role of the point null in NHBT Testing point null hypotheses of absence through Bayes factors instead of p-values is becoming increasingly common. What is missing in the literature is a critical reflection on how NHBT performs. Below I revisit the same four questions addressed in Part 1, now under the Bayesian framework.</p>
+<p>the nature of the point null in any way. Stating that δ equals 0 implies a perfect match between the two population group means. As I have argued in Part 1, this should occur with probability 0, since parameter δ is continuous. Not even a large BF01 value (i.e., strong relative support in favor of H 0 ) can change this fact. What I observed earlier under NHST also applies under NHBT: both competing models are known to be false from the outset regardless of the true nature of the point null, since the inferential assumptions underlying the Bayes factor are rarely exactly met. Importantly, and as discussed in Part</p>
+<p>( Goodrich et al., 2024) R packages. Discussion In this paper, I have considered the role of point null hypotheses of &#x27;absence&#x27; and their counterpart hypotheses of &#x27;presence&#x27; in hypothesis testing. Parts 1 and 2 examined the role of point nulls under NHST and NHBT respectively, and Part 3 discussed constructive alternatives. The main points are summarized below. 1. Theories of absence and presence cannot be directly tested by either NHST or NHBT. 2. Using point null hypothesis testing, whether via p-values or Bayes factors, cannot establish a theory of absence or presence.3. Point null hypotheses, and pretty much all statistical hypotheses we can muster, are always either false or not meaningfully true.</p>
+<p>- after G. K. Chesterton I understand the sentiment of wanting to draw the sharpest and boldest inferences possible from our studies. We want it, and our departments, journal editors, and grant funders expect it. But statistics can only go so far, frequentist or Bayesian. Knowing where to draw the line between what we can and cannot do with statistics is important. We should avoid using point null hypothesis testing as a fairy tale to tell researchers that effects exist. Researchers can probably expect that most effects exist already. Instead, point null hypotheses, and estimation much more so, can inform researchers what models to rule out. At some point in time, the evidence for or against a theory will be so compelling that the research community will finally agree as to what should &#x27;exist&#x27; or not.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
