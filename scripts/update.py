@@ -91,6 +91,23 @@ MAX_BYTES = 50 * 1024 ** 2      # the server refuses larger files (api.R MAX_UPL
                                 # this is checked after the file is downloaded
 JOB_WAIT_MINUTES = 85           # the server stops a job after 70 minutes (60, and 10 for its report)
 MAX_TRIES = 2                   # a preprint whose job fails is tried this often
+# The preprint site itself not answering (HTTP 500 or higher, or no answer at
+# all) is not a fault of the preprint, and neither is the SURF server
+# restarting during a job (it restarts to install a new metacheck). On 3
+# December 2026 PsyArXiv's website answered 500 for a while: 158 preprints
+# used both tries within that outage and were listed as failed for good
+# (psyarxiv_metacheck#14). Now such a preprint goes to the back of the queue
+# without a try counted; after SOURCE_DOWN_STOP of them in a row the run
+# stops until the next one; a preprint is listed as failed only when the site
+# still does not answer for it SOURCE_DOWN_HOURS after the first time, and
+# after at least SOURCE_DOWN_MIN times (Daniel, 9 December 2026).
+SOURCE_DOWN_STOP = 3
+SOURCE_DOWN_HOURS = 24
+SOURCE_DOWN_MIN = 3
+# the first RESTART_FREE restarts of the server during a preprint's job do
+# not count as a try; later ones do, as the job itself may be their cause
+RESTART_FREE = 2
+RESTARTED = "The service restarted while the job was running"
 BACKFILL_LIMIT = 1000           # older preprints sent to the server, at most
 # A result is current when metacheck CURRENT_FROM or newer made it, after
 # CURRENT_SINCE: the moment that version was installed on the SURF server
@@ -954,12 +971,54 @@ def fail(state, osf_id, error, rerun=False):
     # one more failed try; after MAX_TRIES the preprint is listed as failed,
     # or, for a check again (rerun) that keeps the earlier result, under
     # rerun_failed
+    restarts = state.setdefault("restarts", {})
+    if str(error).startswith(RESTARTED) and restarts.get(osf_id, 0) < RESTART_FREE:
+        restarts[osf_id] = restarts.get(osf_id, 0) + 1
+        state["tries"].setdefault(osf_id, 0)     # so it stays in the queue
+        print(f"{osf_id}: the server restarted during its job ({restarts[osf_id]} of "
+              f"{RESTART_FREE} times that do not count as a try)", flush=True)
+        return "failed"
     state["tries"][osf_id] = state["tries"].get(osf_id, 0) + 1
     print(f"{osf_id}: failed (try {state['tries'][osf_id]}): {error}", flush=True)
     if state["tries"][osf_id] >= MAX_TRIES:
         state["rerun_failed" if rerun else "failed"][osf_id] = error
         del state["tries"][osf_id]
     return "failed"
+
+
+def is_source_down(e):
+    # the preprint site (or the server, fetching a result) gave HTTP 500 or
+    # higher, or no answer at all: an outage, not a fault of the preprint
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code >= 500
+    return isinstance(e, (urllib.error.URLError, TimeoutError))
+
+
+def source_down(state, item, e):
+    # The site did not answer for the item at the front of the queue. Returns
+    # "later" (no try counted; the run loop moves it to the back) or "failed"
+    # (listed as failed: see SOURCE_DOWN_HOURS; the run loop takes it off).
+    now = dt.datetime.now(dt.timezone.utc)
+    note = state.setdefault("source_down", {}).setdefault(
+        item["id"], {"n": 0, "first": now.isoformat(timespec="seconds")})
+    note["n"] += 1
+    hours = (now - dt.datetime.fromisoformat(note["first"])).total_seconds() / 3600
+    why = f"{type(e).__name__}: {e}"
+    if note["n"] >= SOURCE_DOWN_MIN and hours >= SOURCE_DOWN_HOURS:
+        del state["source_down"][item["id"]]
+        rerun = item["source"] == "rerun"
+        if item.get("doi") and not rerun:
+            state.setdefault("failed_doi", {})[item["id"]] = item["doi"]
+        state["rerun_failed" if rerun else "failed"][item["id"]] = (
+            f"The preprint site did not answer for this preprint {note['n']} times "
+            f"over {int(hours)} hours ({why})")
+        state["tries"].pop(item["id"], None)
+        print(f"{item['id']}: failed: the site did not answer {note['n']} times over "
+              f"{int(hours)} hours: {why}", flush=True)
+        return "failed"
+    print(f"{item['id']}: the preprint site did not answer ({why}); no try counted, "
+          "tried again later", flush=True)
+    return "later"
 
 
 def record_of(base, version=None):
@@ -1705,6 +1764,7 @@ def main():
     listed_at = 0.0      # when PsyArXiv's list was last read
     changed = False
     said = None          # the last waiting message printed, so it is printed once
+    down_in_a_row = 0    # preprints in a row the preprint site did not answer for
     # data/redo.txt: preprints to check again first, one identifier per line
     # (lines starting with # are left out), as with --redo; for example the
     # ones listed as failed, after a fix in metacheck. A run reads it once and
@@ -1787,10 +1847,24 @@ def main():
             except ServerDown:
                 raise
             except (urllib.error.URLError, TimeoutError, KeyError, TypeError, ValueError) as e:
-                # a PsyArXiv answer that could not be read: tried again later
-                outcome = fail(state, item["id"], f"{type(e).__name__}: {e}", rerun=item["source"] == "rerun")
+                if is_source_down(e):
+                    outcome = source_down(state, item, e)
+                else:
+                    # a PsyArXiv answer that could not be read: tried again later
+                    outcome = fail(state, item["id"], f"{type(e).__name__}: {e}", rerun=item["source"] == "rerun")
             if outcome == "busy":       # the server became busy during the download
                 continue
+            if outcome == "later":      # the preprint site did not answer
+                state["queue"].append(state["queue"].pop(0))
+                save(state_path, state)
+                down_in_a_row += 1
+                if down_in_a_row >= SOURCE_DOWN_STOP:
+                    print(f"The preprint site did not answer for {down_in_a_row} preprints in a row; "
+                          "stopping until the next run.", flush=True)
+                    break
+                continue
+            down_in_a_row = 0
+            state.get("source_down", {}).pop(item["id"], None)
             state["queue"].pop(0)
             if outcome == "failed" and item["id"] in state["tries"]:
                 state["queue"].append(item)        # try again after the others
