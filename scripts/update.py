@@ -56,7 +56,9 @@ import urllib.parse
 import urllib.request
 import uuid
 
+import bluesky_posts
 import mastodon_posts
+import report_card
 from test_surf_jobs import post_job, SERVER
 
 # PsyArXiv's own read-only API (no key); moved here from next.psyarxiv.org,
@@ -1146,6 +1148,8 @@ def save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir, e
     html = result.pop("report_html", "") or ""
     if html:
         save_page(html, site_dir, osf_id, result.get("paper"))
+        # the picture of the page's top for its preview card (report_card.py)
+        report_card.make(site_dir, osf_id, preprint["title"])
     modules = result.get("modules", {})
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     paper = {
@@ -1645,7 +1649,7 @@ def git(*args, check=True):
 def stage():
     # True when there is something to commit
     git("add", "-A", "data")
-    git("add", "-A", "--", "*_v*/index.html")
+    git("add", "-A", "--", "*_v*/index.html", "*_v*/card.jpg")
     return git("diff", "--cached", "--quiet", check=False).returncode != 0
 
 
@@ -1701,21 +1705,25 @@ def store(osf_id, state, index, state_path, index_path):
 
 def post_news(args, index, state_path, state, new=(), replies=False):
     # Mastodon (mastodon_posts.py): the preprints PsyArXiv's list just gave
-    # (`new`) are announced; with `replies`, the announcements whose report
-    # page is on the website get their reply. What was posted
+    # (`new`) are announced by the PsyArXiv account; with `replies`, the
+    # reports whose page is on the website are posted by the Metacheck
+    # account, as posts of their own. Bluesky (bluesky_posts.py) after it,
+    # the same. What was posted
     # (data/posted.json) is committed and pushed right away, so a run that is stopped later
     # cannot post it a second time. The state goes with it, so the preprints
     # just listed are not lost. When GitHub cannot be reached, it goes with
     # the next commit.
-    if not (mastodon_posts.run(args.data_dir, index, new=new, replies=replies) and args.push):
+    changed = mastodon_posts.run(args.data_dir, index, new=new, reports=replies)
+    changed = bluesky_posts.run(args.data_dir, index, new=new, reports=replies) or changed
+    if not (changed and args.push):
         return
     save(state_path, state)
     try:
         if stage():
-            git("commit", "-q", "-m", "Record the Mastodon posts")
+            git("commit", "-q", "-m", "Record the posts on Mastodon and Bluesky")
             push()
     except NotStored as e:
-        print("The Mastodon posts could not be stored yet; they go with the next commit:", e, flush=True)
+        print("The posts on Mastodon and Bluesky could not be stored yet; they go with the next commit:", e, flush=True)
 
 
 def main():
@@ -1751,7 +1759,7 @@ def main():
                               "queue": [], "tries": {}, "skipped": {}, "failed": {}})
     index = {p["id"]: p for p in load(os.path.join(args.data_dir, "index.json"), {"papers": []})["papers"]}
     # the announcements whose report page is on the website by now (the
-    # previous run's pages were published when it ended) get their reply
+    # previous run's pages were published when it ended) get their report post
     post_news(args, index, state_path, state, replies=True)
 
     stop_at = time.time() + args.minutes * 60

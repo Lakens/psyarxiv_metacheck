@@ -27,7 +27,8 @@
 #     (data/state.json, `again`; update.py checks such a preprint again by
 #     itself, AGAIN_TRIES times)
 #   - posting on Mastodon fails (data/posted.json, `problem`; see
-#     mastodon_posts.py)
+#     mastodon_posts.py), or on Bluesky (`bluesky_problem`; see
+#     bluesky_posts.py)
 # What each issue reported is kept in the issue itself, in a line the issue
 # page does not show. The single issue "Problems with the runs" of the earlier
 # version of this script is kept as a record of what was reported before.
@@ -201,6 +202,17 @@ def run_problems(now, data_dir):
     if problem:
         out.append(("run:mastodon", "Posting on Mastodon fails", problem["since"],
                     f"Since {short(when(problem['since']))} the posts on Mastodon fail; they wait and are "
+                    f"tried again in each run. The last error: {code(problem['error'])}"))
+    problem = load(os.path.join(data_dir, "posted.json"), {}).get("report_problem")
+    if problem:
+        out.append(("run:mastodon:report", "Posting the reports on Mastodon fails", problem["since"],
+                    f"Since {short(when(problem['since']))} the report posts on Mastodon fail; they wait and "
+                    f"are tried again in each run. The last error: {code(problem['error'])}"))
+    # the same for Bluesky (bluesky_posts.py)
+    problems = load(os.path.join(data_dir, "posted.json"), {}).get("bluesky_problem") or {}
+    for what, problem in sorted(problems.items()):
+        out.append((f"run:bluesky:{what}", f"Posting the {what}s on Bluesky fails", problem["since"],
+                    f"Since {short(when(problem['since']))} the {what}s on Bluesky fail; they wait and are "
                     f"tried again in each run. The last error: {code(problem['error'])}"))
     return out
 

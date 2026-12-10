@@ -53,8 +53,19 @@ jobs:
       # medrxiv_metacheck): each preprint's file and the files the server
       # downloaded for it are stored on pCloud; without them, nothing is
       # MASTODON_TOKEN and MASTODON_SERVER: each new preprint is announced on
-      # Mastodon, with its report as a reply (scripts/mastodon_posts.py);
+      # Mastodon; MASTODON_METACHECK_TOKEN and _SERVER: each report is posted
+      # on Mastodon by the Metacheck account (scripts/mastodon_posts.py);
       # without them, nothing is posted
+      # BLUESKY_PSYARXIV_HANDLE and _PASSWORD: each new preprint is announced
+      # on Bluesky; BLUESKY_METACHECK_HANDLE and _PASSWORD: each report is
+      # posted on Bluesky (scripts/bluesky_posts.py); without them, nothing
+      # is posted there
+      # Pillow cuts the picture for a report's preview card
+      # (scripts/report_card.py; the browser, Google Chrome, is on GitHub's
+      # machines already); without it, the reports have no card picture
+      - name: Install Pillow
+        run: python3 -m pip install --quiet --break-system-packages pillow || echo "::warning::Pillow was not installed"
+
       - name: Check preprints
         env:
           # the sites' own OSF key, sent with each check (update.py, run_job())
@@ -63,6 +74,12 @@ jobs:
           PCLOUD_HOST: ${{ secrets.PCLOUD_HOST }}
           MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
           MASTODON_SERVER: ${{ secrets.MASTODON_SERVER }}
+          MASTODON_METACHECK_TOKEN: ${{ secrets.MASTODON_METACHECK_TOKEN }}
+          MASTODON_METACHECK_SERVER: ${{ secrets.MASTODON_METACHECK_SERVER }}
+          BLUESKY_PSYARXIV_HANDLE: ${{ secrets.BLUESKY_PSYARXIV_HANDLE }}
+          BLUESKY_PSYARXIV_PASSWORD: ${{ secrets.BLUESKY_PSYARXIV_PASSWORD }}
+          BLUESKY_METACHECK_HANDLE: ${{ secrets.BLUESKY_METACHECK_HANDLE }}
+          BLUESKY_METACHECK_PASSWORD: ${{ secrets.BLUESKY_METACHECK_PASSWORD }}
         run: python3 scripts/update.py --minutes 50 --max "${{ inputs.max || '0' }}" --push
 
       # what is left: the run's last changes to data/state.json, and
@@ -71,7 +88,7 @@ jobs:
         if: always()
         run: |
           git add -A data
-          git add -A -- '*_v*/index.html'
+          git add -A -- '*_v*/index.html' '*_v*/card.jpg'
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git commit -m "Update the reports"
           # --autostash: a file the run changed but did not commit is set aside
