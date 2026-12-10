@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: A generalized local independence model using
+state dependent response errors</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: A generalized local independence model using state dependent response errors">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/bu98p_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/bu98p_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: A generalized local independence model using state dependent response errors">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+A generalized local independence model using state dependent response
+errors
+</p>
+<p class="meta">
+2026-12-10 · Metacheck 0.5.2.32
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a simulation study named in the title or abstract;
+simulations; theorems or proofs), so we do not expect an ethics
+statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>The applicability of the GLIM is illustrated through a simulation
+study and an empirical analysis of data from the 2023 Trends in
+International Mathematics and Science Study (TIMSS).</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 17 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 17 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 17 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Probabilistic models in knowledge structure theory (KST) typically assume that item-specific response error probabilities remain constant across participants. However, this assumption has been challenged on both empirical and theoretical grounds. At the same time, generalizations of the basic local independence model (BLIM) can easily lead to a plethora of parameters. To address this issue, the present paper proposes a parsimonious generalized local independence model (GLIM), in which response error probabilities depend on item-state discrepancies. The GLIM builds on previously introduced item-state discrepancies, namely the layer discrepancy and the minimum discrepancy, as well as newly proposed generalizations of these discrepancies. The paper establishes results on the identifiability of the GLIM and develops a Bayesian approach to parameter estimation based on posterior sampling. The applicability of the GLIM is illustrated through a simulation study and an empirical analysis of data from the 2023 Trends in International Mathematics and Science Study (TIMSS).</p>
+<h3>1. Introduction</h3>
+<p>In tests and assessments of all kinds of properties, skills and abilities, response errors play an important role.</p>
+<p>They not just influence the quality of the results but their pure occurrence shows the probabilistic nature of testing participants. Response errors can occur because of many different reasons. Guessing occurs when the correct answer is not known, but still given. This could happen, for example, because a random option in a multiple choice question was selected, or because some distractors were excluded and of the remaining options one was picked randomly, the question could have been misunderstood and the answer therefore not known, or some partial answer to the question could have been known, while other parts remained unknown, . . . . For careless errors, the list would be equally long, with reasons including distraction, new &quot;uncertain&quot; knowledge and mistakes in the answering process, that are unrelated to the knowledge itself. This shows that the two concepts of guessing and slipping themselves encompass several distinct sub-concepts, which may, at least in part, depend on the participant&#x27;s prior experience with the domain of knowledge assessed by the test.</p>
+<p>However, one frequent assumption of many diagnostic models is that the probabilities of guessing and slipping depend on the item only but not on the participant. In the theory of knowledge structures (KST) initiated by Doignon and Falmagne (1985), for example, the basic local independence model (BLIM) is the most frequently used probabilistic model. One of its core assumptions is the constancy of response error probabilities across test takers. To test this assumption, a different probabilistic KST model would be required, one that does not incorporate this assumption.</p>
+<p>However, this model comparison would be unfair if a new probability for guessing and slipping would be estimated for every item and each participant, resulting in a model with an excessively large number of parameters. de Chiusole, Anselmi, Stefanutti and Robusto (2013) describe such a model as the &quot;dependence model&quot;. But the dependence model causes issues in parameter identifiability and estimation. Therefore, de Chiusole et al. (2013) describe a class of models that distinguish different classes of response error parameters based on the cardinality of the knowledge state, which is the set of items of a test that a person masters. The most parsimonious model of this class, called the &quot;bipartition model&quot;, includes a set of response error parameters for two different classes of knowledge states -the states with more than the average number of items, and the states with less items. From their empirical application, the authors conclude that a generalization of the BLIM seems necessary. However, models of this class can quickly involve a large number of parameters, making parameter estimation and model identifiability challenging at least.</p>
+<p>The assumption of constant error parameters has been challenged by others as well. Doble, Matayoshi, Cosyn, Uzun and Karami (2019) and Cosyn, Uzun, Doble and Matayoshi (2021) claimed from their large scale application data to have found evidence against the BLIM. Heller (2023) has shown that these results are to be expected under the BLIM. Nevertheless, this highlights the need for a new probabilistic KST model against which the BLIM can be tested. This new model should not only relax the assumption that error probabilities are constant across participants or, in the context of KST, across knowledge states; it should also introduce the smallest possible number of additional parameters to render parameter estimation feasible and model identifiability possible.</p>
+<p>In this work, we give an introduction into KST basics and then introduce a parsimonious probabilistic KST model, which generalizes the BLIM based on item-state discrepancies defined by Doble et al. (2019) and Jenisch and Heller (2026). Parameter estimation and model identifiability are investigated, and the applicability of the model is demonstrated through a small simulation study and an empirical application.</p>
+<h3>2. Theoretical Background</h3>
+<p>The theory of knowledge structures (KST) was first formulated by Doignon and Falmagne (1985). It is a nonnumeric psychometric approach based on set theory that allows for a close-to-data representation of an individual&#x27;s strengths and weaknesses. In KST, the finite, nonempty set of all dichotomous test items is called the knowledge domain 𝑄. For a given test taker, the set of all items mastered by that person is called a knowledge state 𝐾. Formally, a knowledge state 𝐾 is a subset of the domain 𝑄. The collection of all knowledge states is called the knowledge structure . In general, the knowledge structure  must contain at least the empty set and the full domain 𝑄, representing the states of complete ignorance and full mastery, respectively. A knowledge structure may differ from the power set (𝑄) because dependencies among the items may permit only certain subsets of 𝑄 as knowledge states. These dependencies can be formalized by a reflexive and transitive binary relation on 𝑄, called the precedence relation ≼. The correspondence between a precedence relation ≼ and a knowledge structure  is given by the following implication: 𝑞 ∈ 𝐾 and 𝑝 ≼ 𝑞 ⇒ 𝑝 ∈ 𝐾 for all 𝑝, 𝑞 ∈ 𝑄 and 𝐾 ∈ . The strict precedence relation 𝑝 ≺ 𝑞 holds for 𝑝, 𝑞 ∈ 𝑄 whenever 𝑝 ≼ 𝑞 and 𝑞 ⋠ 𝑝.</p>
+<p>In general, multiple knowledge structures can correspond to the same precedence relation, but there is a one-to-one correspondence between precedence relations and so called quasi-ordinal knowledge spaces. Those quasi-ordinal knowledge spaces are knowledge structures, which are closed under union and under intersection, meaning that for any two knowledge states their union and their intersection are knowledge states as well. A knowledge structure that is closed under union but not necessarily under intersection is called knowledge space.</p>
+<p>In an arbitrary knowledge structure two items 𝑝, 𝑞 ∈ 𝑄 are called equally informative, if 𝑝 ∈ 𝐾 is equivalent to 𝑞 ∈ 𝐾 for all knowledge states 𝐾 ∈ . With  𝑞 = {𝐾 ∈ |𝑞 ∈ 𝐾} denoting the set of all knowledge states, that contain item 𝑞 ∈ 𝑄,  𝑞 =  𝑝 holds for equally informative items 𝑝, 𝑞 ∈ 𝑄. Analogously we define  𝑞 = {𝐾 ∈ |𝑞 ∉ 𝐾} as the set of all knowledge states that do not contain item 𝑞 ∈ 𝑄. For each item 𝑞 ∈ 𝑄 the set of equally informative items 𝑞 ⋆ = {𝑝 ∈ 𝑄 |  𝑝 =  𝑞 } forms an equivalence class, called the notion of q.</p>
+<p>If a knowledge structure does not contain any equally informative items, it is called discriminative. For any arbitrary knowledge structure  on a domain 𝑄 the discriminative reduction  ⋆ can then be defined on</p>
+<p>A knowledge structure  is called well-graded, if for any two knowledge states 𝐾, 𝐿 ∈ , there exists a finite While the original formulation of KST was purely deterministic, its probabilistic extension is more suitable for applications to empirical data. Therefore, the observable response pattern 𝑅 ∈ (𝑄) is distinguished from the underlying knowledge state 𝐾 ∈ . This allows for conceptualizing two distinct types of response errors: a lucky guess and a careless error. In KST a lucky guess for an item 𝑞 ∈ 𝑄 is characterized by 𝑞 ∈ 𝑅 ⧵ 𝐾 and a careless error for item 𝑞 ∈ 𝑄 by 𝑞 ∈ 𝐾 ⧵ 𝑅. The most prominent probabilistic model in KST is the basic local independence model (BLIM). Its parameters comprise the probabilities of careless errors 𝛽 𝑞 and lucky guesses 𝜂 𝑞 for each of the items 𝑞 ∈ 𝑄, as well as the marginal probabilities of the knowledge states 𝜋 𝐾 . Then the probability of a response pattern is given by:</p>
+<p>Within the model it is assumed that the response error probabilities 𝛽 𝑞 and 𝜂 𝑞 depend on the item only, but not on the test taker. However, this assumption has already been challenged both theoretically and empirically. In some recent studies Doble et al. (2019) and Cosyn et al. (2021) have shown that the item correct rate, which is the probability of a correct response to an item given the knowledge state, depends on the knowledge state via the so called inner or outer layer. In a large scale application they found that the item correct rate indeed depended on their newly introduced notion of the layers. Even though Heller (2023) has shown that this dependency is to be expected under the BLIM, he concludes that a generalization of the BLIM is necessary to test the BLIMs assumption of constancy of the error probabilities across participants. de Chiusole, Stefanutti, Anselmi and Robusto (2013) have proposed the so called bipartition model, which allows for different 𝛽 and 𝜂 parameters for knowledge states of smaller or bigger cardinalities then the mean cardinality of all knowledge states. Based on the results of their empirical application, the authors conclude that a generalization of the BLIM appears warranted. In the next section, we introduce a new model generalizing the BLIM that allows response error probabilities to depend on the knowledge state via the item-state discrepancy.</p>
+<h3>3. Theoretical aspects of the GLIM</h3>
+<p>In the following we will introduce the generalized local independence model (GLIM). It is a parsimonious generalization of the BLIM that allows the response error probabilities 𝛽 𝑞 and 𝜂 𝑞 to depend on the knowledge state 𝐾 of the test taker. This is achieved by incorporating item-state discrepancies 𝑑(𝑞, 𝐾), which may be conceived as capturing in a way the distance of an item to a state, and a weighting function 𝑤 evaluating this discrepancy.</p>
+<p>Definition 1. Let 𝑄 be a knowledge domain,  a knowledge structure on 𝑄 and  the powerset on 𝑄. Let 𝜋 𝐾 ∈ (0, 1) for all 𝐾 ∈  with ∑ 𝐾∈ 𝜋 𝐾 = 1 and 𝛽 𝑞 , 𝜂 𝑞 ∈ (0, 1) for all 𝑞 ∈ 𝑄 with 𝛽 𝑞 + 𝜂 𝑞 &lt; 1 for all 𝑞 ∈ 𝑄. Moreover, let 𝑤 𝛽 , 𝑤 𝜂 be non-negative decreasing functions with 𝑤 𝛽 (0) = 𝑤 𝜂 (0) = 1 and 𝑑(𝑞, 𝐾) ∈ ℕ a discrepancy between item 𝑞 ∈ 𝑄 and knowledge state 𝐾 ∈ . Then the likelihood of the GLIM is given by ].</p>
+<p>Here, 𝛽 denotes the vector of all 𝛽 𝑞 for 𝑞 ∈ 𝑄 and 𝜂 the vector of 𝜂 𝑞 for all 𝑞 ∈ 𝑄. The vector 𝜋 consists of all 𝜋 𝐾 for 𝐾 ∈  and 𝜆 denotes all the parameters of 𝑤 𝛽 and 𝑤 𝜂.</p>
+<p>In this Definition, the parameters 𝜋 𝐾 are equal to the ones of the BLIM. The term item-state discrepancy 𝑑 is used generically throughout this paper and may refer to any of the discrepancy measures introduced in Section 3.1. In this context, the parameters 𝛽 𝑞 and 𝜂 𝑞 can be interpreted as the probabilities for a careless error and a lucky guess for test takers with a knowledge state that has a discrepancy of one to the item 𝑞 ∈ 𝑄. So, they are the maximum probabilities of careless error and lucky guess. The influence of the discrepancy is inverted (to have smaller error probabilities for higher discrepancies, and vice versa) via the weighting functions 𝑤 𝛽 and 𝑤 𝜂.</p>
+<p>Note that the BLIM is nested within the GLIM. Specifically, the GLIM reduces to the BLIM when the weighting functions are constant, that is, when 𝑤 𝛽 (𝑑(𝑞, 𝐾) -1) = 𝑐 and 𝑤 𝛽 (𝑑(𝑞, 𝐾) -1) = 𝑐 ′ for all 𝑞 ∈ 𝑄 and 𝐾 ∈ . This may be achieved either by assigning the same discrepancy to all item-state pairs or by disregarding differences in item-state discrepancies when specifying the weighting functions.</p>
+<h3>3.1. Item-State Discrepancies</h3>
+<p>Item-state discrepancies were introduced to formalize the discrepancy between an item and a knowledge state. Two different approaches have been proposed (Doble et al., 2019; Jenisch and Heller, 2026), which are outlined below. For an in-depth comparison of these different conceptions, see Jenisch and Heller (2026).</p>
+<p>The so-called layer discrepancy is based on the inner and outer layers introduced by Doble et al. (2019):</p>
+<p>Definition 2. Let ≼ be a precedence relation on a domain 𝑄, 𝑆 ⊆ 𝑄 and 𝑞 ∈ 𝑄. Then the first outer layer of 𝑆 is defined as follows</p>
+<p>The first inner layer of 𝑆 is defined by</p>
+<p>The n-th outer/inner layer for 𝑛 ≥ 2 are defined as</p>
+<p>Then the layer discrepancy can be defined as follows:</p>
+<p>Definition 3. Let  be a learning space on a domain 𝑄, 𝐾 ∈  and 𝑞 ∈ 𝑄. Then the outer layer discrepancy is 𝑑 𝑖 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐾) = 𝑛 for 𝑞 ∈ 𝐾 𝑖𝑙 𝑛 .</p>
+<p>So, overall one can define the layer discrepancy as follows:</p>
+<p>An alternative approach, the so-called minimum discrepancy, is based directly on an arbitrary knowledge structure rather than on the corresponding precedence relation, making it more flexible. Jenisch and Heller (2026) have proposed to conceive the discrepancy as the minimum length of a learning path.</p>
+<p>Definition 4. Let  be a knowledge structure defined on a domain 𝑄. For 𝑞 ∈ 𝑄 and 𝐾 ∈  we define:</p>
+<p>The outer minimum discrepancy is then defined by 𝑑 𝑜 𝑚𝑖𝑛 ∶ 𝑄 ×  𝑞 → ℕ:</p>
+<p>The inner minimum discrepancy is then defined by 𝑑 𝑖 𝑚𝑖𝑛 ∶ 𝑄 ×  𝑞 → ℕ:</p>
+<p>So, overall the minimum discrepancy is defined as follows:</p>
+<p>In comparing the two discrepancies, Jenisch and Heller (2026) concluded that the minimum discrepancy is more flexible, more fine-grained, and easier to interpret. They have also shown that the discrepancies differ for most of the knowledge structures. In the GLIM introduced above, either of the two item-state discrepancies can be used, and other discrepancy measures could likewise be incorporated into the model.</p>
+<p>As Jenisch and Heller (2026) already concluded, the layer discrepancy could be generalized to arbitrary knowledge structures. In the following such a generalization of the layers is introduced.</p>
+<p>Definition 5. Let ≼ be a precedence relation on a domain 𝑄, 𝑆 ⊆ 𝑄 and 𝑞 ∈ 𝑄. Then the generalized first outer layer of 𝑆 is defined as follows</p>
+<p>The generalized first inner layer of 𝑆 is defined by</p>
+<p>The generalized n-th outer/inner layer for 𝑛 ≥ 2 are defined as</p>
+<p>Then the generalized layer discrepancy can be defined as follows:</p>
+<p>Definition 6. Let  be an arbitrary knowledge structure on a domain 𝑄 and ≼ be the corresponding precedence relation, 𝐾 ∈  and 𝑞 ∈ 𝑄. Then the generalized layer discrepancy is defined as follows:</p>
+<p>The generalized layer discrepancy can be applied to arbitrary knowledge structures, which may include equally informative items.</p>
+<p>The minimum discrepancy is already defined for arbitrary knowledge structures. But the interpretation as the minimal length of a learning path is correct only for learning spaces. Therefore a generalization, that allows for this interpretation in more general knowledge structures is given in the following.</p>
+<h3>Definition 7.</h3>
+<p>Let  be a knowledge structure defined on a domain 𝑄 and let  ⋆ be the discriminative reduction of .</p>
+<p>For 𝑞 ∈ 𝑄 and 𝐾 ∈  we define:</p>
+<p>The generalized minimum discrepancy is then defined as follows:</p>
+<p>Hereby 𝐾 ⋆ , 𝐿 ⋆ ∈  ⋆ denote the discriminative reductions of the knowledge states 𝐾, 𝐿 ∈  respectively. The transition from an arbitrary knowledge structure  that could include equally informative items to the discriminative reduction  ⋆ allows us to interpret the generalized minimum discrepancy as the length of a learning path in . The</p>
+<h3>following example illustrates the differences between the discrepancies and their generalizations</h3>
+<p>Table 1 Exemplary comparison of the layer discrepancy, generalized layer discrepancy, minimum discrepancy and generalized minimum discrepancy for the knowledge state ∅ and all items within the knowledge structure  = {∅, {𝑎, 𝑏}, {𝑐}, {𝑎, 𝑏, 𝑐}, 𝑄}.</p>
+<p>Example 1. Consider the domain 𝑄 = {𝑎, 𝑏, 𝑐, 𝑑} and the knowledge structure  = {∅, {𝑎, 𝑏}, {𝑐}, {𝑎, 𝑏, 𝑐}, 𝑄}. Then the items 𝑎 and 𝑏 are equally informative and the discriminative reduction is</p>
+<p>Hereby it holds, that 𝑎 ⋆ = {𝑎, 𝑏}, 𝑐 ⋆ = {𝑐} and 𝑑 ⋆ = {𝑑}. Table 1 shows the discrepancies for all items and the knowledge state ∅. Since the original layer discrepancy is not defined for arbitrary knowledge structures, the column is left empty. For the other discrepancies it is clear to see, that they differ already for this small example.</p>
+<p>Lemma 1 shows that discrepancies between items and states can be decomposed into sums of discrepancies of related items and states.</p>
+<p>Lemma 1. Let  be an ordinal learning space on 𝑄, ≼ the corresponding precedence relation, with the strict precedence relation ≺ and 𝐾 ∈  a knowledge state. Then for 𝑑 specified as either the minimum discrepancy 𝑑 𝑚𝑖𝑛 or the layer discrepancy 𝑑 𝑙𝑎𝑦𝑒𝑟 , the equation 𝑑(𝑝, 𝐾) + 𝑑(𝑞, 𝐿) = 𝑑(𝑞, 𝐾) holds i. for all items 𝑝, 𝑞 ∈ 𝑄 ⧵ 𝐾 with 𝑝 ≺ 𝑞 and every minimal state 𝐿 ∈  containing 𝐾 ∪ {𝑝}; ii. for all items 𝑝, 𝑞 ∈ 𝐾 with 𝑞 ≺ 𝑝 and every minimal state 𝐿 ∈  satisfying 𝐿 ⊆ 𝐾 and 𝑝 ∉ 𝐿.</p>
+<p>Proof. i. We first show the statement for the outer minimum discrepancy 𝑑 𝑜 𝑚𝑖𝑛 . Let 𝑝, 𝑞 ∈ 𝑄 ⧵ 𝐾 with 𝑝 ≺ 𝑞, and 𝐿 ∈  minimal with 𝐾 ∪ {𝑝} ⊆ 𝐿. With Lemma 5 of Jenisch and Heller (2026) it follows that</p>
+<p>We have 𝐶 ⧵ 𝐵 = {𝑐 ∈ 𝐿 ⧵ 𝐾|𝑐 ≼ 𝑞}. Moreover, 𝐴 ⊆ 𝐶 because 𝑝 ≼ 𝑞, 𝐴 ⊆ 𝐿 because 𝑝 ∈ 𝐿 and 𝐿 ∈ , and 𝐵 ∩ 𝐿 = ∅ by definition. Therefore, 𝐴 ⊆ 𝐶 ⧵ 𝐵 follows. If 𝐴 ≠ 𝐶 ⧵ 𝐵 then there must exist an item 𝑐 ∈ 𝐿 ⧵ 𝐾 with 𝑐 ≼ 𝑞 and 𝑐 ⋠ 𝑝. From 𝑐 ⋠ 𝑝 it follows that there exists a state 𝐾 ′ ∈  with 𝑝 ∈ 𝐾 ′ and 𝑐</p>
+<p>The items 𝑝 and 𝑞, the sets 𝐾, 𝐿, 𝐴 and 𝐶 as well as the colour-coded set 𝐵 are depicted in Figure 1 to illustrate the proof.</p>
+<p>We now show the statement for the outer layer discrepancy 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 .</p>
+<p>It is clear that 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐾) &gt; 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑝, 𝐾) due to 𝑝 ≺ 𝑞. For 𝐾 ⊆ 𝐿 we have 𝐾 𝑜𝑙 1 ⊆ 𝐿 ∪ 𝐿 𝑜𝑙 1 and thus 𝐾 𝑜𝑙 𝑛 ⊆ 𝐿 ∪ ⋃ 𝑛 𝑖=1 𝐿 𝑜𝑙 𝑖 . Therefore, it follows that 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐾) ≥ 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿). Lemma 2 of Jenisch and Heller (2026) shows that 𝑞 ∈ 𝐾 𝑜𝑙 𝑛 implies that there exists an ascending chain of prerequisites of 𝑞, which are all contained in successively higher outer layers of 𝐾. If 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐾) ≠ 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿), parts of the ascending chain of prerequisites of 𝑞 from K to 𝑞 must already be contained in L and therefore irrelevant for the discrepancy 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿). We have 𝑝 ≼ 𝑞 with 𝑝 ∈ 𝐿 ⧵ 𝐾. Then 𝑝 and all its prerequisites are contained in L. Therefore, they are irrelevant for the calculation of 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿) and no items within the chain of prerequisites of 𝑞 not contained in 𝐾 are accounted for by 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑝, 𝐾) and by 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿) as well.</p>
+<p>So in fact it holds 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑝, 𝐾) + 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿) ≤ 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐾). To show that 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑝, 𝐾) + 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿) ≮ 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐾) we need to show that there cannot exist another item 𝑟 ∈ 𝐿 ⧵ 𝐾 with 𝑟 ≼ 𝑞 and 𝑟 ⋠ 𝑝. Because such an item 𝑟 would be relevant for 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐾) but neither contained in the prerequisites of 𝑝, nor accounted for by 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 (𝑞, 𝐿). We proceed by contradiction. Let us assume that we find such an item 𝑟 ∈ 𝐿 ⧵ 𝐾 with 𝑟 ≼ 𝑞 and 𝑟 ⋠ 𝑝. Then there exists a knowledge state 𝐾 ′ ∈  with 𝑝 ∈ 𝐾 ′ and 𝑟 ∉ 𝐾 ′ . If there are multiple states with this property, we select the smallest one. Since  is an ordinal learning space, (𝐿 ∩ 𝐾 ′ ) ∪ 𝐾 is a knowledge state in  as well. But then it holds that |(𝐿 ∩ 𝐾 ′ ) ∪ 𝐾| &lt; |𝐿|, since (𝐿 ∩ 𝐾 ′ ) ⊆ 𝐿, 𝐾 ⊆ 𝐿 and 𝑟 ∈ 𝐿, but 𝑟 ∉ (𝐿 ∩ 𝐾 ′ ) ∪ 𝐾. With 𝐾 ⊆ (𝐿 ∩ 𝐾 ′ ) ∪ 𝐾 this obviously contradicts the minimality of 𝐿. And with this such an item 𝑟 ∈ 𝐿 ⧵ 𝐾 with 𝑟 ≼ 𝑞 and 𝑟 ⋠ 𝑝, cannot exist. So, the statement 𝑑(𝑝, 𝐾) + 𝑑(𝑞, 𝐿) = 𝑑(𝑞, 𝐾) must be true for outer layers 𝑑 𝑜 𝑙𝑎𝑦𝑒𝑟 as well.</p>
+<p>ii. An analogous proof can be given for the inner discrepancies.</p>
+<p>As already mentioned above, this result may be generalized to situations where there are equally informative items by referring to the notions of generalized layer discrepancy and generalized minimum discrepancy as introduced in Definitions 5 and 7. Notice that the discriminative reduction of a quasi ordinal knowledge space  on 𝑄 with precedence relation ≼ is an ordinal learning space  ⋆ on 𝑄 ⋆ , and that the discriminative reduction preserves strict precedence (i.e., 𝑝 ≺ 𝑞 implies 𝑝 ⋆ ≺ 𝑞 ⋆ for all 𝑝, 𝑞 ∈ 𝑄) and set-inclusion among states (i.e., 𝐾 ⊆ 𝐿 implies 𝐾 ⋆ ⊆ 𝐿 ⋆ for all 𝐾, 𝐿 ∈ ).</p>
+<p>Corollary 1. Let  be a quasi ordinal knowledge space on 𝑄. Then for 𝑑 𝑔 specified as either the generalized minimum discrepancy 𝑑 𝑔 𝑚𝑖𝑛 or the generalized layer discrepancy 𝑑 𝑔 𝑙𝑎𝑦𝑒𝑟 , the equation holds under the conditions i. and ii. of Lemma 1.</p>
+<p>This demonstrates how the results of Jenisch and Heller (2026), originally established for ordinal learning spaces, can be generalized to quasi ordinal knowledge spaces. Moreover, as will be demonstrated in Section 4.2 below, the generalized discrepancy measures allow to extend results on the identifiability of the BLIM to the GLIM.</p>
+<h3>3.2. Weighting Function</h3>
+<p>In this subsection, we refer to 𝑤 𝛽 and 𝑤 𝜂 as weighting functions. A single weighting function may be used in a GLIM for both the 𝛽 and 𝜂 parameters, or separate weighting functions, 𝑤 𝛽 and 𝑤 𝜂 , may be used for the two types of parameters. In the latter case, the notation 𝑤, without a subscript, will be used throughout this section to refer to both weighting functions.</p>
+<p>Formally, we define the weighting function as 𝑤 ∶ ℕ 0 → [0, 1], 𝑥 ↦ 𝑤(𝑥) with 𝑥 = 𝑑(𝑞, 𝐾) -1 and an itemstate discrepancy 𝑑 for 𝑞 ∈ 𝑄 and 𝐾 ∈ . Assuming that 𝑤 is non-negative and decreasing ensures that smaller discrepancies are associated with higher response-error probabilities, whereas larger discrepancies are associated with lower response-error probabilities. In addition, it would be desirable for the weighting function 𝑤 to tend to zero as the discrepancy increases and to satisfy 𝑤(0) = 1. This would allow the estimated response-error probabilities for each item to be interpreted as the response-error probabilities for states with a discrepancy of one, that is, for the closest states. Consequently, they represent an upper bound on the response error probabilities for the respective item.</p>
+<p>In view of Lemma 1, one might also require 𝑤(𝑥 + 𝑦) = 𝑤(𝑥) ⋅ 𝑤(𝑦). This property ensures that decomposing a discrepancy into adjacent partial discrepancies and applying the weighting function to their sum yields the same result as applying the weighting function to each component separately and taking their product. When incorporated into the conditional probability 𝑃 (𝑅 | 𝐾), this property ensures that the probability retains a product form, with the discrepancy-related components and response-error parameters as factors.</p>
+<p>The functional equation 𝑤(𝑥 + 𝑦) = 𝑤(𝑥) ⋅ 𝑤(𝑦) is solved by power functions. To satisfy not only the functional equation but also other requirements, possible solutions for 𝑤 are functions of the form with positive real numbers 𝑎 &gt; 1 and 𝜆.</p>
+<p>In principle, both parameters of this function, 𝑎 and 𝜆, could be estimated.</p>
+<p>However, for 𝑎, 𝑏 ∈ ℝ + with 𝑎, 𝑏 &gt; 1, it holds that 𝑏).</p>
+<p>Thus, the choice of the base 𝑎 is arbitrary, as any such choice can be compensated for by adjusting the exponent 𝜆. This parameter trade-off will lead to issues with the model&#x27;s identifiability and the parameter estimation. Therefore, in the following examples we fix the base at Euler&#x27;s number, 𝑎 = 𝑒, and thus employ the weighting function 𝑤(𝑥) = 𝑒 -𝜆𝑥.</p>
+<h3>4. Identifiability</h3>
+<p>For a probabilistic model, identifiability ensures that the model parameters are uniquely determined by the model predictions. This property is important for the interpretation of the parameters, since, in an identifiable model, no two distinct parameter sets can yield the same model prediction. In a diagnostic application of a KST model, identifiability ensures that the model can meaningfully assess a test taker&#x27;s knowledge state. Formally, identifiability can be expressed in terms of the injectivity of the so-called prediction function 𝑓 . This function maps the parameter space Θ, which contains all possible parameter values of the model, into the outcome space Φ, which contains all possible model predictions. The subsequent analysis considers local identifiability at a particular point in the parameter space, which is characterized by the injectivity of the prediction function in a neighborhood of the point. Heller (2017 for all 𝑅 ∈  * .</p>
+<h3>4.1. BLIM</h3>
+<p>Notice that for all 𝑞 ∈ 𝑄 and 𝑅 ∈  * we have (2)</p>
+<p>Lemma 2 characterizes the partial derivatives of the prediction function 𝑓 of the BLIM with respect to the parameters, which constitute the columns of its Jacobian matrix. Let  𝑞 denote the set of all knowledge states in  that contain item 𝑞 ∈ 𝑄, and let  q =  ⧵  𝑞.</p>
+<p>Lemma 2 (Heller, 2017). Consider a knowledge structure  on the domain 𝑄. For response pattern 𝑅 ∈  * the partial derivatives of the prediction function 𝑓 of its associated BLIM with respect to the parameters are given by for 𝐾 ∈  * , as well as and for 𝑞 ∈ 𝑄.</p>
+<p>Heller (2017) identified properties of the underlying knowledge structure  that cause the associated BLIM to have a rank deficient Jacobian matrix. It was shown that for certain classes of knowledge structures on a (finite) domain 𝑄 the columns of the Jacobian matrix 𝐽 𝑓 of the associated BLIM are not linearly independent at all points of the parameter space, and 𝐽 𝑓 thus is rank deficient everywhere. By Bamber and van Santen (1985, Proposition 20) we may then conclude that the BLIM associated to these knowledge structures is not identifiable.</p>
+<p>Consider the situation where there is some item 𝑞 ∈ 𝑄 such that for each state 𝐾 in  the subset 𝐾 ⧵ {𝑞} is also a state in . A knowledge structure  for which this property holds is called backward-graded in 𝑞 (Spoto, 2011; Spoto, Stefanutti and Vidotto, 2012). With the definition Heller (2017) fully described the dependence relations among the columns of the Jacobian matrix in various situations, thereby completely characterizing the resulting parameter trade-offs. This includes trade-offs for knowledge structures that are forward-or backward-graded in some item 𝑞 ∈ 𝑄, but also cases where there are 𝑝, 𝑞 ∈ 𝑄 with  * 𝑝 = {𝑄 ⧵ {𝑞}} and  * 𝑞 = {𝑄 ⧵ {𝑝}} (Heller, 2017, Propositions 1, 2, and 3).</p>
+<p>Furthermore, it was shown that adding equally informative items in order to prevent forward-and backwardgradedness, respectively, does not necessarily resolve the identifiability issues of the BLIM, contrary to the conjecture put forward by Spoto, Stefanutti and Vidotto (2013). However, Heller (2017) conjectured that the subset of parameter vectors involving equally informative items for which parameter trade-offs render the BLIM non-identifiable has Lebesgue measure zero.</p>
+<h3>4.2. GLIM 279</h3>
+<p>According to Definition 1, the conditional probability of a response pattern given the knowledge state under the 280 GLIM reads</p>
+<p>Note that, in this equation, the generic item-state discrepancy 𝑑 can be replaced by any of the following discrepancy The results on the BLIM by Heller (2017), as outlined in the previous subsection, can guide the analysis of the</p>
+<h3>291</h3>
+<p>The following result generalizes Lemma 2 to the GLIM.</p>
+<h3>292</h3>
+<p>Lemma 3. Let a GLIM be defined on the knowledge structure  on 𝑄, with 𝑑 specified as one of 𝑑 𝑚𝑖𝑛 , 𝑑 𝑙𝑎𝑦𝑒𝑟 , 𝑑 𝑔 𝑚𝑖𝑛 , 𝑑 𝑔 𝑙𝑎𝑦𝑒𝑟.</p>
+<h3>293</h3>
+<p>For response pattern 𝑅 ∈  * the partial derivatives of the prediction function 𝑓 of its associated GLIM with respect to the parameters are given by for 𝐾 ∈  * , as well as for 𝑞 ∈ 𝑄 with</p>
+<p>Note that the partial derivative with respect to the parameters 𝜋 𝐾 leads to the same formula as for the BLIM.</p>
+<h3>299</h3>
+<p>Differences arise only in the partial derivatives with respect to 𝛽 𝑞 and 𝜂 𝑞 . However, as will be shown below, these differences are immaterial to establishing the following results for the GLIM, which parallel the corresponding results for the BLIM.</p>
+<h3>301</h3>
+<p>Proposition 1. Let a GLIM be defined on a knowledge structure  on 𝑄 that is backward-graded in some item 𝑞 ∈ 𝑄, 303 with 𝑑 specified as one of 𝑑 𝑚𝑖𝑛 , 𝑑 𝑙𝑎𝑦𝑒𝑟 , 𝑑 𝑔 𝑚𝑖𝑛 , 𝑑 𝑔 𝑙𝑎𝑦𝑒𝑟 . Then for all 𝑅 ∈  * (1 -𝛽 𝑞 -𝜂 𝑞 ) ⋅ 𝜕𝑓 𝑅 𝜕𝛽 𝑞 (𝜃) -∑ 𝐾∈ -𝑞 𝜋 𝐾∪{𝑞} ⋅ 𝜕𝑓 𝑅 𝜕𝜋 𝐾 (𝜃) + ∑ 𝐾∈ * 𝑞 𝜋 𝐾 ⋅ 𝜕𝑓 𝑅 𝜕𝜋 𝐾 (𝜃) = 0. Proof. First, notice that due to  backward-graded in 𝑞 the inner discrepancy 𝑑 𝑖 (𝑞, 𝐾) equals 1 for all 𝐾 ∈  * 𝑞 , so that according to Definition 1 we have 𝑤 𝛽 ( 𝑑 𝑖 (𝑞, 𝐾) -1 ) ⋅ 𝛽 𝑞 = 𝛽 𝑞 and ρ𝑅 𝑞,𝐾 = 𝜌 𝑅 𝑞 independent of those states for all 𝑅 ∈  * . Consequently, the outer discrepancy 𝑑 𝑜 (𝑞, 𝐾) equals 1 for all 𝐾 ∈  -𝑞 , leading to 𝑤 𝜂 ( 𝑑 𝑜 (𝑞, 𝐾) -1 ) ⋅ 𝜂 𝑞 = 𝜂 𝑞 and σ𝑅 𝑞,𝐾 = 𝜎 𝑅 𝑞 independent of those states for all 𝑅 ∈  * . This implies that the partial derivative of the GLIM&#x27;s 308 prediction function with respect to 𝛽 𝑞 is the same as in the BLIM, and is given by (4). Second, for 𝐾 ∈  -𝑞 we have 𝑃 (𝑅 | 𝐾) = 𝛿 𝑅 𝑞 ⋅ 𝑃 (𝑅 | 𝐾 ∪ {𝑞}), with 𝛿 𝑅 𝑞 defined in Equation (1), which provides again as in the BLIM.</p>
+<h3>311</h3>
+<p>This means that we are in exactly the same situation as in the BLIM, so the assertion can be established by following the line of reasoning used in the proof of Proposition 1 by Heller (2017). For the sake of completeness and to make the present work self-contained, the proof is reproduced here.</p>
+<h3>314</h3>
+<p>Plugging (10) into the lefthand side of the stated equation together with (2), ( 3) and (4) yields</p>
+<p>Using the fact that  -𝑞 is in one-to-one correspondence with  𝑞 via the mapping 𝐾 ↦ 𝐾 ∪ {𝑞} allows for rewriting this expression as</p>
+<p>Canceling and rearranging terms finally provides</p>
+<p>As in the case of the BLIM, the result also extends by duality to the case of forward-gradedness with respect to a single item.</p>
+<h3>321</h3>
+<p>Moreover, it can be shown that Proposition 2 parallels a corresponding result obtained for the BLIM (Heller, 2017, 322 Proposition 2).</p>
+<p>Proposition 2. For the knowledge structure  on 𝑄 assume that for 𝑝, 𝑞 ∈ 𝑄 we have  * 𝑝 = {𝑄 ⧵ {𝑞}} and  * 𝑞 = {𝑄 ⧵ {𝑝}}. Let a GLIM be defined on  with 𝑑 specified as one of 𝑑 𝑚𝑖𝑛 , 𝑑 𝑙𝑎𝑦𝑒𝑟 , 𝑑 𝑔 𝑚𝑖𝑛 , 𝑑 𝑔 𝑙𝑎𝑦𝑒𝑟 . Then holds for all 𝑅 ∈  *.</p>
+<p>Proof. The only states in  𝑝 are 𝑄 ⧵ {𝑞} and 𝑄, which are related to 𝑝 by an outer and inner discrepancy of 1, 327 respectively. Due to the convention 𝑤 𝛽 (0) = 𝑤 𝜂 (0) = 1 we obtain 𝑤 𝛽 ( 𝑑 𝑖 (𝑝, 𝑄) -1 ) ⋅ 𝛽 𝑝 = 𝛽 𝑝 and 𝑤 𝜂 ( 𝑑 𝑜 (𝑝, 𝑄 ⧵ {𝑞}) -1 ) ⋅ 𝜂 𝑝 = 𝜂 𝑝 . Analogously, the only states in  𝑞 are 𝑄 ⧵ {𝑝} and 𝑄, which are related to 𝑞 by an outer and inner discrepancy of 1. Again, due to the above mentioned convention, we obtain 𝑤 𝛽 ( 𝑑 𝑖 (𝑞, 𝑄) -1 ) ⋅ 𝛽 𝑞 = 𝛽 𝑞 and 𝑤 𝜂 ( 𝑑 𝑜 (𝑞, 𝑄 ⧵ {𝑝}) -1 ) ⋅ 𝜂 𝑞 = 𝜂 𝑞 . This means that the argument of the proof of Proposition 2 in Heller (2017) is still valid in a GLIM as introduced in Definition 1. For the sake of completeness, we reproduce the proof for the BLIM here. Under the present assumptions, by (4) and 𝑃 (𝑅 | 𝑄 ⧵ {𝑞}) = 𝛿 𝑅 𝑞 ⋅ 𝑃 (𝑅 | 𝑄) we get</p>
+<p>Using the fact that the lefthand side of the stated equation then reads</p>
+<p>Canceling terms and drawing upon (2) provides</p>
+<p>Because this expression is symmetric in 𝑝 and 𝑞, we obtain exactly the same result for the righthand side of the stated equation, which proves the assertion.</p>
+<p>Furthermore, it is possible to transfer Proposition 6 of Heller (2017) to the GLIM. Proposition 3 demonstrates that equally informative items can be involved in parameter trade-offs and may therefore give rise to non-identifiability in the GLIM, just as in the BLIM. Proposition 3. Let  be a knowledge structure with the items 𝑝, 𝑞 ∈ 𝑄 being equally informative, and assume  𝑝 = {𝐾 ∪ {𝑝, 𝑞} | 𝐾 ∈  p}. Moreover, let a GLIM be defined on , with 𝑑 specified as one of 𝑑 𝑔 𝑚𝑖𝑛 , 𝑑 𝑔 𝑙𝑎𝑦𝑒𝑟 . Select (1 -𝛽 𝑝 -𝜂 𝑝 ) ⋅ ( 𝜕𝑓 𝜕𝛽 𝑝 (𝜃) + 𝜕𝑓 𝜕𝜂 𝑝 (𝜃) ) = (1 -𝛽 𝑞 -𝜂 𝑞 ) ⋅ ( 𝜕𝑓 𝜕𝛽 𝑞 (𝜃) + 𝜕𝑓 𝜕𝜂 𝑞 (𝜃) ) Proof. Let 𝑑 𝑔 denote the considered generalized item-state discrepancy. For 𝑅 ∈  * , 𝐾 ∈  * , and 𝑋 ⊆ 𝑄 define 𝑃 𝑋 (𝑅|𝐾) = ∏ 𝑞∈𝑄⧵𝑋 [ 𝑤 𝛽 ( 𝑑 𝑔 (𝑞, 𝐾) -1 ) ⋅ 𝛽 𝑞 ] 𝑘 𝑞 ⋅(1-𝑟 𝑞 ) ⋅ [ 1 -𝑤 𝛽 ( 𝑑 𝑔 (𝑞, 𝐾) -1 ) ⋅ 𝛽 𝑞 ] 𝑘 𝑞 ⋅𝑟 𝑞 ⋅ [ 𝑤 𝜂 ( 𝑑 𝑔 (𝑞, 𝐾) -1 ) ⋅ 𝜂 𝑞 ] (1-𝑘 𝑞 )⋅𝑟 𝑞 ⋅ [ 1 -𝑤 𝜂 ( 𝑑 𝑔 (𝑞, 𝐾) -1 ) ⋅ 𝜂 𝑞 ] (1-𝑘 𝑞 )⋅(1-𝑟 𝑞 ) with indicator functions 347 𝑟 𝑞 = { 1 if 𝑞 ∈ 𝑅, 0 otherwise, and 𝑘 𝑞 = { 1 if 𝑞 ∈ 𝐾, 0 otherwise, for all 𝑞 ∈ 𝑄. Note that 𝑑 𝑔 (𝑝, 𝐾) = 1 holds for all 𝐾 ∈  𝑝 and for all for all 𝐾 ∈  𝑝 , because by assumption the discriminative reduction  ⋆ always contains both 𝐾 ⋆ and 𝐾 ⋆ ∪ {𝑝 ⋆ }. This implies that in these cases 𝑤 𝛽 ( 𝑑 𝑔 (𝑝, 𝐾) -1 ) = 𝑤 𝜂 ( 𝑑 𝑔 (𝑝, 𝐾) -1 ) = 1, and we have</p>
+<p>This puts us in the same situation as in the BLIM, so that for 𝑅 ∈  * it follows that</p>
+<p>Covering all cases (𝑝, 𝑞 ∈ 𝑅; 𝑝, 𝑞 ∉ 𝑅; 𝑝 ∈ 𝑅 and 𝑞 ∉ 𝑅; 𝑝 ∉ 𝑅 and 𝑞 ∈ 𝑅), we obtain</p>
+<p>In the same way, we can show that</p>
+<p>The claim then follows directly from the equality  𝑝 =  𝑞.</p>
+<p>It is important to note, however, that Heller (2017) conjectured that the subset of parameter vectors corresponding to equally informative items for which the BLIM is non-identifiable has Lebesgue measure zero. We conjecture the same for the GLIM since, as shown in this section, its identifiability properties seem to be essentially the same as those of the BLIM. A result by Bamber and van Santen (1985) then assures that, because the prediction function of the GLIM is analytic, the Jacobian matrix attains its maximum rank almost everywhere in the parameter space.</p>
+<h3>5. Parameter Estimation</h3>
+<p>Parameter estimation is performed using posterior sampling. This Bayesian approach was first applied in KST by Wickelmaier (2026) to two KST models, the BLIM and the simple learning model (SLM). The basic idea is to draw samples from a distribution proportional to the posterior distribution and use these samples to approximate the expected a posteriori (EAP) estimates of the parameters. The following subsection introduces the sampling method underlying this approach, based on Hoffman, Gelman et al. (2014) and Monnahan, Thorson and Branch (2017), and describes the settings used for the GLIM.</p>
+<h3>5.1. Introduction to Posterior Sampling</h3>
+<p>Let 𝑥 𝑅 denote the set of all response pattern observed for a test based on the items in 𝑄. Then the likelihood 𝜋(𝑥 𝑅 |𝜃) quantifies how the response patterns could have been generated. Each possible generation process is labeled with a value of the general parameter 𝜃. With Θ the parameter space, and 𝜃 ∈ Θ, the posterior distribution 𝜋(𝜃|𝑥 𝑅 ) is obtained by using the Bayesian rule</p>
+<p>Here, 𝜋(𝜃) denotes the prior distribution, which formalizes knowledge of the parameter 𝜃 available before the test was administered to the sample.</p>
+<p>In most cases, the analytical computation of the posterior distribution is difficult or even impossible. But to obtain quantities of interest, like expected values, credibility intervals or quantiles, it suffices to consider 𝜋(𝑥 𝑅 , 𝜃) = 𝜋(𝑥 𝑅 |𝜃) ⋅ 𝜋(𝜃), which is proportional to the posterior distribution. To compute those quantities posterior sampling and Markov-Chain-Monte-Carlo Estimation (MCMC-estimation) is used. Repeated sampling from the same distribution allows us to approximate the distribution drawn from and receive quantities that can be used for estimation.</p>
+<p>The method can be implemented in stan, a probabilistic programming language that allows for drawing samples from distributions. For our implementation the rstan package (Stan Development Team, 2025) and the packages cmdstanr (Gabry, Češnovar, Johnson and Bronder, 2025), posterior (Bürkner, Gabry, Kay and Vehtari, 2026), and bayesplot (J and T, 2026) were used. For the sampling process itself a No-U-Turn sampler (NUTS), which belongs to the class of Markov Chain Monte Carlo (MCMC) algorithms, is used by stan. The NUTS closely resembles Hamiltonian Monte Carlo (HMC) but automatically chooses the parameter for the number of steps in the HMC. For further details see Hoffman et al. (2014) or Monnahan et al. (2017).</p>
+<h3>5.2. Sampling the GLIM</h3>
+<p>As weakly informative priors for the parameters 𝛽 𝑞 and 𝜂 𝑞 we selected a beta distribution with the shape parameters 2 and 9. All 𝛽 𝑞 and 𝜂 𝑞 parameters were restricted to be smaller than or equal to 0.5. This ensures that the probability of solving an item 𝑞 ∈ 𝑄 by knowledge (1 -𝛽 𝑞 ) remains higher than the probability of solving the item by guessing 𝜂 𝑞 . And the event of not solving an item 𝑞 is more likely when not knowing the item than by slipping (1 -𝜂 𝑞 vs. 𝛽 𝑞 ).</p>
+<p>These constraints are captured by the inequality 𝛽 𝑞 + 𝜂 𝑞 &lt; 1, which holds by definition for all 𝑞 ∈ 𝑄.</p>
+<p>As a prior for the 𝜋 𝐾 a Dirichlet distribution with parameter vector (1, 1, ..., 1) was selected. The prior distribution for 𝜆 was a truncated normal distribution with an expected value of 1 and a standard deviation of 3. The truncation at 0 made sure, that 𝜆 was positive.</p>
+<p>The sampling from the posterior distribution was then done in 4 chains with 1000 warm up steps and 1000 iterations each. To evaluate the success of the sampling process, the bulk and tail effective sample sizes and the split-R values as well as the Monte Carlo Standard Errors (MCSE) for the EAP estimators and the limits of the 95% credibility intervals are computed. The effective sample size specifies how many hypothetical independent draws would be necessary to contain the same amount of information as the dependent samples. High values are desirable as they indicate low autocorrelation within the draws. The R values on the other hand indicate how good the chains are mixing by comparing the estimates within and between the chains. To be precise, split-R values are reported, so each chain is divided into two parts, which are handled as separate chains as well. Values close to one indicate convergence of the chains. The MCSE are the standard deviations of the estimators. So small values indicate a high accuracy. For a detailed introduction into the convergence diagnostics see Vehtari, Gelman, Simpson, Carpenter and Bürkner (2021). To avoid reporting hundreds of convergence diagnostic values, only the most extreme values are reported below. So, for the ESS the minima are reported over all parameters and all iterations, and for the split-R and the MCSE the maxima are reported.</p>
+<p>The procedure is demonstrated for the GLIM in a simple simulated example in the following Subsection.</p>
+<p>The R and stan code as well as the simulated data are available at https://codeberg.org/AliceJenisch/SimulationStudyGLIM.</p>
+<h3>5.3. Simulation Study</h3>
+<p>A simulation study was conducted to illustrate the applicability of the GLIM. We define the ordinal learning space 1 = {∅, {𝑎}, {𝑏}, {𝑎, 𝑏}, {𝑎, 𝑏, 𝑐}, {𝑎, 𝑏, 𝑐, 𝑑}} and the knowledge structure  2 by replacing all items 𝑎, 𝑏, 𝑐 and 𝑑 in  1 by pairs of equally informative items 𝑎 1 , 𝑎 2 , 𝑏 1 , 𝑏 2 , 𝑐 1 , 𝑐 2 and 𝑑 1 , 𝑑 2 . Figure 2 depicts the Hasse diagramms of both knowledge structures. The knowledge structure  2 is considered because, according to Proposition 3 and the subsequent remark, trade-offs between error and state probabilities are assumed to occur only on a set of Lebesgue measure zero in the parameter space of the resulting GLIM. Thus, the considered GLIM is expected to be identifiable almost everywhere.</p>
+<p>The Bayesian workflow recommended by Schad, Betancourt and Vasishth (2021) is applied to simulated data based on the knowledge structure  2 , depicted in Figure 2. This structure was selected because the presence of equally informative items is likely to ensure the model&#x27;s identifiability. The true error parameter values were randomly drawn from a uniform distribution on the interval [0.05, 0.2]. The true probabilities of the knowledge states were selected to resemble closely a uniform distribution by assigning each 𝜋 𝐾 a probability of 1 || , then adding an randomly drawn error between 0 and 0.05, and then renormalizing them to add up to one. The weighting functions were 𝑤 𝛽 (𝑥) = 𝑤 𝜂 (𝑥) = 𝑒 -𝜆𝑥 with parameter 𝜆 = 0.1, and the sample size 𝑁 was set to 10000. As the true discrepancy the generalized minimum discrepancy and the generalized layer discrepancy were selected to handle the equally informative items. With these settings a simulated participant of a maximal discrepancy (which was a 𝑑 𝑔 𝑚𝑖𝑛 of 3 in this example) would have a reduction of the error probabilities of about 25%. Then one data set per discrepancy was simulated using the GLIM. Figure 3 shows the prior predictive distribution in light blue, the posterior predictive distribution in dark blue, and the observed relative frequencies of all response patterns in the data set based on the generalized minimum discrepancy in black. The Figure 4 shows the same for the generalized layer discrepancy.</p>
+<p>Focusing on the prior predictive plots, we can see that all box plots fall within a plausible range. Although some response patterns are assigned higher prior probabilities than others, the predicted frequencies are distributed across all 256 possible response patterns. Turning to the posterior predictive plots, we observe that the boxes are considerably narrower, reflecting the information gained from the data. Moreover, the boxes lay close to the observed frequencies for all response patterns, indicating that the model predicts these frequencies well. A comparison between the Figures 3 and 4 reveals no noticeable differences.</p>
+<p>Following the recommendations of Schad et al. (2021), a simulation based calibration (SBC) was performed for both discrepancies. We sampled 300 parameter sets each from the prior distributions, generated a data set for each parameter set, and then re-estimated the parameters using the GLIM implemented in Stan. For the generalized minimum discrepancy the maximum split-R value across all parameters and all SBC iterations was 1.0060. So all split-R were smaller then 1.01, which was suggested as a critical threshold in Vehtari et al. (2021). The minimum bulk effective sample size (ESS) was 2903.16, and the minimum tail ESS was 2773.18. So all ESS are substantially higher then 400 which is suggested as a minimum acceptable value by Vehtari et al. (2021). The maximum Monte Carlos Standard Errors (MCSEs) were 0.022 for the EAP estimator, and 0.047 and 0.123 for the credible interval limits. The relatively high maximum MCSE for the upper limit of the credibility interval suggests that more sampling iterations would be necessary to receive a meaningful estimator for the credibility interval. But only few MCSE (5 out of 300 ×23 = 6900) were greater or equal to 0.1.</p>
+<p>All big MCSE affect the 97.5% quantile for the parameter 𝜋 𝑄 . Overall the small split R values, high ESS and low MCSEs indicate a successful sampling.</p>
+<p>For the generalized layer discrepancy, the convergence diagnostics show the same picture as for the generalized minimum discrepancy. The maximum split-R value was 1.0053. The minimum bulk ESS was 2869.99, and the minimum tail ESS was 2890.62. The maximum MCSEs were 0.022 for the EAP estimator, and 0.043 and 0.147 for the credible interval limits. Again only 5 out of 6900 MCSE for the 97.5% quantile were greater then or equal to 0.1, all affecting the parameter 𝜋 𝑄 . All of this suggests a successful sampling also for the generalized layer discrepancy.</p>
+<p>The estimated parameters were then compared to the sampled parameters from the priors, to get the rank of the prior parameters in the sampled posterior distribution. If the distribution of the sampled parameters and the posterior samples are equal, the ranks should be uniformly distributed. Figure 5 shows the histograms of the ranks of all parameters. In gray the results for the generalized minimum discrepancy are shown and in blue for the generalized layer discrepancy.</p>
+<p>Horizontal lines show the expected frequencies for a uniform distribution as well as a 99% confidence band. It is easy to notice that all histograms are in line with a uniform rank distribution showing the self-consistency of the model.</p>
+<p>To check the model sensitivity two different scores were computed for all iterations of the SBC and all parameters:</p>
+<p>First the posterior 𝑧-score was computed to show how close the posterior mean is to the prior sampled parameter value, that is, the true parameter value in SBC. The 𝑧 score reports this distance in units of the standard deviations. Second, the contraction scores were computed. The contraction scores indicate how much uncertainty is reduced going from the prior distribution to the posterior. The score is defined as one minus the fraction of the posterior variance and the prior variance. So, highly informative data will lead to a contraction score close to one. Figure 6 shows the 𝑧 scores and the contraction scores for all parameters in separate panels. Multiple 𝑧-scores and contraction scores are computed per parameter, since they are computed for all SBC iterations. In gray the results for the generalized minimum discrepancy are shown and in blue for the generalized layer discrepancy. The 𝑧-scores are generally close to zero and distributed approximately symmetrically around zero, suggesting that the parameter estimates are largely unbiased.</p>
+<p>The contraction scores are close to one for the 𝜋 𝐾 parameters and for 𝜆, indicating that the data provide substantial information about these parameters. For the error probabilities, the contraction scores are more variable, but they still tend to be concentrated toward one. Overall the results speak for a meaningful estimation of the GLIMs parameters for both discrepancy measures.</p>
+<p>Figure 7 shows the EAP estimates and the 95% credibility interval for all parameters. In gray the results for the generalized minimum discrepancy are shown and in blue for the generalized layer discrepancy. The true parameter values are depicted as black crosses. The credibility intervals are reasonably small and for the generalized minimum discrepancy they include the true parameter value for most of the parameters. For the generalized layer discrepancy there are more over-and under-estimated values. Since the data is generated randomly for both discrepancies, some variation is to be expected.</p>
+<h3>6. Empirical Application</h3>
+<p>To demonstrate the applicability of the GLIM, we analyzed data from the 2023 Trends in International Mathematics and Science Study (TIMSS). The data as well as the code book and the basic information about the study was obtained by the official website (https://timss2023.org/). The available data of all participating countries was used. The items were selected within the list of items which are published on the Austrian website of TIMSS (https://www.iqs.gv.at/timss-2023). The 9 items listed in Table 2 were selected, since they belong to one booklet and complete response patterns (without missing values) were available for 34815 participating students from 43 countries. The data was recoded as instructed in the codebook. All items were coded dichotomously. For items ME72020 and ME72126 partially correct responses were recoded as false.</p>
+<p>Using item tree analysis via the R package pks (Heller and Wickelmaier, 2013) an ordinal learning space was constructed based on this dataset. The knowledge structure consists of 34 states. Figure 8 shows the Hasse diagram of the corresponding precedence relation.</p>
+<p>The GLIM defined on the layer discrepancy and with the weighting functions 𝑤 𝛽 (𝑥) = 𝑤 𝜂 (𝑥) = 𝑒 -𝜆𝑥 was then fitted to the data following the Bayesian Workflow suggested by Schad et al. (2021). Since for 9 items 29 = 512 different response patterns are possible, prior predictive and posterior predictive plots are omitted. A simulation-based calibration was performed using a thinning interval of four, retaining every fourth sample, and a target acceptance rate of 0.9 with 4000 samples per chain. For the 150 iterations of the simulation based calibration and all parameters the effective sample sizes and the R values are in an acceptable range. The biggest split-R is 1.007. The minimum of the bulk effective sample size is 1332.53 and the minimum of the tail effective sample size is 1301.09. The maximum MCSE are 0.0275 for the EAP and 0.0551 and 0.1960 for the credibility interval limits.</p>
+<p>Figure 9 shows the ranks of the prior sampled response error parameters in the posterior distribution. The solid line represents the expected frequency for a uniform distribution and the dashed lines indicate the 99% confidence interval.</p>
+<p>All histograms are consistent with a uniform distribution, with no apparent systematic patterns in the ranks.</p>
+<p>Figure 10 shows the z-scores and contractions for the response error parameters. The contraction scores are close to one for some parameters but show greater variability for others. This pattern appears to be systematically related to the forward-gradedness of the learning space with respect to items 𝑏, 𝑑, 𝑓 , and its backward-gradedness with respect to items 𝑐, 𝑒, 𝑖. This relationship indicates a lack of identifiability.</p>
+<p>Ranks, z-scores and contractions are not illustrated for the remaining parameters (𝜆, 𝜋 𝐾 for all 𝐾 ∈ ).</p>
+<p>The multi-modality of the posterior distribution prevents chains from mixing, when fitting the GLIM to the TIMSS data, as already assumed from the convergence diagnostics of the SBC. This results in minimal effective sample sizes and high values for R. Therefore, the starting values of the chains were manipulated using multi-pathfinder in the R package cmdstanr (Gabry et al., 2025), as suggested by Gelman, Vehtari, McElreath, Simpson, Margossian, Yao, Kennedy, Gabry, Bürkner, Modrák et al. (2026).</p>
+<p>Pathfinder approximates the posterior distribution by normal distributions using a quasi-Newton L-BFGS optimization algorithm. Then the stochastic Kullback-Leibler divergence is minimized between the normal approximation and the true posterior distribution. Multi-pathfinder implements a mixture importance sampling along those approximations as the proposal distribution, which is then used to approximate posterior draws. For further details see Gelman et al. (2026).</p>
+<p>Pathfinder is used here only to propose starting values for the NUTs algorithm to sample from the posterior. Since the starting values were already sampled, the initial warm up of NUTs was reduced to 500, resulting in a total of 1500 iterations per each of the 4 chains.</p>
+<p>The GLIM fitted to the data this way, achieved nice convergence diagnostics with R values close to one. So all R were smaller then 1.004. The effective sample sizes were also high, with the smallest bulk effective sample size of 628.56 and the smallest tail effective sample size of 937.25. The maximum MCSE for the EAP estimator was 0.0018, for the credibility interval limits, the maximum MCSE were 0.009 and 0.006.</p>
+<p>Figure 11 show the expected a posterior estimates for 𝛽 𝑞 , 𝜂 𝑞 and 𝜆 for all 𝑞 ∈ 𝑄 as well as the 95% credibility intervals. It is easily seen that some of the credibility intervals are quite huge, while others are really small. This could be due to non-identifiability of the parameters. In fact, the ordinal learning space is backward-graded in the items 𝑐, 𝑒, 𝑖 and forward-graded in the items 𝑏, 𝑑, 𝑓 . A comparison to the size of the credibility intervals in Figure 11 reveals that indeed the 𝛽 parameters of the items 𝑐, 𝑒 and 𝑖 and the 𝜂 parameters of the items 𝑏, 𝑑 and 𝑓 have these larger credibility intervals.</p>
+<p>It is also easy to see that some of the 𝛽 𝑞 parameters are close to the upper bound of 0.5, while the 𝜂 𝑞 parameters are closer to zero. The 𝜋 𝐾 parameter estimation for all 34 knowledge states 𝐾 ∈  is not depicted as a figure here, because the estimation of the 𝜋 𝐾 parameters in the GLIM does not differ from the BLIM.</p>
+<h3>7. Conclusion</h3>
+<p>This work proposes a new probabilistic model for knowledge structures, which generalizes the basic local independence model (BLIM), the standard model in the field. While in the BLIM the item-specific response error probabilities do not depend on the knowledge state, the so-called generalized local independence model (GLIM) offers a parsimonious way to model state-dependent response error probabilities. This dependence is mediated by item-state discrepancies, originally introduced by Doble et al. (2019) and Jenisch and Heller (2026) and generalized in the present paper. The GLIM assumes that the response error probabilities decrease with increasing discrepancy between the item and the knowledge state of the test taker. This means that the greater the discrepancy between an item and a knowledge state that does not contain it, the less likely a correct response due to guessing; conversely, the greater the discrepancy between an item and a knowledge state that contains it, the less likely a careless error. This decrease is modeled by a weighting function for which necessary and desirable properties are discussed in the present work. The exponential function is proposed as a candidate weighting function, yielding a GLIM that requires only one additional parameter compared with the BLIM based on the same knowledge structure.</p>
+<p>Investigating the identifiability of the GLIM revealed that it exhibits the same parameter trade-offs as the BLIM, allowing results established by Heller (2017) for the BLIM to be extended to the GLIM (Propositions 1, 2, and 3).</p>
+<p>It is demonstrated that the parameters of the GLIM can be estimated within a Bayesian framework using posterior sampling, implemented in stan via R. Although this approach is relatively new to KST (Wickelmaier, 2026), it opens up promising new opportunities for the field. A simulation study following the Bayesian Workflow suggested by Schad et al. (2021) shows that Bayesian parameter estimation is feasible. An empirical application to TIMSS 2023 data further demonstrated that the GLIM can be successfully applied in realistic settings, although some of its parameters were not identifiable for the ordinal learning space under consideration.</p>
+<p>The introduction of the GLIM represents only a first step toward a more fine-grained investigation and modeling of state-dependent response error probabilities in knowledge structure theory (KST). An important direction for future research is to compare the GLIM, under different specifications of its weighting functions and item-state discrepancies, with the BLIM. Such comparisons would help determine empirically whether response error probabilities indeed depend on the test taker&#x27;s knowledge state. It is conceivable that certain combinations of item-state discrepancies and weighting functions provide a better fit to the data than others, and that the relative performance of these specifications varies across applications.</p>
+<p>In addition, simulation studies are needed to investigate the robustness of the GLIM with respect to misspecification of the underlying item-state discrepancies and weighting functions. A further extension would be to develop a more flexible version of the GLIM by relaxing the assumptions imposed on the weighting functions. Rather than assuming a common functional form that governs the decrease in response error probabilities with increasing itemstate discrepancy uniformly across all items and test takers, the functional form of this relationship could be estimated directly from the data. Although such a generalized model would require additional parameters, it would provide a means of empirically assessing the assumptions underlying the GLIM and determining whether more flexible specifications are warranted.</p>
+<p>Taken together, these directions outline a research agenda for the empirical validation and further generalization of the GLIM. They also point to new opportunities for exploiting item-state discrepancies in the modeling of response errors and, more broadly, for advancing the development of probabilistic models in KST.</p>
+<p>parameter parameter value 0.0 0.1 0.2 0.3 0.4 0.5 true generalized minimum discrepancy generalized layer discrepancy d f b a g c h i e</p>
+<h3>Acknowledgments</h3>
+<p>This work was funded by the Deutsche Forschungsgemeinschaft (DFG, German Research Foundation) under project number 527243239.</p>
+<p>-0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βa 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βa 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βb 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βb 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βc 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βc 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βd 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction z score βd 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηa 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηa 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηb 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηb 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηc 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηc 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηd 1 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction ηd 2 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction π0 -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction πa -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction πb -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction πab -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction πabc -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction πabcd -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 -2 0 2 4 contraction λ generalized minimum discrepancy generalized layer discrepancy -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βa -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βb -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βc -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βd -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βe -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βf -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βg -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βh -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction z score βi -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηa -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηb -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηc -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηd -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηe -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηf -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηg -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηh -0.2 0.0 0.2 0.4 0.6 0.8 1.0 -4 0 2 4 contraction ηi Figure 10: Z scores depending on contraction scores for the response error parameters in separate panels.</p>
+<h3>References</h3>
+<p>Bamber, D., van Santen, J.P.H., 1985. How many parameters can a model have and still be testable? Journal of Mathematical Psychology 29, 443-473.</p>
+<p>Bürkner, P., Gabry, J., Kay, M., Vehtari, A., 2026. posterior: Tools for Working with Posterior Distributions. URL: https://mc-stan.org/ posterior/.</p>
+<p>de Chiusole, D., Stefanutti, L., Anselmi, P., Robusto, E., 2013. Assessing parameter invariance in the BLIM: Bipartition models. Psychometrika 78, 710-724.</p>
+<p>Cosyn, E., Uzun, H., Doble, C., Matayoshi, J., 2021. A practical perspective on knowledge space theory: Aleks and its data. Journal of Mathematical Psychology 101, 102512.</p>
+<p>de Chiusole, D., Anselmi, P., Stefanutti, L., Robusto, E., 2013. The gain-loss model: Bias of the parameter estimates. Electronic Notes in Discrete Mathematics 42, 33-40.</p>
+<p>Doble, C., Matayoshi, J., Cosyn, E., Uzun, H., Karami, A., 2019. A data-based simulation study of reliability for an adaptive assessment based on knowledge space theory. International Journal of Artificial Intelligence in Education 29, 258-282.</p>
+<p>Doignon, J.P., Falmagne, J.C., 1985. Spaces for the assessment of knowledge. International Journal of Man-Machine Studies 23, 175-196.</p>
+<p>Gabry, J., Češnovar, R., Johnson, A., Bronder, S., 2025. cmdstanr: R Interface to &#x27;CmdStan&#x27;. URL: https://mc-stan.org/cmdstanr/. r package version 0.9.0.</p>
+<p>Gelman, A., Vehtari, A., McElreath, R., Simpson, D., Margossian, C.C., Yao, Y., Kennedy, L., Gabry, J., Bürkner, P.C., Modrák, M., et al., 2026. Bayesian workflow. CRC Press.</p>
+<p>Heller, J., 2017. Identifiability in probabilistic knowledge structures. Journal of Mathematical Psychology 77, 46-57.</p>
+<p>Heller, J., 2023. Assessment-based correct rates in learning spaces. Journal of Mathematical Psychology 112, 102740.</p>
+<p>Heller, J., Wickelmaier, F., 2013. Minimum discrepancy estimation in probabilistic knowledge structures. Electronic Notes in Discrete Mathematics 42, 49-56.</p>
+<p>Hoffman, M.D., Gelman, A., et al., 2014. The no-u-turn sampler: adaptively setting path lengths in hamiltonian monte carlo. J. Mach. Learn. Res. 15, 1593-1623.</p>
+<p>J, G., T, M., 2026. bayesplot: Plotting for Bayesian Models. URL: https://mc-stan.org/bayesplot/. r package version 1.16.0.</p>
+<p>Jenisch, A., Heller, J., 2026. The discrepancy between items and knowledge states. Journal of Mathematical Psychology 130, 103010.</p>
+<p>Monnahan, C.C., Thorson, J.T., Branch, T.A., 2017. Faster estimation of bayesian models in ecology using hamiltonian monte carlo. Methods in Ecology and Evolution 8, 339-348.</p>
+<p>Schad, D.J., Betancourt, M., Vasishth, S., 2021. Toward a principled bayesian workflow in cognitive science. Psychological methods 26, 103.</p>
+<p>Spoto, A., 2011. Formal Psychological Assessment -Theoretical and Mathematical Foundations. Ph.D. thesis. Università degli Studi di Padova.</p>
+<p>Spoto, A., Stefanutti, L., Vidotto, G., 2012. On the unidentifiability of a certain class of skill multi map based probabilistic knowledge structures. Journal of Mathematical Psychology 56, 248-255.</p>
+<p>Spoto, A., Stefanutti, L., Vidotto, G., 2013. Considerations about the identification of forward-and backward-graded knowledge structures. Journal of Mathematical Psychology 57, 249-254.</p>
+<p>Stan Development Team, 2025. RStan: the R interface to Stan. URL: https://mc-stan.org/. r package version 2.32.7.</p>
+<p>Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., Bürkner, P.C., 2021. Rank-normalization, folding, and localization: An improved R for assessing convergence of mcmc (with discussion). Bayesian analysis 16, 667-718.</p>
+<p>Wickelmaier, F., 2026. Fitting bayesian probabilistic knowledge structures in stan. Presented at the Psychoco 2026 International Workshop on Psychometric Computing, February 5-6, Padua, Italy.</p>
+<p>sequence of knowledge states 𝐾 = 𝐾 0 , 𝐾 1 , ..., 𝐾 𝑛 = 𝐿, with |𝐾 𝑖 △ 𝐾 𝑖+1 | = 1 for all 𝑖 ∈ {0, ..., 𝑛-1} and 𝑛 = |𝐾 △ 𝐿|, with △ denoting the symmetric set difference. A well-graded knowledge space is called a learning space. Learning spaces that are closed under intersection as well, are called ordinal learning spaces.</p>
+<p>Figure1: This Venn Diagramm shows the knowledge states 𝐾, 𝐿 ∈  as well as the items 𝑝, 𝑞 ∈ 𝑄 for the outer discrepancy case. It also shows the outer minimum discrepancies 𝑑(𝑝, 𝐾), 𝑑(𝑞, 𝐿), and 𝑑(𝑞, 𝐾) as prerequisite sets 𝐴, 𝐵 and 𝐶 defined in the proof. The set 𝐵 is shown as the gray marked area of 𝐶. If the statement holds then the red marked area must be empty.</p>
+<p>) uses the following setup to characterize the parameter trade-offs occurring in the BLIM. Consider a knowledge structure  on the domain 𝑄, and define  * =  ⧵ {𝑄},  * =  ⧵ {𝑄}. The parameter vector of the associated BLIM is then given by 𝜃 = (𝛽, 𝜂, 𝜋), with the vectors 𝛽 = (𝛽 𝑞 ) 𝑞∈𝑄 , 𝜂 = (𝜂 𝑞 ) 𝑞∈𝑄 , and 𝜋 = (𝜋 𝐾 ) 𝐾∈ * . For convenience, let 𝜋 𝑄 = 1 -∑ 𝐿∈ * 𝜋 𝐿 . Moreover, to avoid distinctions of cases, define</p>
+<p>282measures: the layer discrepancy 𝑑 𝑙𝑎𝑦𝑒𝑟 (Definition 3), the minimum discrepancy 𝑑 𝑚𝑖𝑛 (Definition 4), the generalized 283 layer discrepancy 𝑑 𝑔 𝑙𝑎𝑦𝑒𝑟 (Definition 5), the generalized minimum discrepancy 𝑑 𝑔 𝑚𝑖𝑛 (Definition 7).</p>
+<p>285 identifiability of the GLIM. For the GLIM with the weighting functions 𝑤 𝛽 (𝑥) = 𝑒𝑥𝑝(-𝜆 𝛽 ⋅𝑥) and 𝑤 𝜂 (𝑥) = 𝑒𝑥𝑝(-𝜆 𝜂 ⋅𝑥) 286 the parameter space is defined by287 Θ = {𝜃 ∈ (0, 1) 2⋅|𝑄| × (0, 1) ||-1 × (0, ∞) 2 | 𝛽 𝑞 + 𝜂 𝑞 &lt; 1, ∀𝑞 ∈ 𝑄 and ∑ 𝐾∈⧵𝑄 𝜋 𝐾 &lt; 1}with the parameter vectors contained in Θ organized as follows288 𝜃 = (𝛽 1 , ..., 𝛽 |𝑄| , 𝜂 1 , ..., 𝜂 |𝑄| , 𝜋 ∅ , ..., 𝜋 𝑄 , 𝜆 𝛽 , 𝜆 𝜂 ).The outcome space is identical to the BLIM&#x27;s outcome space, namely289 Φ = {(𝑃 (𝑅)) 𝑅∈(𝑄)⧵𝑄 ∈ [0, 1] 𝑁 | ∑ 𝑅∈(𝑄)⧵𝑄 (𝑃 (𝑅)) 𝑅∈(𝑄)⧵𝑄 ≤ 1},with the number of observations 𝑁 and the powerset of the domain (𝑄). So, the GLIM&#x27;s prediction function maps 290 every parameter vector 𝜃 to a probability distribution on the response pattern (𝑃 (𝑅) 𝑅∈(𝑄) ).</p>
+<p>Figure7: EAP estimates and the 95% credibility interval for all parameters. In gray the results for the generalized minimum discrepancy are shown and in blue for the generalized layer discrepancy. The true parameter values are depicted as black crosses.</p>
+<p>Table 2 Nine items of the TIMSS 2023 data set used for the empirical application.</p>
+<p>Figure 3 :Figure 4: Prior and posterior predictive plot. The box plots of the relative frequencies predicted by the priors are depicted in lightblue, the box plots of the predicted relative frequencies by the posterior in dark blue and the true frequencies in the simulated data set based on the generalized minimum discrepancy are depicted as black crosses.Prior and posterior predictive plot. The box plots of the relative frequencies predicted by the priors are depicted in lightblue, the box plots of the predicted relative frequencies by the posterior in dark blue and the true frequencies in the simulated data set based on the generalized layer discrepancy are depicted as black crosses.</p>
+<p>Figure 5: Histogram of the ranks of the sampled parameters in the posterior distribution. The horizontal line shows the expected frequency under the assumption of a uniform distribution. The dashed lines show a 99% confidence interval. In gray the results for the generalized minimum discrepancy are shown and in blue for the generalized layer discrepancy.</p>
+<p>Figure 6: Z scores and contraction scores for all parameters in separate panels. In gray the results for the generalized minimum discrepancy are shown and in blue for the generalized layer discrepancy.</p>
+<p>Figure 9: Histogram of the ranks of the sampled response error parameters in the posterior distribution. The horizontal line shows the expected frequency under the assumption of a uniform distribution. The dashed lines show a 99% confidence interval.</p>
+<p>Jenisch &amp; Heller: Preprint submitted to Elsevier</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
