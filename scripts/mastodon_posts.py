@@ -69,7 +69,7 @@ UA = "psyarxiv_metacheck (github.com/Lakens/psyarxiv_metacheck)"
 # {title}, {link}: the preprint's; {report}: the address of its report page.
 ANNOUNCEMENT = "{title}\n{link}"
 # {results}: a circle per result and a line end, or nothing
-REPORT = "Metacheck report for: {title}\n{results}{report}\n{purpose}"
+REPORT = "Metacheck report for a PsyArXiv preprint: {title}\n{results}{report}\n{purpose}"
 PURPOSE = "These reports are used to improve and validate Metacheck."
 # a circle for each red, yellow and green result (Daniel, 10 December 2026)
 CIRCLES = (("red", "\U0001F534"), ("yellow", "\U0001F7E1"), ("green", "\U0001F7E2"))

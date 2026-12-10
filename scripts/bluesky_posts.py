@@ -67,7 +67,7 @@ PDS = "https://bsky.social"         # the server both accounts are on
 # {title}, {link}: the preprint's; {report}: the address of its report page
 ANNOUNCEMENT = "{title}\n{link}"
 # {results}: a circle per result and a line end, or nothing
-REPORT = "Metacheck report for: {title}\n{results}{report}"
+REPORT = "Metacheck report for a PsyArXiv preprint: {title}\n{results}{report}"
 REPORT_CARD_TITLE = "Metacheck report: {title}"
 CARD_PICTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "images", "card.png")
 ANNOUNCE_DAYS = base.ANNOUNCE_DAYS
