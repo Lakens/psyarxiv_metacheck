@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Predicting Difficulty and Discrimination of
+Knowledge Items Using AI Models</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Predicting Difficulty and Discrimination of Knowledge Items Using AI Models">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/mv8sk_v2/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/mv8sk_v2/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Predicting Difficulty and Discrimination of Knowledge Items Using AI Models">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Predicting Difficulty and Discrimination of Knowledge Items Using AI
+Models
+</p>
+<p class="meta">
+2026-12-11 · Metacheck 0.5.2.32
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<a class="count fix" href="#fix"><b>1</b><span>to
+fix</span></a><a class="count improve" href="#improve"><b>2</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by
+hand</span></span><a class="count fine" href="#fine"><b>1</b><span>fine</span></a><a class="count na" href="#na"><b>12</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="fix">To fix <span class="n">(1)</span></h2>
+<div class="check fix">
+<div class="check-head">
+<p><span class="tag fix">To fix</span> <span class="check-title">Exact
+P-Values</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 3 imprecise <em>p</em> values out of 3 detected <em>p</em>
+values.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Reporting <em>p</em> values imprecisely (e.g., <em>p</em> &lt; .05)
+reduces transparency, reproducibility, and re-use (e.g., in <em>p</em>
+value meta-analyses). Best practice is to report exact p-values with
+three decimal places (e.g., <em>p</em> = .032) unless <em>p</em> values
+are smaller than 0.001, in which case you can use <em>p</em> &lt;
+.001.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (e.g., “decreased at the <em>p</em>
+&lt; .05 significance threshold”).</p>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:8em;overflow:auto;"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>P-Value</th><th>Text</th></tr></thead><tbody><tr><td>p &gt; .97</td><td>We excluded items that (a) included media (e.g., images, audio), (b) were unsolvable faking indicators (Steger et al., 2021), (c) belonged to domains with psychometric concerns (linguistics, education) or assessed current events knowledge (Achaa-Amankwaa et al., 2024), (d) were too easy (p &gt; .97) or…</td></tr><tr><td>p &lt; .30</td><td>We excluded items that (a) included media (e.g., images, audio), (b) were unsolvable faking indicators (Steger et al., 2021), (c) belonged to domains with psychometric concerns (linguistics, education) or assessed current events knowledge (Achaa-Amankwaa et al., 2024), (d) were too easy (p &gt; .97) or…</td></tr><tr><td>p &gt; .80</td><td>To examine whether the predictions can support a preliminary screening of items, we evaluated how well one of the best-performing models for both item parameters (i.e., the finetuned GPT-4o model with complete item information) identified holdout items that were too easy (p &gt; .80) or weakly discrimi…</td></tr></tbody></table></div></div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>The APA manual states: Report exact <em>p</em> values (e.g.,
+<em>p</em> = .031) to two or three decimal places. However, report
+<em>p</em> values less than .001 as <em>p</em> &lt; .001. However, 2
+decimals is too imprecise for many use-cases (e.g., a <em>p</em> value
+meta-analysis), so report <em>p</em> values with three digits.</p>
+<p>American Psychological Association (2020). <em>Publication manual of
+the American Psychological Association</em>, 7 edition. American
+Psychological Association.</p>
+</details>
+</div>
+</details>
+</div>
+<h2 id="improve">To check <span class="n">(2)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Non-Significant P Value Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 3 non-significant p values that should be checked for
+appropriate interpretation.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Meta-scientific research has shown nonsignificant p values are
+commonly misinterpreted. It is incorrect to infer that there is ‘no
+effect’, ‘no difference’, or that groups are ‘the same’ after p &gt;
+0.05.</p>
+<p>It is possible that there is a true non-zero effect, but that the
+study did not detect it. Make sure your inference acknowledges that it
+is possible that there is a non-zero effect. It is correct to include
+the effect is ‘not significantly’ different, although this just restates
+that p &gt; 0.05.</p>
+<p>Metacheck does not yet analyze automatically whether sentences which
+include non-significant p-values are correct, but we recommend manually
+checking the sentences below for possible misinterpreted non-significant
+p values.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:10%" /><col style="width:90%" /></colgroup><thead><tr><th>Text</th><th>Sentence</th></tr></thead><tbody><tr><td>p &gt; .97</td><td>We excluded items that (a) included media (e.g., images, audio), (b) were unsolvable faking indicators (Steger et al., 2021), (c) belonged to domains with psychometric concerns (linguistics, education) or assessed current events knowledge (Achaa-Amankwaa et al., 2024), (d) were too easy (p &gt; .97) or…</td></tr><tr><td>p &lt; .30</td><td>We excluded items that (a) included media (e.g., images, audio), (b) were unsolvable faking indicators (Steger et al., 2021), (c) belonged to domains with psychometric concerns (linguistics, education) or assessed current events knowledge (Achaa-Amankwaa et al., 2024), (d) were too easy (p &gt; .97) or…</td></tr><tr><td>p &gt; .80</td><td>To examine whether the predictions can support a preliminary screening of items, we evaluated how well one of the best-performing models for both item parameters (i.e., the finetuned GPT-4o model with complete item information) identified holdout items that were too easy (p &gt; .80) or weakly discrimi…</td></tr></tbody></table></div>
+<p><em>Cells longer than 300 characters are cut (…).</em></p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>For metascientific articles demonstrating the rate of
+misinterpretations of non-significant results is high, see:</p>
+<p>Aczel B, Palfi B, Szollosi A, Kovacs M, Szaszi B, Szecsi P, Zrubka M,
+Gronau Q, van den Bergh D, Wagenmakers E (2018). “Quantifying Support
+for the Null Hypothesis in Psychology: An Empirical Investigation.”
+<em>Advances in Methods and Practices in Psychological Science</em>,
+<b>1</b>(3), 357–366.
+<a href="https://doi.org/10.1177/2515245918773742">doi:10.1177/2515245918773742</a>.</p>
+<p>Murphy S, Merz R, Reimann L, Fernández A (2025). “Nonsignificance
+misinterpreted as an effect’s absence in psychology: Prevalence and
+temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
+242167.
+<a href="https://doi.org/10.1098/rsos.242167">doi:10.1098/rsos.242167</a>.</p>
+<p>For educational material on preventing the misinterpretation of p
+values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
+Your Statistical Inferences</a>.</p>
+</details>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Repository Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<ul>
+<li>We found 1 empty repository.</li>
+<li>We found 0 files in 1 repository.</li>
+<li>We found 0 README files and 1 repository without READMEs.</li>
+</ul>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>Double-check permissions on repositories with no detectable
+files.</p>
+<h4 id="whose-deposits">Whose Deposits</h4>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Repository</th><th>Cited in</th><th>Whose</th><th>Why</th></tr></thead><tbody><tr><td><a href="https://dataverse.harvard.edu/previewurl.xhtml?token=d217cc1d-9232-493c-ba68-57df63c4f4db" target="_blank">dataverse.harvard.edu/previewurl.xhtml?token=d217cc1d-9232-493c-ba68-57df63c4f4db</a></td><td>text</td><td>the authors&#39;, for this paper</td><td>a link in the main text, not shown to be anyone else&#39;s</td></tr><tr><td><a href="osf.io/dxybj_v2" target="_blank">osf.io/dxybj_v2</a></td><td>reference list</td><td>a publication, not a deposit</td><td>a publication: a preprint, an article or a manuscript, not a deposit</td></tr></tbody></table></div>
+<h4 id="repositories">Repositories</h4>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Repository</th><th>Platform</th><th class="dt-right">All Files</th><th class="dt-right">Data Files</th><th class="dt-right">Code Files</th><th class="dt-right">READMEs</th><th class="dt-right">Archives</th></tr></thead><tbody><tr><td><a href="https://dataverse.harvard.edu/previewurl.xhtml?token=d217cc1d-9232-493c-ba68-57df63c4f4db" target="_blank">dataverse.harvard.edu/previewurl.xhtml?token=d217cc1d-9232-493c-ba68-57df63c4f4db</a></td><td>dataverse</td><td class="dt-right">0</td><td class="dt-right">0</td><td class="dt-right">0</td><td class="dt-right">0</td><td class="dt-right">0</td></tr></tbody></table></div>
+<h4 id="readme-files">README Files</h4>
+<p>README files are a way to document the contents and structure of a
+folder, helping users locate the information they need. You can use a
+README to document changes to a repository, and explain how files are
+named. Please consider adding a README to each repository or including
+‘README’ in the name of your overview document.</p>
+</div>
+</details>
+</div>
+<h2 id="fine">Fine <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag fine">Fine</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>All papers that appeared to report data about people or animals that
+need an ethics statement contained one.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(12)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper appears to report data that the authors collected from
+people or animals, and it has an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>The sample comprised 51% female participants, with a mean age of 33.5
+years (SD = 14.4).</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>The original study was conducted in accordance with the Declaration
+of Helsinki.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 81 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 81 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 81 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>both serve as members of the Editorial Board of Intelligence.</p>
+<p>During the preparation of this work, the authors used Claude Opus 4.5 and 5.5 (Anthropic) for proofreading and language editing and for assistance in writing and revising parts of the R and Python syntax. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.</p>
+<h3>Highlights</h3>
+<p>• LLM predictions can support item screening in test development • Recent proprietary LLMs predict difficulty well without fine-tuning (r = .76-.81) • Useful predictions of item discrimination require fine-tuning (up to r = .56) • Including response options improves predictions beyond the item stem • Fine-tuned open-weight models also yield useful predictions</p>
+<h3>Predicting Difficulty and Discrimination of Knowledge Items Using AI Models</h3>
+<p>High-stakes ability tests such as the SAT or GRE require a continuous supply of new items to maintain test integrity (e.g., Scharfen et al., 2018). Efficient test construction, in turn, depends on accurate estimates of key item parameters-most notably item difficulty and discrimination-to assemble forms that meet predefined measurement specifications (e.g., van der Linden, 2005). Traditionally, obtaining these parameter estimates necessitates largescale pilot administrations, which are both costly and time-consuming. For decontextualized tests, however, parameter prediction based on formal item characteristics represents a viable alternative. In fluid intelligence tasks-such as matrix reasoning-systematic variation in construction rules has been shown to explain substantial variance in item difficulty (e.g., Hornke &amp; Habon, 1986; Schroeders &amp; Walter, 2026), thereby reducing the need for extensive empirical calibration and facilitating principled item generation. In contrast, for knowledgebased items, comparable structural predictors are still lacking, and attempts to infer them using natural language processing (NLP) and machine learning (ML) methods have shown limited and inconsistent success so far (Ha et al., 2019; Qiu et al., 2019).</p>
+<p>In the present study, we explore whether artificial intelligence (AI) models, specifically recent large language models (LLMs), can help address this challenge in the construction of contextualized tests by inferring item parameters from item text. LLMs excel at processing complex textual content and have demonstrated strong performance on knowledge-based assessments, including the SAT (Tan et al., 2024), the Uniform Bar Examination (Martínez, 2025; OpenAI et al., 2024), reading comprehension tasks (Jain et al., 2025), and university admission exams (Nunes et al., 2023). However, most prior work has focused on models&#x27; ability to solve test items rather than to predict human response behavior.</p>
+<p>Their capacity to predict human performance and, thus, psychometric item characteristics remains largely unexplored. We therefore investigate whether LLMs can accurately predict difficulty and discrimination of declarative knowledge items. The overarching objective is to evaluate whether such predictions are sufficiently strong to streamline the test construction process by supporting preliminary item screening and pre-sorting, thereby reducing the need for expensive and lengthy pilot testing.</p>
+<h3>Item Parameter Prediction in Ability Tests and Its Challenges</h3>
+<p>Item parameter prediction refers to the attempt to infer psychometric item properties from item attributes rather than relying solely on empirical calibration. In this approach, a prediction model is trained on items with known item attributes such as construction rules, required cognitive operations, or linguistic features (e.g., Embretson &amp; Kingston, 2018; Hornke, 2002; Irvine &amp; Kyllonen, 2002). The model can then be applied to new items to obtain provisional or preliminary parameter estimates before or in addition to pilot testing.</p>
+<p>Accurate parameter prediction offers substantial efficiency gains (e.g., Ulitzsch et al., 2026).</p>
+<p>It can reduce the cost and scope of empirical testing, facilitate the targeted development of items that meet predefined specifications (e.g., target difficulty range, linguistic complexity and content coverage), and support the development of large-scale item pools using automatic item generation (e.g., Arendasy &amp; Sommer, 2012; Embretson &amp; Kingston, 2018; Sommer &amp; Arendasy, 2025). In current practice, predicted parameters generally complement rather than substitute empirical calibration; however, when sufficiently informative, they can substantially reduce the number of items or the number of participants required to achieve sufficient confidence in estimates after pilot testing (McCarthy et al., 2021; Ulitzsch et al., 2026).</p>
+<p>Item parameter prediction is associated with several challenges. First, training such models requires a sufficiently large and heterogeneous item pool. While a sufficient calibration sample size is needed for stable parameter estimation (Jiang et al., 2016; Schroeders &amp; Gnambs, 2025), the generalizability of prediction models depends primarily on the number and diversity of items in the training set, an aspect that is often neglected. Many studies report large amounts of explained variance in item difficulty (e.g., Blum et al., 2016; Newstead et al., 2006; Preuß &amp; Preckel, 2025; Primi, 2014)-but these results are often derived from models trained on small item pools with large sets of predictors (see also Schroeders &amp; Walter, 2026). In addition, model performance is commonly evaluated on the same items that were used for model estimation, without out-of-sample validation, which increases the risk of overfitting (e.g., Yarkoni &amp; Westfall, 2017). In practice, this challenge can be addressed either by substantially increasing the number of training items-for example, in large-scale or gamified assessments (e.g., Achaa-Amankwaa et al., 2026)-or by constraining model complexity through regularization of predictor sets and rigorous crossvalidation procedures (de Rooij &amp; Weeda, 2020).</p>
+<p>Second, the nature of the ability domain substantially affects the feasibility and precision of parameter prediction. In reasoning tests, item construction rules and underlying cognitive operations can often be formally specified and operationalized as predictors (e.g., Carpenter et al., 1990; Gühne et al., 2021; Johnson-Laird, 1983; Schroeders &amp; Walter, 2026), whereas for knowledge-based tasks, suitable predictors are less transparent and depend on cultural differences (Watrin et al., 2023). Accordingly, test construction in reasoning focused predominantly on item difficulty, while item discrimination received comparatively little attention. This is partly a consequence of the mechanistic nature of such tasks: when item difficulty is primarily determined by a small number of formally specifiable attributes (e.g., type and number of rules), items that match in difficulty tend to discriminate similarly and are largely interchangeable, leaving little need to predict discrimination separately (cf. Spearman&#x27;s &quot;indifference of the indicator&quot;, 1927, p. 197). However, in context-dependent tasks such as vocabulary or knowledge assessments, items cannot simply be reduced to formal construction rules (see also Schroeders, 2026). Their psychometric properties depend on numerous lexical, semantic, and experiential features that cannot be fully standardized in advance, and items with similar difficulty may still differ markedly in discrimination. This makes both parameters important targets for prediction in test development. Taken together, for many types of ability assessments, both item difficulty and discrimination should be considered in item selection and evaluation, because they jointly determine item quality and should not be interpreted in isolation, whether from a classical test theory or an item response theory perspective.</p>
+<p>Third, response format and quality of distractors affect item characteristics such as difficulty and discrimination. Open-ended questions requiring active recall are typically more demanding than multiple-choice questions, which allow test-takers to rely on recognition or familiarity-based guessing (Goecke et al., 2022; Hohensinn &amp; Kubinger, 2011). Moreover, plausibility of distractors of multiple-choice questions affects item difficulty, as partial knowledge enables test-takers to eliminate implausible response options 1 (Diedenhofen &amp; Musch, 2017; Lau et al., 2011). Thus, considering the response format and the response options is relevant for an accurate difficulty and discrimination prediction, as response options provide informative cues that support above-chance responding even when essential item stem information is unavailable (Hartung et al., 2017).</p>
+<h3>Item Difficulty Prediction Along the Decontextualized-Contextualized Continuum</h3>
+<p>If cognitive abilities are arranged along a continuum ranging from decontextualized to contextualized abilities (see Figure 1), working-memory capacity-as the limiting factor of fluid intelligence (Oberauer et al., 2005)-anchors the decontextualized end, whereas factual knowledge occupies the opposite pole (Schroeders, 2026). At the decontextualized end of the continuum, item difficulty is largely driven by the structural complexity of the underlying cognitive operations and the amount of working memory required for their execution (Wilhelm, 2005). From the perspective of predicting item properties, reasoning tasks such as figural matrices can accordingly be modeled by specifying the type and number of rules involved (e.g., addition, subtraction, or shifting of elements). Such rule-based decompositions are often reported to account for a substantial proportion of variance in difficulty (e.g., Hornke &amp; Habon, 1986; Zorowitz et al., 2024). Comparable features have been discussed for numerical reasoning, where predictors formalize the underlying numerical patterns or operations (Sun et al., 2019), and for verbal reasoning, where they encode the logical or semantic relations between propositions (Gühne et al., 2021).</p>
+<p>Tasks located in the midrange of the decontextualized-contextualized continuum integrate reasoning processes with domain-specific knowledge embedded in texts, tables, and figures. For example, reading comprehension tasks and typical large-scale educational tasks (e.g., PISA items) require examinees to process textual or discontinuous information while simultaneously drawing on relevant background knowledge (e.g., OECD, 2019; Schroeders et al., 2010). Depending on the individual and the item, successful solution strategies may rely more heavily on abstract reasoning processes or on prior knowledge. Because essential information is provided within the item stem, linguistic features-including the readability and syntactic complexity of the text-constitute relevant predictors of item difficulty.</p>
+<p>Empirical investigations of reading-comprehension tasks report moderate levels of explained variance when item difficulty is predicted from linguistic properties (such as lexical demand or syntactic complexity, e.g., Gorin &amp; Embretson, 2006; Štěpánek et al., 2023). This suggests that linguistic features, together with proxies for task demands (e.g., inference and integration requirements reflected in passage-option similarity and distractor plausibility), can explain a meaningful share of difficulty variance-although the cognitive operations are harder to formalize than the construction rules available for decontextualized reasoning tasks.</p>
+<p>At the contextualized end of the continuum, crystallized intelligence encompasses both vocabulary and declarative factual knowledge (Schroeders, 2026). For vocabulary items, Schroeders and Achaa-Amankwaa (2026) showed that item difficulty can be explained by word usage frequency and word length to about 61%. For declarative knowledge items, however, reliable predictors remain scarce. In the context of medical exam questionscombining domain-specific knowledge with some reasoning-feature-based approaches using embeddings and linguistic properties have yielded poor results, explaining only about 10% variance of difficulty parameters (Ha et al., 2019). Conversely, data-driven approaches using neural networks with item text as input achieved a higher accuracy for such questions (R² ≈ .45, Qiu et al., 2019). These findings suggest that models capable of learning context-sensitive semantic representations may be more beneficial than feature extraction for contextualized knowledge items, although corresponding prediction results for typical factual knowledge items remain limited. Given their deep semantic processing capabilities and strong performance on standardized knowledge-based assessments (e.g., Tan et al., 2024; OpenAI et al., 2024), large language models are a natural candidate for predicting item difficulty and discrimination for knowledge-based items from item text.</p>
+<h3>Approaches to Use LLMs in the Prediction of Item Difficulty</h3>
+<p>In the context of AI-assisted psychological and educational assessment, LLMs are increasingly explored as scalable, economic tools to complement traditional test development (Brickman et al., 2025; Dumas et al., 2025). Current methodological approaches to LLMbased item parameter prediction broadly fall into three categories 2 : First, LLMs can be used for direct prediction of item difficulty from item content, including multimodal inputs such as text or images, either via prompting or task-specific fine-tuning (e.g., Li et al., 2025; Li et al., 2026; Razavi &amp; Powers, 2026). Second, they can serve to extract features, providing representations that are subsequently used in supervised prediction models (e.g., Achaa-Amankwaa et al., 2026; Razavi &amp; Powers, 2026). Third, LLMs may be used to simulate 2 These categories are not mutually exclusive, and some studies combine elements of more than one approach. For instance, LLM-generated responses, reasoning steps, or other auxiliary representations may be used as input for downstream prediction models or fine-tuning procedures (e.g., Dueñas et al., 2024; Feng et al., 2025; Rogoz &amp; Ionescu, 2024), whereas other studies compare multiple methodological approaches (e.g., Li et al., 2025; Razavi &amp; Powers, 2026).</p>
+<p>human test-takers, enabling the derivation of item parameters from synthetic responses (e.g., Dueñas et al., 2024; Liu et al., 2025; Maeda, 2025).</p>
+<p>Across approaches, empirical findings are mixed and difficult to compare, as studies rely on different and not directly comparable metrics. For example, in K-5 reading and mathematics assessments, the correlation between LLM-predicted and empirically estimated item difficulties varied considerably across grade levels (r ≈ .13-.77) and was likely inflated by including grade-level information in prompts (Razavi &amp; Powers, 2026). Using LLMextracted features into downstream machine-learning models improved accuracy for these items, but required manual feature engineering and domain expertise (Razavi &amp; Powers, 2026). For items from the United States Medical Licensing Examination (USMLE), difficulty prediction generally performed poorly across prompting-and feature-based approaches (Li et al., 2025; Rogoz &amp; Ionescu, 2024; Yaneva et al., 2024). On a more general stance, even stateof-the-art LLMs using zero-shot or persona prompting (see Schulhoff et al., 2025, for a taxonomy on prompting) achieved only moderate difficulty predictions (average Spearman&#x27;s ρ ≤ .51; Li et al., 2026).</p>
+<p>Performance was poorest in knowledge-intensive domains (e.g., medical expert knowledge), and there is limited evidence that increasing model size yields consistent improvements (Li et al., 2026). Simulation-based approaches, which require the generation of synthetic response data before psychometric parameters can be derived, have shown that synthetic data can capture some psychometric patterns in college algebra and English grammar tasks, but do not yet fully reproduce the variability observed in human samples (Liu et al., 2025; Maeda, 2025). Evidence on item discrimination remains scarce. For reading comprehension items, both direct zero-shot predictions and discrimination estimates derived from simulated responses of 42 LLMs correlated only weakly with empirical item discrimination (Spearman&#x27;s ρ ≤ .26; Chen et al., 2026).</p>
+<p>These findings underscore a key limitation of current LLM-based approaches to item parameter prediction: generic, pretrained LLMs are not adapted to the specific target populations and content domains for which test items have been developed. Psychometric parameters depend on the target population which can vary in age, educational background, ability distribution, and cultural context. In contrast, pretrained LLMs are trained on large, heterogeneous corpora drawn from web pages, books, news articles, forums, and other publicly available text sources that do not correspond to a clearly defined examinee population. Consequently, accurate parameter prediction without sample-or domain-specific adaptation remains challenging, particularly for contextualized, knowledge-focused items, for which difficulty in human participants depends strongly on cohort-specific exposure and life experiences (Altgassen, Hartung, et al., 2026; Schroeders et al., 2021). Fine-tuning of these generic models offers a principled solution by adjusting model parameters using empirically calibrated items from a defined target population (Devlin et al., 2019). By aligning the model&#x27;s internal representations with observed response data, fine-tuning introduces population specificity into the prediction process. Given that even small fine-tuned encoder models have shown a slight predictive advantage over large LLMs prompted with different strategies (Li et al., 2025), fine-tuning state-of-the-art LLMs should yield additional gains by providing population-specific parameter estimates without extensive prompt engineering or manual feature construction. However, such gains depend on the availability of sufficiently large and representative training datasets, as fine-tuning itself requires substantial amounts of calibrated item-response data.</p>
+<h3>The Present Study</h3>
+<p>The objective of this study was threefold. First, we examined if LLMs can predict item difficulties and item-total correlations (as an index of discrimination) for declarative knowledge items from a comprehensive knowledge test. Specifically, we compared zero-shot predictions from GPT-4o, more recent proprietary models (e.g., GPT-6 Astra, Claude Fable 5.1 and 5.2), and open-weight models of different sizes (Kimi K3.1 Pro, Gemma 4 31B, and Gemma 4 E4B). To examine the benefits of fine-tuning, we also evaluated versions of GPT-4o, Kimi K3.1 Pro, and both Gemma 4 models fine-tuned on 1,713 knowledge items.</p>
+<p>Predictive performance for difficulty and discrimination was evaluated on an independent holdout sample of 534 items from the same knowledge domains. Second, we explored whether prediction accuracy depends on the informational input provided to the modelscomparing predictions based on the item stem alone versus those additionally incorporating response options-to clarify the role of contextual cues in automated item analysis. Third, we investigated if accurate fine-tuned predictions can be obtained from substantially smaller, more commonly available training sets by fine-tuning GPT-4o on 35, 70, 140 and 210 STEM items and evaluating predictions on a constant holdout set of 67 STEM items.</p>
+<h3>Method</h3>
+<h3>Sample and Data</h3>
+<p>The present study constitutes a secondary analysis of data from a smartphone-based cognitive ability study (for a detailed description of the study design, procedure and item construction, see Steger et al., 2019). Data were collected from 6,039 respondents from October 2016 to January 2019. The sample comprised 51% female participants, with a mean age of 33.5 years (SD = 14.4). Regarding educational background, 4.7% reported having no degree, 6.5% had a vocational-track school degree (Hauptschulabschluss), 20.4% had an intermediate-track school degree (Realschulabschluss), 31.2% had an academic-track school degree (Abitur), and 37.3% had a university degree. Participation was voluntary, and no compensation was provided. Participants received detailed information about the study and a consent form. The original study was conducted in accordance with the Declaration of Helsinki.</p>
+<h3>Measure</h3>
+<p>The declarative knowledge measure comprises 4,050 German-language items across 34 knowledge domains (≥ 100 items per domain). Items were administered using random assignment similar to the SAPA (Synthetic Aperture Personality Assessment) approach (Revelle et al., 2016), resulting in a massively missing completely at random (MMCAR) data structure. Because the resulting sparse response matrix renders latent variable modeling across the full item pool impractical, we used the proportion correct as an index of item difficulty and the part-whole corrected biserial item-total correlation as an index of item discrimination. Items with negative item-total correlations (n = 90) were recoded to zero to remain within the 0-100 scale specified in the LLM prompt.</p>
+<p>We applied exclusion criteria to retain only functional, text-based items suitable for comparable LLM processing. We excluded items that (a) included media (e.g., images, audio), (b) were unsolvable faking indicators (Steger et al., 2021), (c) belonged to domains with psychometric concerns (linguistics, education) or assessed current events knowledge (Achaa-Amankwaa et al., 2024), (d) were too easy (p &gt; .97) or at chance level (p &lt; .30; 4option guessing), or (e) were removed due to an item error (one item). This procedure resulted in a final pool of 2,534 items spanning 32 knowledge domains (see Table A1 in the Appendix). Each item in the final pool received responses from at least 348 test-takers.</p>
+<h3>Analytical Procedure</h3>
+<p>The item pool was divided into a training set (n = 1,713) for fine-tuning, a validation set (n = 287) for monitoring training progress, and an independent holdout set (n = 534) for evaluating final prediction accuracy. Item difficulty (proportion correct) was computed on the full response data prior to splitting, as it depends only on responses to the item itself. For item discrimination, we computed (part-whole corrected) biserial item-total correlations (rit) using a fixed aggregate score defined as each person&#x27;s proportion correct score across all training items they had answered. This approach accounts for the varying number of items answered per person in the MMCAR design. Aggregate scores were available for 5,920 respondents, who had answered at least one training item (Mdn = 26, IQR = 12-109). The remaining 119 respondents had answered no training items and were therefore excluded from the calculation of item discrimination, which was based on 348 to 684 respondents per item. 3 The aggregate score was computed across all domains, assuming unidimensionality of gc at the aggregate level (Schroeders et al., 2021), and thus provides a common reference point across knowledge domains. Accordingly, item discrimination reflects an item&#x27;s association with the aggregate knowledge composite rather than with performance in a specific lower-order knowledge domain. For training items, we applied a part-whole correction by removing the focal item from the aggregate score before computing the biserial correlation. For the 171 respondents who had answered only one training item, no part-whole corrected aggregate score was computed, and their response to that item was excluded. For validation and holdout items that were not part of the aggregate score, the biserial correlation was computed against the fixed aggregate score directly. The strict separation of training and validation/holdout item samples avoids information leakage.</p>
+<h3>Prediction Models</h3>
+<p>To examine the effects of fine-tuning to a specific target population and informational input on prediction accuracy, we compared two prediction methods (zero-shot vs. fine-tuned) and two input formats (item stem only vs. full item including response options) across several LLMs. Zero-shot predictions were obtained from GPT-4o, GPT-6 Astra, three Claude models (Fable 5.1, Fable 5.2, and Opus 5.5), and three open-weight models (Kimi K3.1 Pro, Gemma 4 31B, and Gemma 4 E4B). In the zero-shot conditions, we used the models without any taskspecific training data, using only prompt-based task instructions and contextual information about the target population. In the fine-tuned conditions, GPT-4o, Kimi K3.1 Pro, and both 3 Requiring at least 10 or 30 answered training items yielded discrimination values that correlated at r = .99 and .98 with the original values, and the holdout correlations of the fine-tuned models changed by at most .01.</p>
+<p>Gemma models were adapted using labeled training data that paired item wording with the corresponding empirically observed item parameters. Separate models were fine-tuned for item difficulty and item discrimination. The full 2 × 2 design crossing prediction method and input format was implemented for GPT-4o and both Gemma models. Kimi K3.1 Pro was evaluated using full items only due to the costs of hosted fine-tuning and the observed benefits of including response options, whereas GPT-6 Astra and the Claude models were evaluated zero-shot only because fine-tuning was unavailable (see Table 1 for all conditions).</p>
+<p>Fine-tuning, prompting and model configurations are described in more detail in the online supplement (see Supplementary Note 1).</p>
+<h3>Prediction and Evaluation Metrics</h3>
+<p>For each condition, all items were assessed across 16 independent iterations. Within each iteration, items were randomly shuffled and presented in disjoint blocks of 15 items. We did not fix the temperature to zero, so that each prediction still produced a stochastic solution.</p>
+<p>The final prediction per item was the mean across all 16 iterations, thereby mitigating the influence of outliers. Both parameters were predicted on a 0-100 scale and rescaled to 0-1 for all analyses. For discrimination, negative empirical correlations had been recoded to zero prior to scaling, so both predicted and observed values ranged from 0 to 1.</p>
+<p>Predictive accuracy was evaluated on the independent holdout set using Pearson&#x27;s r and its square (r²) between predicted and observed values as easily interpretable metrics of rank-order accuracy. To assess absolute prediction accuracy, we additionally computed the out-of-sample coefficient of determination (𝑅𝑅2 = 1 -SSE/SST, using the observed holdout mean as the reference). RMSE and MAE are reported as additional indicators of absolute prediction error in Table 1 and Table S1 in the online supplement, respectively. For the screening analysis, we computed the area under the receiver operating characteristic curve (AUC). Thresholds for flagging items were selected on the validation set by maximizing Youden&#x27;s index (sensitivity + specificity -1) and then applied to the holdout set. To benchmark prediction precision against traditional item piloting, we fitted a Bayesian errorsin-variables model in brms (Bürkner, 2017; for a comparable application, see Hommel &amp; Arslan, 2025; and Supplementary Note 2 for more details).</p>
+<p>We made our analysis code publicly available on Dataverse</p>
+<h3>Results</h3>
+<p>The final item pool comprised 2,534 items spanning 32 knowledge domains. The item pool was divided into a training set (n = 1,713) for fine-tuning, a validation set (n = 287) for monitoring training progress, and an independent holdout set (n = 534) for evaluating final prediction accuracy. No systematic differences across subsets were observed that could impact model prediction performance. Raw part-whole corrected item-total correlations in the holdout sample ranged from r = -.16 to .83 (M = .28, SD = .16); after recoding negative values to zero to match the prompt, the transformed discrimination criterion ranged from 0 to .83 (M = .28, SD = .16). This recoding affected 90 of 2,534 items (3.55%) across the full pool, with similar rates across subsets (fine-tuning: 3.65%; holdout: 3.18%). No domain in the holdout sample contained more than three affected items. 4 Item difficulty in the holdout sample ranged from .30 to .97 (M = .66, SD = .19). Descriptive statistics across samples can be found in Table A1 in the Appendix.</p>
+<h3>Predictive Performance</h3>
+<p>To address whether LLMs can reliably predict item difficulties and item-total correlations, we compared the performance of generic models (i.e., zero-shot) with fine-tuned versions (see Table 1). Predictive performance differed substantially between the two item parameters. For item difficulty, the more recent proprietary models already achieved high predictive accuracy in the zero-shot condition (r = .76-.81; 𝑅𝑅2 = .56-.66 with complete item information), comparable to the fine-tuned GPT-4o model. For item discrimination, however, zero-shot predictions were consistently poor (r ≤ .37; 𝑅𝑅 2 &lt; 0 across all models). Fine-tuning improved predictions of both item parameters across all four fine-tuned models when complete item information was provided, particularly for item discrimination (r = .37-.56; 𝑅𝑅2 = .10-.28).</p>
+<p>Figure 2 illustrates this pattern for predicted item difficulty and item-total correlation for GPT-4o under different prediction methods and information contained in the prompt (see Figure S1 in the online supplement for corresponding results with Gemma 4 31B). The finetuned GPT-4o model with complete item information (Panels G/H) achieved correlations of r = .79 (SE = .03) for item difficulty and r = .56 (SE = .04) for item discrimination. The generic zero-shot model with the same prompt input (Panels C/D) yielded substantially lower correlations of r = .52 (SE = .04) and r = .30 (SE = .04). In terms of absolute accuracy, finetuning increased 𝑅𝑅 2 from .07 to .61 for difficulty and from -5.56 to .18 for discrimination.</p>
+<p>Thus, whereas the more recent proprietary models achieved comparable accuracy for item difficulty without fine-tuning, population-specific fine-tuning appears essential for obtaining useful predictions of item discrimination, although their accuracy remains limited. Including response options consistently improved predictions beyond the item stem alone, both for finetuned models (e.g., Panels G/H vs. E/F, r = .79 vs. .62 for difficulty; r = .56 vs. .48 for discrimination) and for item difficulty in the zero-shot models (e.g., r = .81 vs. .70 for Claude Fable 5.2). This pattern suggests that response options provide additional contextual cues enabling more accurate item parameter prediction (for similar findings, see Hartung et al., 2017).</p>
+<p>To examine whether the fine-tuned model generalizes beyond the training data, we compared the predictive performance of the best-performing fine-tuned GPT-4o model including the response options across the training, validation, and holdout subsets (see Figure 3). As expected, performance was highest in the training data (r² = .80 for difficulty, r² = .56 for discrimination), and decreased in the holdout sample to r² = .63 and r² = .32. A similar pattern was observed for Gemma 4 31B (difficulty: r² = .64 to .50; discrimination: r² = .33 to .25). Across knowledge areas, performance in the holdout sample varied modestly, with r² values for difficulty ranging from .60 to .68 and for discrimination ranging from .25 to .44. However, these differences did not suggest a robust pattern favoring specific knowledge areas (see Table S2 in the online supplement for more details). These findings suggest that the finetuned models capture a broadly general mapping between knowledge-item content and psychometric parameters that generalizes to previously unseen items within a given set of knowledge domains that was also represented in the training data.</p>
+<p>Despite these overall positive results, systematic prediction biases are evident, particularly for item discrimination (Figure 2). All zero-shot models overestimated item discrimination (bias = .15 to .36), with zero-shot predictions often clustering in a narrow band around the scale midpoint regardless of the empirical item value (e.g., GPT-4o; Panels B, D).</p>
+<p>Fine-tuning reduced this bias substantially (to .06 or less), yet range restriction remained (SD of the predictions = .08-.13 vs. .16 for the observed values): even the fine-tuned models (e.g., Panel H) rarely predicted extreme values, particularly at the lower end of the discrimination scale. These patterns indicate that while fine-tuned LLM-based predictions preserve the rank order of items reasonably well, their absolute calibration remains imperfect (see Table 1 and Table S1). While this bias may be less consequential for item discrimination, as item selection decisions often rely on rank ordering-that is, preferring higher-discriminating items-it remains important for applications requiring accurate parameter estimates, such as the construction of parallel test forms, where matching item parameters are essential.</p>
+<h3>Item Screening</h3>
+<p>To examine whether the predictions can support a preliminary screening of items, we evaluated how well one of the best-performing models for both item parameters (i.e., the finetuned GPT-4o model with complete item information) identified holdout items that were too easy (p &gt; .80) or weakly discriminating (𝑟𝑟 𝑖𝑖𝑖𝑖 &lt; .20). The predictions separated too-easy items well (AUC = .91) and weakly discriminating items moderately (AUC = .77), with similar results for alternative cutoffs (AUC = .85-.93 and .72-.83; see Figure S2 in the online supplement for the corresponding AUC and ROC curves). Using the prediction thresholds determined on the validation items, screening reduced the share of too-easy items from 30% to 7% and of weakly discriminating items from 31% to 16% among the retained holdout items. However, approximately one quarter of otherwise acceptable items were also flagged.</p>
+<p>In comparison, screening based on domain-specific mean item parameters reduced these shares by only about four percentage points (see Table S3 in the online supplement for all classification rates). Thus, the predictions may help improve the composition of item pools before piloting, particularly for item difficulty.</p>
+<h3>Prediction Uncertainty and Pilot-Equivalent Sample Sizes</h3>
+<p>To benchmark prediction precision against the information gained from traditional item piloting, we compared the conditional prediction error of the fine-tuned models with complete item information (GPT-4o, Kimi K3.1 Pro, Gemma 4 31B) to the expected sampling error of pilot studies with different sample sizes (Figure 4). The colored curves show the standard deviation of the residuals of each model&#x27;s predictions, 𝜎𝜎 �(𝑥𝑥), after accounting for sampling noise in the empirical criterion, whereas the grey curves represent reference SEs expected from pilot studies of varying sample sizes. For item difficulty (Panel A), the prediction error 𝜎𝜎 �(𝑥𝑥) is smallest at both extremes of the difficulty range, where it is comparable to the sampling error of pilot studies with roughly n ≈ 25-50 per item, and larger for items in the mid-range. This pattern is practically relevant, as item screening and preselection often target these regions-both to identify items outside a desired difficulty range and to retain items that differentiate at the boundaries of the ability distribution. For item discrimination (Panel B), 𝜎𝜎 �(𝑥𝑥) falls between the reference curves for pilot studies of moderate sample sizes (approximately n ≈ 75-200) for most items. This result may appear surprising given the lower predictive performance for discrimination, but reflects the substantially larger sampling variability of biserial correlations (i.e., item discrimination) than proportion correct (i.e., item difficulty) in small samples (see Supplementary Note 2). Thus, when both item parameters are considered, the pilot-equivalent sample size is largely determined by the prediction precision for item discrimination.</p>
+<h3>Training-Set Size and Predictive Performance</h3>
+<p>To examine how much domain-specific data is required for effective fine-tuning, we used items from four STEM-domains-physics, technology, mathematics, and statistics (n = 320). From this subset, we held out a fixed set of 67 items for evaluation, stratified by domain, and fine-tuned separate GPT-4o models on training sets of increasing size (approximately n = 35, 70, 140, 210; see Figure S3 in the online supplement). 5 For item difficulty, predictive performance increased from n = 35 to 70, and 140 (r² = .32, .42, and .51), indicating that meaningful gains can be achieved with relatively limited domain-specific calibration data. At n = 210, performance did not improve further (r² = .40), which may reflect sampling variability in the small holdout (n = 67) and variation across single finetuning runs using separately sampled training sets. For item discrimination, the smallest training set was insufficient (r² ≈ .00 at n = 35), whereas n = 70 already yielded usable predictions (r² = .24), with similar performance for larger training sets (r² ≈ .29-.30). Overall, the results suggest that fine-tuning is feasible with approximately 70 domain-specific items, although larger training sets did not improve performance consistently.</p>
+<h3>Discussion</h3>
+<p>The present study investigated whether LLMs can predict item difficulty and discrimination for declarative knowledge items-a task that is located at the contextualized end of the ability continuum where traditional feature-based prediction approaches have shown limited success (e.g., Ha et al., 2019). Overall, predictive performance differed substantially between the two item parameters. Recent proprietary models without fine-tuning and the larger fine-tuned models predicted item difficulty similarly well (r = .76-.81). For item discrimination, however, zero-shot predictions were consistently poor (𝑅𝑅 2 &lt; 0 across all models), whereas fine-tuning substantially improved the predictions across LLMs (𝑅𝑅2 = .10-.28). These findings suggest that population-specific adaptation using empirical data is essential for obtaining meaningful predictions of item discrimination for knowledge-based items. Nonetheless, there was systematic bias in the predictions, particularly evident in the range restriction and overestimation of item discrimination, suggesting that current LLMbased predictions preserve rank ordering more dependably than absolute calibration. Notably, the prediction results are promising given that, unlike decontextualized reasoning tasks, the construction of knowledge items lacks unequivocal and explicable construction rules, and their psychometric properties are shaped by cultural exposure, educational background, and the interplay of semantic content and response format (Altgassen, Hartung, et al., 2026; Schroeders, 2026; Schroeders et al., 2021; Watrin et al., 2023). Prediction accuracy further improved when response options were included in addition to the questions, suggesting that distractors play a particularly important role in item construction for contextualized measures (but see also Hartung et al., 2017). This aligns with evidence indicating that differences in distractor quality can meaningfully affect item difficulty, reliability, and validity (Diedenhofen &amp; Musch, 2017; Penfield, 2008). Taken together, the current findings support the conclusion that fine-tuned LLMs can meaningfully assist the construction of declarative knowledge tests through preliminary item screening and pre-sorting, but at the same time they cannot (yet) replace empirical pilot testing.</p>
+<p>Whether and how LLM-based predictions should be integrated into test construction depends on the intended use case and the required level of precision. For large item pools, fine-tuned LLMs-even with moderate accuracy-can help identify items outside a target difficulty range, flag potentially low-discriminating items, and sort candidates for subsequent piloting. In our screening analysis, removing the items flagged by the fine-tuned GPT-4o model reduced the share of too-easy items from 30% to 7% and the share of weakly discriminating items from 31% to 16%, although about a quarter of acceptable items were flagged as well. Predictions of item discrimination were less accurate than those of item difficulty and showed systematic bias. Nonetheless, they may still be useful for pre-selecting items, as selection decisions often depend more on the relative ordering than on exact point estimates. Moreover, item discrimination is also estimated less precisely in small pilot samples (see Figure 4). In contrast, for applications that require precise absolute estimationsuch as parallel test assembly (van der Linden, 2005)-empirical calibration with adequate sample sizes remains indispensable. Even so, LLM-based predictions may also serve as informative priors in Bayesian calibration frameworks, potentially reducing calibration sample requirements (Ulitzsch et al., 2026). The balance between LLM-based prediction and empirical pilot testing will ultimately depend on the precision demands of the intended application as well as the costs and resources available for empirical calibration (Zimmer et al., 2024). 6 Model choice also entails trade-offs in reproducibility, accessibility, and computational requirements (Hussain et al., 2024). Relying on proprietary models creates dependence on providers&#x27; decisions (Palmer et al., 2024), as illustrated by OpenAI&#x27;s retirement of GPT-4o in January 2027, which also ends access to our fine-tuned GPT-4o models (OpenAI, 2026). Open-weight models offer greater control over fine-tuning and deployment, although their computational requirements and performance differ substantially. Smaller models such as Gemma 4 can be fine-tuned and run locally, albeit with somewhat lower predictive performance. Kimi K3.1 Pro, by contrast, performed comparably to finetuned GPT-4o, but practical deployment requires data-center-scale computing resources, because its quantized model weights alone occupy approximately 1.6 TB (Moonshot AI, 2026). For externally hosted open-weight models, retaining the fine-tuned adapter weights may facilitate migration between providers. Thus, model selection involves balancing predictive performance with computational requirements, long-term accessibility, transparency, security of items, and reproducibility.</p>
+<h3>Limitations</h3>
+<p>Several limitations warrant consideration. First, LLM-based predictions are derived exclusively from item text and cannot account for administration-related factors that also influence empirical item parameters. For example, item position can shift difficulty and discrimination estimates depending on where an item appears in the test (Albano et al., 2019; Nagy et al., 2019; Rose et al., 2019), test-taking disengagement and rapid guessing introduce additional noise into empirical parameters (Kuang &amp; Sahin, 2023; Wise &amp; DeMars, 2006), and time pressure can induce local dependence among items (Douglas et al., 1998). These contextual influences set an upper bound on the performance of text-only prediction models, unless administration-and response-process variables can be specified in sufficient detail and incorporated as additional predictors.</p>
+<p>Second, although the present item pool is comparatively large by the standards of knowledge test research (see also Edelsbrunner et al., 2025), the number of calibrated items per domain in the training set remains limited, which likely contributes to the observed range restriction at both extremes of the difficulty and discrimination distributions. Whether substantially larger or more heterogeneous training sets-for instance from large-scale or gamified assessments (Achaa-Amankwaa et al., 2026)-would alleviate these biases is an interesting open question. Although the models generalized to new items within the broad set of 32 knowledge domains represented in the training data, it remains unclear whether this performance extends to previously unseen domains or different target populations. Moreover, because the massively missing data design did not permit estimation of IRT parameters, we relied on manifest item indices, which are subject to measurement error and thus limit attainable prediction precision.</p>
+<p>Third, a general concern in research using AI models that should always be kept in mind is the risk of data leakage. Data leakage in pretrained LLMs, for example, occurs when information from the holdout sample (e.g., statistical characteristics) is already contained in the model&#x27;s pretraining data, thereby artificially inflating performance estimates. In the present study, neither the knowledge items nor their psychometric indices were publicly available, which mitigates this concern. For similar future applications, however, embargoed benchmark datasets will be important to ensure that reported prediction gains reflect genuine generalization rather than training data contamination.</p>
+<h3>Outlook and Future Avenues</h3>
+<p>The present findings open several avenues for future research. First, an alternative to the direct prediction approach pursued here is the use of LLMs to simulate test-taker responses that are then used to derive item parameters (e.g., Liu et al., 2025; Maeda, 2025).</p>
+<p>These silicon samples have the advantage that pre-calibrated training items are not required and the disadvantage that they introduce an additional step to obtain parameter estimates. It remains an open question which approach yields more accurate item-level predictions for cognitive ability tests in general and for language-heavy knowledge tasks in particular.</p>
+<p>Moreover, given that our findings demonstrate a clear advantage of fine-tuning over prompting-based strategies, especially for item discrimination, it warrants investigation whether silicon sampling approaches-which typically rely on persona prompting or ensembles of models with different capability levels to approximate human ability distributions (Liu et al., 2025; see Schulhoff et al., 2025, for a taxonomy)-would similarly benefit from population-specific fine-tuning rather than prompt engineering alone.</p>
+<p>Second, future progress in LLM-assisted prediction of item parameters will likely depend not only on more sophisticated models, but also on better training resources. In particular, the field would benefit from larger shared item sets with their associated statistical parameters, ideally spanning multiple domains, test formats, and populations varying in age and cultural background. Such resources-similar in design to the ICAR project (Condon &amp; Revelle, 2014; Dworak et al., 2021)-could support population-specific fine-tuning and improve generalization across different settings. At the same time, these repositories should include protected evaluation subsets to minimize contamination and allow unbiased benchmarking of LLM-based methods, as illustrated by initiatives such as Humanity&#x27;s Last Exam (Center for AI Safety et al., 2026).</p>
+<h3>Conclusion</h3>
+<p>The present study demonstrated that LLMs can predict item difficulty and discrimination for declarative knowledge items with meaningful accuracy. Recent proprietary models predicted item difficulty well even without fine-tuning, whereas useful predictions of item discrimination required population-specific fine-tuning. Including response options further improved predictive accuracy, suggesting that distractors play an important role beyond the item stem. Although the observed precision does not yet meet the requirements of high-stakes calibration, it appears sufficient to support preliminary item screening and presorting in the test development process-thereby potentially reducing the scope of subsequent empirical pilot testing. As AI capabilities continue to advance, the integration of such prediction-based approaches into psychometric practice holds considerable promise. Cognitive Tasks on a Decontextualized-Contextualized Continuum Figural Reasoning Verbal Reasoning Reading Comprehension Advanced Placement Exams Factual Knowledge Working Memory Capacity Numerical Reasoning SAT-Type Reasoning Large-Scale Achievement Tests Medical Licensing Exam Vignettes (e.g., USMLE) Vocabulary Knowledge Note. Mean Estimate = Averaged predicted difficulty or discrimination across 16 iterations. The plot illustrates the prediction performance for difficulty (proportion correct) and discrimination (item-total correlation) for a fine-tuned GPT-4o model, prompted with the full item, including response options. Performance is quantified by an r² calculated based on Pearson-correlations between the predicted and empirical values and the absolute performance with 𝑅𝑅2 = 1 -SSE/SST, relative to the observed mean of the respective item set. Note. The colored lines and ribbon show the posterior median and 95% credible interval of the conditional residual standard deviation 𝜎𝜎 �(𝑥𝑥)from a Bayesian errors-in-variables distributional regression predicting empirical item parameters from fine-tuned model based predictions. Grey curves show the expected sampling SE for empirical pilot studies with 𝑁𝑁 = 10-500. For item difficulty, 𝑆𝑆𝑆𝑆(𝑝𝑝, 𝑁𝑁) = �𝑝𝑝(1 -𝑝𝑝)/𝑁𝑁. For discrimination (part-whole corrected biserial item-total correlation), SE is computed using Soper&#x27;s (1914) approximation, evaluated at the median item difficulty 𝜌𝜌 = .67 (Panel B); see Jacobs and Viechtbauer (2017) for details. The plotting syntax was adapted from Hommel &amp; Arslan (2025).</p>
+<h3>Appendix</h3>
+<h3>Table A1</h3>
+<h3>Psychometric Properties by Knowledge Domain for the Fine-Tuning and Holdout Samples</h3>
+<p>N Items Difficulty Item-total r Domain Total FT HO M (SD) FT M (SD) HO Range HO M (SD) FT M (SD) HO Range HO Architecture 63 50 13 .61 (.20) .62 (.19) .33-.90 .25 (.16) .22 (.17) -.08-.48 Art 70 55 15 .60 (.21) .69 (.24) .32-.96 .27 (.18) .28 (.17) .01-.60 Biology 66 52 14 .65 (.21) .73 (.17) .34-.95 .29 (.17) .25 (.13) -.02-.48 Celebrities 68 54 14 .71 (.17) .70 (.18) .32-.94 .29 (.16) .34 (.19) .01-.83 Chemistry 88 69 19 .64 (.19) .62 (.22) .32-.95 .28 (.15) .19 (.16) -.07-.48 Computer Science 87 69 18 .65 (.20) .60 (.17) .33-.97 .30 (.15) .28 (.09) .09-.47 Economics 88 69 19 .67 (.19) .64 (.17) .34-.94 .34 (.16) .37 (.17) .12-.77 Environment 83 65 18 .69 (.19) .72 (.21) .31-.97 .27 (.17) .28 (.21) -.06-.76 Fashion 76 60 16 .70 (.17) .64 (.20) .33-.96 .24 (.15) .22 (.17) -.07-.45 Film &amp; TV 97 76 21 .67 (.19) .62 (.19) .34-.92 .23 (.15) .22 (.13) .02-.51 Finance 75 59 16 .68 (.21) .70 (.19) .43-.97 .24 (.16) .35 (.12) .19-.54 Geography 85 67 18 .76 (.16) .71 (.21) .35-.93 .34 (.16) .35 (.14) .05-.58 Health 78 62 16 .67 (.19) .74 (.18) .46-.96 .21 (.14) .25 (.16) .07-.58 History 86 68 18 .70 (.19) .78 (.11) .54-.93 .36 (.17) .44 (.10) .24-.58 Household 74 58 16 .68 (.19) .77 (.16) .37-.96 .16 (.15) .23 (.16) .06-.56 Law 72 57 15 .66 (.19) .68 (.20) .38-.96 .26 (.17) .20 (.13) .00-.48 Literature 94 74 20 .67 (.21) .63 (.20) .31-.95 .27 (.17) .28 (.17) -.03-.53 Mathematics 79 62 17 .67 (.19) .61 (.18) .35-.92 .28 (.12) .30 (.11) .16-.49 Medicine 65 51 14 .72 (.20) .73 (.18) .42-.97 .29 (.17) .32 (.14) .12-.58 Music 63 50 13 .66 (.20) .54 (.15) .36-.80 .25 (.13) .29 (.12) .05-.47 Nutrition 69 55 14 .72 (.20) .69 (.15) .48-.95 .24 (.12) .24 (.10) .09-.42 People &amp; Cultures 63 50 13 .66 (.19) .65 (.23) .35-.97 .28 (.16) .27 (.15) .06-.51 Philosophy 81 64 17 .61 (.20) .58 (.17) .30-.84 .29 (.17) .25 (.17) -.11-.50 Physics 87 69 18 .66 (.19) .71 (.16) .50-.94 .32 (.14) .30 (.14) .06-.60 Politics 81 64 17 .70 (.17) .70 (.17) .43-.97 .37 (.18) .40 (.15) .16-.70 Pop Culture 91 72 19 .69 (.18) .70 (.17) .37-.90 .20 (.13) .16 (.14) -.16-.38 Pop Music 94 74 20 .59 (.19) .62 (.16) .35-.93 .21 (.14) .24 (.13) .04-.53 Psychology 87 69 18 .57 (.19) .61 (.16) .32-.89 .24 (.16) .29 (.22) -.12-.65 Religion 77 61 16 .75 (.18) .73 (.22) .30-.97 .33 (.17) .32 (.18) .02-.63 Sport 93 73 20 .61 (.19) .60 (.23) .31-.93 .28 (.14) .27 (.15) -.06-.60 Statistics 68 54 14 .50 (.14) .49 (.12) .32-.70 .23 (.14) .20 (.08) .06-.37 Technology &amp; Engin. 86 68 18 .68 (.20) .67 (.21) .31-.97 .33 (.14) .28 (.16) -.03-.52</p>
+<p>Note. FT = Fine-Tuning sample, which is an aggregation of the training and validation set for a tidier table; HO = Holdout sample. Difficulty = proportion correct. Item-total r = part-whole corrected item-total correlation. Range column indicates raw values from the holdout sample only; negative values were set to 0 for all model targets and analyses. Difficulty ranges show minimummaximum values.</p>
+<h3>References</h3>
+<p>Achaa-Amankwaa, P., Steger, D., Wilhelm, O., &amp; Schroeders, U. (2024). Public events knowledge in an age-heterogeneous sample: Reminiscence bump or bummer? Psychology and Aging, 39(1), 72-87. https://doi.org/10.1037/pag0000786</p>
+<p>Achaa-Amankwaa, P., Walter, J., Hübner, V., Hübner, P., &amp; Schroeders, U. (2026). Modeling item difficulty in large-scale game-based cognitive ability assessment: An illustration using Wordle (Dxybj_v2). PsyArXiv. https://doi.org/10.31234/osf.io/dxybj_v2</p>
+<p>Albano, A. D., Cai, L., Lease, E. M., &amp; McConnell, S. R. (2019). Computerized adaptive testing in early education: Exploring the impact of item position effects on ability estimation. Journal of Educational Measurement, 56(2), 437-451. https://doi.org/10.1111/jedm.12215</p>
+<p>Altgassen, E., Hartung, J., Steger, D., Schroeders, U., &amp; Wilhelm, O. (2026). From school lessons to life lessons: School knowledge, life knowledge and their relation to biographical experiences. Intelligence, 116, Article 102007. https://doi.org/10.1016/j.intell.2026.102007</p>
+<p>Arendasy, M. E., &amp; Sommer, M. (2012). Using automatic item generation to meet the increasing item demands of high-stakes educational and occupational assessment. Learning and Individual Differences, 22(1), 112-117. https://doi.org/10.1016/j.lindif.2011.11.005</p>
+<p>Blum, D., Holling, H., Galibert, M. S., &amp; Forthmann, B. (2016). Task difficulty prediction of figural analogies. Intelligence, 56, 72-81. https://doi.org/10.1016/j.intell.2016.03.001</p>
+<p>Brickman, J., Gupta, M., &amp; Oltmanns, J. R. (2025). Large language models for psychological assessment: A comprehensive overview. Advances in Methods and Practices in Psychological Science, 8(3), 25152459251343582. https://doi.org/10.1177/25152459251343582</p>
+<p>Bürkner, P.-C. (2017). brms: An R package for Bayesian multilevel models using Stan. Journal of Statistical Software, 80(1), 1-28. https://doi.org/10.18637/jss.v080.i01</p>
+<p>Carpenter, P. A., Just, M. A., &amp; Shell, P. (1990). What one intelligence test measures: A theoretical account of the processing in the Raven Progressive Matrices Test. Psychological Review, 97(3), 404-431. https://doi.org/10.1037/0033-295X.97.3.404</p>
+<p>Center for AI Safety, Scale AI, &amp; HLE Contributors Consortium. (2026). A benchmark of expert-level academic questions to assess AI capabilities. Nature, 649, 1139-1146. https://doi.org/10.1038/s41586-025-09962-4</p>
+<p>Chen, H., Li, M., Wang, C., Liang, Y., Zhou, D., Jiao, H., &amp; Zhou, T. (2026). LLMs struggle to measure what distinguishes students of different proficiency levels: A study of item discrimination in reading comprehension assessment (arXiv:2606.18709). arXiv. https://doi.org/10.48550/arXiv.2606.18709</p>
+<p>Condon, D. M., &amp; Revelle, W. (2014). The international cognitive ability resource: Development and initial validation of a public-domain measure. Intelligence, 43, 52- 64. https://doi.org/10.1016/j.intell.2014.01.004</p>
+<p>de Rooij, M., &amp; Weeda, W. (2020). Cross-validation: A method every psychologist should know. Advances in Methods and Practices in Psychological Science, 3(2), 248-263. https://doi.org/10.1177/2515245919898466</p>
+<p>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. In J. Burstein, C. Doran, &amp; T. Solorio (Eds.), Proceedings of the 2019 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, Volume 1 (Long and Short Papers) (pp. 4171-4186). Association for Computational Linguistics. https://doi.org/10.18653/v1/N19-1423</p>
+<p>Diedenhofen, B., &amp; Musch, J. (2017). Empirical option weights improve the validity of a multiple-choice knowledge test. European Journal of Psychological Assessment, 33(5), 336-344. https://doi.org/10.1027/1015-5759/a000295</p>
+<p>Douglas, J., Kim, H. R., Habing, B., &amp; Gao, F. (1998). Investigating local dependence with conditional covariance functions. Journal of Educational and Behavioral Statistics, 23(2), 129-151. https://doi.org/10.3102/10769986023002129</p>
+<p>Dueñas, G., Jimenez, S., &amp; Ferro, G. M. (2024). UPN-ICC at BEA 2024 shared task: Leveraging LLMs for multiple-choice questions difficulty prediction. Proceedings of the 19th Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2024), 542-550. https://aclanthology.org/2024.bea-1.47/</p>
+<p>Dumas, D., Greiff, S., &amp; Wetzel, E. (2025). Ten guidelines for scoring psychological assessments using artificial intelligence. European Journal of Psychological Assessment, 41(3), 169-173. https://doi.org/10.1027/1015-5759/a000904</p>
+<p>Dworak, E. M., Revelle, W., Doebler, P., &amp; Condon, D. M. (2021). Using the international cognitive ability resource as an open source tool to explore individual differences in cognitive ability. Personality and Individual Differences, 169, 109906. https://doi.org/10.1016/j.paid.2020.109906</p>
+<p>Edelsbrunner, P. A., Simonsmeier, B. A., &amp; Schneider, M. (2025). The Cronbach&#x27;s alpha of domain-specific knowledge tests before and after learning: A meta-analysis of published studies. Educational Psychology Review, 37(1), Article 4. https://doi.org/10.1007/s10648-024-09982-y</p>
+<p>Embretson, S. E., &amp; Kingston, N. M. (2018). Automatic item generation: A more efficient process for developing mathematics achievement items? Journal of Educational Measurement, 55(1), 112-131. https://doi.org/10.1111/jedm.12166</p>
+<p>Feng, W., Tran, P., Sireci, S., &amp; Lan, A. S. (2025). Reasoning and sampling-augmented MCQ difficulty prediction via LLMs. In A. I. Cristea, E. Walker, Y. Lu, O. C. Santos, &amp; S. Isotani (Eds.), Artificial Intelligence in Education (pp. 31-45). Springer Nature Switzerland. https://doi.org/10.1007/978-3-031-98459-4_3</p>
+<p>Goecke, B., Staab, M., Schittenhelm, C., &amp; Wilhelm, O. (2022). Stop worrying about multiple-choice: Fact knowledge does not change with response format. Journal of Intelligence, 10(4), Article 102. https://doi.org/10.3390/jintelligence10040102</p>
+<p>Gorin, J. S., &amp; Embretson, S. E. (2006). Item difficulty modeling of paragraph comprehension items. Applied Psychological Measurement, 30(5), 394-411. https://doi.org/10.1177/0146621606288554</p>
+<p>Gühne, D., Doebler, P., Condon, D. M., Luo, F., &amp; Sun, L. (2021). Validity and reliability of automatically generated propositional reasoning items. European Journal of Psychological Assessment, 37(4), 325-339. https://doi.org/10.1027/1015-5759/a000616</p>
+<p>Ha, L. A., Yaneva, V., Baldwin, P., &amp; Mee, J. (2019). Predicting the difficulty of multiple choice questions in a high-stakes medical exam. Proceedings of the Fourteenth Workshop on Innovative Use of NLP for Building Educational Applications, 11-20. https://doi.org/10.18653/v1/W19-4402</p>
+<p>Hartung, J., Weiss, S., &amp; Wilhelm, O. (2017). Individual differences in performance on comprehension and knowledge tests with and without passages and questions. Learning and Individual Differences, 56, 143-150. https://doi.org/10.1016/j.lindif.2016.11.001</p>
+<p>Hohensinn, C., &amp; Kubinger, K. D. (2011). Applying item response theory methods to examine the impact of different response formats. Educational and Psychological Measurement, 71(4), 732-746. https://doi.org/10.1177/0013164410390032</p>
+<p>Hommel, B. E., &amp; Arslan, R. C. (2025). Language models accurately infer correlations between psychological items and scales from text alone. Advances in Methods and Practices in Psychological Science, 8(4), 25152459251377093. https://doi.org/10.1177/25152459251377093</p>
+<p>Hornke, L. F. (2002). Item-generation models for higher order cognitive functions. In S. H. Irvine &amp; P. C. Kyllonen (Eds.), Item generation for test development (pp. 159-178). Lawrence Erlbaum Associates. https://doi.org/10.4324/9781410602145</p>
+<p>Hornke, L. F., &amp; Habon, M. W. (1986). Rule-based item bank construction and evaluation within the linear logistic framework. Applied Psychological Measurement, 10(4), 369- 380. https://doi.org/10.1177/014662168601000405</p>
+<p>Hussain, Z., Binz, M., Mata, R., &amp; Wulff, D. U. (2024). A tutorial on open-source large language models for behavioral science. Behavior Research Methods, 56(8), 8214- 8237. https://doi.org/10.3758/s13428-024-02455-8</p>
+<p>Irvine, S. H., &amp; Kyllonen, P. C. (2002). Item generation for test development. Routledge.</p>
+<p>Jacobs, P., &amp; Viechtbauer, W. (2017). Estimation of the biserial correlation and its sampling variance for use in meta-analysis. Research Synthesis Methods, 8(2), 161-180. https://doi.org/10.1002/jrsm.1218</p>
+<p>Jain, Y., Hollander, J., He, A., Tang, S., Zhang, L., &amp; Sabatini, J. (2025). Exploring the potential of large language models for estimating the reading comprehension question difficulty. In R. A. Sottilare &amp; J. Schwarz (Eds.), Adaptive instructional systems (pp. 202-213). Springer. https://doi.org/10.1007/978-3-031-92967-0_14</p>
+<p>Jiang, S., Wang, C., &amp; Weiss, D. J. (2016). Sample size requirements for estimation of item parameters in the multidimensional graded response model. Frontiers in Psychology, 7, Article 109. https://doi.org/10.3389/fpsyg.2016.00109</p>
+<p>Johnson-Laird, P. N. (1983). Mental models: Towards a cognitive science of language, inference, and consciousness. Harvard University Press.</p>
+<p>Kuang, H., &amp; Sahin, F. (2023). Comparison of disengagement levels and the impact of disengagement on item parameters between PISA 2015 and PISA 2018 in the United States. Large-Scale Assessments in Education, 11(1), 4. https://doi.org/10.1186/s40536-023-00152-0</p>
+<p>Lau, P. N. K., Lau, S. H., Hong, K. S., &amp; Usop, H. (2011). Guessing, partial knowledge, and misconceptions in multiple-choice tests. Educational Technology &amp; Society, 14(4), 99-110.</p>
+<p>Li, M., Chen, H., Xiao, Y., Chen, J., Jiao, H., &amp; Zhou, T. (2026). Can LLMs estimate student struggles? Human-AI difficulty alignment with proficiency simulation for item difficulty prediction. In M. Liakata, V. P. Moreira, J. Zhang, &amp; D. Jurgens (Eds.), Findings of the Association for Computational Linguistics: ACL 2026 (pp. 25414- 25441). Association for Computational Linguistics. https://doi.org/10.18653/v1/2026.findings-acl.1270</p>
+<p>Li, M., Jiao, H., Zhou, T., Zhang, N., Peters, S., &amp; Lissitz, R. W. (2025). Item difficulty modeling using fine-tuned small and large language models. Educational and Psychological Measurement, 85(6), 1065-1090. https://doi.org/10.1177/00131644251344973</p>
+<p>Liu, Y., Bhandari, S., &amp; Pardos, Z. A. (2025). Leveraging LLM respondents for item evaluation: A psychometric analysis. British Journal of Educational Technology, 56(3), 1028-1052. https://doi.org/10.1111/bjet.13570</p>
+<p>Maeda, H. (2025). Field-testing multiple-choice questions with AI examinees: English grammar items. Educational and Psychological Measurement, 85(2), 221-244. https://doi.org/10.1177/00131644241281053</p>
+<p>Martínez, E. (2025). Re-evaluating GPT-4&#x27;s bar exam performance. Artificial Intelligence and Law, 33(3), 581-604. https://doi.org/10.1007/s10506-024-09396-9</p>
+<p>McCarthy, A. D., Yancey, K. P., LaFlair, G. T., Egbert, J., Liao, M., &amp; Settles, B. (2021). Jump-starting item parameters for adaptive language tests. Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, 883-899. https://doi.org/10.18653/v1/2021.emnlp-main.67</p>
+<p>Moonshot AI. (2026). Kimi K3.1 Pro [Large language model]. Hugging Face. https://huggingface.co/moonshotai/Kimi-K3.1-Pro</p>
+<p>Nagy, G., Nagengast, B., Frey, A., Becker, M., &amp; Rose, N. (2019). A multilevel study of position effects in PISA achievement tests: Student-and school-level predictors in the German tracked school system. Assessment in Education: Principles, Policy &amp; Practice, 26(4), 422-443. https://doi.org/10.1080/0969594X.2018.1449100</p>
+<p>Newstead, S. E., Bradon, P., Handley, S. J., Dennis, I., &amp; Evans, J. St. B. T. (2006). Predicting the difficulty of complex logical reasoning problems. Thinking &amp; Reasoning, 12(1), 62-90. https://doi.org/10.1080/13546780542000023</p>
+<p>Nunes, D., Primi, R., Pires, R., Lotufo, R., &amp; Nogueira, R. (2023). Evaluating GPT-3.5 and GPT-4 models on Brazilian university admission exams (arXiv:2303.17003). arXiv. https://doi.org/10.48550/arXiv.2303.17003</p>
+<p>Oberauer, K., Schulze, R., Wilhelm, O., &amp; Süß, H.-M. (2005). Working memory and intelligence--their correlation and their relation: Comment on Ackerman, Beier, and Boyle (2005). Psychological Bulletin, 131(1), 61-65. https://doi.org/10.1037/0033-2909.131.1.61</p>
+<p>OECD. (2019). PISA 2018 assessment and analytical framework. PISA. https://doi.org/10.1787/b25efab8-en</p>
+<p>OpenAI. (2026, October 14). Deprecations. Retrieved November 19, 2026, from https://developers.openai.com/api/docs/deprecations</p>
+<p>OpenAI, Achiam, J., Adler, S., Agarwal, S., Ahmad, L., Akkaya, I., Aleman, F. L., Almeida, D., Altenschmidt, J., Altman, S., Anadkat, S., Avila, R., Babuschkin, I., Balaji, S., Balcom, V., Baltescu, P., Bao, H., Bavarian, M., Belgum, J., … Zoph, B. (2024). GPT-4 technical report (arXiv:2303.08774). arXiv. https://doi.org/10.48550/arXiv.2303.08774</p>
+<p>Palmer, A., Smith, N. A., &amp; Spirling, A. (2024). Using proprietary language models in academic research requires explicit justification. Nature Computational Science, 4(1), 2-3. https://doi.org/10.1038/s43588-023-00585-1</p>
+<p>Penfield, R. D. (2008). An odds ratio approach for assessing differential distractor functioning effects under the nominal response model. Journal of Educational Measurement, 45(3), 247-269. https://doi.org/10.1111/j.1745-3984.2008.00063.x</p>
+<p>Preuß, J., &amp; Preckel, F. (2025). Using cognitive diagnostic models to evaluate the two-process theory of matrix reasoning. Journal of Intelligence, 13(2), 22. https://doi.org/10.3390/jintelligence13020022</p>
+<p>Primi, R. (2014). Developing a fluid intelligence scale through a combination of Rasch modeling and cognitive psychology. Psychological Assessment, 26(3), 774-788. https://doi.org/10.1037/a0036712</p>
+<p>Qiu, Z., Wu, X., &amp; Fan, W. (2019). Question difficulty prediction for multiple choice problems in medical exams. Proceedings of the 28th ACM International Conference on Information and Knowledge Management, 139-148. https://doi.org/10.1145/3357384.3358013</p>
+<p>R Core Team. (2025). R: A language and environment for statistical computing. R Foundation for Statistical Computing. https://www.R-project.org/</p>
+<p>Razavi, P., &amp; Powers, S. J. (2026). Estimating item difficulty using large language models and tree-based machine learning algorithms. International Journal of Artificial Intelligence in Education, 36(3), Article 100015. https://doi.org/10.1016/j.ijaied.2026.100015</p>
+<p>Revelle, W., Condon, D. M., Wilt, J., French, J. A., Brown, A., &amp; Elleman, L. G. (2016). Web and phone based data collection using planned missing designs. Sage Handbook of Online Research Methods, 578-595.</p>
+<p>Rogoz, A.-C., &amp; Ionescu, R. T. (2024). UnibucLLM: Harnessing LLMs for automated prediction of item difficulty and response time for multiple-choice questions. In E. Kochmar, M. Bexte, J. Burstein, A. Horbach, R. Laarmann-Quante, A. Tack, V. Yaneva, &amp; Z. Yuan (Eds.), Proceedings of the 19th Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2024) (pp. 493-502). Association for Computational Linguistics. https://aclanthology.org/2024.bea-1.41/</p>
+<p>Rose, N., Nagy, G., Nagengast, B., Frey, A., &amp; Becker, M. (2019). Modeling multiple item context effects with generalized linear mixed models. Frontiers in Psychology, 10, 248. https://doi.org/10.3389/fpsyg.2019.00248</p>
+<p>Scharfen, J., Peters, J. M., &amp; Holling, H. (2018). Retest effects in cognitive ability tests: A meta-analysis. Intelligence, 67, 44-66. https://doi.org/10.1016/j.intell.2018.01.003</p>
+<p>Schroeders, U. (2026). Crystallized intelligence: Exploring the dark matter of intelligence. In G. E. Gignac (Ed.), A research agenda for intelligence (pp. 51-68). Edward Elgar Publishing. https://doi.org/10.4337/9781035360321.00011</p>
+<p>Schroeders, U., &amp; Achaa-Amankwaa, P. (2026). Developing NOVA-A Next-Generation Open Vocabulary Assessment. European Journal of Psychological Assessment. https://doi.org/10.1027/1015-5759/a000937</p>
+<p>Schroeders, U., &amp; Gnambs, T. (2025). Sample-size planning in item-response theory: A tutorial. Advances in Methods and Practices in Psychological Science, 8(1), 25152459251314798. https://doi.org/10.1177/25152459251314798</p>
+<p>Schroeders, U., &amp; Walter, J. (2026). Developing BOLT-A matrix test using Boolean operations to assess logical thinking. Intelligence, 117, Article 102026. https://doi.org/10.1016/j.intell.2026.102026</p>
+<p>Schroeders, U., Watrin, L., &amp; Wilhelm, O. (2021). Age-related nuances in knowledge assessment. Intelligence, 85, 101526. https://doi.org/10.1016/j.intell.2021.101526</p>
+<p>Schroeders, U., Wilhelm, O., &amp; Bucholtz, N. (2010). Reading, listening, and viewing comprehension in English as a foreign language: One or more constructs? Intelligence, 38(6), 562-573. https://doi.org/10.1016/j.intell.2010.09.003</p>
+<p>Schulhoff, S., Ilie, M., Balepur, N., Kahadze, K., Liu, A., Si, C., Li, Y., Gupta, A., Han, H., Schulhoff, S., Dulepet, P. S., Vidyadhara, S., Ki, D., Agrawal, S., Pham, C., Kroiz, G., Li, F., Tao, H., Srivastava, A., … Resnik, P. (2025). The prompt report: A systematic survey of prompt engineering techniques (arXiv:2406.06608). arXiv. https://doi.org/10.48550/arXiv.2406.06608</p>
+<p>Sommer, M., &amp; Arendasy, M. (2025). Automatic-and transformer-based automatic item generation: A critical review. Journal of Intelligence, 13(8), 102. https://doi.org/10.3390/jintelligence13080102</p>
+<p>Soper, H. E. (1914). On the probable error of the bi-serial expression for the correlation coefficient. Biometrika, 10(2-3), 384-390. https://doi.org/10.1093/biomet/10.2-3.384</p>
+<p>Spearman, C. (1927). The abilities of man: Their nature and measurement. Macmillan.</p>
+<p>Steger, D., Schroeders, U., &amp; Wilhelm, O. (2019). On the dimensionality of crystallized intelligence: A smartphone-based assessment. Intelligence, 72, 76-85. https://doi.org/10.1016/j.intell.2018.12.002</p>
+<p>Steger, D., Schroeders, U., &amp; Wilhelm, O. (2021). Caught in the act: Predicting cheating in unproctored knowledge assessment. Assessment, 28(3), 1004-1017. https://doi.org/10.1177/1073191120914970</p>
+<p>Štěpánek, L., Dlouhá, J., &amp; Martinková, P. (2023). Item difficulty prediction using item text features: Comparison of predictive performance across machine-learning algorithms. Mathematics, 11(19), 4104. https://doi.org/10.3390/math11194104</p>
+<p>Sun, L., Liu, Y., &amp; Luo, F. (2019). Automatic generation of number series reasoning items of high difficulty. Frontiers in Psychology, 10, 884. https://doi.org/10.3389/fpsyg.2019.00884</p>
+<p>Tan, E. J. L., Ramos, K. A. L., Nazario, M. E. K. B., Lim, S. V. D., &amp; Chu, S. B. (2024). AI to the test: Measuring ChatGPT&#x27;s objective accuracy in the SATs in comparison to human performance. 2024 IEEE 48th Annual Computers, Software, and Applications Conference (COMPSAC), 153-158. https://doi.org/10.1109/COMPSAC61105.2024.00031</p>
+<p>Ulitzsch, E., Belov, D., Lüdtke, O., &amp; Robitzsch, A. (2026). Using item parameter predictions for reducing calibration sample requirements-A case study based on a high-stakes admission test. Journal of Educational Measurement, 63(1), e12426. https://doi.org/10.1111/jedm.12426</p>
+<p>van der Linden, W. J. (2005). Linear models for optimal test design. Springer. https://doi.org/10.1007/0-387-29054-0</p>
+<p>Watrin, L., Schroeders, U., &amp; Wilhelm, O. (2023). Gc at its boundaries: A cross-national investigation of declarative knowledge. Learning and Individual Differences, 102, 102267. https://doi.org/10.1016/j.lindif.2023.102267</p>
+<p>Wickham, H. (2023). httr: Tools for working with URLs and HTTP. https://doi.org/10.32614/CRAN.package.httr</p>
+<p>Wilhelm, O. (2005). Measuring reasoning ability. In O. Wilhelm &amp; R. W. Engle (Eds.), Handbook of Understanding and Measuring Intelligence (pp. 373-392). SAGE Publications. https://doi.org/10.4135/9781452233529.n21</p>
+<p>Wise, S. L., &amp; DeMars, C. E. (2006). An application of item response time: The effort- moderated IRT model. Journal of Educational Measurement, 43(1), 19-38. https://doi.org/10.1111/j.1745-3984.2006.00002.x</p>
+<p>Yaneva, V., North, K., Baldwin, P., Ha, L. A., Rezayi, S., Zhou, Y., Ray Choudhury, S., Harik, P., &amp; Clauser, B. (2024). Findings from the first shared task on automated prediction of difficulty and response time for multiple-choice questions. In E. Kochmar, M. Bexte, J. Burstein, A. Horbach, R. Laarmann-Quante, A. Tack, V. Yaneva, &amp; Z. Yuan (Eds.), Proceedings of the 19th Workshop on Innovative Use of NLP for Building Educational Applications (BEA 2024) (pp. 470-482). Association for Computational Linguistics. https://aclanthology.org/2024.bea-1.39/</p>
+<p>Yarkoni, T., &amp; Westfall, J. (2017). Choosing prediction over explanation in psychology: Lessons from machine learning. Perspectives on Psychological Science, 12(6), 1100- 1122. https://doi.org/10.1177/1745691617693393</p>
+<p>Zimmer, F., Henninger, M., &amp; Debelak, R. (2024). Sample size planning for complex study designs: A tutorial for the mlpwr package. Behavior Research Methods, 56(5), 5246- 5263. https://doi.org/10.3758/s13428-023-02269-0</p>
+<p>Zorowitz, S., Chierchia, G., Blakemore, S.-J., &amp; Daw, N. D. (2024). An item response theory analysis of the matrix reasoning item bank (MaRs-IB). Behavior Research Methods, 56(3), 1104-1122. https://doi.org/10.3758/s13428-023-02067-8</p>
+<p>1 For example, consider the item &quot;What was the name of the doll in Albert Bandura&#x27;s famous experiment on observational learning?&quot; with the response options (a) Bouba-Kiki, (b) Baba, (c) Bubu, (d) Bobo, and (e) Dada. The correct answer is (d) Bobo. The distractors differ in plausibility: (b) Baba and (c) Bubu preserve the reduplicative bilabial structure of the target and may therefore appear plausible to test-takers with only vague familiarity with the experiment. In contrast, (a) Bouba-Kiki and (e) Dada are less plausible for different reasons.</p>
+<p>( https://dataverse.harvard.edu/previewurl.xhtml?token=d217cc1d-9232-493c-ba68-57df63c4f4db). All statistical analyses were conducted in R (v. 4.5.1; R Core Team, 2025), using the httr package (v. 1.4.7; Wickham, 2023) to communicate with the APIs of the proprietary models. The open-weight models were accessed through Python (v. 3.13), with Kimi K3.1 Pro hosted by Fireworks and the Gemma models run locally. We chose current state-of-the-art multilingual proprietary models and open-weight models of different sizes to examine whether predictive performance generalizes across model families.</p>
+<p>Note. All statistics were computed on the independent holdout sample (N = 534 items) using item-level predictions averaged across 16 iterations. r = Pearson correlation between predicted and observed item parameters; SE = standard error of r; r² = squared Pearson correlation; R² = 1 -SSE/SST, the out-of-sample coefficient of determination relative to the observed holdout mean (negative values indicate worse predictions than this benchmark); RMSE = root mean square error. Zero-Shot = model without task-specific fine-tuning; Fine-Tuned = model fine-tuned on the training items. Stem = contains item stem only in the prompt; Full = contains item stem including all response options in the prompt. GPT-6 Astra and the Claude models were evaluated zero-shot only, using their default reasoning settings. a Run locally with quantized weights. b Run on CPU using llama.cpp; all other Gemma results were obtained on GPU.</p>
+<p>Figure1</p>
+<p>Figure 3 Performance for the Fine-Tuned GPT-4o Model with Response Options Across Knowledge Areas</p>
+<p>Figure 4 Conditional Prediction Error of Fine-Tuned Models Item-Parameter Predictions Relative to Sampling SE for (Pilot) Sample Sizes.</p>
+<p>Table 1 Predictive Accuracy on the Holdout Sample by Model, Method, and Item Information in the Prompt</p>
+<p>Note that evaluating the same predictions against the original signed item-total correlations changed r and RMSE by less than .01 for all models. 𝑅𝑅 2 likewise changed by at most .01 for the fine-tuned models and remained negative for all zero-shot models.</p>
+<p>No separate validation set was used for these analyses, and holdout items were kept strictly separated from the fine-tuning pipeline. To ensure comparability across training-set size configurations, item discrimination for this subset was computed once prior to splitting, yielding identical criterion values across all conditions.</p>
+<p>For orientation, the zero-shot predictions of Claude Fable 5.2 for both item parameters with full items (534 items, 16 iterations each) cost about US$13 and were available within minutes.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
