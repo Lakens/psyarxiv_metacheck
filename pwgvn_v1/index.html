@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Allostasis as Anticipatory Hierarchical Control
+without Prediction: A Computational Model</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Allostasis as Anticipatory Hierarchical Control without Prediction: A Computational Model">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/pwgvn_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/pwgvn_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Allostasis as Anticipatory Hierarchical Control without Prediction: A Computational Model">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Allostasis as Anticipatory Hierarchical Control without Prediction: A
+Computational Model
+</p>
+<p class="meta">
+2026-12-12 · Metacheck 0.5.2.33
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-14">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>You cited 1 reference with comments in PubPeer.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: simulations), so we do not expect an ethics
+statement.</p>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-14">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 60 references with DOIs. You cited 1 reference with
+comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Reference</th><th class="dt-right">Comments</th><th>Commenters</th><th>PubPeer Link</th></tr></thead><tbody><tr><td>Holt-Lunstad, J., Smith, T. B., &amp; Layton, J. B. (2010). Social relationships and mortality risk: A meta- analytic review. PLoS Medicine, 7(7), e1000316. https://doi.org/10.1371/journal.pmed.1000316</td><td class="dt-right">1</td><td>Adrian Barnett</td><td><a href="https://pubpeer.com/publications/5B4CFB2DA6C545C3ADD68008156DAC" target="_blank">link</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 60 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 60 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Allostasis, the regulation of physiological needs by adjusting set points ahead of demand, is usually modelled with agents that make predictions regarding their environment. This article asks how far allostasis can be modelled without prediction, using perceptual control theory (PCT), in which a hierarchical system adjusts set points for control. A computational architecture was built step by step, within which three variables stand for concentrations of essential biochemicals which are each controlled by a two-level cascade, compete for one action, and are restored, after a transport delay, by resources available only at set times. A third level raises the set point of each chemical after deficits that emerge across the day, a leaky store takes up surplus, and a daily rhythm in the reference is acquired by the PCT learning principle of reorganisation and withdrawn when it causes surplus. The agent is given the length of the day and the times of availability and learns nothing else about its world. In 100 simulated agents, these components reduced the mean time that the night-time chemical spent outside a band around its optimum from 44.5% to 7.7%, produced a rhythm that persisted for days when access was withdrawn, and re-adapted gradually when the times of access shifted. Results depended mainly on the capacity and leak of the store and on the transport delay. The architecture can serve as a base for modelling psychophysiological barometers of need, such as nutrition, sleep, social connection and novelty, and for individual differences.</p>
+<h3>al., 2021).</h3>
+<p>There is increasing evidence that allostatic load is associated with mental health problems; for example, allostatic load indices are higher in people with psychosis than in the general population (Madaria et al., 2025). This is consistent with the specific physiological systems that are disrupted, which include sleeping and eating. Sleep disturbance is a transdiagnostic feature of mental disorders and a probable contributory cause of many of them (Freeman et al., 2020), sleep loss is itself a stressor that adds to allostatic load (McEwen, 2006; McEwen &amp; Karatsoreos, 2015), and changes in appetite and weight are diagnostic features of depressive episodes (American Psychiatric Association, 2013). Interestingly, it is these physiological variables that also appear to be disrupted by excessive digital media use. Access to, and use of, screen-based media devices around bedtime is associated with inadequate sleep quantity, poorer sleep quality and excessive daytime sleepiness (Carter et al., 2016; Hale &amp; Guan, 2015), and excessive screen time is associated with overweight and obesity as well as shorter sleep in young children (Li et al., 2020). Therefore a complete model of the interface between digital media and mental health is likely to require modelling of allostasis.</p>
+<p>A further important consideration is that the fundamental psychological constructs of social connectedness and exploration are likely to be regulated by physiological mechanisms because they support survival. Social contact is a major adaptation in the regulation of the internal milieu (Schulkin, 2011), the quantity and quality of social relationships predict survival to a degree comparable with established medical risk factors (Holt-Lunstad et al., 2010), and attachment has recently been framed as a predictive-allostatic loop (Vrtička &amp; Ein-Dor, 2026). Exploration and curiosity are likewise treated as evolutionarily conserved drives that lead animals to seek the stimuli necessary for survival and reproduction (Panksepp, 1998; Kidd &amp; Hayden, 2015; Alcaro et al., 2021). Both of these psychological processes are also implicated in the appeal of digital media, which has led some to implicate these mechanisms in addiction: the perceived need to be online can lead to compulsive use of social networking sites (Kuss &amp; Griffiths, 2017), and addiction has been conceptualised as the exploratory SEEKING drive becoming fixated on a compulsive habit (Alcaro et al., 2021).</p>
+<p>If social connection and the processing of novelty are regulated by physiological mechanisms, those mechanisms can be expected to work as barometers. A barometer here is a physiological variable that is held near an intrinsic reference, so that the error from the reference signals how well the need is being met, and the organism acts, and learns to act, so as to reduce that error (Schulkin, 2011; Mansell, 2024). Gilbert&#x27;s evolutionary account suggests what such barometers might be. Drawing on the neurobehavioural model of affiliative bonding of Depue and Morrone-Strupinsky (2005), Gilbert proposes that mammals, and especially humans, have at least three types of emotion regulation system: one for threat and protection, one for drive, resource-seeking and excitement, and one for contentment, soothing and safeness, the last of which is tied to the evolution of attachment and caring (Gilbert, 2009 (Gilbert, , 2014)). The first two correspond to the defence from threat and the pursuit of resources and novelty that are familiar from the study of motivation, and the third is a regulator of social safeness and connection. Each of these can be read in control terms as a system that holds a variable near a reference and signals error when it cannot, and the balance among them would then be a matter of competition and priority between needs, which is the problem that Step 1 of the present model addresses (Berntson et al., 2016). The present model does not simulate these systems specifically, but it provides an architecture in which such a variable could be placed and regulated through time.</p>
+<p>A promising contemporary approach to understanding the relationship between physiological and psychological processes is perceptual control theory (PCT; Powers, 1973 Powers, , 2008)). In PCT, hierarchies of negative feedback loops control perceptual variables, and a process of reorganisation changes the control systems when error persists in intrinsic systems, which control essential, largely physiological, variables (Powers, 1973; Mansell, 2024). The intrinsic systems are the same homeostatic or allostatic systems that govern essential variables, and so PCT already contains a place for the physiological regulation that is the subject of allostasis (Mansell, 2024). Three recent accounts converge on a similar architecture, applying PCT to stress regulation, to the integration of autonomic and behavioural thermoregulation, and to mental fatigue (Gucciardi et al., 2026a (Gucciardi et al., , 2026b (Gucciardi et al., , 2026c)). However, these accounts are largely descriptive as opposed to being sufficiently specific for computational modelling. Computational PCT models have in the main been models of behaviour, and to some extent of cognition, in which the controlled variables are perceptions of the external world such as the position of a cursor, and the intrinsic systems have been treated as a source of the error that drives reorganisation and not as systems that are themselves modelled (Powers, 2008; Mansell &amp; Huddy, 2018; Parker et al., 2017).</p>
+<p>Perceptual hierarchies have been modelled in layers, in which the output of each level is the reference of the level beneath. For example, a hierarchical model was compared with the behaviour of individuals who moved two handles to hold constant the distances between pairs of lines (Marken, 1986), and control of the perceptual consequences of action was shown to resolve the many degrees of freedom of such movements (Marken, 1991). Layered controllers have since balanced a two-wheeled robot with a hierarchy of four levels (Johnson et al., 2020) and played video games from hierarchically organised perceptions without training (Gulrez &amp; Mansell, 2022). In these models the highest reference is set by the task or by the modeller, and the hierarchy is not grounded in a body whose essential variables the agent must keep within limits in order to continue to function, which is what makes the goals of a living agent its own. The same absence has been identified in artificial intelligence. It has been argued that what current systems lack is the regulation of a vulnerable body (Man &amp; Damasio, 2019; Seth, 2025), and an agent whose survival depends on meeting its intrinsic needs from the resources of its environment has been contrasted with language models, for which an error has no consequence for survival, so that they have no skin in the game (Solms et al., 2026). A computational model of the physiological systems that ground a hierarchy of control would therefore be useful for the development of artificial agents with some degree of embodied motivation, as well as for the understanding of living ones.</p>
+<p>The process of reorganisation that PCT proposes for learning has been modelled successfully in earlier work. Originally, a random-walk process that changes the parameters of a control system while error persists, of the kind used by the bacterium E. coli, has been shown to work as a control process (Marken &amp; Powers, 1989), and in the simulations that accompany Powers (2008), a single intrinsic error across all of the control units was sufficient to drive reorganisation to values of their parameters that gave optimal control, in that case the smooth coordination of an arm to reproduce a t&#x27;ai chi movement. However, these demonstrations give little detail of how different intrinsic systems function and how they are interconnected. This is a drawback because, as explained above, allostatic load is clearly important in mental health problems and stress, and it is most likely a function of conflict, in which control systems oppose one another and intrinsic error persists (Gucciardi et al., 2026a). There is therefore a call for models that specify several intrinsic systems and the relations between them. To our knowledge there is no computational PCT model of allostasis, in which the intrinsic, physiological systems are the regulated variables, and the first purpose of this article is to supply one.</p>
+<p>The second purpose is to find out how far allostasis can be modelled in the absence of prediction and probabilistic estimation, and from internal processes alone. Allostasis is usually defined in terms of anticipation, as the adjustment of set points ahead of demand (Sterling &amp; Eyer, 1988; Sterling, 2012), and it has been modelled with accounts in which the agent holds a generative model of its environment and infers probabilistic estimates of its hidden states, as in active inference (Pezzulo et al., 2015; Stephan et al., 2016; Petzschner et al., 2021; Vrtička &amp; Ein-Dor, 2026). These models make questionable assumptions regarding the extensive computational resources, knowledge and style of processing within a biological system evolved to be energy and time efficient. On the other hand, PCT follows scientific realism to limit assumptions of mental processes that go beyond observable phenomena (Arocha, 2021). It proposes that control does not require prediction, and that apparent prediction can be produced by control, so that the architecture is simpler and more parsimonious than one required for predictive modelling (Mansell, 2024; Mansell et al., 2025; Kennaway, 2025). Indeed, there are a wide variety of examples of effective control without prediction occurring within the system, despite an appearance of prediction made by the observer of that system (Mansell et al., 2025). The model here tests that proposal in the case of allostasis. The agent does not learn a model of its environment. It is given which resources are available at each time of day and the length of the day, and the only things that it changes are its own references and the amplitude and phase of its own rhythm, by the control and reorganisation processes of PCT. Anticipation is not treated as a prediction of the future that is inferred from an estimated model of the world, but as a reference for controlled input that is adjusted by a higher level system. The learning of the structure of the environment, such as cues and irregular events, is a further stage that&#x27;s more closely related to previous work (e.g. Powers, 2008), and is not modelled here.</p>
+<p>The parsimony of the proposal can be stated in terms of what the model requires. It uses a cascade of two control loops for each regulated variable, a competition that selects one action, a delay between action and effect, a third level that sets the reference, a store that leaks, and a rhythm in the reference that is adjusted by the reorganisation process that PCT already contains. It does not require a generative model of the environment, an estimate of the probability of hidden states, a precision-weighted prediction error, or a separate process for prediction. Each component has a counterpart in classical control engineering or in published PCT models, as described below. The article therefore examines whether this base architecture is sufficient to reproduce a set of the properties that models of allostasis attempt to account for, and so whether it can serve as a starting point for exploring more specific psychophysiological systems, the relationship between allostatic load and mental health, the role of digital media and potential interventions. The model is constructed and tested step by step, beginning with the internal processes alone, before any specific environment is modelled. This article covers the construction of the architecture and its tests against the general properties of allostasis. The role of digital media and the examination of interventions are left to later work, which will use the architecture as it stands.</p>
+<p>Among existing models of allostasis, the closest in kind to the one presented here is that of Acevedo and Androulakis (2017), which is based on classical control and not on active inference, and its strengths and limitations shaped several of the choices made below. Its strengths are that it is built on classical control and so is explicit and testable, that it cascades three homeostats (an entrainer, an intermediate and a peripheral system) in which the output of one sets the set point or the gain of the next, that it shows adaptation to a periodic demand as a sinusoidal change in set point, and that it quantifies allostatic load as the integral of absolute error, which progressively reduces the gain of the effectors until the system fails. It can therefore calculate a survival time, and it shows that survival depends on the phase relation between the homeostats, which is consistent with the view that disruption of phase relations is a hallmark of circadian disruption. In the equations as given, however, the sinusoidal set points of the top and bottom homeostats are prescribed by the modeller, so the model shows what follows from a rhythm and not how a rhythm is acquired or how it changes when the environment changes. The regulated variables are not served by resources that are available at some times and not at others, they do not compete for a shared action, and there is no delay between action and effect and no store. Also, the damage is specified by a particular function, a Hill repressor of the integrated error, whose form and site are assumed. The model presented here keeps the cascade and the principle that stability is achieved through changes in set point, expresses them in PCT terms, and responds to these limits in three ways. The rhythm in the reference is acquired by reorganisation when error persists, rather than prescribed. Resources are available only at particular times, and the variables compete for one action, so that the trade-offs between needs arise from the structure. A transport delay and a store are included, as they are in the physical systems on which control theory was built.</p>
+<p>The current model is built on PCT, and PCT is in turn built on classical control engineering. Feedback control was first made to work in physical devices such as the float regulator of the water clock, which keeps the level of water in a reservoir constant, and the governor of the steam engine (Mayr, 1970; Maxwell, 1868), and PCT applied the mathematics of such systems to the behaviour of organisms (Powers et al., 1960; Powers, 1973; Mansell &amp; Marken, 2015). The components that these devices use are few and consistent: a flow into a store, a store that leaks at a rate proportional to its content, a comparison with a reference and, in every physical loop, a delay. Working PCT models of behaviour use the same components. Their output function is a leaky integrator, which is a store that is filled by its input and loses a fixed proportion of its content in each iteration, and their equations contain a delay in the loop (Powers, 1978 (Powers, , 2008;; Parker et al., 2017). The model in this article uses the same components (a flow into a chemical, a store that leaks, and a transport delay) and adds to them only what is needed for the findings that it is required to reproduce.</p>
+<p>At this stage the aim is a generic architecture that can later be fitted to specific psychophysiological systems, rather than a model of particular physiological variables such as eating, sleep, social connection or novelty. The three regulated variables are therefore abstract chemicals in the model, acting as proof-ofconcept placeholders ahead of any modelling of specific intrinsic variables. The schedules of availability, the rates of decay, the delay in the effect of replenishment and the amount that each replenishment supplies were nonetheless chosen to reflect, in kind, the variation in these properties among physiological variables. One variable (A) is available only at night, in the way that sleep tends to be. One (B) is available during the day, in the way that social and environmental input tends to be. One (C) is available only at a few brief times, set largely by social convention, in the way that food tends to be. This correspondence is an analogy that gives the schedules a familiar form. The question addressed here is how well it regulates variables with these properties, and how well it adapts when the times of access change. In this sense the three regulated variables are generic enough to stand for such barometers as well as for sleep and food. A variable whose resource is available only at some times, such as a night-time resource, could equally be a variable for safeness that is restored only in the company of others. A variable for drive or novelty could be one that depletes steadily and is restored only by stimulation that the environment supplies.</p>
+<p>The architecture is also general with respect to environmental change, and is not specific to any kind of psychopathology, habit, addiction, or form of digital media. For example, the problems that are attributed to digital media are typically examples of more general issues, such as the disruption of sleep and of eating (Carter et al., 2016; Hale &amp; Guan, 2015; Li et al., 2020), which are changes in when and how the resources that regulate a variable can be obtained. A model that assesses how an architecture of allostatic regulation responds to changes in the availability of resources in general is more flexible, because the same architecture can be applied to any such change, and it is better justified, because it does not assume that the effects of a specific habit are different in kind from those of other changes in the environment.</p>
+<p>The architecture was implemented in JavaScript, run in Node.js, and also run in a browser page that accompanies the article. The code was written and run with the assistance of Claude (Anthropic), a large language model, working under the direction of the author, who specified every component, equation, parameter and test; the declaration of the use of artificial intelligence gives the details.</p>
+<h3>Step 1: Homeostasis in parallel Model</h3>
+<p>The first step of the model is to assume that each physiological variable has a reference value, which would approximate to the concentration of a specific chemical that supports survival (Cannon, 1929; Powers, 1973; Berntson et al., 2016). In PCT terms these are the essential variables that the intrinsic systems control, and persistent error in them drives reorganisation of the perceptual hierarchy, manifested as learning the controlled perceptions involved in action (Powers, 1973; Mansell, 2024). The current concentration is compared to its reference value to generate an error, which is transformed by a gain parameter (amplification) to form an output signal (Powers, 1973). In the current allostatic model, this output signal represents the desired rate and direction of change in the chemical concentration, and it forms the reference signal of the next level down, in keeping with the PCT principle that the outputs of higher-level systems set the references of lower-level systems (Powers, 1973 (Powers, , 2008)). Cascaded homeostats of this kind have also been used in classical control models of physiological regulation (Acevedo &amp; Androulakis, 2017). At this level, the signal is compared to the current rate and direction of change to generate an error signal. If the chemical concentration is already rising at the specified rate and direction then no error is calculated, but if the concentration is not rising as fast as desired, the error signal at this level is carried down, again multiplied by a gain value, to form the output signal of the system. It is this output signal that determines whether the agent acts on the environment to extract a resource to &#x27;top up&#x27; the chemical. For example, if blood glucose is lower than its reference value, and not rising sufficiently fast, then the agent will consume more sugar-rich food (Berntson et al., 2016).</p>
+<p>Two kinds of reference are distinguished from here on, between intrinsic and acquired reference signals. The optimum concentration of each chemical is the intrinsic reference: it is fixed, it is not set by any higher system, and error from it is the intrinsic error that PCT proposes drives reorganisation (Powers, 1973; Mansell, 2024). The reference that the two-level control system actually controls to in the current model, which is the reference of level 2, starts as that intrinsic reference, but can be raised above it or varied across the day by the levels added in Steps 4 and 6 of model development. That second reference is acquired, and it is the quantity that reorganisation adjusts. The controlled perception at every level is the concentration of the chemical as the agent senses it, or, for level 3, a proportion of the last 24 hours that this concentration spent below or above a threshold. The agent never controls the replenishment that it takes, which is its output, and never perceives it until it has arrived.</p>
+<p>In the first phase of the simulation, we model this process in a single environment, in which each resource tops up each chemical at the same rate. In a real-world scenario of course, the environment is a landscape of varied sources of mixed resources that must be identified, distinguished and learned; these environmental differences are not modelled here. Moreover, whilst in a real-world scenario it is feasible for an agent to replenish more than one chemical at a time (e.g. a food substance contains both sugar and protein), there is a necessary, relative bottleneck for any agent, in that the physiological variables that are currently being replenished are only a subset of all physiological variables that need to be regulated for survival. Physiological needs can be irreconcilable, so trade-offs between them require higher levels of evaluation that enforce a hierarchy of priorities (Berntson et al., 2016). Indeed, a bottleneck of this kind between multiple potential goals and the goal focus for current action is often cited as a reason for simple consciousness (Dehaene &amp; Naccache, 2001; Mansell, 2024).</p>
+<p>In the model, the bottleneck is resolved simply by competition between the three output signals. Whichever chemical has the greatest output signal controls the replenishment, and the replenishment then happens at a fixed rate for that chemical. The output signal therefore does not set the rate of replenishment or how long it goes on for; it determines only which chemical is replenished in each iteration. Selection by competition, in which the strongest of several systems takes control of a limited resource, is a general solution to the problem of competing systems seeking access to the same resource (Redgrave et al., 1999). If no output signal is positive, no chemical is replenished and the agent is at rest.</p>
+<p>In the real world, replenishment takes time to take effect: what is taken in has to be transported, and often transformed, before it becomes the chemical that it replenishes. In healthy adults, for example, blood glucose peaks approximately one hour after the start of a meal (Jarvis et al., 2023). The model therefore includes a transport delay of a number of iterations between a replenishment being taken and its becoming part of the chemical. For food this delay would correspond to digestion and absorption, but transport delay is the more general term and fits the variables that are modelled here. The control systems perceive only the chemical, not the replenishment that has been taken but not yet arrived. The delay matters for behaviour. Without it, the agent alternates between chemicals at every iteration (Online Resource 1, Table S1), whereas with it the agent carries on replenishing one chemical until the first benefit arrives, which produces activities that last for several iterations. At this stage, only three chemicals will be modelled, represented by A, B and C. The first step therefore involves demonstrating homeostasis operating in parallel systems rather than the full allostatic case. The diagram to illustrate this model is presented in Figure 1.</p>
+<h3>Equations</h3>
+<p>The equations for chemical i (A, B or C) are given below in plain text. Time is discrete, with a step of one iteration. The symbols are defined in Table 1.</p>
+<p>(1) Level 2 error: k(t) = the chemical with the greatest u_i(t), provided that u_k(t) &gt; 0 (if no u_i(t) is positive there is no winner) (7) Replenishment taken: m_i(t) = s_i if i = k(t), otherwise 0 (8) Chemical dynamics: c_i(t+1) = max(0, c_i(t) -d_i + m_i(t -L)) (9) Time required: tau_i = d_i / s_i (feasible only if the sum of tau_i is at most 1)</p>
+<p>Equations 1 to 5 are the two levels of control that each chemical has, operating in parallel. Equations 6 and 7 are the competition between them, which allows only one chemical to be replenished at a time and which uses only the ranking of the output signals. Equation 8shows that the chemical loses d_i in every iteration and gains the replenishment that was taken L iterations earlier. At equilibrium the mean change in each chemical is zero, so the loss d_i must equal the mean gain, which is the supply rate s_i multiplied by the proportion of time that chemical i is replenished. The time required for each chemical is therefore d_i / s_i (equation 9). The equations reveal that an agent with equal decays across the three chemicals, with environments that replenish the chemicals at equal rates, needs to replenish each of its three chemicals for an equal amount of time, and that the system can only be sustained if the total time required is less than the time available.</p>
+<p>The simplest solution would be to oscillate between the three actions in order, but this of course is impossible in a real situation because it assumes that all actions are equally successful in counteracting disturbances, that all disturbances are equal and that all resources replenish the chemical at the same, known rate. In practice, this is never the case (Sterling, 2012; Berntson et al., 2016). This is why the actual solution to the problem requires the enaction of negative feedback control in real time, rather than a solution to the ideal equation (Powers, 1973; Mansell et al., 2025). In this model the time spent replenishing each resource emerges from the competition between the output signals. For this to work, it assumes that all three actions are available at all times, that taking a replenishment costs nothing other than time, and that the total time required (equation 9) is within the time available.</p>
+<h3>Parameters and findings</h3>
+<p>This model was coded in JavaScript and run using Claude Sonnet 5.5 (Anthropic), using the parameters in Table 1. Values are in arbitrary units chosen for illustration. Because the model itself contains no randomness, agents differ only in their starting concentrations, which were drawn at random between 0.3 and 1.5 for each chemical of each of 100 agents.</p>
+<p>Table 1. Parameters of the Step 1 simulation Parameter Symbol Value Number of chemicals n 3 (A, B, C) Reference value r_i 1.0 Starting concentration c_i(0) Random, 0.3 to 1.5, for each chemical of each agent Decay (loss per iteration) d_i 0.01 Replenishment per iteration, at a fixed rate s_i 0.05 Gain, level 2 (concentration error to desired rate) G2 0.5 Gain, level 1 (rate error to output signal) G1 100 (the same for all three chemicals) Transport delay L 5 iterations Run length T 20,000 iterations (first 1,000 not scored) Agents N 100</p>
+<p>With these values the time required for each chemical (equation 9) is 0.01 /0.05 = 0.20, or 0.60 of the available time in total.</p>
+<p>As expected, the agent held all three chemicals close to their reference values, replenished each in turn, and rested when none was needed (Table 2). All 100 agents, whatever their starting concentrations, converged on the same regular cycle: each chemical was replenished for six consecutive iterations (the delay of five plus one), after which the agent rested before the next. Mean concentration was 1.078, 1.078 and 1.079 for A, B and C (SD across agents 0.016, 0.015 and 0.013) and mean absolute error was 0.087. The concentrations were slightly above reference because replenishment continues while earlier replenishment is still in transit. No chemical reached zero in any agent (lowest concentration 0.90, highest 1.21). Each chemical was replenished for 20.0% of the time, as equation 9 implies, and the agent rested for 40.0% of the time. Figure 2 shows a representative agent.</p>
+<p>Table 2. Step 1 results for the main parameters (100 agents) Quantity A B C Mean concentration 1.078 1.078 1.079 SD across agents 0.016 0.015 0.013 Time replenishing (%) 20.0 20.0 20.0 Required time, d / s (%) 20.0 20.0 20.0</p>
+<p>The transport delay governed how long each activity lasted and how closely the chemicals were held (Online Resource 1, Table S1). Without a delay the agent replenished a chemical for one iteration at a time and alternated between chemicals (mean run of 1.0 iteration, mean absolute error 0.033). Each additional iteration of delay lengthened the run by one iteration, and increased the error and the overshoot: at a delay of 12 the run was 13 iterations, the error 0.176 and the highest concentration 1.42. The time that each chemical was replenished stayed at 20.0% at every delay, and no chemical reached zero. The transport delay is a delay of the kind that appears in the equations of published PCT models, where it also limits the gain that can be used before the response becomes oscillatory (Parker et al., 2017). The overshoot in Online Resource 1, Table S1 is the same effect.</p>
+<p>The level-2 gain affected only how closely the chemicals were held. With a delay of 5, mean absolute error was 0.151, 0.098, 0.087, 0.083 and 0.080 at gains of 0.1, 0.25, 0.5, 1 and 2, with the run on one chemical unchanged at 6 iterations. With equal level-1 gains the value of the level-1 gain made no difference (gains of 5 and 500 gave identical results), because only the ranking of the output signals matters.</p>
+<p>Step 1 shows that parallel control of three essential variables, with competition for a single action and a transport delay, can regulate all of them using only the current state of each variable. No model of the environment, estimate or prediction was needed.</p>
+<h3>Step 2: Unequal decay and replenishment Model</h3>
+<p>The first step had indicated that a two-level PCT hierarchy, with competition between the output signals and a transport delay, can achieve satisfactory control of the three physiological variables when the chemicals decay and are replenished at equal rates. The next step involves adding the realistic differences in the decay rate of each chemical, and differences in the replenishment rate of each of these from the environment, to see whether the same algorithm can still achieve balanced control. Physiological variables differ in how quickly they are depleted and in how readily the resources that restore them can be obtained, so the demands that regulation must meet are unequal and priorities between needs have to be set (Sterling, 2012; Berntson et al., 2016). The agent has the same two-level cascades, the same gains, the same competition between output signals and the same transport delay, and it is given no information about the differences.</p>
+<h3>Equations</h3>
+<p>Equations 1 to 9 are unchanged, with the decay d_i and the replenishment s_i now taking a different value for each chemical. The time required by each chemical (equation 9) therefore differs between chemicals. If the competition between the output signals allocates time according to need, then each chemical should be replenished for the proportion of time d_i / s_i that it requires, with the agent resting for the remainder, for as long as the total required time is no more than the time available.</p>
+<h3>Parameters and findings</h3>
+<p>The parameters were those in Table 1, except for the decay and replenishment of each chemical, which are given in Table 3. Condition A is the equal case from Step 1. In condition B only decay differs, in condition C only replenishment differs, and in condition D both differ, so that chemicals A, B and C require 0.05, 0.20 and 0.40 of the time available (a total of 0.65). There were 100 agents in each condition, with random starting concentrations as before.</p>
+<p>Table 3. Decay, replenishment and required time in each condition (A, B, C) Condition Decay d_i Replenishment s_i Required time d_i / s_i Condition Decay d_i Replenishment s_i Required time d_i / s_i A. Equal (Step 1) 0.010, 0.010, 0.010 0.050, 0.050, 0.050 0.20, 0.20, 0.20 B. Decay differs 0.005, 0.010, 0.015 0.050, 0.050, 0.050 0.10, 0.20, 0.30 C. Replenishment differs 0.010, 0.010, 0.010 0.100, 0.050, 0.033 0.10, 0.20, 0.30 D. Both differ 0.004, 0.010, 0.016 0.080, 0.050, 0.040 0.05, 0.20, 0.40</p>
+<p>As expected, the same algorithm achieved balanced control in every condition (Table 4). Each chemical was replenished for exactly the proportion of time that it required, and the agent rested for the remainder (40% of the time in conditions A to C and 35% in condition D). No chemical reached zero in any agent, the lowest concentration recorded was 0.86, and the mean absolute error was between 0.084 and 0.114.</p>
+<p>There was some overshoot, and it was greatest for the chemicals with the largest replenishment (Table 4).</p>
+<p>The highest concentration of chemical A was 1.51 when its replenishment was 0.100 (condition C) and 1.44 when it was 0.080 (condition D), compared with 1.21 when it was 0.050. The agent keeps replenishing until the first benefit arrives, so the amount that arrives after the chemical has reached its reference grows with the size of each replenishment multiplied by the delay. Differences in decay alone changed the overshoot little (highest concentrations of 1.25, 1.21 and 1.16 in condition B).</p>
+<p>Table 4. Step 2 results for each condition (100 agents; A, B, C) Condition Time replenishing (%) Mean concentration Highest concentration Mean absolute error Agents with a chemical at zero (of 100) A. Equal (Step 1) 20.0, 20.0, 20.0 1.078, 1.078, 1.079 1.21, 1.21, 1.21 0.087 0 B. Decay differs 10.0, 20.0, 30.0 1.102, 1.071, 1.045 1.25, 1.21, 1.16 0.084 0 C. Replenishment differs 10.0, 20.0, 30.0 1.208, 1.072, 1.029 1.51, 1.21, 1.11 0.114 0 D. Both differ 5.0, 20.0, 40.0 1.187, 1.066, 1.016 1.44, 1.21, 1.10 0.102 0</p>
+<p>The limit on the algorithm was the total time required rather than the difference between chemicals (Online Resource 1, Table S2). With A and B each requiring 0.20, chemical C could require up to 0.50 of the time (a total of 0.90) with no chemical reaching zero. At a requirement of 0.60 (a total of 1.00) there was no rest left and concentrations fell (mean 0.769 for C, lowest 0.30), and at 0.65 (a total of 1.05) every agent lost control of all three chemicals, as equation 9 requires.</p>
+<p>Step 2 shows that the same algorithm balances variables with unequal decay and replenishment without being given any information about the differences, so long as the time required is within the time available, and again without prediction or a model of the environment.</p>
+<h3>Step 3: Resources available only at certain times Model</h3>
+<p>In the first two steps every replenishment was available whenever it was needed. In this step, the three replenishments are made available at specific times of day only, and the agent lives through repeated days. Resource A, which replenishes chemical A, is available at night only (22:00 to 06:00); resource B, which replenishes chemical B, is available during the day only (06:00 to 22:00); and resource C, which replenishes chemical C, is available for only one hour at a time, at three points in the day (07:00, 12:00 and 18:00). One iteration is now 6 minutes, so a day is 240 iterations.</p>
+<p>As set out in the Introduction, the three resources are not models of particular physiological variables.</p>
+<p>They were chosen to represent three kinds of availability that physiological variables might show: one available at night (as sleep tends to be), one available in the day (as social and environmental input tends to be), and one available only at a few brief times set largely by social convention (as food tends to be).</p>
+<p>The agent now has to survive gaps in access. The chemicals therefore decay slowly (a chemical empties in three days if it is not replenished), and replenishment is high relative to decay, especially for resource C, which is available for only three hours a day. Resource C is the one from which a lot can be taken in a short time, as with eating, so its replenishment rate is set high (0.3 per iteration, against 0.02 for A and B), high enough for the chemical to overshoot its optimum by a large amount. Perception of which resources are available is built into the agent: at each iteration the competition between the output signals takes place only among the available resources. Whichever available chemical has the greatest output signal controls the replenishment, as before, and if no available chemical has a positive output signal the agent rests.</p>
+<h3>Equations</h3>
+<p>Equations 1 to 5, 7 and 8 are unchanged. Equation 6 is replaced by equation 6a, and equations 10 to 12 are new.</p>
+<p>(10) Availability: w_i(t) = 1 if resource i is available at the time of day of iteration t, otherwise 0 (A: 22:00 to 06:00; B: 06:00 to 22:00; C: 07:00-08:00, 12:00-13:00 and 18:00-19:00) (6a) Winner (replaces 6): k(t) = the chemical with the greatest u_i(t) among those with w_i(t) = 1, provided that u_k(t) &gt; 0 (11) Time required while the resource is available: tau_i = (240 * d_i) / (s_i * W_i) where W_i is the number of iterations per day for which resource i is available (12) Lowest concentration, at best: c_min,i = r_i -d_i * g_i where g_i is the longest run of iterations without access to resource i Equation 11gives the proportion of the time that a resource is available that its chemical needs. With the parameters below it is 0.21 for A (available for 80 iterations a day), 0.10 for B (160) and 0.04 for C (30). Equation 12follows from the agent regulating each chemical only to its reference. At best a chemical is at its reference when access ends, and it then loses d_i in every iteration of the gap. The longest gaps are 160 iterations (16 hours) for A, 80 iterations (8 hours) for B and 120 iterations (12 hours) for C. The hypothesis is therefore that perceiving availability is enough when d_i multiplied by g_i is well below the reference, and that it is not enough when the decay is fast.</p>
+<h3>Parameters and findings</h3>
+<p>The parameters are in Online Resource 1, Table S3. The decay is slow, and the replenishment is high relative to the decay for the three one-hour windows of resource C. There were 100 agents, which differed in their starting concentrations and in the time of day at which they started.</p>
+<p>The agent replenished each chemical when its resource was present (Figure 3, left). No chemical fell below 0.79, and none was below 0.5 at any time. Chemicals A and B stayed close to their optimum (mean concentrations 0.99 and 1.05, mean absolute errors 0.067 and 0.057). Each chemical was replenished for the proportion of its available time that equation 11 gives (21% for A, 11% for B and 4% for C), and the lowest concentrations (0.79, 0.90 and 0.84) matched equation 12 (0.78, 0.89 and 0.83). Chemical C, however, overshot. Its replenishment is so high that one window took its concentration to as much as 2.8 times the optimum, and its mean concentration was 1.84 (mean absolute error 0.85). This is the analogue of eating more than is needed, and it is dealt with in Step 5.</p>
+<p>Simply perceiving availability was not enough when the chemicals decayed faster (Table 5). Each chemical is regulated only to its reference, so at the end of every period of access, it is at about its reference and has nothing in store for the gap. At moderate decay the lowest concentrations were close to those expected from equation 12, and at faster decay they fell below them. When a chemical emptied in 200 iterations, A was below 0.5 for 29% of the time while B and C stayed almost entirely above 0.5. When it emptied in 150 iterations, A was below 0.5 for 57% of the time and at zero for 10%, and the lowest concentration of B was 0.52. When it emptied in 100 iterations, A, B and C were below 0.5 for 75%, 37% and 10% of the time. Chemical C, which takes in a lot in each window, held up even at fast decay, whereas A, whose resource is available at night only and whose longest gap is 16 hours, failed first, and Figure 3 (right) shows the pattern. The failure comes from the gaps in access rather than from the competition. In every condition C also overshot its optimum, reaching 2.8 times the optimum.</p>
+<h3>Step 4: A level above each system adjusts the reference Model</h3>
+<p>Step 3 showed that perceiving availability is not enough when the chemicals decay quickly relative to the gaps in access, because each chemical is regulated only to its reference and so has nothing in store for a gap. In PCT, the way to change what a control system regulates to is a higher level whose output sets the reference of the level below (Powers, 1973 (Powers, , 2008)), and the adjustment of set points in response to sustained demand is a defining feature of allostasis (Sterling &amp; Eyer, 1988; Sterling, 2012; Berntson et al., 2016). A third level is therefore added above each of the three systems (Figure 4).</p>
+<p>The variable that level 3 perceives is the proportion of the last 24 hours (240 iterations) for which that chemical was below 50% of its optimum level, and the reference for level 3 is zero. The optimum level is what was the reference value for the two-level system in Steps 1 to 3, but the reference can now be adjusted above the optimum. The adjustment is the output of level 3; it raises the reference of level 2 above the optimum in proportion to the amount of time over the last 24 hours that the chemical was below 50% of its optimum, multiplied by a gain K.</p>
+<h3>Equations</h3>
+<p>Equations 2 to 5, 6a, 7, 8 and 10 are unchanged. Equation 1 is replaced by equation 1a, and equations 13 to 15 are new. If a chemical were below 50% of its optimum for the whole of the last day its reference would be r_opt multiplied by 1 + K. Because the output is proportional to the error, some time below 50% is expected to remain, and because the adjustment can act only when a resource is available, it cannot take in more than the resource allows. The most that resource i can supply in a day is s_i multiplied by W_i, and the chemical loses 240 d_i in a day, so a chemical can be held only if the time it requires while its resource is available (equation 11) is less than 1. The hypothesis is therefore that level 3 will help chemicals for which equation 11 is below 1, and will not help chemicals for which it is above 1, however high the reference is raised.</p>
+<h3>Parameters and findings</h3>
+<p>The parameters were those in Online Resource 1, Table S3, except for the decay and replenishment, which were varied as in Online Resource 1, Table S4, and the new level 3. The gain K was 2 unless stated. There were 100 agents in each row, as before.</p>
+<p>Level 3 reduced the time that chemicals spent near empty, as far as the resources allowed (Table 6, Figure 5). When the chemicals emptied in 200 iterations, a gain of 2 reduced the time below 50% for A from 29% to 13%, while B and C were already almost entirely above 50%. When they emptied in 150 iterations, A improved (its time at zero fell from 10% to 0.2% and its time below 50% from 57% to 42%) but remained below 50% for 42% of the time, as equation 11 implied: A requires 1.00 of the time its resource is available, so the night window can supply at most what is lost. With the replenishment of A raised to 0.05, equation 11 was below 1 for all three chemicals even when they emptied in 100 iterations, but a requirement below 1 did not guarantee success: without level 3, chemical B, which needs 0.75 of the daytime, was below 50% for 37% of the time. A gain of 2 reduced the time below 50% from 43% to 22% for A and from 37% to 16% for B. Chemical C was little affected, because with its high replenishment it was already close to its optimum at the end of each window, and above it for much of the time.</p>
+<p>Table 6. Effect of level 3 (100 agents per row; A, B, C) A chemical empties in Replenishm ent Required time while available (equation 11) K Time below 50% (%) Time at zero (%) Highest concentration 200 Standard 0.75, 0.38, 0.13 0 29.1, 0.0, 0.2 0.0, 0.0, 0.0 1.06, 1.14, 2.82 200 Standard 0.75, 0.38, 0.13 2 13.0, 0.0, 0.2 0.0, 0.0, 0.0 1.44, 1.14, 2.82 A chemical empties in Replenishm ent Required time while available (equation 11) K Time below 50% (%) Time at zero (%) Highest concentration 150 Standard 1.00, 0.50, 0.18 0 57.1, 0.0, 1.3 10.4, 0.0, 0.0 0.92, 1.14, 2.81 150 Standard 1.00, 0.50, 0.18 2 42.3, 0.0, 1.2 0.2, 0.0, 0.0 1.33, 1.14, 3.10 100 A higher 0.60, 0.75, 0.27 0 42.9, 37.1, 10.3 17.1, 0.0, 0.0 1.33, 0.92, 2.83 100 A higher 0.60, 0.75, 0.27 2 21.5, 15.5, 8.9 3.1, 0.0, 0.1 2.02, 1.58, 3.15</p>
+<p>The gain had to be moderate (Online Resource 1, Table S5). A gain of 1 to 2 gave the best balance across the chemicals: with gains of 1 and 2, A, B and C spent 28%, 20% and 8%, and 22%, 16% and 9%, of the time below 50%, against 43%, 37% and 10% without level 3, and A&#x27;s time at zero fell from 17% to 2.5% and 3.1%. A gain of 2 is used in the steps that follow. Above 2 the references rose so far (means of 3.3 and 2.1 times the optimum for A and B at K = 10) that A&#x27;s improvement was lost (time at zero rose from 3.1% to 10%), and C was worse than without level 3 (3.8% of the time at zero). Overshoot rose with K throughout, because the chemicals were deliberately held above the optimum (A reached 1.63 at K = 1 and 2.02 at K = 2). Level 3 is also a lagging signal. It acts only after time has been spent below 50%, and the raised reference persists until that time leaves the 24-hour window, so that some time near empty always remained.</p>
+<p>This model shows how consistency in a physiological variable over time can be maintained by a higherlevel system that varies the reference level of that variable. The two-level system regulates the chemical to whatever reference it is given, and the third level changes that reference according to how much time the chemical has recently spent below half of its optimum. This is the PCT form of the allostatic principle that stability is achieved through change in set points (Sterling &amp; Eyer, 1988; Sterling, 2012). It reduced the time that the chemicals spent near empty across gaps in access, within the limits set by the time required (equation 11) and by the gain. It does nothing for a chemical that takes in more than it needs, such as chemical C, which overshoots its optimum by a large amount in every window of access, and it acts only after a deficit has occurred. Both limits are addressed in the steps that follow.</p>
+<h3>Step 5: A store, and allostatic load Rationale</h3>
+<p>In Step 4 the reference can be raised above the optimum, and in Step 3 chemical C already takes in far more than it needs in a single window, up to 2.8 times its optimum. In both cases the surplus has nowhere to go and stays in the circulating chemical. Organisms have stores for this purpose. Stored fuel such as glycogen and fat takes up surplus when it is available and releases it when intake stops, so that the circulating concentration can be kept stable through gaps in intake (Roach, 2002). A store has two properties that are relevant. The surplus is returned slowly, and the capacity is finite and both of these matter for health. A chronic surplus is likely to be harmful, as being overweight or obese are associated with increased all-cause mortality (Di Angelantonio et al., 2016). Depletion is harmful as well, and allostatic load is the price of having to adapt, arising from too much and from too little response of the regulating systems (McEwen &amp; Stellar, 1993; McEwen, 1998; Berntson et al., 2016). A reference above the optimum can also be met usefully only if there is somewhere to hold the surplus.</p>
+<p>The store needs only a reference that goes above the optimum, which level 3 provides, and it involves no learning, and it also provides a way to measure allostatic load.</p>
+<h3>Model</h3>
+<p>When the chemical is above its optimum, the excess moves into the store in the same iteration. The store leaks back into the chemical at a rate proportional to its size. When the store is full the flow into it stops, and the excess stays in the circulating chemical. The three levels of control and the competition between needs are otherwise unchanged (Figure 6) The store is part of the internal environment, between the output of the hierarchy and the controlled variable that it affects..</p>
+<p>The components of the store are those of classical control engineering. A reservoir that is filled by a flow and loses a fixed proportion of its content in each iteration is a leaky integrator, the physical form of which is a tank with a leak, and the same components are used in the water clock and the engine governor (Mayr, 1970; Maxwell, 1868). Working PCT models give the output function of a control system in this form. In the tracking model of Parker et al. (2017) the output is o(t) = o(t-1) + (K_o e(t -tau) -K_d o(t-1)) dt, where the term K_d o(t-1) is the leak and tau is a delay in the loop. Equations 17 and 18 below have the same form, with the leak lambda in the place of K_d, and the transport delay of Step 1 is the delay tau.</p>
+<p>The measure of allostatic load we elected is the share of the time that a chemical is outside a band of 25% either side of its optimum (below 0.75 or above 1.25). Owing to the principle-based nature of the model, it is a measure of exposure to deviation rather than of the cumulative biological cost that the term denotes in the physiological literature, where it is usually indexed by multisystem biomarkers (McEwen &amp; Stellar, 1993; McEwen, 1998; Guidi et al., 2021). It is however related to the measure used by Acevedo and Androulakis (2017) in their model of allostasis, the integral of absolute error, in that both accumulate with time away from the reference, but it assesses this over time. For this reason, the term allostatic load is used in our model as shorthand for this exposure. The measure counts depletion and excess equally and needs one parameter, the width of the band, which is a modelling choice. It is assumed that allostatic load would cause damage to the system, but this not assessed at this stage. A generic placeholder for damage is used in one of the later tests. In PCT terms, allostatic load would approximate to persistent error in the intrinsic systems, and this error would typically drive reorganisation of the control systems that are involved in learning (Powers, 1973; Mansell, 2024). Reorganisation would lead to learning about the controllable aspects of the environment that reduce the load, such as finding locations that provide safety, social connection or nutrition. That route from load to learning is not modelled here, because the architecture cannot yet learn to navigate, identify and discriminate between different sources of resource in its environment.</p>
+<h3>Equations</h3>
+<p>Equations 1 to 15 are unchanged. Equations 16 to 19 are new. Equations 16 to 18 are applied after the replenishment and decay in each iteration.</p>
+<p>(16) Flow into the store: u_i(t) = min( max(0, c_i(t) -r_opt), q_i -S_i(t) ) (the whole excess above the optimum, as far as the store has room; q_i is the capacity) (17) Leak from the store: ) Allostatic load: L_i = share of the time with c_i &lt; 0.75 * r_opt or c_i &gt; 1.25 * r_opt</p>
+<h3>Parameters and findings</h3>
+<p>The parameters were those of Step 4 together with those in Online Resource 1, Table S6, with a gain K of 2.</p>
+<p>With a store, the surplus was absorbed (Figure 7, Table 7). Chemical C, whose high replenishment took it as high as 2.8 times its optimum, was held at its optimum, and its allostatic load fell from 78.6% to 0.0% when the chemicals emptied in 200 iterations (76.4% of the time above 125% of the optimum without a store, and none with it). The load of chemical B fell from 8.0% to 0.0%. Chemical A, whose resource is available only at night, remained outside the band for 40.0% of the time, always below 0.75, although its time below 50% fell from 13.0% to 1.2%. When the chemicals emptied in 100 iterations with the higher replenishment of A, the store reduced the time below 50% from 21.6% to 0.4% for A, from 15.7% to 1.6% for B and from 8.8% to 0.0% for C, and the allostatic loads fell from 68.7%, 41.4% and 75.2% to 33.1%, 25.3% and 0.0%. The store cannot supply what the resource cannot. When the chemicals emptied in 150 iterations, A (requirement 1.00 in equation 11) was still below 50% for 48% of the time, and its load rose from 66.1% to 72.5%, but the overweight load of C (76.9%) disappeared and that of B fell from 19.6% to 0.0%.</p>
+<p>Table 7. Allostatic load and regulation without and with the store (100 agents per row; A, B, C) A chemical empties in Replenish ment Store Time below 50% (%) Allostatic load (%) Of which above 125% (%) Mean store Highest concentration 200 Standard No 13.0, 0.0, 0.2 44.5, 8.0, 78.6 8.0, 0.0, 76.4 1.44, 1.14, 2.82 200 Standard Yes 1.2, 0.0, 0.0 40.0, 0.0, 0.0 0.0, 0.0, 0.0 3.6, 9.9, 10.5 1.00, 1.00, 1.00 150 Standard No 42.3, 0.0, 1.1 66.1, 19.6, 76.9 0.4, 0.0, 72.5 1.33, 1.14, 3.10 150 Standard Yes 48.3, 0.0, 0.0 72.5, 0.0, 0.0 0.0, 0.0, 0.0 0.8, 7.7, 13.6 1.00, 1.00, 1.00 100 A higher No 21.6, 15.7, 8.8 68.7, 41.4, 75.2 34.4, 12.3, 59.0 1.90, 1.58, 3.14 100 A higher Yes 0.4, 1.6, 0.0 33.1, 25.3, 0.0 0.0, 0.0, 0.0 13.9, 7.0, 18.8 1.00, 1.00, 1.28</p>
+<p>The store also buffered a loss of access (Table 8). When all the resources were withdrawn, the median time until a chemical fell below 25% of its optimum rose from 0.67 to 3.4 days for B and from 1.0 to 3.8 days for C, but only from 0.57 to 0.74 days for A, which holds little in store (a mean of 3.6, against 9.9 for B and 10.5 for C). The size of the store and its leak involve a trade-off (Online Resource 1, Table S7). A larger store with a slower leak gives a longer buffer, but if the capacity is small relative to what is taken in, the store is full for much of the time and the surplus stays in the circulating chemical. With a slow leak (0.0005) and a capacity of 10 or less, chemical C was above 125% of its optimum for about 73% of the time, whereas with a capacity of 20 it was above 125% for none of the time, and the buffer was 3.8 days.</p>
+<p>The capacity of 20 with a leak of 0.0005 used in this and later steps is the combination in Online Resource 1, Table S7 that gave the longest buffer with no excess.</p>
+<p>Table 8. Time that the store allows when access is withdrawn (100 agents; chemicals empty in 200 iterations, standard replenishment; A, B, C) Store Median days until below 25% of the optimum Mean store before the withdrawal None 0.57, 0.67, 1.02 Capacity 5, leak 0.002 0.70, 1.80, 2.20 0.86, 2.39, 3.07 Capacity 20, leak 0.0005 0.74, 3.40, 3.82 3.60, 9.89, 10.54</p>
+<p>The store therefore reduces the harm of surplus and buffers a loss of access, but only for the chemical that builds up a surplus. Chemical A cannot, because its reference is raised by level 3 only after it has spent time below 50%, and so it remains outside the band for much of the time. What is missing for A is a reference that is raised before the gap, while the resource is available, and this is the subject of Step 6.</p>
+<p>Step 5 shows that a store, which is the leaky integrator of control engineering placed in the environment of the loop, can take up surplus and buffer a gap in access without any estimate of when access will return. What it cannot do is fill itself ahead of a gap, which is the problem of timing that Step 6 addresses.</p>
+<h3>Step 6: A learned daily rhythm in the reference Rationale</h3>
+<p>The store fills only when the chemical is above its optimum, and the reactive output of level 3 raises the reference only after a deficit has occurred. The remaining problem is therefore one of timing. Allostasis is distinguished from homeostasis by adjusting set points ahead of demand and not only after a deficit (Sterling &amp; Eyer, 1988; Sterling, 2012; Acevedo &amp; Androulakis, 2017). Physiological set points vary systematically across the day. Blood pressure, for example, fluctuates in anticipation of circadian cycles such as sleep and waking (Sterling &amp; Eyer, 1988; Sterling, 2012; Berntson et al., 2016), and classical control models of allostasis adapt to periodic demands by changing set points on a daily rhythm (Acevedo &amp; Androulakis, 2017). In the present model the demand that varies with the time of day is access to the resource. A reference that is raised in the hours of access and lowered in the gaps would let a chemical, and its store, be filled when filling is possible. In rodents given food at a fixed time each day, activity rises in anticipation of mealtime, and the rhythm persists for days when meals are omitted and does not depend on the master circadian clock (Silver &amp; Balsam, 2010; Mistlberger, 2020). Anticipation of this kind is tied to the time of day and persists for some days without the resource. A rhythm that is not needed has a cost, because a reference raised beyond need makes a chemical go above its optimum, and so a rhythm should also be withdrawn when it causes surplus.</p>
+<h3>Model</h3>
+<p>The PCT principles on which the earlier steps were built are retained, and Step 6 adds to level 3 without adding any new kind of component. Level 3 now has two outputs. Both are added to the optimum to give the reference of the two-level system. The first is the reactive output of Step 4. The second is a rhythm, which is a sine wave with a wavelength of 24 hours and an adjustable amplitude and phase (Figure 8). A parameter of an output function is adjusted by reorganisation when error persists in the intrinsic systems (here, the error in each regulated chemical), by random changes of the kind used by the E. coli bacterium that stop as the error falls (Powers, 1973; Marken &amp; Powers, 1989). In this model, the level-3 error is accumulated for each chemical. When the accumulation reaches a threshold, the amplitude and phase of that chemical&#x27;s rhythm take a small random step and the accumulation starts again. As the rhythm comes to reduce the error, the accumulation slows and the changes stop. The agent has no model of when the resources will be available and makes no prediction. The anticipatory rise in the reference is the result of reorganisation finding a rhythm that keeps the error at zero, which is one way that control can come to look like prediction (Mansell et al., 2025).</p>
+<p>Level 3 also perceives a second variable, the proportion of the last 24 hours for which the chemical was above 125% of its optimum, which is the surplus half of the allostatic load, and its reference is zero. Its output reduces the amplitude of the rhythm at a rate proportional to both the amplitude and the proportion of time above 125%. A rhythm that causes surplus is therefore withdrawn, and one that does not is left alone. This is a continuous control loop on the amplitude of the output, of the same kind as the others, and it involves no random search.</p>
+<p>The wavelength is fixed at 24 hours, the same as the window over which level 3 perceives the time below 50%, on the assumption that the agent perceives the length of the day. Access to the resources repeats every 24 hours, and a rhythm that does not divide the 24-hour cycle drifts against it from one day to the next, so the wavelength is not searched. Level 3 therefore has a perception of the daily cycle but not of when the resources are available, and the rhythm is tuned to that cycle.</p>
+<h3>Equations</h3>
+<p>Equations 1 to 14 and 16 to 19 are unchanged. Equation 15 is replaced by equation 15a, and equations 20 to 23 are new.</p>
+<p>(20) Rhythmic output: where h_i(t) is the proportion of the last 240 iterations with c_i above 1.25 * r_opt</p>
+<p>Because the rhythm has a mean of zero, a chemical for which the rhythm works needs no sustained reactive raise, and p_i falls to zero. A chemical that never has a deficit has no level-3 error and so never reorganises, and if its rhythm causes surplus the amplitude is withdrawn by equation 23. The rhythm cannot supply more than the resource allows, so the limit set by equation 11 applies here as in Step 4.</p>
+<h3>Parameters and findings</h3>
+<p>The parameters were those of Step 5 together with those in Online Resource 1, Table S8.</p>
+<p>The rhythm reduced the allostatic load of the chemicals that were limited by timing (Table 9, Figure 9, Figure 10). When the chemicals emptied in 200 iterations, A spent no time below 50% (1.2% with the store alone) and its mean allostatic load fell from 40.0% to 7.7% (the variation between agents is examined below). When they emptied in 100 iterations with the higher replenishment of A, the time below 50% fell to 0.0% for all three chemicals (from 0.4%, 1.6% and 0.0%), and the load of A fell from 33.1% to 5.6% and that of B from 25.3% to 15.4%. All 100 agents brought A below 5% of the time below 50% within a median of 20 days. The mean fitted rhythm of A rose through the optimum at about 21:00, the hour at which its resource became available, and peaked at about 03:00, in the middle of the night window, although agents varied in amplitude and phase (Figure 9; Online Resource 1, Table S9). In the condition in which B needed a rhythm, its reference rose at about 10:00 and peaked in the afternoon. When the resource could not supply the need (150 iterations, standard replenishment) the rhythm made no difference to A.</p>
+<p>A rhythm that is not needed had a cost, which the withdrawal loop of equation 23 reduced. Without the loop, chemical C acquired a rhythm during the early transient, when its error was large, and kept it, because there was no later error to remove it. The reference of C was then raised beyond need and its load rose from 0.0% with the store alone to 11.9% and 37.4% in the 200-iteration and 100-iteration conditions.</p>
+<p>With the loop the mean amplitude of the rhythm of C was 0.00 and 0.14, and its load was 5.4% and 16.2%. The loop also reduced the load of A (from 26.2% to 7.7% and from 18.6% to 5.6%), because the rhythm of A had also taken it above 125% for part of the day. Some load remained, and the time below 50% did not return.</p>
+<p>Table 9. Level 3, the store and the rhythm, without and with the withdrawal loop (100 agents per row; A, B, C) A chemical empties in Replenishment Architecture Time below 50% (%) Allostatic load (%) 200 Standard Level 3 13.0, 0.0, 0.2 44.5, 8.0, 78.6 200 Standard Level 3 and store 1.2, 0.0, 0.0 40.0, 0.0, 0.0 200 Standard Level 3, store and rhythm, no withdrawal loop 0.0, 0.0, 0.0 26.2, 0.3, 11.9 200 Standard Level 3, store and rhythm, with withdrawal loop 0.0, 0.0, 0.0 7.7, 0.1, 5.4 150 Standard Level 3 42.3, 0.0, 1.1 66.1, 19.6, 76.9 150 Standard Level 3 and store 48.3, 0.0, 0.0 72.5, 0.0, 0.0 150 Standard Level 3, store and rhythm, no withdrawal loop 48.8, 0.0, 0.0 72.9, 3.1, 25.5 150 Standard Level 3, store and rhythm, with withdrawal loop 48.8, 0.0, 0.0 72.9, 2.1, 0.0 100 A higher Level 3 21.6, 15.7, 8.8 68.7, 41.3, 75.2 100 A higher Level 3 and store 0.4, 1.6, 0.0 33.1, 25.3, 0.0 100 A higher Level 3, store and rhythm, no withdrawal loop 0.0, 0.0, 0.0 18.6, 15.4, 37.4 100 A higher Level 3, store and rhythm, with withdrawal loop 0.0, 0.0, 0.0 5.6, 15.4, 16.2</p>
+<p>The store allowed the learned rhythm to persist when access was withdrawn (Table 10). When all the resources were withdrawn, the chemicals emptied, the level-3 error rose, and with no store the errordriven reorganisation randomised the rhythm within days. For A, there were 26 changes of the rhythm in 3 days, the fitted rising hour moved by 5.4 hours on average, and after access returned A was below 50% for 15.8% of the first 10 days. With the store, the rhythm persisted for the first days. After 3 days there were 6 changes and a shift of 1.4 hours, and after 10 days 31 changes and a shift of 2.1 hours, and A was below 50% for 3.5% and 5.9% of the first 10 days after access returned. After 30 days of withdrawal the rhythm was lost (258 changes and a shift of 5.2 hours). This agrees in principle with the finding that foodanticipatory rhythms persist for a few days when meals are omitted (Silver &amp; Balsam, 2010; Mistlberger, 2020), and it attributes the persistence to the store, which keeps the error small while access is absent. In animals this persistence is generally attributed to an oscillator that is entrained by food and continues to run when food is omitted (Silver &amp; Balsam, 2010; Mistlberger, 2020), and the route here is different: the rhythm is a reference that is adjusted, and it persists because the store prevents the error from rising enough to trigger reorganisation. The two accounts could be separated by a hypothesis that was not tested here: that persistence in the model should depend on the size of the reserve, and so should shorten as the capacity of the store is reduced.</p>
+<p>Table 10. Persistence of the rhythm of chemical A when all the resources are withdrawn for 3, 10 or 30 days (100 agents; chemicals empty in 200 iterations, standard replenishment) Store Days withdrawn Changes of the rhythm Change in fitted rising hour (h) Time below 50% in the first 10 days after return (%) Days outside the band during the withdrawal No 3 26 5.4 15.8 2.8 No 10 110 5.4 14.9 9.8 No 30 350 6.2 15.5 29.8 Yes 3 6 1.4 3.5 0.8 Yes 10 31 2.1 5.9 2.9 Yes 30 258 5.2 23.3 22.8</p>
+<p>In sum, for this step, the rhythm and the store together provide anticipatory control of the kind that allostasis requires. The store buffers a gap in access and the surplus of intake, the rhythm raises the reference ahead of access so that the store is filled when filling is possible, the loop on the surplus withdraws a rhythm that is not needed, and the rhythm persists for a few days without access because the store keeps the error small.</p>
+<p>Table 11 sets out the complete hierarchy of the model for one chemical, listing for each level its controlled variable, its reference, its output and where that output goes, together with the rhythm, the store and the competition. The same structure applies to each of the three chemicals.</p>
+<p>Table 11. The controlled variables and components of the full architecture, for one chemical Component Controlled variable Reference Output and where it goes Level 1 Rate of change of the concentration of the chemical The desired rate, set by level 2 The output signal, which enters the competition for the single action Level 2 Concentration of the chemical The optimum, raised by The desired rate, which is the reference of level 1 Component Controlled variable Reference Output and where it goes the output of level 3 Level 3, first loop Share of the last 24 hours spent below 50% of the optimum Zero A raise of the level-2 reference, in proportion to the error and the gain K Level 3, second loop Share of the last 24 hours spent above 125% of the optimum Zero A reduction of the amplitude of the rhythm, at a rate proportional to the error and to the amplitude Rhythm Part of the output function of level 3, not a controlled variable Not applicable A 24-hour sine wave, with amplitude and phase set by reorganisation, added to the level-2 reference Reorganisation Accumulated error of level 3 Threshold Random steps in the amplitude and phase of the rhythm Store Part of the internal environment Not applicable Takes up the excess above the optimum and leaks it back to increase concentration of the chemical Competition Not a controlled variable Not applicable Selects the intrinsic system with the greatest output signal, which is replenished at a fixed rate</p>
+<h3>Step 7: Adaptation to a change in the times of access Rationale</h3>
+<p>Allostasis is defined by adaptation to changing demand, and so an architecture of allostatic regulation should be tested on whether it adapts when the pattern of demand changes. In rodents, given food at a fixed time each day, the anticipatory rhythm does not move at once when mealtime is shifted. Instead, it readjusts slowly, with transients in which anticipation occurs at a displaced time of day (Carneiro &amp; Araujo, 2012). We tested whether this architecture, that has learned a pattern of access, re-adapts gradually when the pattern changes, whether it moves its rhythm to the new times, and whether it passes through intermediate times on the way.</p>
+<h3>Model</h3>
+<p>For this stage, we selected the agents developed up to Step 6, with chemicals emptying in 200 iterations, the standard replenishment, a reactive gain of 2, the store, and a 24-hour rhythm tuned by reorganisation and withdrawn when it causes surplus. As a test, after 200 days in which the agents learn the schedule, the times at which all three resources are available were shifted together, at the start of day 201, to 6 hours later, 6 hours earlier or 12 hours later than before.</p>
+<h3>Parameters and findings</h3>
+<p>There were 60 agents for each shift, and each was run for 400 days (Table 12, Figure 11).</p>
+<p>The shift hardly disrupted regulation. In the 10 days after the shift, the time that chemical A spent below 50% rose from 0.0% to 0.7%, 1.1% and 2.0% for shifts of 6 hours later, 6 hours earlier and 12 hours later, and B and C stayed at 0.0%. The store carried the chemicals through the transition. The rhythm of A moved towards the new times, through intermediate values (Figure 11). The hour at which it rose through the optimum moved by 3.7, -4.1 and 12.5 hours for shifts of 6, -6 and 12 hours. For the shift of 12 hours, for example, it was at about 21:00 before the shift, about 20:00 twenty days later and about 09:30 at day 400. The movement was incomplete for the shifts of 6 hours after 200 days, which is probably because the store keeps the error small and so slows the reorganisation, but this was not tested. The general result agrees in principle with the rodent data: adaptation to the new schedule was gradual, and the rhythm passed through intermediate times on the way.</p>
+<p>Table 12. Adaptation to a shift in the times of access at day 200 (60 agents per row; chemical A) Shift Time below 50% before the shift (%) Time below 50% in the 10 days after (%) Time below 50% at the end (%) Allostatic load before and at the end (%) Change in fitted rising hour at the end (h) 6 hours later 0.0 0.7 0.0 7.4, 2.2 3.7 6 hours earlier 0.0 1.1 0.1 7.4, 7.6 -4.1 12 hours later 0.0 2.0 0.0 7.4, 6.3 12.5</p>
+<h3>Sensitivity of the results to the parameters Rationale</h3>
+<p>Several parameters of the architecture were set by choice, and a result that held only within a narrow range of them would not support the claim that the architecture itself accounts for the findings. The question is therefore which parameters the results depend on, and whether the dependence is of a kind that can be interpreted.</p>
+<h3>Method</h3>
+<p>The full architecture of Step 6 was used (level 3 with its reactive gain, the store, the rhythm and the withdrawal of a rhythm that causes surplus), in the two conditions in which the rhythm mattered most: chemicals emptying in 200 iterations with standard replenishment, and chemicals emptying in 100 iterations with the replenishment of A raised to 0.05. Each of ten parameters was halved and doubled in turn, with all others at their defaults. The parameters were the reactive gain K, the capacity and the leak of the store, the threshold and the step sizes of reorganisation, the lowest allowed reference, the rate of withdrawal of a rhythm that causes surplus, the gain of level 2 (G2) and the transport delay. There were 40 agents for each setting, each run for 300 days with the last 30 scored, as in Step 6. The outcomes were the time below 50% of the optimum and the allostatic load. Because there were 40 agents and not 100, the defaults differ slightly from Table 9 (for example, the load of B in the second condition was 18.5% and not 15.4%), and differences of a point or two between settings are within the variation between samples of agents.</p>
+<h3>Findings</h3>
+<p>The results were robust to most of the parameters (Online Resource 1, Table S10). In every setting except those described below, the time below 50% stayed at or near zero for all three chemicals, and the allostatic load changed by a few percentage points. This was so for the reactive gain, the threshold and the step sizes of reorganisation, the lowest allowed reference and the rate of withdrawal. The lowest allowed reference had almost no effect at either value and could be removed without loss. The settings of reorganisation changed the amplitude of the rhythms and the load of A by a few points but did not determine whether a rhythm formed.</p>
+<p>Three parameters did change the outcome. The first two were the capacity and the leak of the store. When either was halved, chemical C stayed above 125% of its optimum for 72% to 74% of the time in the standard condition (load 72.5% and 73.5%, against 5.4% by default), because a small or fast-draining store is full and the surplus stays in the chemical. In the second condition the same change also left A below 50% of its optimum for about 9% of the time (9.5% and 9.2%) and raised its load to 50%. Doubling either parameter was neutral or slightly better. The third was the transport delay. Doubling it from 5 to 10 iterations raised the load of C in the second condition from 17.5% to 44.2%, and the rhythms of A and C almost disappeared (amplitudes of 0.00 and 0.01), which suggests that with the longer delay control was too poor for a rhythm to be found, although this was not tested. Halving the delay lowered the load of A to 1.8%. Halving the gain of level 2 raised the load of A in the second condition from 5.9% to 15.8%, and doubling it lowered the loads of A and B (to 4.8% and 8.9%).</p>
+<p>The sensitivity analysis reveals that the main results of the tests described earlier did not depend on tuned values of the reactive gain or of the parameters of reorganisation. They depend on the store being large enough and slow enough to take up the surplus of a chemical that overshoots, and on the transport delay being short relative to the cycle of control, and both of these are properties that can be interpreted physically. Only one parameter was changed at a time, and interactions between parameters, such as a small store combined with a long delay, were not examined. Also, the speed at which the rhythm is learned was not measured in this analysis.</p>
+<h3>Further tests, variation between agents and parameters</h3>
+<p>Four further tests were made of the architecture of Step 6 in the two conditions in which it was most demanding. These are placed in Supplementary Materials because they are not the main focus of this article and the estimates made to conduct them are somewhat arbitrary relative to the tests in the main article. Two follow the tests that Acevedo and Androulakis (2017) report for the survival of their model and for the phase relation between its homeostats, and two change the environment and the goals of the agent, which their model does not address. The rationale, methods and results are given in full in Online Resource 1 (Tables S11 to S14) and are summarised here. First, when a generic placeholder for damage was added, so that time outside the band reduced what each replenishment delivered, a survival curve was found such that more agents &#x27;died&#x27; as the iterations continued. Second, to experiment with phase changes, the window of access of A was moved later relative to B and C, and the standard condition tolerated every offset up to 12 hours, but in the demanding condition regulation collapsed at offsets over 6 hours. Third, when access to B was extended into the night, A was not harmed and the load of B fell, at the cost of a higher load on C (Table S13); this illustrated the impact of an extended activity (e.g. videogaming) on another physiological need (e.g. eating). Fourth, when the reference of B was raised to twice its optimum, as when a goal is overvalued such as in perfectionism, cognitive rigidity or overvalued ideation (Morris &amp; Mansell, 2018; Shafran et al., 2002; Veale, 2002), need A was largely protected and the cost again fell mainly on C, the chemical with the briefest window of access, which B had displaced. The allostatic load of C persisted after the episode (Table S14).</p>
+<h3>Discussion</h3>
+<p>This article set out to model allostasis without prediction and probabilistic estimation, and to find how far it can be modelled from internal processes alone. A small set of components was sufficient to reproduce several of the properties that models of allostasis attempt to account for: the regulation of several variables at once with a trade-off between them, the cascading of control loops, a delay in the effect of action, a reference that is raised by a higher level in response to sustained demand, a store that takes up surplus and buffers a gap in access, an anticipation ahead of demand that is learned, persistence of that rhythm for a few days when access is withdrawn, gradual re-adaptation when the times of access change, and a measure of allostatic load. The components are those of classical control engineering and of working PCT models (a flow, a leaky store, a comparison with a reference and a delay), together with the reorganisation process that PCT already uses to adjust parameters. No component estimates a probability, infers a hidden state or represents the future. To my knowledge, this is the first computational model of allostasis of this kind, and it is offered as the base from which the impact of more specific psychophysiological systems and environments can be explored.</p>
+<p>The architecture has strengths that follow from how it was built, and they are clearest in comparison with the accounts considered in the Introduction. The Introduction identified three gaps: layered perceptual hierarchies that are not grounded in a body; a reorganisation process driven by one undifferentiated intrinsic error in PCT; and a lack of detail about how several intrinsic systems function and are interconnected, which matters because allostatic load is most likely a function of how they conflict. The model addresses each of them. Its regulated variables are physiological quantities that decay, that can be replenished only in windows of access, and that the agent must keep within limits, so that in this limited sense the hierarchy is grounded in something that the agent has at stake. Intrinsic error is accumulated separately for each of three variables, and reorganisation adjusts the rhythm of each separately, in contrast to the single error that had been used to drive reorganisation in the simulations of Powers (2008). The variables are interconnected by a shared action, so that one need can displace another, and load can arise from the conflict between them. For example, the rhythm that protected A raised the load of C (Table 9), and an overvalued reference for B displaced C from the action and left it with a load that persisted after the episode (Online Resource 1, Table S14). This is the pattern that the proposal that stress arises from conflict would lead us to expect (Gucciardi et al., 2026a), although the conflict modelled here is between regulated physiological variables replenished by a single action rather than between goals at higher levels of the hierarchy.</p>
+<p>Compared with Acevedo and Androulakis (2017), the closest model in kind, the architecture keeps the cascade and the principle that stability is achieved through changes in set point, and differs in ways that can be tested. Their sinusoidal set points are prescribed, so that survival depends on a phase relation that the modeller sets. Here the amplitude and phase of each rhythm are acquired by reorganisation, the rhythm persists for a few days when access is withdrawn (Step 6), and it re-adapts gradually when the times of access are shifted (Step 7). Because the rhythm is acquired, the model can be asked what happens when the environment or the goals of the agent change, which a prescribed rhythm cannot show: after a temporary overvaluation of one need, the cost persisted with the learned rhythm and did not persist without it (Online Resource 1, Table S14). Their damage is specified by a Hill repressor of the integrated error, whereas the present model replicates this with a simple reduction in replenishment rate.</p>
+<p>Compared with the active inference accounts (Pezzulo et al., 2015; Stephan et al., 2016; Petzschner et al., 2021), the main difference from the current PCT model is in what has to be assumed. Accounts of this kind require a generative model of the environment, probabilistic estimates of hidden states, and parameters such as priors and precisions. The recent account of attachment as social allostatic inference, for example, locates the differences between organised, disrupted and disorganised attachment in the settings of precision parameters, and it presents its parameters as ready to be implemented and simulated (Vrtička &amp; Ein-Dor, 2026). The present architecture reproduces anticipation of a daily rhythm with 25 parameters, none of which estimates a probability, a precision or a prior (Online Resource 1, Table S16).</p>
+<p>It has been run, every component can be inspected and varied, and the sensitivity of the results to the parameters has been examined, which shows that they depend mainly on the store and the transport delay. These are properties of a regulated variable and do not require beliefs, probability calculations or internal models.</p>
+<p>A possible objection to our &#x27;no prediction&#x27; claim is that a rhythm with a learned amplitude and phase is a generative model of the day, and that it is therefore a model of the environment. Yet, this critique is readily challenged. A generative model in active inference is used to infer hidden states and to select action by the expected consequences of the action, and both of these require a probabilistic estimate and a forward model (Pezzulo et al., 2015; Petzschner et al., 2021). The rhythm in the current model was not used for either. It is an offset in a reference that is adjusted until the error is small, and it makes no estimate of anything that is not perceived. The agent is, however, given the length of the day and the knowledge of which resources are available, and these are information about the environment that the agent does not learn. The claim of the article is therefore limited: that, given this information, anticipation of the daily rhythm does not need a probabilistic estimate or a forward model, and not that the agent has no knowledge of its world.</p>
+<p>Earlier conceptual accounts have set out the properties that a model of allostasis should reproduce, and the current architecture makes several of these explicit. For example, Berntson et al. (2016) argue that regulation involves more than a variable set point, including the gain and dynamic range of the response, and that trade-offs between competing needs require superseding levels that enforce a hierarchy of priorities. In the current model, the gain of each level, a store and a delay are parameters that can be varied, and the trade-off between needs arises from a competition for one action (Step 3) consistent with Berntson et al. (2016). Schulkin (2011) describes social contact as a major adaptation in the regulation of the internal milieu without a model of how such regulation proceeds, and the variables in the PCT model can stand for such needs, as the Introduction proposed. Vargas Vargas (2026) integrates homeostasis, rheostasis and allostasis in a hierarchy with equations that the author describes as conceptual and hypothesis-generating, in which the anticipatory term is a weighted sum of a predicted perturbation and contextual information that is supplied to the equations. In the present architecture, the anticipatory term is not supplied, and yet the hierarchy has been simulated, so that its behaviour, such as the failure of one chemical when the rhythm protects another, has been directly observed.</p>
+<p>The approach taken here nonetheless has evident limits. First, the agent is given some, limited, knowledge of its environment. It perceives which resources are available as they are available, and the wavelength of its rhythm is fixed at the length of the day. I think this is defensible because animals and humans appear to have an internal rhythm even when isolated from sunlight and external routine, and that its entrainment by sunlight and social rhythms can be modelled by feedback control systems similar to the current model (Bagheri et al., 2008). Second, the model also does not yet account for higher level coupling between the regulated variables, for several timescales of mediators, for anticipation of cued or irregular events, or for the explicit properties of psychological and social variables that connect allostasis to mental health. Third, the tests against data are tests of principle, such as persistence and re-adaptation, and not fits to measurements. The model has also not been compared quantitatively with the alternatives, and, although the sensitivity analysis showed that the results depend mainly on the store and the transport delay, interactions between parameters and the speed of learning of the rhythm were not examined. The scope of the current architecture also needs stating. Allostasis in the physiological literature is concerned with the response to demands and stressors of many kinds, including the acute responses of the hypothalamicpituitary-adrenal axis, the autonomic nervous system and the cardiovascular system (McEwen &amp; Stellar, 1993; McEwen, 1998; Sterling, 2012). The architecture here addresses one part of that field, the regulation of several variables whose resources are available only at some times of the day, and the timing of the references that regulate them. It did not model an acute stressor, the stress response or the recovery from it, and these are among the properties that a fuller account of allostasis would need to explain.</p>
+<p>An important future direction for the current model is its relevance to the study of social connection, novelty processing and individual differences. The regulated variables could be the physiological barometers of these needs, in the sense set out in the Introduction, such as the three systems of threat, drive and soothing that Gilbert proposes (Gilbert, 2009 (Gilbert, , 2014)). These could be placed in the architecture as variables that compete for action and are regulated through time, with their own decay, their own windows of access and their own stores. Individual differences could then be expressed as differences in the parameters of the architecture. Published PCT models of behaviour already fit the gains, delays and reference values to the individual and find that they are stable over a week and differ between people (Parker et al., 2017). The analogous parameters here are the intrinsic reference of a variable, the gain of each level, the capacity and leak of the store, and the settings of reorganisation. A cybernetic account of personality has proposed, as a metaphor and with limitations that its author discusses, that the Big Five traits are analogues of self-regulatory processes of control, so that, for example, extraversion may correspond to the activation level of behaviour and neuroticism as reactivity to threat (Van Egeren, 2009). The present architecture would allow such a proposal to be stated in terms of intrinsic control parameters, and then tested.</p>
+<p>In sum, the simulations presented here indicate that some of the anticipatory features of allostatic regulation can be produced by control with adjustable references, in a generic model and without prediction. What remains to be shown is whether the properties that need an estimated model of the environment, such as anticipation of events that have no regular timing, can be paired with a model of this kind is a similar way to the canonical model of reorganisation and behavioural coordination (Powers, 2008).</p>
+<h3>Funding</h3>
+<p>No funding was received to assist with the preparation of this manuscript.</p>
+<h3>Competing interests</h3>
+<p>The author has no conflicting interests to declare in the context of this article.</p>
+<h3>Author contributions</h3>
+<p>Warren Mansell conceived the study, specified the model, the steps and the tests, interpreted the results, and wrote and edited the manuscript.</p>
+<h3>Declarations Ethics approval and consent</h3>
+<p>Not applicable. The study used simulated agents and involved no human participants or animals.</p>
+<h3>Use of artificial intelligence</h3>
+<p>The model was coded in JavaScript, and the experiments were run, with Claude (Anthropic), a large language model, working under the direction of the author, who specified the model, the steps and the tests. Claude also drafted text and tables from the results, and the author directed and edited the content.</p>
+<h3>Code and data availability</h3>
+<p>Supplementary Material, code and data, and an interactive page that reruns the main simulations in a browser accompanies the article:</p>
+<h3>References</h3>
+<p>Acevedo, A., &amp; Androulakis, I. P. (2017). Allostatic breakdown of cascading homeostat systems: A computational approach. Heliyon, 3, e00355. https://doi.org/10.1016/j.heliyon.2017.e00355</p>
+<p>Alcaro, A., Brennan, A., &amp; Conversi, D. (2021). The SEEKING drive and its fixation: A neuro-psycho- evolutionary approach to the pathology of addiction. Frontiers in Human Neuroscience, 15, 635932. https://doi.org/10.3389/fnhum.2021.635932</p>
+<p>American Psychiatric Association. (2013). Diagnostic and statistical manual of mental disorders (5th ed.). American Psychiatric Association.</p>
+<p>Arocha, J. F. (2021). Scientific realism and the issue of variability in behavior. Theory &amp; Psychology, 31(3), 375-398.</p>
+<p>Bagheri, N., Taylor, S. R., Meeker, K., Petzold, L. R., &amp; Doyle, F. J. (2008). Synchrony and entrainment properties of robust circadian oscillators. Journal of The Royal Society Interface, 5(suppl_1), S17-S28.</p>
+<p>Berntson, G. G., Cacioppo, J. T., &amp; Bosch, J. A. (2016). From homeostasis to allodynamic regulation. In Handbook of psychophysiology (4th ed., pp. 401-426). Cambridge University Press. https://doi.org/10.1017/9781107415782.018</p>
+<p>Cannon, W. B. (1929). Organization for physiological homeostasis. Physiological Reviews, 9(3), 399- 431.</p>
+<p>Carneiro, B. T. S., &amp; Araujo, J. F. (2012). Food entrainment: Major and recent findings. Frontiers in Behavioral Neuroscience, 6, 83. https://doi.org/10.3389/fnbeh.2012.00083</p>
+<p>Carter, B., Rees, P., Hale, L., Bhattacharjee, D., &amp; Paradkar, M. S. (2016). Association between portable screen-based media device access or use and sleep outcomes: A systematic review and meta-analysis.</p>
+<p>JAMA Pediatrics, 170(12), 1202-1208. https://doi.org/10.1001/jamapediatrics.2016.2341</p>
+<p>Dehaene, S., &amp; Naccache, L. (2001). Towards a cognitive neuroscience of consciousness: Basic evidence and a workspace framework. Cognition, 79(1-2), 1-37.</p>
+<p>Depue, R. A., &amp; Morrone-Strupinsky, J. V. (2005). A neurobehavioral model of affiliative bonding: Implications for conceptualizing a human trait of affiliation. Behavioral and Brain Sciences, 28(3), 313- 350. https://doi.org/10.1017/S0140525X05000063</p>
+<p>Di Angelantonio, E., Bhupathiraju, S. N., Wormser, D., Gao, P., Kaptoge, S., De Gonzalez, A. B., ... Hu, F. B. (2016). Body-mass index and all-cause mortality: Individual-participant-data meta-analysis of 239 prospective studies in four continents. The Lancet, 388(10046), 776-786. https://doi.org/10.1016/S0140-6736(16)30175-1</p>
+<p>Freeman, D., Sheaves, B., Waite, F., Harvey, A. G., &amp; Harrison, P. J. (2020). Sleep disturbance and psychiatric disorders. The Lancet Psychiatry, 7(7), 628-637. https://doi.org/10.1016/S2215-0366(20)30136-X Gucciardi, D. F., Crane, M. F., Riddell, H., &amp; Mansell, W. (2026a). Toward an integrative perspective of personalised stress regulation: Insights from perceptual control theory. Health Psychology Review, 20(3), 530-554. https://doi.org/10.1080/17437199.2026.2619026</p>
+<p>Gucciardi, D. F., Ducker, K. J., Brade, C. J., Riddell, H., Girard, O., &amp; Mansell, W. (2026b). One system, two paths: Unifying autonomic and behavioural thermoregulation via perceptual control. Journal of Science and Medicine in Sport, 29, 828-832. https://doi.org/10.1016/j.jsams.2025.11.017</p>
+<p>Gucciardi, D. F., Riddell, H., Tidman, S. J., [remaining authors to be added]. (2026c). Reconceptualising mental fatigue via perceptual control: From concept label to constitutive definition. Sports Medicine. https://doi.org/10.1007/s40279-026-02544-y</p>
+<p>Gilbert, P. (2009). Introducing compassion-focused therapy. Advances in Psychiatric Treatment, 15(3), 199-208. https://doi.org/10.1192/apt.bp.107.005264</p>
+<p>Gilbert, P. (2014). The origins and nature of compassion focused therapy. British Journal of Clinical Psychology, 53(1), 6-41. https://doi.org/10.1111/bjc.12043</p>
+<p>Guidi, J., Lucente, M., Sonino, N., &amp; Fava, G. A. (2021). Allostatic load and its impact on health: A systematic review. Psychotherapy and Psychosomatics, 90(1), 11-27. https://doi.org/10.1159/000510696</p>
+<p>Gulrez, T., &amp; Mansell, W. (2022). High performance on Atari games using perceptual control architecture without training. Journal of Intelligent &amp; Robotic Systems, 106, Article 45. https://doi.org/10.1007/s10846-022-01747-5</p>
+<p>Hale, L., &amp; Guan, S. (2015). Screen time and sleep among school-aged children and adolescents: A systematic literature review. Sleep Medicine Reviews, 21, 50-58. https://doi.org/10.1016/j.smrv.2014.07.007</p>
+<p>Holt-Lunstad, J., Smith, T. B., &amp; Layton, J. B. (2010). Social relationships and mortality risk: A meta- analytic review. PLoS Medicine, 7(7), e1000316. https://doi.org/10.1371/journal.pmed.1000316</p>
+<p>Jarvis, P. R., Cardin, J. L., Nisevich-Bede, P. M., &amp; McCarter, J. P. (2023). Continuous glucose monitoring in a healthy population: Understanding the post-prandial glycemic response in individuals without diabetes mellitus. Metabolism, 146, 155640.</p>
+<p>Johnson, T., Zhou, S., Cheah, W., Mansell, W., Young, R., &amp; Watson, S. (2020). Implementation of a perceptual controller for an inverted pendulum robot. Journal of Intelligent &amp; Robotic Systems, 99, 683- 692. https://doi.org/10.1007/s10846-020-01158-4</p>
+<p>Kennaway, R. (2025). Perceptual control theory and the free energy principle: A comparison. Current Opinion in Behavioral Sciences, 65, 101575. https://doi.org/10.1016/j.cobeha.2025.101575</p>
+<p>Kidd, C., &amp; Hayden, B. Y. (2015). The psychology and neuroscience of curiosity. Neuron, 88(3), 449- 460. https://doi.org/10.1016/j.neuron.2015.09.010</p>
+<p>Kuss, D. J., &amp; Griffiths, M. D. (2017). Social networking sites and addiction: Ten lessons learned. International Journal of Environmental Research and Public Health, 14(3), 311. https://doi.org/10.3390/ijerph14030311</p>
+<p>Li, C., Cheng, G., Sha, T., Cheng, W., &amp; Yan, Y. (2020). The relationships between screen use and health indicators among infants, toddlers, and preschoolers: A meta-analysis and systematic review. International Journal of Environmental Research and Public Health, 17(19), 7324. https://doi.org/10.3390/ijerph17197324</p>
+<p>Madaria, L., Aymerich, C., Pedruzo, B., Salazar de Pablo, G., Alonso-Alconada, D., Fusar-Poli, P., Gonzalez-Torres, M. A., &amp; Catalan, A. (2025). Allostatic load index across the psychosis spectrum: A systematic review and meta-analysis. Frontiers in Psychiatry, 16, 1590547. https://doi.org/10.3389/fpsyt.2025.1590547</p>
+<p>Man, K., &amp; Damasio, A. (2019). Homeostasis and soft robotics in the design of feeling machines. Nature Machine Intelligence, 1(10), 446-452. https://doi.org/10.1038/s42256-019-0103-7</p>
+<p>Mansell, W. (2024). An integrative control theory perspective on consciousness. Psychological Review, 131(1), 1-17. https://doi.org/10.1037/rev0000384</p>
+<p>Mansell, W., Gulrez, T., &amp; Landman, M. (2025). The prediction illusion: Perceptual control mechanisms that fool the observer. Current Opinion in Behavioral Sciences, 62, 101488.</p>
+<p>Mansell, W., &amp; Huddy, V. (2018). The assessment and modeling of perceptual control: A transformation in research methodology to address the replication crisis. Review of General Psychology, 22(3), 305-320. https://doi.org/10.1037/gpr0000147</p>
+<p>Mansell, W., &amp; Marken, R. S. (2015). The origins and future of control theory in psychology. Review of General Psychology, 19(4), 425-430. https://doi.org/10.1037/gpr0000057</p>
+<p>Marken, R. S. (1986). Perceptual organization of behavior: A hierarchical control model of coordinated action. Journal of Experimental Psychology: Human Perception and Performance, 12(3), 267-276. https://doi.org/10.1037/0096-1523.12.3.267</p>
+<p>Marken, R. S. (1991). Degrees of freedom in behavior. Psychological Science, 2(2), 92-100. https://doi.org/10.1111/j.1467-9280.1991.tb00107.x</p>
+<p>Marken, R. S., &amp; Powers, W. T. (1989). Random-walk chemotaxis: Trial and error as a control process. Behavioral Neuroscience, 103, 1348-1355.</p>
+<p>Maxwell, J. C. (1868). On governors. Proceedings of the Royal Society of London, 16, 270-283. [verify] Mayr, O. (1970). The origins of feedback control. MIT Press.</p>
+<p>McEwen, B. S. (1998). Protective and damaging effects of stress mediators. New England Journal of Medicine, 338(3), 171-179.</p>
+<p>McEwen, B. S. (2006). Sleep deprivation as a neurobiologic and physiologic stressor: Allostasis and allostatic load. Metabolism, 55(10, Suppl. 2), S20-S23. https://doi.org/10.1016/j.metabol.2006.07.008</p>
+<p>McEwen, B. S., &amp; Karatsoreos, I. N. (2015). Sleep deprivation and circadian disruption: Stress, allostasis, and allostatic load. Sleep Medicine Clinics, 10(1), 1-10. https://doi.org/10.1016/j.jsmc.2014.11.007</p>
+<p>McEwen, B. S., &amp; Stellar, E. (1993). Stress and the individual: Mechanisms leading to disease. Archives of Internal Medicine, 153(18), 2093-2101.</p>
+<p>Mistlberger, R. E. (2020). Food as circadian time cue for appetitive behavior. F1000Research, 9(Faculty Rev), 61. https://doi.org/10.12688/f1000research.20829.1</p>
+<p>Morris, L., &amp; Mansell, W. (2018). A systematic review of the relationship between rigidity/flexibility and transdiagnostic cognitive and behavioral processes that maintain psychopathology. Journal of Experimental Psychopathology, 9(3), 2043808718779431.</p>
+<p>Panksepp, J. (1998). Affective neuroscience: The foundations of human and animal emotions. Oxford University Press.</p>
+<p>Parker, M. G., Tyson, S. F., Weightman, A. P., Abbott, B., Emsley, R., &amp; Mansell, W. (2017). Perceptual control models of pursuit manual tracking demonstrate individual specificity and parameter consistency. Attention, Perception, &amp; Psychophysics, 79, 2523-2537. https://doi.org/10.3758/s13414-017-1398-2</p>
+<p>Petzschner, F. H., Garfinkel, S. N., Paulus, M. P., Koch, C., &amp; Khalsa, S. S. (2021). Computational models of interoception and body regulation. Trends in Neurosciences, 44(1), 63-76.</p>
+<p>Pezzulo, G., Rigoli, F., &amp; Friston, K. (2015). Active inference, homeostatic regulation and adaptive behavioural control. Progress in Neurobiology, 134, 17-35.</p>
+<p>Powers, W. T. (1973). Behavior: The control of perception. Benchmark Press.</p>
+<p>Powers, W. T. (1978). Quantitative analysis of purposive systems: Some spadework at the foundations of scientific psychology. Psychological Review, 85(5), 417-435. https://doi.org/10.1037/0033-295X.85.5.417</p>
+<p>Powers, W. T. (2008). Living control systems III: The fact of control. Benchmark Publications.</p>
+<p>Powers, W. T., Clark, R. K., &amp; McFarland, R. L. (1960). A general feedback theory of human behavior: Parts I and II. Perceptual and Motor Skills, 11, 71-88 and 309-323.</p>
+<p>Redgrave, P., Prescott, T. J., &amp; Gurney, K. (1999). The basal ganglia: A vertebrate solution to the selection problem? Neuroscience, 89(4), 1009-1023. https://doi.org/10.1016/S0306-4522(98)00319-4</p>
+<p>Roach, P. J. (2002). Glycogen and its metabolism. Current Molecular Medicine, 2(2), 101-120.</p>
+<p>Schulkin, J. (2011). Social allostasis: Anticipatory regulation of the internal milieu. Frontiers in Evolutionary Neuroscience, 2, 111. https://doi.org/10.3389/fnevo.2010.00111</p>
+<p>Seth, A. K. (2025). Conscious artificial intelligence and biological naturalism. Behavioral and Brain Sciences. https://doi.org/10.1017/S0140525X25000032</p>
+<p>Shafran, R., Cooper, Z., &amp; Fairburn, C. G. (2002). Clinical perfectionism: A cognitive-behavioural analysis. Behaviour research and therapy, 40(7), 773-791.</p>
+<p>Silver, R., &amp; Balsam, P. (2010). Oscillators entrained by food and the emergence of anticipatory timing behaviors. Sleep and Biological Rhythms, 8(2), 120-136. https://doi.org/10.1111/j.1479-8425.2010.00438.x</p>
+<p>Solms, M., Grimbly, S. J., Bassett, B., Boonstra, E., Hodson, R., Kuske, N., Mahadew, K., Rosman, B., van Hoof, C., &amp; Shock, J. (2026). Inferring affective consciousness in an artificial agent: A case study. Journal of Consciousness Studies, 33(7-8), 14-34. https://doi.org/10.53765/20512201.33.7.014</p>
+<p>Sterling, P. (2012). Allostasis: A model of predictive regulation. Physiology &amp; Behavior, 106(1), 5-15. https://doi.org/10.1016/j.physbeh.2011.06.004</p>
+<p>Sterling, P., &amp; Eyer, J. (1988). Allostasis: A new paradigm to explain arousal pathology. In S. Fisher &amp; J. Reason (Eds.), Handbook of life stress, cognition and health (pp. 629-649). Wiley.</p>
+<p>Stephan, K. E., Manjaly, Z. M., Mathys, C. D., Weber, L. A. E., Paliwal, S., Gard, T., ... Petzschner, F. H. (2016). Allostatic self-efficacy: A metacognitive theory of dyshomeostasis-induced fatigue and depression. Frontiers in Human Neuroscience, 10, 550. https://doi.org/10.3389/fnhum.2016.00550</p>
+<p>Vancouver, J. B., &amp; Scherbaum, C. A. (2008). Do we self-regulate actions or perceptions? A test of two computational models. Computational and Mathematical Organization Theory, 14, 1-22. https://doi.org/10.1007/s10588-008-9021-7</p>
+<p>Van Egeren, L. F. (2009). A cybernetic model of global personality traits. Personality and Social Psychology Review, 13(2), 92-108. https://doi.org/10.1177/1088868309334860</p>
+<p>Vargas Vargas, R. A. (2026). Integrating homeostasis, rheostasis and allostasis: A hierarchical model of physiological regulation and disease. Indian Journal of Physiology and Pharmacology, 70(4). https://doi.org/10.25259/IJPP_417_2026</p>
+<p>Veale, D. (2002). Over-valued ideas: a conceptual analysis. Behaviour research and therapy, 40(4), 383- 400.</p>
+<p>Vrtička, P., &amp; Ein-Dor, T. (2026). Attachment and caregiving as social allostatic inference: An updated social neuroscience account from single brains to dyads. [Preprint].</p>
+<p>( 13 ) Level 3 perception: p_i(t) = (the number of the last 240 iterations in which c_i &lt; 0.5 * r_opt) / 240 (14) Level 3 reference: 0 (no time below 50%), so that the level 3 error is -p_i(t) (15) Level 3 output: r_i(t) = r_opt + K * p_i(t) (this is the reference of level 2; with K = 0 there is no level 3) (1a) Level 2 error (replaces 1): e2_i(t) = r_i(t) -c_i(t)</p>
+<p>Table 5 . Perception of availability when the chemicals decay faster (100 agents; A, B, C) Step 3 shows that perceiving which resources are available is enough when the chemicals decay slowly, and that a reactive higher level is needed when they decay faster, which is what Step 4 adds.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
