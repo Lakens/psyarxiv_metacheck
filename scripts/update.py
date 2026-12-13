@@ -41,6 +41,7 @@ import collections
 import datetime as dt
 import glob
 import gzip
+import http.client
 from html import escape as html_escape, unescape as html_unescape
 import json
 import math
@@ -56,6 +57,7 @@ import urllib.parse
 import urllib.request
 import uuid
 import zipfile
+import zlib
 
 import bluesky_posts
 import mastodon_posts
@@ -605,7 +607,8 @@ def fetch_kept_files(job_id, status):
         with os.fdopen(fd, "wb") as f, urllib.request.urlopen(req, timeout=900) as r:
             shutil.copyfileobj(r, f, 1 << 20)
         kept["zip"] = path
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
+        # (HTTPException: a download cut off part-way, IncompleteRead, is no OSError)
         os.remove(path)
         kept["error"] = f"could not fetch the .zip from the server: {e}"
     return kept
@@ -627,7 +630,8 @@ def fetch_crate(job_id, status, kept):
         with os.fdopen(fd, "wb") as f, urllib.request.urlopen(req, timeout=300) as r:
             shutil.copyfileobj(r, f, 1 << 20)
         kept["crate_zip"] = path
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException) as e:
+        # (HTTPException: a download cut off part-way, IncompleteRead, is no OSError)
         os.remove(path)
         kept["rocrate"]["error"] = f"could not fetch the .zip from the server: {e}"
     return kept
@@ -715,29 +719,34 @@ def pcloud_store_crate(folder, crate_path):
     # every file in the .zip of an RO-Crate (fetch_crate()), put in `folder`
     # under its own path; the folders in it (openscales/<code>/) are made
     # first. The openscales folder of an earlier crate is removed before that
-    # (Daniel, 13 December 2026: only the newest crate is needed), once the
-    # .zip has been opened, so that a scale that is no longer found leaves no
-    # file behind; pCloud's answer 2005 means there was none. Returns the
-    # paths stored.
-    stored, made = [], set()
+    # (Daniel, 13 December 2026: only the newest crate is needed), so that a
+    # scale that is no longer found leaves no file behind; pCloud's answer
+    # 2005 means there was none. Every file is unpacked before anything is
+    # removed: a .zip that is damaged (zipfile.BadZipFile, or zlib.error for a
+    # file inside it) leaves the earlier crate as it is. Returns the paths
+    # stored.
+    files = []
     with zipfile.ZipFile(crate_path) as z:
-        try:
-            pcloud_call("deletefolderrecursive", {"path": f"{folder}/openscales"})
-        except PcloudError as e:
-            if " 2005 " not in str(e):
-                raise
         for info in z.infolist():
             parts = [p for p in info.filename.split("/") if p not in ("", ".")]
             if info.is_dir() or not parts or ".." in parts or len(parts) > 4:
                 continue
-            sub = folder
-            for p in parts[:-1]:
-                sub = f"{sub}/{p}"
-                if sub not in made:
-                    pcloud_call("createfolderifnotexists", {"path": sub})
-                    made.add(sub)
-            pcloud_upload(sub, parts[-1], data=z.read(info))
-            stored.append("/".join(parts))
+            files.append((parts, z.read(info)))
+    try:
+        pcloud_call("deletefolderrecursive", {"path": f"{folder}/openscales"})
+    except PcloudError as e:
+        if " 2005 " not in str(e):
+            raise
+    stored, made = [], set()
+    for parts, content in files:
+        sub = folder
+        for p in parts[:-1]:
+            sub = f"{sub}/{p}"
+            if sub not in made:
+                pcloud_call("createfolderifnotexists", {"path": sub})
+                made.add(sub)
+        pcloud_upload(sub, parts[-1], data=content)
+        stored.append("/".join(parts))
     return stored
 
 
@@ -745,13 +754,17 @@ def store_on_pcloud(osf_id, name, data, kept):
     # the preprint's file (data: None when it is already there, as for a
     # rerun), the kept .zip and the files of the RO-Crate in
     # PCLOUD_FOLDER/<osf_id>/; returns what is stored there (for the result
-    # file), or raises PcloudError. The temporary files of the two .zips are
-    # deleted either way.
+    # file), or raises PcloudError when the preprint's file or the .zip could
+    # not be stored. The crate is stored after them, with tries of its own: a
+    # crate that cannot be stored neither sends the .zip again nor makes the
+    # preprint count as not stored; what is returned then has `rocrate_error`.
+    # The temporary files of the two .zips are deleted either way.
     folder = f"{PCLOUD_FOLDER}/{osf_id}"
     kept = dict(kept or {})
     zip_path = kept.pop("zip", None)
     crate_path = kept.pop("crate_zip", None)
-    crate_files = None
+    crate_files = crate_error = None
+    failures = (urllib.error.URLError, TimeoutError, OSError, ValueError, PcloudError)
     try:
         for attempt in range(3):
             try:
@@ -760,22 +773,36 @@ def store_on_pcloud(osf_id, name, data, kept):
                     pcloud_upload(folder, name, data=data)
                 if zip_path:
                     pcloud_upload(folder, "files.zip", path=zip_path)
-                if crate_path:
-                    crate_files = pcloud_store_crate(folder, crate_path)
                 break
-            except (urllib.error.URLError, TimeoutError, OSError, ValueError, PcloudError,
-                    zipfile.BadZipFile) as e:
+            except failures as e:
                 if attempt == 2:
                     raise PcloudError(str(e)) from None
                 time.sleep(30)
+        for attempt in range(3 if crate_path else 0):
+            try:
+                crate_files = pcloud_store_crate(folder, crate_path)
+                crate_error = None
+                break
+            except (zipfile.BadZipFile, zlib.error) as e:
+                crate_error = f"the server's .zip of the crate cannot be read: {e}"
+                break
+            except failures as e:
+                crate_error = str(e)[:300]
+                if attempt < 2:
+                    time.sleep(30)
+        if crate_error:
+            print(f"{osf_id}: its RO-Crate is not stored on pCloud: {crate_error}", flush=True)
     finally:
         if zip_path:
             os.remove(zip_path)
         if crate_path:
             os.remove(crate_path)
-    return {"folder": folder, "preprint_file": name,
-            "files_zip": "files.zip" if zip_path else None, "kept_files": kept,
-            "rocrate_files": crate_files}
+    stored = {"folder": folder, "preprint_file": name,
+              "files_zip": "files.zip" if zip_path else None, "kept_files": kept,
+              "rocrate_files": crate_files}
+    if crate_error:
+        stored["rocrate_error"] = crate_error
+    return stored
 
 
 # One preprint of this site at a time on the server (see SERVER_PLACES): the
