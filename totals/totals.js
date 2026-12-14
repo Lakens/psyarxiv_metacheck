@@ -622,7 +622,7 @@ function words(c, list, o) {
 
 var SHORT = { ethics_check: "Ethics", power: "Power", prereg_check: "Preregistration", marginal: "Marginal",
               stat_check: "StatCheck", stat_p_exact: "Exact p", stat_p_nonsig: "Non-significant p",
-              stat_effect_size: "Effect sizes", codebook_check: "Codebook", repo_check: "Repository",
+              stat_effect_size: "Effect sizes", codebook_check: "Codebook", scale_check: "Scales", repo_check: "Repository",
               code_check: "Code", data_check: "Data", reproducibility_check: "Reproducibility",
               ref_pubpeer: "PubPeer", ref_retraction: "RetractionWatch", ref_replication: "Replication" };
 function short(k) { return SHORT[MODS[k].id] || MODS[k].title; }

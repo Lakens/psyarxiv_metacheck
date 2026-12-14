@@ -14,6 +14,7 @@ var TABS = [
   { id: "stat_p_nonsig", label: "Non-Significant P Value Check" },
   { id: "stat_effect_size", label: "Effect Sizes in t-tests and F-tests" },
   { id: "codebook_check", label: "Codebook Check" },
+  { id: "scale_check", label: "Scale Check" },
   { id: "repo_check", label: "Repository Check" },
   { id: "code_check", label: "Code Check" },
   { id: "data_check", label: "Data Check", render: renderDataCheck },
