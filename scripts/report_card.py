@@ -20,6 +20,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 SITE = "https://lakens.github.io/psyarxiv_metacheck"
 PURPOSE = "These reports are used to improve and validate Metacheck."
@@ -67,8 +68,15 @@ def picture(page, out):
                         f"--user-data-dir={profile}",
                         f"--screenshot={shot}", url],
                        capture_output=True, timeout=120)
+        # on Windows, msedge.exe can hand the work to another process and
+        # return before the picture is written: wait for it a little
+        for _ in range(60):
+            if os.path.isfile(shot) and os.path.getsize(shot) > 0:
+                break
+            time.sleep(0.5)
         if not os.path.isfile(shot):
             raise RuntimeError("the browser made no picture")
+        time.sleep(0.5)       # (the file may still be being written)
         im = Image.open(shot).convert("RGB")
     finally:
         os.remove(source)
