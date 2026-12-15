@@ -229,6 +229,11 @@ class Rerun:
             self.env["RERUN_LLM_MODEL"] = args.llm_model
             self.env["OLLAMA_BASE_URL"] = args.llm_url
             args.server_power = False
+        if args.cache_dir:
+            # metacheck's lasting caches, above all the repositories' listings
+            # (rerun.R), kept for later reruns
+            os.makedirs(args.cache_dir, exist_ok=True)
+            self.env["RERUN_CACHE_DIR"] = os.path.abspath(args.cache_dir)
         if args.rlib:
             self.env["R_LIBS"] = args.rlib + os.pathsep + self.env.get("R_LIBS", "")
         self.stop = False
@@ -917,6 +922,9 @@ def main():
     p.add_argument("--stack-seconds", type=int, default=900)
     p.add_argument("--llm-model", help="the power check's language model here, e.g. ollama/gpt-oss:120b-capped")
     p.add_argument("--llm-url", default="http://localhost:11435", help="its Ollama (OLLAMA_BASE_URL)")
+    p.add_argument("--cache-dir", default=os.path.join(os.path.expanduser("~"), "metacheck_cache"),
+                   help="metacheck's lasting caches (the repositories' listings), kept for later "
+                        "reruns; '' for none")
     p.add_argument("--retry-failed", action="store_true")
     p.add_argument("--keep-failing", action="store_true", help="save a preprint also when a check failed")
     p.add_argument("--push", action="store_true")
