@@ -513,7 +513,9 @@ class Rerun:
             running = {f for f in running if not f.done()}
             if self.stop and self.server_q.empty() and not running:
                 return
-            if len(running) >= self.args.places or not self.server_free():
+            # (a place is free once the server is done with its job: the page
+            # and saving here do not hold it)
+            if self.server_jobs >= self.args.places or not self.server_free():
                 time.sleep(20)
                 continue
             if not self.server_q.empty():
@@ -529,10 +531,26 @@ class Rerun:
                     continue
                 job["server_why"] = "a free place"
                 out = {"modules": {}, "metacheck_version": None}
+            with LOCK:
+                self.server_jobs += 1
             running.add(pool.submit(self.server_one, job, out))
             time.sleep(20)       # the server counts the new job before the next is sent
 
     def server_one(self, job, out):
+        released = [False]
+
+        def release():
+            # the job's place on the server is free again (once)
+            if not released[0]:
+                released[0] = True
+                with LOCK:
+                    self.server_jobs -= 1
+        try:
+            self.server_job(job, out, release)
+        finally:
+            release()
+
+    def server_job(self, job, out, release):
         i = job["id"]
         try:
             with open(job["result"], encoding="utf-8") as f:
@@ -587,6 +605,7 @@ class Rerun:
                     continue
                 if status.get("status") in ("done", "failed"):
                     break
+            release()
             if status.get("status") != "done":
                 msg = status.get("error") or f"still running after {JOB_MINUTES} minutes"
                 if update.RESTARTED in msg and job.get("restarts", 0) < 2:
@@ -833,7 +852,9 @@ class Rerun:
         if self.args.page_only:
             self.local, self.repro, self.crate = [], False, False
         self.todo = collections.deque(ids)
-        server_pool = cf.ThreadPoolExecutor(self.args.places)
+        # more threads than places: a thread goes on with the page and saving
+        # after its job has left the server
+        server_pool = cf.ThreadPoolExecutor(self.args.places * 4)
         server_thread = threading.Thread(target=self.server_loop, args=(server_pool,), daemon=True)
         server_thread.start()
 
