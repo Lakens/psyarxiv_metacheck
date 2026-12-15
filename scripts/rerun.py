@@ -161,6 +161,21 @@ def zip_downloads(keep_dir, dest):
                 z.write(src, "downloaded/" + os.path.relpath(src, keep_dir).replace(os.sep, "/"))
 
 
+def git(*args, check=True, timeout=600):
+    # as update.git(), but git can never wait for an answer (on Windows it
+    # asks "Unlink of file ... failed. Should I try again? (y/n)" when a file
+    # is in use; a run on 15 December 2026 hung there), and with a time limit
+    env = dict(os.environ, GIT_TERMINAL_PROMPT="0", GIT_ASK_YESNO="false")
+    try:
+        r = subprocess.run(["git", *args], capture_output=True, text=True, stdin=subprocess.DEVNULL,
+                           env=env, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        raise update.NotStored(f"git {args[0]}: no answer within {timeout} s")
+    if check and r.returncode:
+        raise update.NotStored(f"git {args[0]}: {(r.stderr or r.stdout).strip()[-500:]}")
+    return r
+
+
 # ── the work ──────────────────────────────────────────────────────────────────
 class Rerun:
     def __init__(self, args):
@@ -556,7 +571,7 @@ class Rerun:
                 self.saved = ids + self.saved
 
     def commit(self, ids):
-        g = update.git
+        g = git
         paths = []
         for i in ids:
             paths += [os.path.join("data", "papers", i + ".json.gz"), os.path.join(i, "index.html")]
