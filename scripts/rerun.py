@@ -42,6 +42,7 @@
 # worktree), so a run that is stopped goes on where it was.
 
 import argparse
+import collections
 import concurrent.futures as cf
 import faulthandler
 import inspect
@@ -68,6 +69,9 @@ from update import SERVER, get, load, save
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALL = [m for m in update.MODULES.split(",")] + ["reproducibility_check"]
 CHAIN = ["repo_check", "code_check", "data_check", "codebook_check", "scale_check"]
+# the checks that use the language model (power) or read its result (ethics_check):
+# with --llm-model they run here also when the server checks the rest
+HERE_LLM = ["power", "ethics_check"]
 LOCAL_BATCH = 4          # preprints per R session
 PAGE_BATCH = 6
 JOB_MINUTES = 85         # update.JOB_WAIT_MINUTES
@@ -335,42 +339,53 @@ class Rerun:
         collect(final=True, err=err)
         return outs
 
+    # the next preprints to check (newest first), shared by the R sessions here
+    # and the server (--server-whole)
+    def take(self, n):
+        with LOCK:
+            out = []
+            while self.todo and len(out) < n:
+                out.append(self.todo.popleft())
+            return out
+
+    # the job for one preprint, or None when it cannot be checked
+    def prepare(self, i):
+        result = update.load_result(self.papers_dir, i)
+        if not result or not isinstance(result.get("paper"), dict):
+            self.fail(i, "its result does not hold the paper as converted")
+            return None
+        d = os.path.join(self.work, i)
+        os.makedirs(d, exist_ok=True)
+        if result["paper"].get("text_withheld"):
+            # (medRxiv: a licence that does not allow sharing the text; the
+            # stored paper has none) converted again from the file on
+            # pCloud, used here only, and withheld again when saved
+            try:
+                result["paper"] = self.convert_again(result)
+            except Exception as e:
+                self.fail(i, f"its text is withheld and converting it again failed: {type(e).__name__}: {e}")
+                return None
+        src = os.path.join(d, "result.json")
+        with open(src, "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False)
+        zip_path = earlier_zip(result, self.args.pcloud_drive)
+        job = {"id": i, "result": src, "checks": self.local, "zip": zip_path,
+               "out": os.path.join(d, "local.json"), "name": i,
+               "probe": self.repro, "page": "unless_code" if self.repro else True}
+        if self.crate:
+            job["crate"] = os.path.join(d, "crate")
+        if self.crate and self.args.pcloud_drive:
+            job["keep"] = os.path.join(d, "keep")
+        return job
+
     def local_batch(self, ids):
-        jobs = []
-        for i in ids:
-            result = update.load_result(self.papers_dir, i)
-            if not result or not isinstance(result.get("paper"), dict):
-                self.fail(i, "its result does not hold the paper as converted")
-                continue
-            d = os.path.join(self.work, i)
-            os.makedirs(d, exist_ok=True)
-            if result["paper"].get("text_withheld"):
-                # (medRxiv: a licence that does not allow sharing the text; the
-                # stored paper has none) converted again from the file on
-                # pCloud, used here only, and withheld again when saved
-                try:
-                    result["paper"] = self.convert_again(result)
-                except Exception as e:
-                    self.fail(i, f"its text is withheld and converting it again failed: {type(e).__name__}: {e}")
-                    continue
-            src = os.path.join(d, "result.json")
-            with open(src, "w", encoding="utf-8") as f:
-                json.dump(result, f, ensure_ascii=False)
-            zip_path = earlier_zip(result, self.args.pcloud_drive)
-            job = {"id": i, "result": src, "checks": self.local, "zip": zip_path,
-                   "out": os.path.join(d, "local.json"), "name": i,
-                   "probe": self.repro, "page": "unless_code" if self.repro else True}
-            if self.crate:
-                job["crate"] = os.path.join(d, "crate")
-            if self.crate and self.args.pcloud_drive:
-                job["keep"] = os.path.join(d, "keep")
-            jobs.append(job)
+        jobs = [j for j in (self.prepare(i) for i in ids) if j]
         if not jobs:
             return
         by_id = {j["id"]: j for j in jobs}
 
         def each(i, out, err):
-            if err and self.repro and self.local == [m for m in ALL if m != "reproducibility_check"]:
+            if err and self.whole_ok():
                 # every check asked for: the server can do the whole check
                 # instead (as the hourly run does; for example a repository of
                 # hundreds of OSF files whose listing takes longer here)
@@ -453,6 +468,28 @@ class Rerun:
         out["order"] = res.get("order")
         return out
 
+    # after a whole check on the server: the checks left to this computer (power
+    # and ethics_check, with the model here), and the page from all results
+    def finish_here(self, job, out, server_modules, checks):
+        i = job["id"]
+        with open(job["result"], encoding="utf-8") as f:
+            result = json.load(f)
+        result["modules"] = {**(result.get("modules") or {}), **server_modules}
+        src = os.path.join(self.work, i, "merged.json")
+        with open(src, "w", encoding="utf-8") as f:
+            json.dump(result, f, ensure_ascii=False)
+        pj = {"id": i, "result": src, "checks": checks, "zip": None, "page": True,
+              "out": os.path.join(self.work, i, "here.json")}
+        res, err = self.run_r([pj], timeout=self.args.stall_minutes * 60)[i]
+        if err:
+            self.fail(i, f"{', '.join(checks)} here: {err}")
+            return None
+        out["modules"].update(res["modules"])
+        out["metacheck_version"] = res.get("metacheck_version")
+        out["report_html"] = res["report_html"]
+        out["order"] = res.get("order")
+        return out
+
     # ── the server, for the reproducibility check ──
     def server_free(self):
         try:
@@ -462,16 +499,32 @@ class Rerun:
         busy = (h.get("jobs_running") or 0) + (h.get("jobs_waiting") or 0)
         return h.get("status") == "ok" and not h.get("draining") and busy < self.args.server_busy
 
+    # every check asked for, so the server can check a preprint as a whole
+    def whole_ok(self):
+        return self.repro and self.local == [m for m in ALL if m != "reproducibility_check"]
+
     def server_loop(self, pool):
         running = set()
         while True:
             running = {f for f in running if not f.done()}
             if self.stop and self.server_q.empty() and not running:
                 return
-            if len(running) >= self.args.places or self.server_q.empty() or not self.server_free():
+            if len(running) >= self.args.places or not self.server_free():
                 time.sleep(20)
                 continue
-            job, out = self.server_q.get()
+            if not self.server_q.empty():
+                job, out = self.server_q.get()
+            else:
+                # a free place and nothing waiting for it: the server checks the
+                # next preprint as a whole (--server-whole), next to the R
+                # sessions here, so its places do not stand empty
+                ids = self.take(1) if self.args.server_whole and self.whole_ok() else []
+                job = self.prepare(ids[0]) if ids else None
+                if not job:
+                    time.sleep(20)
+                    continue
+                job["server_why"] = "a free place"
+                out = {"modules": {}, "metacheck_version": None}
             running.add(pool.submit(self.server_one, job, out))
             time.sleep(20)       # the server counts the new job before the next is sent
 
@@ -486,17 +539,27 @@ class Rerun:
             if z and os.path.getsize(z) <= update.MAX_REQUEST - len(data):
                 with open(z, "rb") as f:
                     downloaded = f.read()
-            # every check, as the hourly run asks for them (update.run_job()),
-            # so the results are as theirs: the checks run as one chain there
-            # (ethics_check reads the results of those before it)
-            # with a model here (--llm-model) the checks of the text are kept
-            # from this computer and the server runs only the repository chain
-            # and the code; otherwise (and when the checks here failed) every
-            # check, as the hourly run asks for them
-            whole = not self.args.llm_model or not out["modules"]
+            # whole (no checks made here: they failed, or the server had a free
+            # place): every check, as the hourly run asks for them
+            # (update.run_job()); with a model here (--llm-model) power and
+            # ethics_check, which reads power's result, are left to this
+            # computer, so that they use that model (finish_here()).
+            # Otherwise only what the server is needed for, of the checks asked:
+            # the code (with codebook_check and scale_check, which the run of
+            # the code reads), and power with the server's model
+            # (--no-server-power to keep the one made here)
+            whole = not out["modules"]
+            here = HERE_LLM if (whole and self.args.llm_model) else []
+            code = whole or job.get("server_why") in ("code to run",)
+            if whole:
+                mods = [m for m in update.MODULES.split(",") if m not in here]
+            else:
+                mods = ["codebook_check", "scale_check"] if code else []
+                if self.args.server_power and "power" in self.local:
+                    mods += [m for m in HERE_LLM if m in self.local]
             fields = {"kind": "check", "report": "false", "paper": "false",
-                      "modules": update.MODULES if whole else "codebook_check,scale_check",
-                      "run_code": "true", "crossref": "true",
+                      "modules": ",".join(mods),
+                      "run_code": "true" if code else "false", "crossref": "true",
                       "keep_files": "true", "rocrate": "true", "rocrate_name": i}
             if self.keys.get("OSF_PAT"):
                 fields["key_osf"] = self.keys["OSF_PAT"]
@@ -532,8 +595,9 @@ class Rerun:
             res = get(f"{SERVER}/jobs/{j['id']}/result")
             kept = update.fetch_crate(j["id"], status, update.fetch_kept_files(j["id"], status))
             server_modules = res.get("modules") or {}
-            need = ALL if whole else CHAIN + ["reproducibility_check"]
-            missing = [m for m in need if (m in out["modules"] or not out["modules"]) and m not in server_modules]
+            need = [m for m in ALL if m not in here] if whole else \
+                mods + (["reproducibility_check"] if code and self.repro else [])
+            missing = [m for m in need if m not in server_modules]
             if missing:
                 self.fail(i, f"server: no result for {', '.join(missing)}")
                 return
@@ -541,7 +605,10 @@ class Rerun:
                 out.setdefault("where", {})[m] = "server"
             out["server_version"] = res.get("metacheck_version")
             out["server_downloaded"] = res.get("downloaded")
-            out = self.build_page(job, out, server_modules)
+            if here:
+                out = self.finish_here(job, out, server_modules, here)
+            else:
+                out = self.build_page(job, out, server_modules)
             if out is None:
                 for k in ("zip", "crate_zip"):
                     if kept.get(k) and os.path.exists(kept[k]):
@@ -759,6 +826,7 @@ class Rerun:
             f"code on the server: {'yes' if self.repro else 'no'}; crate: {'yes' if self.crate else 'no'}")
         if self.args.page_only:
             self.local, self.repro, self.crate = [], False, False
+        self.todo = collections.deque(ids)
         server_pool = cf.ThreadPoolExecutor(self.args.places)
         server_thread = threading.Thread(target=self.server_loop, args=(server_pool,), daemon=True)
         server_thread.start()
@@ -769,14 +837,22 @@ class Rerun:
                 self.flush()
         self.finished = False
         threading.Thread(target=flusher, daemon=True).start()
-        batches = [ids[k:k + LOCAL_BATCH] for k in range(0, len(ids), LOCAL_BATCH)]
+        def worker():
+            # the next preprints, newest first, until none are left (the
+            # server takes some too, with --server-whole)
+            while not self.finished:
+                b = self.take(LOCAL_BATCH)
+                if not b:
+                    return
+                try:
+                    self.local_batch(b)
+                except Exception as e:
+                    log(f"batch {b}: {type(e).__name__}: {e}")
+                self.flush()
         try:
             with cf.ThreadPoolExecutor(self.args.workers) as pool:
-                futures = {pool.submit(self.local_batch, b): b for b in batches}
-                for f in cf.as_completed(futures):
-                    if f.exception():
-                        log(f"batch {futures[f]}: {f.exception()}")
-                    self.flush()
+                for f in [pool.submit(worker) for _ in range(self.args.workers)]:
+                    f.result()
             # the server's queue: wait for it, still flushing
             self.stop = True
             while server_thread.is_alive():
@@ -805,6 +881,10 @@ def main():
                    help="send a job only while the server has fewer jobs than this")
     p.add_argument("--no-server-power", dest="server_power", action="store_false",
                    help="keep the power check made here (without a language model)")
+    p.add_argument("--server-whole", action="store_true",
+                   help="when the server has a free place and no job waits for it, it checks the "
+                        "next preprint as a whole (with --llm-model: all but power and ethics_check, "
+                        "which then run here)")
     p.add_argument("--stall-minutes", type=int, default=30,
                    help="stop a preprint's local checks after this many minutes")
     p.add_argument("--stack-seconds", type=int, default=900)
