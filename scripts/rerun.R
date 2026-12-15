@@ -168,6 +168,8 @@ rerun_one <- function(job) {
     out$report_html <- html
   }
   writeLines(as_json(out), job$out, useBytes = TRUE)
+  # written whole: rerun.py reads it once this marker is there
+  file.create(paste0(job$out, ".done"))
   invisible(TRUE)
 }
 
