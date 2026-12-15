@@ -72,7 +72,10 @@ PAGE_BATCH = 6
 JOB_MINUTES = 85         # update.JOB_WAIT_MINUTES
 FLUSH_MINUTES = 10       # commit and push at least this often (with --push)
 FLUSH_COUNT = 30         # ... or after this many preprints
-LOCK = threading.Lock()
+# (re-entrant: flush() holds it while commit() logs and saves the progress;
+# with a plain lock the run of 15 December 2026 stood still there)
+LOCK = threading.RLock()
+LOG_LOCK = threading.Lock()
 
 
 def now():
@@ -80,7 +83,7 @@ def now():
 
 
 def log(msg):
-    with LOCK:
+    with LOG_LOCK:
         print(f"{dt.datetime.now():%H:%M:%S} {msg}", flush=True)
 
 
