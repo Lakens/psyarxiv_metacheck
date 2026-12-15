@@ -43,6 +43,7 @@
 
 import argparse
 import concurrent.futures as cf
+import faulthandler
 import datetime as dt
 import json
 import os
@@ -742,6 +743,7 @@ def main():
                    help="keep the power check made here (without a language model)")
     p.add_argument("--stall-minutes", type=int, default=30,
                    help="stop a preprint's local checks after this many minutes")
+    p.add_argument("--stack-seconds", type=int, default=900)
     p.add_argument("--retry-failed", action="store_true")
     p.add_argument("--keep-failing", action="store_true", help="save a preprint also when a check failed")
     p.add_argument("--push", action="store_true")
@@ -759,8 +761,13 @@ def main():
     args = p.parse_args()
     if args.page_only:
         args.checks = ""
+    # every thread's stack, written now and then: when a run stands still,
+    # this shows where (rerun_progress.json.stacks)
+    stacks = open(args.progress + ".stacks", "w")
+    faulthandler.dump_traceback_later(args.stack_seconds, repeat=True, file=stacks)
     r = Rerun(args)
     r.run()
+    faulthandler.cancel_dump_traceback_later()
 
 
 if __name__ == "__main__":
