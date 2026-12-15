@@ -81,6 +81,10 @@ FLUSH_COUNT = 30         # ... or after this many preprints
 # with a plain lock the run of 15 December 2026 stood still there)
 LOCK = threading.RLock()
 LOG_LOCK = threading.Lock()
+# held while files in the repository are written (a saved preprint) and while
+# git commits, pulls and pushes: a file written during `pull --rebase
+# --autostash` made git stop ("cannot rebase: You have unstaged changes")
+GIT_LOCK = threading.Lock()
 
 
 def now():
@@ -731,12 +735,13 @@ class Rerun:
             page_paper = None
             if isinstance(result.get("paper"), dict) and not result["paper"].get("text_withheld"):
                 result["paper"] = update.withhold_text(result["paper"])
-        if "licence" in inspect.signature(update.save_page).parameters:
-            update.save_page(new["report_html"], self.args.site_dir, i, page_paper, licence)
-        else:
-            update.save_page(new["report_html"], self.args.site_dir, i, page_paper)
-        report_card.make(self.args.site_dir, i, result["preprint"]["title"])
-        update.save_result_file(self.papers_dir, i, result)
+        with GIT_LOCK:
+            if "licence" in inspect.signature(update.save_page).parameters:
+                update.save_page(new["report_html"], self.args.site_dir, i, page_paper, licence)
+            else:
+                update.save_page(new["report_html"], self.args.site_dir, i, page_paper)
+            report_card.make(self.args.site_dir, i, result["preprint"]["title"])
+            update.save_result_file(self.papers_dir, i, result)
         with LOCK:
             self.progress["done"][i] = {"when": when, "server": bool(server),
                                         "lights": {m: (r or {}).get("traffic_light") for m, r in new["modules"].items()}}
@@ -759,7 +764,8 @@ class Rerun:
             self.saved = []
             self.last_flush = time.time()
             try:
-                self.commit(ids)
+                with GIT_LOCK:
+                    self.commit(ids)
             except Exception as e:
                 log(f"commit/push failed, tried again at the next flush: {type(e).__name__}: {e}")
                 self.saved = ids + self.saved
