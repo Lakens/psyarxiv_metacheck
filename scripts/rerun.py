@@ -387,8 +387,26 @@ class Rerun:
             job["keep"] = os.path.join(d, "keep")
         return job
 
+    # files in the repositories of the stored result (repo_check's table)
+    def repo_files(self, job):
+        try:
+            with open(job["result"], encoding="utf-8") as f:
+                t = ((json.load(f).get("modules") or {}).get("repo_check") or {}).get("table")
+            return len(t) if isinstance(t, list) else 0
+        except (OSError, ValueError):
+            return 0
+
     def local_batch(self, ids):
         jobs = [j for j in (self.prepare(i) for i in ids) if j]
+        if self.whole_ok() and self.args.big_repo:
+            # a repository of hundreds of files takes this computer longer than
+            # the stall limit (15 December 2026: 219 to 6,512 files, every one
+            # stopped after 30 minutes): the server checks those as a whole
+            for j in [j for j in jobs if self.repo_files(j) > self.args.big_repo]:
+                jobs.remove(j)
+                j["server_why"] = f"{self.repo_files(j)} files in its repositories"
+                self.server_q.put((j, {"modules": {}, "metacheck_version": None}))
+                log(f"{j['id']}: queued for the server as a whole ({j['server_why']})")
         if not jobs:
             return
         by_id = {j["id"]: j for j in jobs}
@@ -917,7 +935,10 @@ def main():
                    help="when the server has a free place and no job waits for it, it checks the "
                         "next preprint as a whole (with --llm-model: all but power and ethics_check, "
                         "which then run here)")
-    p.add_argument("--stall-minutes", type=int, default=30,
+    p.add_argument("--big-repo", type=int, default=200,
+                   help="with every check asked for: a preprint whose stored repositories hold more "
+                        "files than this goes to the server as a whole (0: never)")
+    p.add_argument("--stall-minutes", type=int, default=15,
                    help="stop a preprint's local checks after this many minutes")
     p.add_argument("--stack-seconds", type=int, default=900)
     p.add_argument("--llm-model", help="the power check's language model here, e.g. ollama/gpt-oss:120b-capped")
