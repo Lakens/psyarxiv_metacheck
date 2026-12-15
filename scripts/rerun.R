@@ -180,6 +180,15 @@ rerun_one <- function(job) {
     all[names(new)] <- new
     order <- order_like_server(names(all))
     out$order <- I(order)
+    # a table with no rows is stored as [] and read back as an empty list, which
+    # metacheck's file tree cannot take (nrow(list()) is NULL; vbkfg_v1, 15
+    # December 2026, scienceverse/metacheck issue): no rows, no table
+    all <- lapply(all, function(m) {
+      if (!is.list(m)) return(m)
+      for (f in c("naming_issues", "useless_files"))
+        if (is.list(m[[f]]) && !is.data.frame(m[[f]]) && !length(m[[f]])) m[f] <- list(NULL)
+      m
+    })
     html <- render_page(all[order], paper)
     if (!nzchar(html)) stop("the report page is empty", call. = FALSE)
     out$report_html <- html
