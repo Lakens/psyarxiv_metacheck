@@ -176,6 +176,19 @@ def git(*args, check=True, timeout=600):
     return r
 
 
+def kill_tree(proc):
+    # on Windows Rscript.exe starts R in a process of its own, which kill()
+    # would leave running
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        proc.kill()
+    try:
+        proc.wait(timeout=60)
+    except subprocess.TimeoutExpired:
+        pass
+
+
 # ── the work ──────────────────────────────────────────────────────────────────
 class Rerun:
     def __init__(self, args):
@@ -242,30 +255,73 @@ class Rerun:
             out = out[:a.max]
         return out
 
-    # one R session for a batch of jobs
-    def run_r(self, jobs, timeout):
+    # one R session for a batch of jobs (`timeout`: seconds one job may take);
+    # `each(id, out, error)` is called for
+    # every job as soon as R has written its result, so a slow preprint does
+    # not hold back the others of its batch. Returns {id: (out, error)}.
+    def run_r(self, jobs, timeout, each=None):
         path = os.path.join(self.work, f"jobs_{threading.get_ident()}_{time.time_ns()}.json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(jobs, f)
         cmd = [self.args.rscript, os.path.join(HERE, "rerun.R"), path]
         if self.args.metacheck:
             cmd.append(self.args.metacheck)
-        try:
-            r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                               env=self.env, timeout=timeout)
-            err = (r.stderr or "").strip()[-800:]
-        except subprocess.TimeoutExpired:
-            err = f"R did not finish within {timeout // 60} minutes"
+        errlog = path + ".log"
         outs = {}
-        for j in jobs:
-            if os.path.exists(j["out"] + ".error"):
-                with open(j["out"] + ".error", encoding="utf-8", errors="replace") as f:
-                    outs[j["id"]] = (None, f.read().strip()[:800])
-            elif os.path.exists(j["out"]):
-                with open(j["out"], encoding="utf-8") as f:
-                    outs[j["id"]] = (json.load(f), None)
-            else:
-                outs[j["id"]] = (None, "R stopped before it was done: " + err)
+
+        def collect(final=False, err=""):
+            for j in jobs:
+                if j["id"] in outs:
+                    continue
+                res = None
+                if os.path.exists(j["out"] + ".error"):
+                    with open(j["out"] + ".error", encoding="utf-8", errors="replace") as f:
+                        res = (None, f.read().strip()[:800])
+                elif os.path.exists(j["out"] + ".done"):
+                    with open(j["out"], encoding="utf-8") as f:
+                        res = (json.load(f), None)
+                elif final:
+                    res = (None, "R stopped before it was done: " + err)
+                if res:
+                    outs[j["id"]] = res
+                    if each:
+                        try:
+                            each(j["id"], *res)
+                        except Exception as e:
+                            self.fail(j["id"], f"{type(e).__name__}: {e}\n{traceback.format_exc()[-600:]}")
+
+        stalled = None
+        with open(errlog, "w", encoding="utf-8") as lf:
+            proc = subprocess.Popen(cmd, stdout=lf, stderr=subprocess.STDOUT, env=self.env)
+            last, n_done = time.time(), 0
+            while proc.poll() is None:
+                collect()
+                if len(outs) > n_done:
+                    last, n_done = time.time(), len(outs)
+                if time.time() - last > timeout:
+                    # one preprint took too long (a download that hangs, as on
+                    # 15 December 2026): R is stopped; that preprint fails and
+                    # the others of the batch go on in a new R session
+                    kill_tree(proc)
+                    stalled = next((j for j in jobs if j["id"] not in outs), None)
+                    break
+                time.sleep(3)
+        try:
+            with open(errlog, encoding="utf-8", errors="replace") as f:
+                err = f.read().strip()[-800:]
+        except OSError:
+            err = ""
+        if stalled:
+            collect()
+            if stalled["id"] not in outs:
+                outs[stalled["id"]] = (None, f"stopped after {timeout // 60} minutes without a result")
+                if each:
+                    each(stalled["id"], *outs[stalled["id"]])
+            rest = [j for j in jobs if j["id"] not in outs]
+            if rest:
+                outs.update(self.run_r(rest, timeout, each))
+            return outs
+        collect(final=True, err=err)
         return outs
 
     def local_batch(self, ids):
@@ -291,16 +347,22 @@ class Rerun:
             jobs.append(job)
         if not jobs:
             return
-        outs = self.run_r(jobs, timeout=len(jobs) * 40 * 60)
-        for job in jobs:
-            out, err = outs[job["id"]]
-            if err:
-                self.fail(job["id"], f"local checks: {err}")
-                continue
-            try:
-                self.after_local(job, out)
-            except Exception as e:
-                self.fail(job["id"], f"after the local checks: {type(e).__name__}: {e}\n{traceback.format_exc()[-600:]}")
+        by_id = {j["id"]: j for j in jobs}
+
+        def each(i, out, err):
+            if err and self.repro and self.local == [m for m in ALL if m != "reproducibility_check"]:
+                # every check asked for: the server can do the whole check
+                # instead (as the hourly run does; for example a repository of
+                # hundreds of OSF files whose listing takes longer here)
+                job = by_id[i]
+                job["server_why"] = f"the checks here failed: {err[:200]}"
+                self.server_q.put((job, {"modules": {}, "metacheck_version": None}))
+                log(f"{i}: local checks failed ({err[:120]}); queued for the server instead")
+            elif err:
+                self.fail(i, f"local checks: {err}")
+            else:
+                self.after_local(by_id[i], out)
+        self.run_r(jobs, timeout=self.args.stall_minutes * 60, each=each)
 
     def after_local(self, job, out):
         i = job["id"]
@@ -417,7 +479,7 @@ class Rerun:
             res = get(f"{SERVER}/jobs/{j['id']}/result")
             kept = update.fetch_crate(j["id"], status, update.fetch_kept_files(j["id"], status))
             server_modules = res.get("modules") or {}
-            missing = [m for m in ALL if m in out["modules"] and m not in server_modules]
+            missing = [m for m in ALL if (m in out["modules"] or not out["modules"]) and m not in server_modules]
             if missing:
                 self.fail(i, f"server: no result for {', '.join(missing)}")
                 return
@@ -464,7 +526,7 @@ class Rerun:
                     os.remove(server[k])
             return
         when = now()
-        local_v = out.get("metacheck_version")
+        local_v = out.get("metacheck_version") or out.get("server_version")
         # pCloud: the crate and files.zip
         was = dict(old.get("pcloud") or {})
         folder = was.get("folder") or f"{update.PCLOUD_FOLDER}/{i}"
@@ -612,8 +674,21 @@ class Rerun:
         update.write_index_and_tally(self.data_dir, index, ids)
 
     # ── the whole run ──
+    def pending(self):
+        # results saved by an earlier run that was stopped before it committed them
+        r = git("status", "--porcelain", "--", "data/papers", check=False)
+        ids = []
+        for line in r.stdout.splitlines():
+            name = os.path.basename(line[3:].strip().strip('"'))
+            if name.endswith(".json.gz"):
+                ids.append(name[:-len(".json.gz")])
+        return ids
+
     def run(self):
         self.plan()
+        self.saved = self.pending()
+        if self.saved:
+            log(f"{len(self.saved)} results of an earlier run are not committed yet; they go with the first commit")
         ids = self.select()
         log(f"{len(ids)} preprints; checks here: {', '.join(self.local) or 'none'}; "
             f"code on the server: {'yes' if self.repro else 'no'}; crate: {'yes' if self.crate else 'no'}")
@@ -622,6 +697,13 @@ class Rerun:
         server_pool = cf.ThreadPoolExecutor(self.args.places)
         server_thread = threading.Thread(target=self.server_loop, args=(server_pool,), daemon=True)
         server_thread.start()
+
+        def flusher():
+            while not self.finished:
+                time.sleep(60)
+                self.flush()
+        self.finished = False
+        threading.Thread(target=flusher, daemon=True).start()
         batches = [ids[k:k + LOCAL_BATCH] for k in range(0, len(ids), LOCAL_BATCH)]
         try:
             with cf.ThreadPoolExecutor(self.args.workers) as pool:
@@ -637,6 +719,7 @@ class Rerun:
                 self.flush()
         finally:
             self.stop = True
+            self.finished = True
             server_pool.shutdown(wait=True)
             self.flush(force=True)
             shutil.rmtree(self.work, ignore_errors=True)
@@ -657,6 +740,8 @@ def main():
                    help="send a job only while the server has fewer jobs than this")
     p.add_argument("--no-server-power", dest="server_power", action="store_false",
                    help="keep the power check made here (without a language model)")
+    p.add_argument("--stall-minutes", type=int, default=30,
+                   help="stop a preprint's local checks after this many minutes")
     p.add_argument("--retry-failed", action="store_true")
     p.add_argument("--keep-failing", action="store_true", help="save a preprint also when a check failed")
     p.add_argument("--push", action="store_true")
