@@ -208,7 +208,7 @@ Title: Bilinguals efficiently engage memory networks upon hearing
 code-switches
 </p>
 <p class="meta">
-2026-12-11 · Metacheck 0.5.2.33 · Scale Check added 2026-12-14 with Metacheck 0.6.0.4
+2026-12-15 · Metacheck 0.6.0.10
 </p>
 </header>
 <div class="mc-main">
@@ -322,104 +322,6 @@ temporal analyses.” <em>Royal Society Open Science</em>, <b>12</b>(3),
 values, see <a href="https://lakens.github.io/statistical_inferences/01-pvalue.html#sec-misconception1">Improving
 Your Statistical Inferences</a>.</p>
 </details>
-</div>
-</details>
-</div>
-<div class="check improve">
-<div class="check-head">
-<p><span class="tag improve">To check</span> <span class="check-title">Codebook Check</span></p>
-</div>
-<div class="rows">
-<div class="label">
-<p>What we found</p>
-</div>
-<div class="text">
-<p>We found no codebook or README documentation for the 3058 extracted
-data columns.</p>
-</div>
-</div>
-<details>
-<summary>
-Show details
-</summary>
-<div class="fold">
-<p>This module checks whether each extracted data column is documented
-in a codebook or README, and flags documented variables that never
-appear in the data.</p>
-<p>We examined 2 codebook/README/label sources and 3058 data columns
-across 69 files.</p>
-<p>No codebook or README documentation was found, so no data columns
-could be matched to variable definitions.</p>
-</div>
-</details>
-</div>
-<div class="check improve">
-<div class="check-head">
-<p><span class="tag improve">To check</span> <span class="check-title">Scale Check</span></p>
-</div>
-<div class="rows">
-<div class="label">
-<p>What we found</p>
-</div>
-<div class="text">
-<p>We found 0 scales in the shared data, and columns that could be a
-scale but were not recognised as one: 6 sets of columns that we could
-not name.</p>
-</div>
-</div>
-<details>
-<summary>
-Show details
-</summary>
-<div id="scales" class="fold">
-<h4>Scales</h4>
-<p>We detected 6 column groups (judged from their names, answers, labels
-and the authors’ scripts) that look like scales; 0 were matched to a
-named instrument from the paper text or dictionary. Groups we could not
-name are listed too — they are real scale-like column families whose
-instrument the manuscript did not identify. Identified scales are
-exported in the OpenScales OSD structure.</p>
-<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>File</th><th>Abbrev</th><th class="dt-right">Columns</th><th>Max item</th><th>Scale</th><th>Confidence</th><th>Source</th></tr></thead><tbody><tr><td>Memory Analysis/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Commonswitch</td><td class="dt-right">6</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Memory Analysis/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Feelmyselfswitching</td><td class="dt-right">4</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Memory Analysis/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Easyswitch</td><td class="dt-right">3</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Participant Characteristics/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Commonswitch</td><td class="dt-right">6</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Participant Characteristics/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Feelmyselfswitching</td><td class="dt-right">4</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Participant Characteristics/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Easyswitch</td><td class="dt-right">3</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr></tbody></table></div>
-<p>To let metacheck (and anyone reusing the data) find and name these
-scales: - <strong>Number the items, with one shared start</strong>, and
-keep a scale’s columns next to each other: <code>DASS_1</code>,
-<code>DASS_2</code>, … <code>DASS_21</code>. Scales named this way were
-found 84% of the time, other scales 43%. - <strong>Define the instrument
-in the paper with its abbreviation, and begin the column names with
-it</strong>: “the Depression Anxiety Stress Scales (DASS-21)” with
-columns <code>DASS_1</code>, <code>DASS_2</code>, …. Scales whose
-abbreviation the paper does not define were named correctly 1% of the
-time or less. - <strong>Give the wording of each item</strong>: as
-variable labels in an SPSS, Stata, jamovi or JASP file, in a codebook
-table with a column of variable names and a column of labels, or in the
-Qualtrics (.qsf) or LimeSurvey (.lss) survey file. - <strong>Share the
-script that scores the scales.</strong> metacheck reads R, R Markdown,
-Quarto, Python, SPSS and Stata scripts in the deposit. A line that
-averages or sums columns (<code>rowMeans()</code> or
-<code>rowSums()</code> in R, <code>COMPUTE ... = MEAN(...)</code> in
-SPSS, <code>egen ... = rowmean()</code> in Stata,
-<code>.mean(axis=1)</code> in pandas), a reliability test
-(<code>alpha()</code>, <code>omega()</code>, SPSS
-<code>RELIABILITY</code>) or a factor model (<code>F =~ a + b + c</code>
-in lavaan) tells it that those columns are the items of one scale. The
-columns can be named one by one, as a range (<code>a:b</code>,
-<code>a TO b</code>) or with <code>starts_with()</code>. A mean or sum
-that only compares or counts, such as <code>mean(x == 1)</code>, is not
-taken as a score. The line also tells metacheck whether the scale is
-scored as a mean or a sum. In a jamovi (.omv) file, the columns a
-computed variable’s formula uses (<code>MEAN(a, b, c)</code>) count in
-the same way. - <strong>Or store each scale score in the data</strong>,
-as the exact mean or sum of its items: a column that equals the mean or
-sum of other columns in at least 95% of the complete rows tells
-metacheck that those columns are its items, also when some items are
-reversed. - <strong>Mark measurement occasions in the column
-names</strong>, with T and a number (<code>T1_anx_1</code>,
-<code>T2_anx_1</code>), with wave or session and a number
-(<code>wave1_anx_1</code>), or with pre, post or baseline
-(<code>anx_1_pre</code>, <code>anx_1_post</code>). metacheck then knows
-these are one scale answered at several times, not two scales. A bare
-number (<code>anx1_1</code>, <code>anx2_1</code>) can as well number
-different questions, so it is not read as a time.</p>
 </div>
 </details>
 </div>
@@ -752,8 +654,8 @@ Characteristics/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</h5>
 <p>This module runs automated data-quality checks (empty columns, SPSS
 filter variables, category casing, stray whitespace, numbers stored as
 text, problematic and colliding column names, mixed text encodings,
-personal information, spreadsheet formatting, and careless responding)
-on the extracted data files.</p>
+personal information, and spreadsheet formatting) on the extracted data
+files.</p>
 <p>We examined 3058 columns across 69 data files.</p>
 <h4 id="issues-identified">Issues Identified</h4>
 <p>105 file/column combinations have at least one issue.</p>
@@ -791,17 +693,108 @@ rows/columns is not preserved when data are read programmatically or
 exported to CSV. Store data as a plain rectangular table (one header
 row, one column per variable, no colour-encoded meaning) so it is
 machine-readable.</p>
-<h4 id="careless-responding">Careless Responding</h4>
-<p>No file could be screened for careless responding.</p>
-<p><strong>What this does not cover.</strong> Only 0 of 69 data files
-could be screened: the rest had no detectable multi-item scale block, or
-too few respondents. Even in a screened file, these checks only look at
-multi-item rating scales — the only place where a repeated or flat
-answer pattern is interpretable. Single questions, open text,
-demographics and any item outside a detected scale block are never
-examined. A respondent can therefore answer most of a survey carelessly
-and still not be flagged here, and finding nothing is not evidence that
-a dataset is free of careless responding.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Codebook Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found no codebook or README documentation for the 3058 extracted
+data columns.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>This module checks whether each extracted data column is documented
+in a codebook or README, and flags documented variables that never
+appear in the data.</p>
+<p>We examined 2 codebook/README/label sources and 3058 data columns
+across 69 files.</p>
+<p>No codebook or README documentation was found, so no data columns
+could be matched to variable definitions.</p>
+<h4 id="tasks">Tasks</h4>
+<p>1 data file contains columns that look like a behavioural task
+(reaction times, accuracy, or a block of correct/incorrect items). None
+could be named to a known task.</p>
+</div>
+</details>
+</div>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Scale Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>We found 0 scales in the shared data, and columns that could be a
+scale but were not recognised as one: 6 sets of columns that we could
+not name.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div id="scales" class="fold">
+<h4>Scales</h4>
+<p>We detected 6 column groups (judged from their names, answers, labels
+and the authors’ scripts) that look like scales; 0 were matched to a
+named instrument from the paper text or dictionary. Groups we could not
+name are listed too — they are real scale-like column families whose
+instrument the manuscript did not identify. Identified scales are
+exported in the OpenScales OSD structure.</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>File</th><th>Abbrev</th><th class="dt-right">Columns</th><th>Max item</th><th>Scale</th><th>Confidence</th><th>Source</th></tr></thead><tbody><tr><td>Memory Analysis/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Commonswitch</td><td class="dt-right">6</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Memory Analysis/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Feelmyselfswitching</td><td class="dt-right">4</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Memory Analysis/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Easyswitch</td><td class="dt-right">3</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Participant Characteristics/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Commonswitch</td><td class="dt-right">6</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Participant Characteristics/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Feelmyselfswitching</td><td class="dt-right">4</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr><tr><td>Participant Characteristics/ParticipantCharacteristics_CSHHAdults_2026.07.09.csv</td><td>Easyswitch</td><td class="dt-right">3</td><td>?</td><td>— not matched to a named scale —</td><td></td><td></td></tr></tbody></table></div>
+<p>To let metacheck (and anyone reusing the data) find and name these
+scales: - <strong>Number the items, with one shared start</strong>, and
+keep a scale’s columns next to each other: <code>DASS_1</code>,
+<code>DASS_2</code>, … <code>DASS_21</code>. Scales named this way were
+found 84% of the time, other scales 43%. - <strong>Define the instrument
+in the paper with its abbreviation, and begin the column names with
+it</strong>: “the Depression Anxiety Stress Scales (DASS-21)” with
+columns <code>DASS_1</code>, <code>DASS_2</code>, …. Scales whose
+abbreviation the paper does not define were named correctly 1% of the
+time or less. - <strong>Give the wording of each item</strong>: as
+variable labels in an SPSS, Stata, jamovi or JASP file, in a codebook
+table with a column of variable names and a column of labels, or in the
+Qualtrics (.qsf) or LimeSurvey (.lss) survey file. - <strong>Share the
+script that scores the scales.</strong> metacheck reads R, R Markdown,
+Quarto, Python, SPSS and Stata scripts in the deposit. A line that
+averages or sums columns (<code>rowMeans()</code> or
+<code>rowSums()</code> in R, <code>COMPUTE ... = MEAN(...)</code> in
+SPSS, <code>egen ... = rowmean()</code> in Stata,
+<code>.mean(axis=1)</code> in pandas), a reliability test
+(<code>alpha()</code>, <code>omega()</code>, SPSS
+<code>RELIABILITY</code>) or a factor model (<code>F =~ a + b + c</code>
+in lavaan) tells it that those columns are the items of one scale. The
+columns can be named one by one, as a range (<code>a:b</code>,
+<code>a TO b</code>) or with <code>starts_with()</code>. A mean or sum
+that only compares or counts, such as <code>mean(x == 1)</code>, is not
+taken as a score. The line also tells metacheck whether the scale is
+scored as a mean or a sum. In a jamovi (.omv) file, the columns a
+computed variable’s formula uses (<code>MEAN(a, b, c)</code>) count in
+the same way. - <strong>Or store each scale score in the data</strong>,
+as the exact mean or sum of its items: a column that equals the mean or
+sum of other columns in at least 95% of the complete rows tells
+metacheck that those columns are its items, also when some items are
+reversed. - <strong>Mark measurement occasions in the column
+names</strong>, with T and a number (<code>T1_anx_1</code>,
+<code>T2_anx_1</code>), with wave or session and a number
+(<code>wave1_anx_1</code>), or with pre, post or baseline
+(<code>anx_1_pre</code>, <code>anx_1_post</code>). metacheck then knows
+these are one scale answered at several times, not two scales. A bare
+number (<code>anx1_1</code>, <code>anx2_1</code>) can as well number
+different questions, so it is not read as a time.</p>
 </div>
 </details>
 </div>
@@ -821,8 +814,8 @@ a dataset is free of careless responding.</p>
 <li>Of the others, 4 could not run because a package or program was not
 available.</li>
 <li>11 installable dependencies detected.</li>
-<li>848 statistics stored from the extracted output; 24 of 27 reported
-tests matched (88.9%).</li>
+<li>842 statistics stored from the extracted output; 22 of 28 reported
+tests matched (78.6%).</li>
 </ul>
 </div>
 <div class="label">
@@ -855,7 +848,7 @@ for the details.</p>
 <p><span class="tag fine">Fine</span></p>
 </div>
 <div class="t">
-<p><a href="#detail-1">Ethics Approval Check</a></p>
+<p><a href="#detail-11">Ethics Approval Check</a></p>
 </div>
 <div class="d">
 <p>All papers that appeared to report data about people or animals that
@@ -870,7 +863,7 @@ need an ethics statement contained one.</p>
 <p><span class="tag na">N/A</span></p>
 </div>
 <div class="t">
-<p><a href="#detail-2">Power Analysis Check</a></p>
+<p><a href="#detail-1">Power Analysis Check</a></p>
 </div>
 <div class="d">
 <p>No power analyses were detected.</p>
@@ -893,7 +886,41 @@ significant’.</p>
 <p><span class="tag na">N/A</span></p>
 </div>
 <div class="t">
-<p><a href="#detail-5">StatCheck</a></p>
+<p><a href="#detail-4">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-5">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-6">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-7">StatCheck</a></p>
 </div>
 <div class="d">
 <p>No t-tests or F-tests detected</p>
@@ -908,40 +935,6 @@ significant’.</p>
 </div>
 <div class="d">
 <p>No t-tests or F-tests were detected.</p>
-</div>
-</div>
-<div class="done-row">
-<div class="tagcell">
-<p><span class="tag na">N/A</span></p>
-</div>
-<div class="t">
-<p><a href="#detail-15">PubPeer Comments</a></p>
-</div>
-<div class="d">
-<p>No references with comments in PubPeer were found.</p>
-</div>
-</div>
-<div class="done-row">
-<div class="tagcell">
-<p><span class="tag na">N/A</span></p>
-</div>
-<div class="t">
-<p><a href="#detail-16">RetractionWatch</a></p>
-</div>
-<div class="d">
-<p>No citations to articles in the RetractionWatch database were
-found.</p>
-</div>
-</div>
-<div class="done-row">
-<div class="tagcell">
-<p><span class="tag na">N/A</span></p>
-</div>
-<div class="t">
-<p><a href="#detail-17">Replication Check</a></p>
-</div>
-<div class="d">
-<p>No citations to articles in the FLoRA database were found.</p>
 </div>
 </div>
 </div>
@@ -1020,7 +1013,7 @@ for example <code>remotes::install_github(“user/languageEntropy”)</code>
 or <code>BiocManager::install(“languageEntropy”)</code>, with the
 version you used.</p>
 <h3 id="comparison-with-the-paper">Comparison with the paper</h3>
-<p>Of the 27 statistical tests reported in the paper, 24 were found in
+<p>Of the 28 statistical tests reported in the paper, 22 were found in
 the output of the code.</p>
 <details>
 <summary>
@@ -1046,7 +1039,7 @@ without error, 0 errored, 0 timed out, 4 could not run because one of
 its own dependencies is unavailable, 0 did not parse. Running against
 current package versions: a break can reflect version drift, which
 argues for pinning versions.</p>
-<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>File</th><th>Outcome</th><th>Detail</th><th class="dt-right">Time (s)</th></tr></thead><tbody><tr><td>CSHH_Behavioral_LargerSample.R</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">10</td></tr><tr><td>CSHH_Behavioral_PreRegSample.R</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">10</td></tr><tr><td>CSHH_Behavioral.Rmd</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">10</td></tr><tr><td>CSHHAdult_Characteristics.Rmd</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">3.3</td></tr><tr><td>CSStoryfNIRS_StimCheck.Rmd</td><td>ran_ok</td><td></td><td class="dt-right">6.3</td></tr></tbody></table></div>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>File</th><th>Outcome</th><th>Detail</th><th class="dt-right">Time (s)</th></tr></thead><tbody><tr><td>CSHH_Behavioral_LargerSample.R</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">15.9</td></tr><tr><td>CSHH_Behavioral_PreRegSample.R</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">12.8</td></tr><tr><td>CSHH_Behavioral.Rmd</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">12.3</td></tr><tr><td>CSHHAdult_Characteristics.Rmd</td><td>dependency_unavailable</td><td>dependency_unavailable</td><td class="dt-right">4.4</td></tr><tr><td>CSStoryfNIRS_StimCheck.Rmd</td><td>ran_ok</td><td></td><td class="dt-right">7.3</td></tr></tbody></table></div>
 <p><strong>Dependency-unavailable errors</strong></p>
 <p><strong>4 scripts could not run because their own dependency is
 unavailable</strong> — the package failed to install from both live CRAN
@@ -1168,38 +1161,38 @@ Formula: Accuracy ~ Condition * Surprisal + (Condition | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--3.6799  0.2536  0.4319  0.5778  1.2342 
+-3.6838  0.2532  0.4319  0.5779  1.2342 
 
 Random effects:
  Groups      Name        Variance Std.Dev. Corr 
- Participant (Intercept) 0.3743   0.6118        
-             Condition1  0.1322   0.3636   0.80 
+ Participant (Intercept) 0.3751   0.6125        
+             Condition1  0.1336   0.3655   0.80 
 Number of obs: 1511, groups:  Participant, 63
 
 Fixed effects:
                       Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)            1.36352    0.10624  12.834  &lt; 2e-16 ***
-Condition1             0.85218    0.15291   5.573  2.5e-08 ***
-Surprisal1            -0.46754    0.13063  -3.579 0.000345 ***
-Condition1:Surprisal1 -0.05276    0.26126  -0.202 0.839975    
+(Intercept)            1.36440    0.10719  12.729  &lt; 2e-16 ***
+Condition1             0.85392    0.15545   5.493 3.95e-08 ***
+Surprisal1            -0.46787    0.13184  -3.549 0.000387 ***
+Condition1:Surprisal1 -0.05326    0.26367  -0.202 0.839913    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 Srprs1
-Condition1   0.388              
-Surprisal1  -0.090 -0.058       
-Cndtn1:Srp1 -0.042 -0.125  0.206
+Condition1   0.397              
+Surprisal1  -0.092 -0.060       
+Cndtn1:Srp1 -0.043 -0.127  0.213
 &gt; r.squaredGLMM(model1c)
                    R2m       R2c
-theoretical 0.06015773 0.1637384
-delta       0.03782998 0.1029663
+theoretical 0.06033640 0.1641524
+delta       0.03794401 0.1032312
 &gt; anova(model1c)
 Analysis of Variance Table
                     npar Sum Sq Mean Sq F value
-Condition              1 35.970  35.970 35.9696
-Surprisal              1 13.052  13.052 13.0519
-Condition:Surprisal    1  0.041   0.041  0.0405
+Condition              1 36.049  36.049 36.0487
+Surprisal              1 13.063  13.063 13.0627
+Condition:Surprisal    1  0.041   0.041  0.0413
 &gt; experdata%&gt;%
 &gt;   group_by(Accuracy, Condition, Surprisal)%&gt;%
 &gt;   summarize(length(Accuracy))
@@ -1324,36 +1317,36 @@ Formula: Accuracy ~ Condition * Surprisal + (1 | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--2.4785  0.3790  0.4869  0.5835  0.9896 
+-2.4787  0.3789  0.4868  0.5835  0.9897 
 
 Random effects:
  Groups      Name        Variance Std.Dev.
- Participant (Intercept) 0.22     0.469   
+ Participant (Intercept) 0.22     0.4691  
 Number of obs: 480, groups:  Participant, 20
 
 Fixed effects:
                       Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)            1.20040    0.15445   7.772 7.73e-15 ***
-Condition1             0.45073    0.21899   2.058   0.0396 *  
-Surprisal1            -0.16578    0.21878  -0.758   0.4486    
-Condition1:Surprisal1  0.01201    0.43749   0.027   0.9781    
+(Intercept)            1.20053    0.15487   7.752 9.05e-15 ***
+Condition1             0.45084    0.21980   2.051   0.0403 *  
+Surprisal1            -0.16580    0.21958  -0.755   0.4502    
+Condition1:Surprisal1  0.01201    0.43908   0.027   0.9782    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 Srprs1
-Condition1   0.084              
-Surprisal1  -0.031 -0.010       
-Cndtn1:Srp1 -0.006 -0.039  0.106
+Condition1   0.085              
+Surprisal1  -0.032 -0.010       
+Cndtn1:Srp1 -0.006 -0.040  0.107
 &gt; r.squaredGLMM(modelcontrold)
                    R2m        R2c
-theoretical 0.01619864 0.07785484
-delta       0.01013728 0.04872236
+theoretical 0.01620527 0.07788175
+delta       0.01014102 0.04873727
 &gt; anova(modelcontrold)
 Analysis of Variance Table
                     npar Sum Sq Mean Sq F value
-Condition              1 4.2557  4.2557  4.2557
-Surprisal              1 0.5886  0.5886  0.5886
+Condition              1 4.2573  4.2573  4.2573
+Surprisal              1 0.5888  0.5888  0.5888
 Condition:Surprisal    1 0.0008  0.0008  0.0008
 &gt; controldata%&gt;%
 &gt;   group_by(Accuracy, Condition, Surprisal)%&gt;%
@@ -1415,33 +1408,33 @@ Formula: Accuracy ~ Condition * ExperimentType + (1 | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--2.9459  0.3131  0.4524  0.5728  1.2443 
+-2.9465  0.3131  0.4523  0.5728  1.2445 
 
 Random effects:
  Groups      Name        Variance Std.Dev.
- Participant (Intercept) 0.2978   0.5457  
+ Participant (Intercept) 0.2979   0.5458  
 Number of obs: 1991, groups:  Participant, 83
 
 Fixed effects:
                            Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)                 1.26329    0.09616  13.138  &lt; 2e-16 ***
-Condition1                  0.60071    0.12722   4.722 2.34e-06 ***
-ExperimentType1             0.10342    0.19021   0.544    0.587    
-Condition1:ExperimentType1  0.29179    0.25417   1.148    0.251    
+(Intercept)                 1.26351    0.09648  13.097  &lt; 2e-16 ***
+Condition1                  0.60092    0.12787   4.699 2.61e-06 ***
+ExperimentType1             0.10348    0.19073   0.543    0.587    
+Condition1:ExperimentType1  0.29189    0.25546   1.143    0.253    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 ExprT1
-Condition1   0.092              
-ExprmntTyp1 -0.496 -0.022       
-Cndtn1:ExT1 -0.020 -0.488  0.086
+Condition1   0.094              
+ExprmntTyp1 -0.495 -0.022       
+Cndtn1:ExT1 -0.020 -0.488  0.088
 &gt; anova(model2a)
 Analysis of Variance Table
                          npar Sum Sq Mean Sq F value
-Condition                   1 36.665  36.665 36.6652
-ExperimentType              1  0.195   0.195  0.1954
-Condition:ExperimentType    1  1.322   1.322  1.3221
+Condition                   1 36.686  36.686 36.6855
+ExperimentType              1  0.196   0.196  0.1955
+Condition:ExperimentType    1  1.323   1.323  1.3229
 &gt; datalong%&gt;%
 &gt;   group_by(Accuracy, ExperimentType, Condition)%&gt;%
 &gt;   summarize(length(Accuracy))
@@ -1486,13 +1479,13 @@ Condition:ExperimentType    1  1.322   1.322  1.3221
 $emmeans
 ExperimentType = control:
  Condition       emmean    SE  df asymp.LCL asymp.UCL
- Single-language  0.984 0.192 Inf     0.609      1.36
- Code-switch      1.439 0.205 Inf     1.037      1.84
+ Single-language  0.984 0.192 Inf     0.608      1.36
+ Code-switch      1.439 0.206 Inf     1.036      1.84
 
 ExperimentType = experiment:
  Condition       emmean    SE  df asymp.LCL asymp.UCL
- Single-language  0.942 0.108 Inf     0.730      1.15
- Code-switch      1.688 0.123 Inf     1.448      1.93
+ Single-language  0.942 0.108 Inf     0.729      1.15
+ Code-switch      1.689 0.123 Inf     1.447      1.93
 
 Results are given on the logit (not the response) scale. 
 Confidence level used: 0.95 
@@ -1500,11 +1493,11 @@ Confidence level used: 0.95
 $contrasts
 ExperimentType = control:
  contrast                          estimate    SE  df z.ratio p.value
- (Single-language) - (Code-switch)   -0.455 0.219 Inf  -2.074  0.0381
+ (Single-language) - (Code-switch)   -0.455 0.220 Inf  -2.064  0.0390
 
 ExperimentType = experiment:
  contrast                          estimate    SE  df z.ratio p.value
- (Single-language) - (Code-switch)   -0.747 0.129 Inf  -5.802 &lt;0.0001
+ (Single-language) - (Code-switch)   -0.747 0.129 Inf  -5.772 &lt;0.0001
 
 Results are given on the log odds ratio (not the response) scale. 
 
@@ -1551,7 +1544,7 @@ Results are given on the log odds ratio (not the response) scale.
 <pre class="repro-output">── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.2.1     ✔ readr     2.2.0
 ✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
 ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
 ✔ purrr     1.2.2     
 ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
@@ -1797,38 +1790,38 @@ Formula: Accuracy ~ Condition * Surprisal + (Condition | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--4.5947  0.1922  0.3733  0.5531  1.4994 
+-4.6052  0.1914  0.3728  0.5532  1.4990 
 
 Random effects:
  Groups      Name        Variance Std.Dev. Corr 
- Participant (Intercept) 0.5812   0.7624        
-             Condition1  0.3171   0.5631   0.54 
+ Participant (Intercept) 0.5839   0.7641        
+             Condition1  0.3218   0.5673   0.54 
 Number of obs: 839, groups:  Participant, 35
 
 Fixed effects:
                       Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)             1.5384     0.1717   8.962  &lt; 2e-16 ***
-Condition1              1.2952     0.2452   5.282 1.27e-07 ***
-Surprisal1             -0.5247     0.1881  -2.790  0.00527 ** 
-Condition1:Surprisal1  -0.3278     0.3761  -0.872  0.38339    
+(Intercept)             1.5409     0.1747   8.819  &lt; 2e-16 ***
+Condition1              1.3000     0.2533   5.132 2.87e-07 ***
+Surprisal1             -0.5255     0.1911  -2.751  0.00595 ** 
+Condition1:Surprisal1  -0.3292     0.3821  -0.861  0.38900    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 Srprs1
-Condition1   0.455              
-Surprisal1  -0.112 -0.117       
-Cndtn1:Srp1 -0.084 -0.157  0.310
+Condition1   0.474              
+Surprisal1  -0.116 -0.121       
+Cndtn1:Srp1 -0.088 -0.161  0.322
 &gt; r.squaredGLMM(model1c)
                    R2m       R2c
-theoretical 0.11151601 0.2601227
-delta       0.07011631 0.1635536
+theoretical 0.11210149 0.2613297
+delta       0.07052929 0.1644171
 &gt; anova(model1c)
 Analysis of Variance Table
                     npar Sum Sq Mean Sq F value
-Condition              1 32.874  32.874 32.8744
-Surprisal              1  6.875   6.875  6.8747
-Condition:Surprisal    1  0.744   0.744  0.7438
+Condition              1 32.960  32.960 32.9602
+Surprisal              1  6.883   6.883  6.8834
+Condition:Surprisal    1  0.749   0.749  0.7488
 &gt; experdata%&gt;%
 &gt;   group_by(Accuracy, Condition, Surprisal)%&gt;%
 &gt;   summarize(length(Accuracy))
@@ -1953,36 +1946,36 @@ Formula: Accuracy ~ Condition * Surprisal + (1 | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--2.4785  0.3790  0.4869  0.5835  0.9896 
+-2.4787  0.3789  0.4868  0.5835  0.9897 
 
 Random effects:
  Groups      Name        Variance Std.Dev.
- Participant (Intercept) 0.22     0.469   
+ Participant (Intercept) 0.22     0.4691  
 Number of obs: 480, groups:  Participant, 20
 
 Fixed effects:
                       Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)            1.20040    0.15445   7.772 7.73e-15 ***
-Condition1             0.45073    0.21899   2.058   0.0396 *  
-Surprisal1            -0.16578    0.21878  -0.758   0.4486    
-Condition1:Surprisal1  0.01201    0.43749   0.027   0.9781    
+(Intercept)            1.20053    0.15487   7.752 9.05e-15 ***
+Condition1             0.45084    0.21980   2.051   0.0403 *  
+Surprisal1            -0.16580    0.21958  -0.755   0.4502    
+Condition1:Surprisal1  0.01201    0.43908   0.027   0.9782    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 Srprs1
-Condition1   0.084              
-Surprisal1  -0.031 -0.010       
-Cndtn1:Srp1 -0.006 -0.039  0.106
+Condition1   0.085              
+Surprisal1  -0.032 -0.010       
+Cndtn1:Srp1 -0.006 -0.040  0.107
 &gt; r.squaredGLMM(modelcontrold)
                    R2m        R2c
-theoretical 0.01619864 0.07785484
-delta       0.01013728 0.04872236
+theoretical 0.01620527 0.07788175
+delta       0.01014102 0.04873727
 &gt; anova(modelcontrold)
 Analysis of Variance Table
                     npar Sum Sq Mean Sq F value
-Condition              1 4.2557  4.2557  4.2557
-Surprisal              1 0.5886  0.5886  0.5886
+Condition              1 4.2573  4.2573  4.2573
+Surprisal              1 0.5888  0.5888  0.5888
 Condition:Surprisal    1 0.0008  0.0008  0.0008
 &gt; controldata%&gt;%
 &gt;   group_by(Accuracy, Condition, Surprisal)%&gt;%
@@ -2044,34 +2037,37 @@ Formula: Accuracy ~ Condition * ExperimentType + (Condition | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--3.6614  0.2649  0.4361  0.5775  1.3034 
+-3.6644  0.2646  0.4361  0.5777  1.3033 
 
 Random effects:
  Groups      Name        Variance Std.Dev. Corr 
- Participant (Intercept) 0.4042   0.6358        
-             Condition1  0.0288   0.1697   1.00 
+ Participant (Intercept) 0.40480  0.6362        
+             Condition1  0.02913  0.1707   1.00 
 Number of obs: 1319, groups:  Participant, 55
 
 Fixed effects:
                            Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)                  1.3451     0.1182  11.379  &lt; 2e-16 ***
-Condition1                   0.8409     0.1584   5.308 1.11e-07 ***
-ExperimentType1              0.2277     0.2312   0.985   0.3246    
-Condition1:ExperimentType1   0.6775     0.2927   2.315   0.0206 *  
+(Intercept)                  1.3457     0.1152  11.681  &lt; 2e-16 ***
+Condition1                   0.8420     0.1459   5.770 7.93e-09 ***
+ExperimentType1              0.2281     0.2304   0.990   0.3222    
+Condition1:ExperimentType1   0.6782     0.2919   2.324   0.0201 *  
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 ExprT1
-Condition1   0.296              
-ExprmntTyp1 -0.212  0.022       
-Cndtn1:ExT1  0.016 -0.130  0.258
+Condition1   0.260              
+ExprmntTyp1 -0.231  0.000       
+Cndtn1:ExT1  0.000 -0.175  0.260
+optimizer (Nelder_Mead) convergence code: 0 (OK)
+boundary (singular) fit: see help(&#39;isSingular&#39;)
+
 &gt; anova(model2a)
 Analysis of Variance Table
                          npar Sum Sq Mean Sq F value
-Condition                   1 39.132  39.132 39.1317
-ExperimentType              1  0.161   0.161  0.1609
-Condition:ExperimentType    1  5.393   5.393  5.3928
+Condition                   1 39.201  39.201 39.2009
+ExperimentType              1  0.160   0.160  0.1598
+Condition:ExperimentType    1  5.400   5.400  5.3997
 &gt; datalong%&gt;%
 &gt;   group_by(Accuracy, ExperimentType, Condition)%&gt;%
 &gt;   summarize(length(Accuracy))
@@ -2116,13 +2112,13 @@ Condition:ExperimentType    1  5.393   5.393  5.3928
 $emmeans
 ExperimentType = control:
  Condition       emmean    SE  df asymp.LCL asymp.UCL
- Single-language  0.980 0.193 Inf     0.603      1.36
- Code-switch      1.482 0.236 Inf     1.021      1.94
+ Single-language  0.980 0.191 Inf     0.606      1.35
+ Code-switch      1.483 0.232 Inf     1.028      1.94
 
 ExperimentType = experiment:
  Condition       emmean    SE  df asymp.LCL asymp.UCL
- Single-language  0.869 0.145 Inf     0.585      1.15
- Code-switch      2.049 0.206 Inf     1.646      2.45
+ Single-language  0.869 0.143 Inf     0.589      1.15
+ Code-switch      2.050 0.195 Inf     1.668      2.43
 
 Results are given on the logit (not the response) scale. 
 Confidence level used: 0.95 
@@ -2130,11 +2126,11 @@ Confidence level used: 0.95
 $contrasts
 ExperimentType = control:
  contrast                          estimate    SE  df z.ratio p.value
- (Single-language) - (Code-switch)   -0.502 0.229 Inf  -2.190  0.0285
+ (Single-language) - (Code-switch)   -0.503 0.224 Inf  -2.248  0.0246
 
 ExperimentType = experiment:
  contrast                          estimate    SE  df z.ratio p.value
- (Single-language) - (Code-switch)   -1.180 0.201 Inf  -5.864 &lt;0.0001
+ (Single-language) - (Code-switch)   -1.181 0.187 Inf  -6.300 &lt;0.0001
 
 Results are given on the log odds ratio (not the response) scale. 
 
@@ -2181,7 +2177,7 @@ Results are given on the log odds ratio (not the response) scale.
 <pre class="repro-output">── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.2.1     ✔ readr     2.2.0
 ✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
 ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
 ✔ purrr     1.2.2     
 ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
@@ -2253,6 +2249,7 @@ Adding another scale for y, which will replace the existing scale.
 ℹ Use `summarise(.groups = &quot;drop_last&quot;)` to silence this message.
 ℹ Use `summarise(.by = c(ExperimentType, Condition))` for per-operation
   grouping (`?dplyr::dplyr_by`) instead.
+boundary (singular) fit: see help(&#39;isSingular&#39;)
 `summarise()` has regrouped the output.
 ℹ Summaries were computed grouped by Accuracy, ExperimentType, and Condition.
 ℹ Output is grouped by Accuracy and ExperimentType.
@@ -2425,38 +2422,38 @@ Formula: Accuracy ~ Condition * Surprisal + (Condition | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--4.5947  0.1922  0.3733  0.5531  1.4994 
+-4.6052  0.1914  0.3728  0.5532  1.4990 
 
 Random effects:
  Groups      Name        Variance Std.Dev. Corr 
- Participant (Intercept) 0.5812   0.7624        
-             Condition1  0.3171   0.5631   0.54 
+ Participant (Intercept) 0.5839   0.7641        
+             Condition1  0.3218   0.5673   0.54 
 Number of obs: 839, groups:  Participant, 35
 
 Fixed effects:
                       Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)             1.5384     0.1717   8.962  &lt; 2e-16 ***
-Condition1              1.2952     0.2452   5.282 1.27e-07 ***
-Surprisal1             -0.5247     0.1881  -2.790  0.00527 ** 
-Condition1:Surprisal1  -0.3278     0.3761  -0.872  0.38339    
+(Intercept)             1.5409     0.1747   8.819  &lt; 2e-16 ***
+Condition1              1.3000     0.2533   5.132 2.87e-07 ***
+Surprisal1             -0.5255     0.1911  -2.751  0.00595 ** 
+Condition1:Surprisal1  -0.3292     0.3821  -0.861  0.38900    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 Srprs1
-Condition1   0.455              
-Surprisal1  -0.112 -0.117       
-Cndtn1:Srp1 -0.084 -0.157  0.310
+Condition1   0.474              
+Surprisal1  -0.116 -0.121       
+Cndtn1:Srp1 -0.088 -0.161  0.322
 &gt; r.squaredGLMM(model1c)
                    R2m       R2c
-theoretical 0.11151601 0.2601227
-delta       0.07011631 0.1635536
+theoretical 0.11210149 0.2613297
+delta       0.07052929 0.1644171
 &gt; anova(model1c)
 Analysis of Variance Table
                     npar Sum Sq Mean Sq F value
-Condition              1 32.874  32.874 32.8744
-Surprisal              1  6.875   6.875  6.8747
-Condition:Surprisal    1  0.744   0.744  0.7438
+Condition              1 32.960  32.960 32.9602
+Surprisal              1  6.883   6.883  6.8834
+Condition:Surprisal    1  0.749   0.749  0.7488
 &gt; experdata%&gt;%
 &gt;   group_by(Accuracy, Condition, Surprisal)%&gt;%
 &gt;   summarize(length(Accuracy))
@@ -2581,36 +2578,36 @@ Formula: Accuracy ~ Condition * Surprisal + (1 | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--2.4785  0.3790  0.4869  0.5835  0.9896 
+-2.4787  0.3789  0.4868  0.5835  0.9897 
 
 Random effects:
  Groups      Name        Variance Std.Dev.
- Participant (Intercept) 0.22     0.469   
+ Participant (Intercept) 0.22     0.4691  
 Number of obs: 480, groups:  Participant, 20
 
 Fixed effects:
                       Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)            1.20040    0.15445   7.772 7.73e-15 ***
-Condition1             0.45073    0.21899   2.058   0.0396 *  
-Surprisal1            -0.16578    0.21878  -0.758   0.4486    
-Condition1:Surprisal1  0.01201    0.43749   0.027   0.9781    
+(Intercept)            1.20053    0.15487   7.752 9.05e-15 ***
+Condition1             0.45084    0.21980   2.051   0.0403 *  
+Surprisal1            -0.16580    0.21958  -0.755   0.4502    
+Condition1:Surprisal1  0.01201    0.43908   0.027   0.9782    
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 Srprs1
-Condition1   0.084              
-Surprisal1  -0.031 -0.010       
-Cndtn1:Srp1 -0.006 -0.039  0.106
+Condition1   0.085              
+Surprisal1  -0.032 -0.010       
+Cndtn1:Srp1 -0.006 -0.040  0.107
 &gt; r.squaredGLMM(modelcontrold)
                    R2m        R2c
-theoretical 0.01619864 0.07785484
-delta       0.01013728 0.04872236
+theoretical 0.01620527 0.07788175
+delta       0.01014102 0.04873727
 &gt; anova(modelcontrold)
 Analysis of Variance Table
                     npar Sum Sq Mean Sq F value
-Condition              1 4.2557  4.2557  4.2557
-Surprisal              1 0.5886  0.5886  0.5886
+Condition              1 4.2573  4.2573  4.2573
+Surprisal              1 0.5888  0.5888  0.5888
 Condition:Surprisal    1 0.0008  0.0008  0.0008
 &gt; controldata%&gt;%
 &gt;   group_by(Accuracy, Condition, Surprisal)%&gt;%
@@ -2672,34 +2669,37 @@ Formula: Accuracy ~ Condition * ExperimentType + (Condition | Participant)
 
 Scaled residuals: 
     Min      1Q  Median      3Q     Max 
--3.6614  0.2649  0.4361  0.5775  1.3034 
+-3.6644  0.2646  0.4361  0.5777  1.3033 
 
 Random effects:
  Groups      Name        Variance Std.Dev. Corr 
- Participant (Intercept) 0.4042   0.6358        
-             Condition1  0.0288   0.1697   1.00 
+ Participant (Intercept) 0.40480  0.6362        
+             Condition1  0.02913  0.1707   1.00 
 Number of obs: 1319, groups:  Participant, 55
 
 Fixed effects:
                            Estimate Std. Error z value Pr(&gt;|z|)    
-(Intercept)                  1.3451     0.1182  11.379  &lt; 2e-16 ***
-Condition1                   0.8409     0.1584   5.308 1.11e-07 ***
-ExperimentType1              0.2277     0.2312   0.985   0.3246    
-Condition1:ExperimentType1   0.6775     0.2927   2.315   0.0206 *  
+(Intercept)                  1.3457     0.1152  11.681  &lt; 2e-16 ***
+Condition1                   0.8420     0.1459   5.770 7.93e-09 ***
+ExperimentType1              0.2281     0.2304   0.990   0.3222    
+Condition1:ExperimentType1   0.6782     0.2919   2.324   0.0201 *  
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 Correlation of Fixed Effects:
             (Intr) Cndtn1 ExprT1
-Condition1   0.296              
-ExprmntTyp1 -0.212  0.022       
-Cndtn1:ExT1  0.016 -0.130  0.258
+Condition1   0.260              
+ExprmntTyp1 -0.231  0.000       
+Cndtn1:ExT1  0.000 -0.175  0.260
+optimizer (Nelder_Mead) convergence code: 0 (OK)
+boundary (singular) fit: see help(&#39;isSingular&#39;)
+
 &gt; anova(model2a)
 Analysis of Variance Table
                          npar Sum Sq Mean Sq F value
-Condition                   1 39.132  39.132 39.1317
-ExperimentType              1  0.161   0.161  0.1609
-Condition:ExperimentType    1  5.393   5.393  5.3928
+Condition                   1 39.201  39.201 39.2009
+ExperimentType              1  0.160   0.160  0.1598
+Condition:ExperimentType    1  5.400   5.400  5.3997
 &gt; datalong%&gt;%
 &gt;   group_by(Accuracy, ExperimentType, Condition)%&gt;%
 &gt;   summarize(length(Accuracy))
@@ -2744,13 +2744,13 @@ Condition:ExperimentType    1  5.393   5.393  5.3928
 $emmeans
 ExperimentType = control:
  Condition       emmean    SE  df asymp.LCL asymp.UCL
- Single-language  0.980 0.193 Inf     0.603      1.36
- Code-switch      1.482 0.236 Inf     1.021      1.94
+ Single-language  0.980 0.191 Inf     0.606      1.35
+ Code-switch      1.483 0.232 Inf     1.028      1.94
 
 ExperimentType = experiment:
  Condition       emmean    SE  df asymp.LCL asymp.UCL
- Single-language  0.869 0.145 Inf     0.585      1.15
- Code-switch      2.049 0.206 Inf     1.646      2.45
+ Single-language  0.869 0.143 Inf     0.589      1.15
+ Code-switch      2.050 0.195 Inf     1.668      2.43
 
 Results are given on the logit (not the response) scale. 
 Confidence level used: 0.95 
@@ -2758,11 +2758,11 @@ Confidence level used: 0.95
 $contrasts
 ExperimentType = control:
  contrast                          estimate    SE  df z.ratio p.value
- (Single-language) - (Code-switch)   -0.502 0.229 Inf  -2.190  0.0285
+ (Single-language) - (Code-switch)   -0.503 0.224 Inf  -2.248  0.0246
 
 ExperimentType = experiment:
  contrast                          estimate    SE  df z.ratio p.value
- (Single-language) - (Code-switch)   -1.180 0.201 Inf  -5.864 &lt;0.0001
+ (Single-language) - (Code-switch)   -1.181 0.187 Inf  -6.300 &lt;0.0001
 
 Results are given on the log odds ratio (not the response) scale. 
 
@@ -2809,7 +2809,7 @@ Results are given on the log odds ratio (not the response) scale.
 <pre class="repro-output">── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.2.1     ✔ readr     2.2.0
 ✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
 ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
 ✔ purrr     1.2.2     
 ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
@@ -2881,6 +2881,7 @@ Adding another scale for y, which will replace the existing scale.
 ℹ Use `summarise(.groups = &quot;drop_last&quot;)` to silence this message.
 ℹ Use `summarise(.by = c(ExperimentType, Condition))` for per-operation
   grouping (`?dplyr::dplyr_by`) instead.
+boundary (singular) fit: see help(&#39;isSingular&#39;)
 `summarise()` has regrouped the output.
 ℹ Summaries were computed grouped by Accuracy, ExperimentType, and Condition.
 ℹ Output is grouped by Accuracy and ExperimentType.
@@ -2935,7 +2936,9 @@ to those used in fitting the original model.
 to those used in fitting the original model. 
 5: In geom_errorbar(data = overallmeans2, aes(x = Condition, y = meanmeanactual,  :
   Ignoring unknown aesthetics: fill
-6: In geom_errorbar(data = overallmeans2surp, aes(x = Condition, y = meanmeanactual,  :
+6: Removed 1 row containing missing values or values outside the scale range
+(`geom_point()`). 
+7: In geom_errorbar(data = overallmeans2surp, aes(x = Condition, y = meanmeanactual,  :
   Ignoring unknown aesthetics: fill
 Execution halted</pre>
 </details>
@@ -2959,7 +2962,7 @@ Output — CSHHAdult_Characteristics.Rmd (dependency_unavailable)
 <pre class="repro-output">── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.2.1     ✔ readr     2.2.0
 ✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
 ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
 ✔ purrr     1.2.2     
 ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
@@ -3137,7 +3140,7 @@ mean of x mean of y
 <pre class="repro-output">── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ✔ dplyr     1.2.1     ✔ readr     2.2.0
 ✔ forcats   1.0.1     ✔ stringr   1.6.0
-✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ ggplot2   4.0.5     ✔ tibble    3.3.1
 ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
 ✔ purrr     1.2.2     
 ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
@@ -3198,9 +3201,9 @@ version of R</p>
 elsewhere, see the ideas at <a href="https://cran.r-project.org/doc/manuals/r-patched/R-admin.html#Installing-packages" class="uri">https://cran.r-project.org/doc/manuals/r-patched/R-admin.html#Installing-packages</a>;
 not in the CRAN Archive either)</p>
 <h4 id="reported-vs.-reproduced">Reported vs. reproduced</h4>
-<p>27 statistical tests reported in the manuscript text were checked
-against the extracted analysis output: 24 matched (23 fully, 1
-partially) — 88.9% found.</p>
+<p>28 statistical tests reported in the manuscript text were checked
+against the extracted analysis output: 22 matched (15 fully, 7
+partially) — 78.6% found.</p>
 <p>Some reported values were only found alongside OTHER components after
 being separated from their own originally-reported neighbours (e.g. a
 mean split from its own confidence interval). The “Plausible” column
@@ -3209,7 +3212,7 @@ trace back to the same underlying variable (via the output’s own row
 labels), FALSE when no such link was found — a FALSE match is not
 necessarily wrong, but is worth checking against its own Source
 file/Analysis columns before treating it as confirmed.</p>
-<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:40em;overflow:auto;"><table class="dt-static"><thead><tr><th>Reported</th><th>Found</th><th>Confidence</th><th>Plausible</th><th>Matched values</th><th>Not matched</th><th>Source file</th><th>Analysis</th></tr></thead><tbody><tr><td>M=5.35 p=0.051</td><td>TRUE</td><td>full</td><td>no</td><td>M=5.35, p=0.051</td><td></td><td>CSStoryfNIRS_StimCheck.Rmd</td><td>Welch Two Sample t-test</td></tr><tr><td>M=4.23</td><td>TRUE</td><td>full</td><td>no</td><td>M=4.23</td><td></td><td>CSStoryfNIRS_StimCheck.Rmd</td><td>Welch Two Sample t-test</td></tr><tr><td>z=-2.79 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>no</td><td>z=-2.79, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>M=0.81 SD=0.39</td><td>FALSE</td><td>none</td><td>yes</td><td></td><td></td><td></td><td></td></tr><tr><td>M=0.74 SD=0.44</td><td>FALSE</td><td>none</td><td>yes</td><td></td><td></td><td></td><td></td></tr><tr><td>M=0.86 SD=0.34</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.86, SD=0.34</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td></td></tr><tr><td>M=0.69 SD=0.46</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.69, SD=0.46</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td></td></tr><tr><td>β=1.3 z=5.28 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>yes</td><td>β=1.3, z=5.28, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>M=23.35 SD=8</td><td>FALSE</td><td>none</td><td>yes</td><td></td><td></td><td></td><td></td></tr><tr><td>M=0.8 SD=0.4</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.8, SD=0.4</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td></td></tr><tr><td>M=0.71 SD=0.45</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.71, SD=0.45</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td></td></tr><tr><td>β=0.84 z=5.31 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>yes</td><td>β=0.84, z=5.31, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.68 z=2.32 p=0.02</td><td>TRUE</td><td>full</td><td>yes</td><td>β=0.68, z=2.32, p=0.02</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=-0.5 p=0.03</td><td>TRUE</td><td>full</td><td>yes</td><td>β=-0.5, p=0.03</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td></td></tr><tr><td>β=-1.18 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>yes</td><td>β=-1.18, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td></td></tr><tr><td>β=1.54 SE=0.17 z=8.96 p=&lt;0.01</td><td>TRUE</td><td>full</td><td></td><td>β=1.54, SE=0.17, z=8.96, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=1.3 SE=0.25 z=5.28 p=&lt;0.01</td><td>TRUE</td><td>full</td><td></td><td>β=1.3, SE=0.25, z=5.28, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=-0.52 SE=0.19 z=-2.79 p=&lt;0.01</td><td>TRUE</td><td>full</td><td></td><td>β=-0.52, SE=0.19, z=-2.79, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=-0.33 SE=0.38 z=-0.87 p=0.38</td><td>TRUE</td><td>full</td><td></td><td>β=-0.33, SE=0.38, z=-0.87, p=0.38</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=1.2 SE=0.15 z=7.77 p=&lt;0.01</td><td>TRUE</td><td>full</td><td></td><td>β=1.2, SE=0.15, z=7.77, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.45 SE=0.22 z=2.06 p=0.04</td><td>TRUE</td><td>full</td><td></td><td>β=0.45, SE=0.22, z=2.06, p=0.04</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=-0.17 SE=0.22 z=-0.76 p=0.45</td><td>TRUE</td><td>full</td><td></td><td>β=-0.17, SE=0.22, z=-0.76, p=0.45</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.01 SE=0.44 z=0.27 p=0.98</td><td>TRUE</td><td>partial</td><td></td><td>β=0.01, SE=0.44, p=0.98</td><td>z=0.27</td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=1.35 SE=0.12 z=11.38 p=&lt;0.01</td><td>TRUE</td><td>full</td><td></td><td>β=1.35, SE=0.12, z=11.38, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.84 SE=0.16 z=5.31 p=&lt;0.01</td><td>TRUE</td><td>full</td><td></td><td>β=0.84, SE=0.16, z=5.31, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.23 SE=0.23 z=0.99 p=0.32</td><td>TRUE</td><td>full</td><td></td><td>β=0.23, SE=0.23, z=0.99, p=0.32</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.68 SE=0.29 z=2.32 p=0.02</td><td>TRUE</td><td>full</td><td></td><td>β=0.68, SE=0.29, z=2.32, p=0.02</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr></tbody></table></div></div>
+<div class="dt-static-wrap"><div class="dt-static-scroll" style="max-height:40em;overflow:auto;"><table class="dt-static"><thead><tr><th>Reported</th><th>Found</th><th>Confidence</th><th>Plausible</th><th>Matched values</th><th>Not matched</th><th>Source file</th><th>Analysis</th></tr></thead><tbody><tr><td>M=5.35 p=0.051</td><td>TRUE</td><td>full</td><td>no</td><td>M=5.35, p=0.051</td><td></td><td>CSStoryfNIRS_StimCheck.Rmd</td><td>Welch Two Sample t-test</td></tr><tr><td>M=4.23</td><td>TRUE</td><td>full</td><td>no</td><td>M=4.23</td><td></td><td>CSStoryfNIRS_StimCheck.Rmd</td><td>Welch Two Sample t-test</td></tr><tr><td>β=-0.53 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>no</td><td>β=-0.53, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>M=0.81 SD=0.39</td><td>FALSE</td><td>none</td><td>yes</td><td></td><td></td><td></td><td></td></tr><tr><td>M=0.74 SD=0.44</td><td>FALSE</td><td>none</td><td>yes</td><td></td><td></td><td></td><td></td></tr><tr><td>z=-2.79 p=0.39</td><td>FALSE</td><td>none</td><td>no</td><td></td><td></td><td></td><td></td></tr><tr><td>M=0.86 SD=0.34</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.86, SD=0.34</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td></td></tr><tr><td>M=0.69 SD=0.46</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.69, SD=0.46</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td></td></tr><tr><td>β=1.3 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>no</td><td>β=1.3, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>M=23.35 SD=8</td><td>FALSE</td><td>none</td><td>yes</td><td></td><td></td><td></td><td></td></tr><tr><td>M=0.8 SD=0.4</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.8, SD=0.4</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td></td></tr><tr><td>M=0.71 SD=0.45</td><td>TRUE</td><td>full</td><td>yes</td><td>M=0.71, SD=0.45</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td></td></tr><tr><td>β=0.84 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>no</td><td>β=0.84, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.68 z=2.32 p=0.02</td><td>TRUE</td><td>full</td><td>yes</td><td>β=0.68, z=2.32, p=0.02</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=-0.5 p=&lt;0.01</td><td>TRUE</td><td>full</td><td>no</td><td>β=-0.5, p=&lt;0.01</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>anova</td></tr><tr><td>β=-1.18</td><td>TRUE</td><td>full</td><td>no</td><td>β=-1.18</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td></td></tr><tr><td>β=1.54 SE=0.17 z=8.96 p=&lt;0.01</td><td>TRUE</td><td>partial</td><td></td><td>β=1.54, SE=0.17, p=&lt;0.01</td><td>z=8.96</td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=1.3 SE=0.25 z=5.28 p=&lt;0.01</td><td>TRUE</td><td>partial</td><td></td><td>β=1.3, SE=0.25, p=&lt;0.01</td><td>z=5.28</td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=-0.52 SE=0.19 z=-2.79 p=&lt;0.01</td><td>FALSE</td><td>none</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>β=-0.33 SE=0.38 z=-0.87 p=0.38</td><td>TRUE</td><td>partial</td><td></td><td>β=-0.33, SE=0.38</td><td>z=-0.87, p=0.38</td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=1.2 SE=0.15 z=7.77 p=&lt;0.01</td><td>TRUE</td><td>partial</td><td></td><td>β=1.2, SE=0.15, p=&lt;0.01</td><td>z=7.77</td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.45 SE=0.22 z=2.06 p=0.04</td><td>TRUE</td><td>partial</td><td></td><td>β=0.45, SE=0.22, p=0.04</td><td>z=2.06</td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=-0.17 SE=0.22 z=-0.76 p=0.45</td><td>TRUE</td><td>full</td><td></td><td>β=-0.17, SE=0.22, z=-0.76, p=0.45</td><td></td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.01 SE=0.44 z=0.27 p=0.98</td><td>TRUE</td><td>partial</td><td></td><td>β=0.01, SE=0.44, p=0.98</td><td>z=0.27</td><td>CSHH_Behavioral_LargerSample.R</td><td>Fixed effects</td></tr><tr><td>β=1.35 SE=0.12 z=11.38 p=&lt;0.01</td><td>TRUE</td><td>partial</td><td></td><td>β=1.35, SE=0.12, p=&lt;0.01</td><td>z=11.38</td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.84 SE=0.16 z=5.31 p=&lt;0.01</td><td>FALSE</td><td>none</td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>β=0.23 SE=0.23 z=0.99 p=0.32</td><td>TRUE</td><td>full</td><td></td><td>β=0.23, SE=0.23, z=0.99, p=0.32</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr><tr><td>β=0.68 SE=0.29 z=2.32 p=0.02</td><td>TRUE</td><td>full</td><td></td><td>β=0.68, SE=0.29, z=2.32, p=0.02</td><td></td><td>CSHH_Behavioral_PreRegSample.R</td><td>Fixed effects</td></tr></tbody></table></div></div>
 <h4 id="matlab-code-no-reproducible-output">MATLAB code, no reproducible
 output</h4>
 <p>7 MATLAB code files are present, but this module has no way to
@@ -4796,33 +4799,6 @@ are marked.</p>
 <div class="more">
 <details id="detail-1">
 <summary>
-Ethics Approval Check
-</summary>
-<div class="fold">
-<p>The paper appears to report data that the authors collected from
-people or animals, and it has an ethics statement.</p>
-<p>We based this on:</p>
-<blockquote>
-<p>Per our pre-registration, we recruited 35 Spanish-English bilingual
-participants and conducted our analyses with that sample.</p>
-</blockquote>
-<blockquote>
-<p>Behavioral analyses included all 35 participants (16 men, 19
-women).</p>
-</blockquote>
-<blockquote>
-<p>In between the five audio files, there was a Pause screen, and during
-that time, participants were asked questions about the story.</p>
-</blockquote>
-<p>Ethics statement:</p>
-<blockquote>
-<p>This research was approved by the University of Michigan’s
-Institutional Review Board.</p>
-</blockquote>
-</div>
-</details>
-<details id="detail-2">
-<summary>
 Power Analysis Check
 </summary>
 <div class="fold">
@@ -4899,7 +4875,34 @@ Preregistration.” <em>Collabra: Psychology</em>, <b>10</b>(1), 117094.
 </details>
 </div>
 </details>
+<details id="detail-4">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 52 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
 <details id="detail-5">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 52 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-6">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 52 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details id="detail-7">
 <summary>
 StatCheck
 </summary>
@@ -4909,151 +4912,31 @@ StatCheck
 <em>t</em>-tests and <em>F</em>-tests.</p>
 </div>
 </details>
-<details id="detail-15">
+<details id="detail-11">
 <summary>
-PubPeer Comments
+Ethics Approval Check
 </summary>
 <div class="fold">
-<p>We checked 52 references with DOIs. No references with comments in
-PubPeer were found.</p>
-</div>
-</details>
-<details id="detail-16">
-<summary>
-RetractionWatch
-</summary>
-<div class="fold">
-<p>We checked 52 references with DOIs. No citations to articles in the
-RetractionWatch database were found.</p>
-</div>
-</details>
-<details id="detail-17">
-<summary>
-Replication Check
-</summary>
-<div class="fold">
-<p>We checked 52 references with DOIs. No citations to articles in the
-FLoRA database were found.</p>
-</div>
-</details>
-<details>
-<summary>
-How Ethics Approval Check works
-</summary>
-<div class="fold">
-<p>This module searches for statements of ethics approval, IRB approval,
-institutional review board approval, and related terms.</p>
-<p>Patterns are designed to capture:</p>
-<p><strong>Human research committee names</strong> -
-<code>Institutional Review Board</code> / IRB (US standard), also
-<code>Internal Review Board</code> -
-<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
-clinical trial term); not <code>IEC</code> followed by a number, which
-is a technical standard - <code>Ethical/Ethics Review Board</code>
-(generic) -
-<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
-in the singular or plural -
-<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
-- <code>Medical Ethics Committee</code>,
-<code>Bioethics Committee/Commission</code>,
-<code>Ethikkommission</code> -
-<code>Ethical Review Authority/Unit/Office/Agency</code> -
-<code>Human Subjects/Research Committee</code> /
-<code>Human Research Ethics (Advisory) Panel</code> -
-<code>Human Research Protection Office/Program</code>,
-<code>Office for Human Subjects Protection</code> -
-<code>Committee for/on the Protection of Human Subjects</code> -
-<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
-<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
-ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
-unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
-abbreviation, <code>DEC</code> as a decision-task label,
-<code>Reb</code> as an author surname), so these four require an
-ethics/approval/committee/board/panel/institutional/ protocol word
-within ~30 characters in the same sentence. IRB and IEC are kept
-unconstrained as they are not observed to collide in practice. - Dutch:
-<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
-<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
-<p><strong>Animal research committee names</strong> -
-<code>Institutional Animal Care and Use Committee</code> / IACUC (US
-standard) - Any sentence containing <code>animal(s)</code> and
-<code>committee</code> (or <code>board</code>/<code>panel</code>) within
-~5 words of each other — catches
-<code>Experimental Animal Care and Use Committee</code>,
-<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
-<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
-<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
-<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
-<code>Instantie voor Dierenwelzijn</code> / IvD - German:
-<code>Tierversuchskommission</code> / TvK (advisory committee under §15
-Tierschutzgesetz) - French:
-<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
-<code>Comité d&#39;éthique animale</code> - Spanish:
-<code>Comité de ética en experimentación animal</code> / CEEA</p>
-<p><strong>Approval phrasing</strong> -
-<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
-- <code>Ethically approved</code> -
-<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
--
-<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
-- <code>Study was ethically approved</code> -
-<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
-- <code>In accordance with ... ethical (guidelines|standards)</code> -
-<code>Ethics protocol</code> -
-<code>Approved under (protocol|reference|number)</code></p>
-<p><strong>Waiver / exemption</strong> -
-<code>Ethics/Ethical (waiver|exemption)</code> -
-<code>IRB (waiver|exemption|exempt)</code> -
-<code>Exempted from (ethics|irb|institutional review)</code> -
-<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
-- <code>Deemed exempt</code> - Ethics review that was not needed:
-<code>Ethics review was not required</code>,
-<code>did not require further ethical review</code>,
-<code>exempt from formal human   research ethics review</code>,
-<code>no new institutional ethics review</code></p>
-<p>A template line the authors have not filled in (“[Add ethics approval
-… here.]”) is not a statement.</p>
-<p><strong>Declaration of Helsinki</strong> -
-<code>Declaration of Helsinki</code> /
-<code>Helsinki Declaration</code></p>
-<p>Patterns are NOT designed to capture: - General ethical
-considerations or ethical dilemmas in study content - Mentions of
-“ethics” in theoretical or philosophical contexts - Author approval of a
-manuscript (e.g. “all authors approved the final version”) - Ethical
-behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
-containing “ethics” in path components</p>
-<p><strong>When a statement is expected</strong></p>
-<p>The module sorts each paper by where its data came from (the internal
-<code>.data_source()</code>; the signs and how the rule was tested are
-described in <code>R/data-source.R</code>): - <code>own</code>: the
-authors collected data from people or animals, for this paper, in an
-earlier study of their own, or (a protocol) will collect them; -
-<code>existing_records</code>: records about individual people that the
-authors obtained for this study, such as hospital records or a cohort; -
-<code>existing_unclear</code>: existing data about people from a source
-the module could not identify; - <code>open_resource</code>: an open
-resource any researcher can use, such as UK Biobank or NHANES; -
-<code>none</code>: no data about people or animals (a review,
-simulation, commentary, theory, tutorial, coding of published papers, or
-figures about groups); - <code>uncertain</code>: the signs were missing
-or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
-<p>A statement is expected for <code>own</code>,
-<code>existing_records</code> and <code>existing_unclear</code>. A paper
-without a statement in these classes, or in <code>uncertain</code>, is
-flagged. The module reads the text, and the results of
-<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
-<code>repo_check</code>, <code>data_check</code> and
-<code>prereg_check</code> when they ran before it (run it after them);
-without <code>stat_p_exact</code>, it finds the p-values in the
-text.</p>
-<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
-fixed, the module decided right whether a statement is needed for 86.9%
-(the earlier live-data search: 83.4%). Its main errors: other people’s
-studies described in the words of a new study, records and specimens
-described only as counts, and open resources the paper does not call
-open.</p>
-<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
-manual</a>.</p>
+<p>The paper appears to report data that the authors collected from
+people or animals, and it has an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>Per our pre-registration, we recruited 35 Spanish-English bilingual
+participants and conducted our analyses with that sample.</p>
+</blockquote>
+<blockquote>
+<p>Behavioral analyses included all 35 participants (16 men, 19
+women).</p>
+</blockquote>
+<blockquote>
+<p>In between the five audio files, there was a Pause screen, and during
+that time, participants were asked questions about the story.</p>
+</blockquote>
+<p>Ethics statement:</p>
+<blockquote>
+<p>This research was approved by the University of Michigan’s
+Institutional Review Board.</p>
+</blockquote>
 </div>
 </details>
 <details>
@@ -5092,6 +4975,37 @@ statements, 203 were correctly detected (true positives), 22 were missed
 (false negatives) and 21 were incorrectly detected (false positives).
 Overall, among all instances flagged as power statements, 90.6% were
 correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
 </div>
 </div>
 </details>
@@ -5142,33 +5056,99 @@ manual</a>.</p>
 </details>
 <details>
 <summary>
-How Marginal Significance works
+How PubPeer Comments works
 </summary>
 <div class="fold">
-<p>List all sentences that describe an effect as ‘marginally
-significant’.</p>
-<p>The marginal module searches for regular expressions that match a
-predefined pattern. The list of terms is a subset of those listed in a
-<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
-post by Matthew Hankins</a>. The module returns all sentences that match
-terms describing ‘marginally significant’ results.</p>
-<p>Some of the terms identified might not be problematic in some
-contexts, and there are ways to describe ‘marginal significance’ that
-are not detected by the module.</p>
-<p>This module was developed by Daniel Lakens</p>
-<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
 manual</a>.</p>
-<div class="validation">
-<p>Validation: In a sample of 51 papers with 87 statements, this module
-correctly identified 38 statements (true positives) and incorrectly
-flagged 22 statements (false positives). It failed to detect 27
-statements. Thus, among all statements flagged by the module, 63% were
-genuine cases (positive predictive value). However, the module missed
-42% of all true statements (false negative rate). This validation was
-made with an earlier, looser pattern; the pattern now requires
-“significant” or “significance” to follow the trigger word closely
-(#695).</p>
 </div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
 </div>
 </details>
 <details>
@@ -5367,134 +5347,122 @@ sizes, it correctly indicated coherence in 480 (99%)</p>
 </details>
 <details>
 <summary>
-How Codebook Check works
+How Ethics Approval Check works
 </summary>
 <div class="fold">
-<p>This module checks whether the data columns in a repository are
-documented in a codebook or README. It locates codebook/readme files,
-extracts the variable definitions they contain, matches those
-definitions against the data columns extracted by
-<code>data_check</code>, and reports documentation coverage: how many
-data columns are documented, and which documented variables are never
-used.</p>
-<p>The Codebook Check module consumes the columns and file
-classification produced by <code>data_check</code> (and, transitively,
-<code>repo_check</code>). Files classified as <code>codebook</code> or
-<code>readme</code> are parsed with <code>parse_codebook()</code>, which
-reads structured tables (CSV/TSV/Excel with a variable-name column and a
-label column), embedded labels in haven files (SPSS/Stata/SAS), and
-plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
-labels from data files are also harvested directly.</p>
-<p>Each data column is then matched against the parsed variable
-definitions with <code>match_column_labels()</code>, using
-normalised-name matching with experiment-group scoping, haven-label
-priority, and rule-based label-equivalence merging.</p>
-<p>Beyond the variable label, the module harvests the DDI-style
-per-variable properties a source supplies: the <strong>value labels /
-code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
-— from SPSS/Stata value labels and from a codebook “values”/“coding”
-column), the <strong>missing-value scheme</strong> (which codes denote
-missingness, from haven declared missings and labels that read as
-“refused”/“n/a”), and <strong>question text</strong> and columns when
-present. These are carried onto the matched data columns and exported
-into the Psych-DS <code>variableMeasured</code> (as a schema.org code
-list plus namespaced <code>metacheck:</code> fields).</p>
-<p>The module defaults to <strong>rules-only</strong> when
-<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
-optional LLM tiers run: parsing unstructured codebook text that the
-rules could not handle, fuzzy-matching still-unlabelled columns to
-still-unmatched codebook variables, and merging conflicting label
-definitions into a single canonical label.</p>
-<p><strong>Finding and naming scales: what works.</strong> What authors
-can do so that the scales in their data are found and named
-(<code>extract_scales = TRUE</code>), with how often each worked on
-1,361 scales labelled by hand in 303 shared data files (measured
-2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
-selection rule’s weights were fitted on these files, so the rates are
-somewhat optimistic; scienceverse-database,
-work/scale_eval/35_best_practices.R):</p>
-<ul>
-<li>Name the item columns of a scale with one shared start and the item
-number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
-<code>pi7</code>). Such scales were found 84% of the time, other scales
-43%.</li>
-<li>Give the wording of each item: as variable labels in the data file
-(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
-the Qualtrics .qsf file. With numbered columns, 94% of the scales were
-found, against 78% without the wording.</li>
-<li>Define the instrument in the paper with its abbreviation (“the
-Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
-with that same abbreviation. Only then does metacheck name a scale
-without an LLM: 81% of such scales with numbered columns were found and
-named correctly, 25% of those without numbered columns (16 scales), and
-1% or less of the scales the paper gives no abbreviation for. With the
-item wording as well, 10 of 10 scales (in 4 data files) were found and
-named, too few to promise it.</li>
-<li>A subscale’s columns can add its name after the abbreviation
-(<code>DASS_Stress_1</code>): an English word there is added to the
-scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
-yet.</li>
-<li>Without the paper’s abbreviation, a scale is named, with low
-confidence, by the English words its column names begin with
-(<code>National_Identification_1</code>: “National Identification”); 9%
-of all scales were found and named correctly that way.</li>
-</ul>
-<p>This module was developed by Daniel Lakens</p>
-<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
 manual</a>.</p>
-<div class="validation">
-<p>Validation: This module has not been validated. All checks in the
-codebook_check module have unknown error rates. Carefully evaluate the
-output of this module. You can help improve this module by reporting an
-issue on GitHub.</p>
-</div>
-</div>
-</details>
-<details>
-<summary>
-How Scale Check works
-</summary>
-<div class="fold">
-<p>This module reports the scales in the shared data: the sets of
-columns that are the items of one questionnaire. It lists the scales it
-recognised, and the columns that could be a scale but that it could not
-recognise as one, with what the authors can do so that they are
-recognised. It says nothing when the data hold no columns that could be
-a scale.</p>
-<p>The scales are found by <code>codebook_check</code> (its
-<code>extract_scales = TRUE</code>), from the columns and files of
-<code>data_check</code>: the names of the columns, their answers, the
-labels of a codebook, the authors’ scripts and stored scores propose
-sets of columns, and a selection rule keeps the likely scales (see
-<code>codebook_check</code> for what makes a scale easy to find and
-name). When <code>codebook_check</code> ran with
-<code>extract_scales = TRUE</code> before this module in the same run
-(<code>report()</code>, <code>report_module_run()</code>), its results
-are used and nothing is read again; give it
-<code>scale_report = FALSE</code> there, so that the scales are reported
-once, by this module. Otherwise this module runs
-<code>codebook_check</code> itself, which reads the data again.</p>
-<p>The result is “na” when no set of columns could be a scale, green
-when every scale found was matched with high confidence to a named
-instrument and no file has rating columns left over, and yellow when
-something could be a scale but was not recognised as one: a set of
-columns without a name or with a name of medium or low confidence, a
-score without its items, or a file with five or more rating columns that
-are in no scale.</p>
-<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
-OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
-<code>table</code> (one row per scale), <code>scale_unassigned</code>
-(per data file, the rating columns in no scale) and
-<code>scale_groups_dropped</code> (sets of columns proposed and
-rejected).</p>
-<p>This module was developed by Daniel Lakens</p>
-<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
-manual</a>.</p>
-<div class="validation">
-<p>Validation: This module has not been validated. All checks in the
-scale_check module have unknown error rates. Carefully evaluate the
-output of this module.</p>
-</div>
 </div>
 </details>
 <details>
@@ -5783,6 +5751,138 @@ issue on GitHub.</p>
 </details>
 <details>
 <summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a
+score without its items, or a file with five or more rating columns that
+are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
 How Reproducibility Check works
 </summary>
 <div class="fold">
@@ -5994,103 +6094,6 @@ any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
 outputs).</p>
 <p>This module was developed by Daniel Lakens</p>
 <p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
-manual</a>.</p>
-</div>
-</details>
-<details>
-<summary>
-How PubPeer Comments works
-</summary>
-<div class="fold">
-<p>This module checks references and warns for citations that have
-comments on pubpeer (excluding Statcheck comments).</p>
-<p>The PubPeer module uses the PubPeer API to check for each reference
-that has a DOI whether there are comments on the post-publication peer
-review platform. If comments are found, a link to the comments is
-provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
-<p>The module requires that the reference has a DOI: the DOI in the
-paper’s reference list, or one looked up with
-<code>add_bib_match()</code> before the module runs (see
-<code>ref_table()</code>). References without a DOI are not checked.</p>
-<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
-<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
-<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
-manual</a>.</p>
-</div>
-</details>
-<details>
-<summary>
-How RetractionWatch works
-</summary>
-<div class="fold">
-<p>This module checks references and warns for citations in the
-RetractionWatch Database.</p>
-<p>The RetractionWatch Check module compares the reference list against
-studies in the RetractionWatch database based on the DOI. If a study in
-the database is found, a reminder is provided that the study was
-retracted, has an expression of concern, or a correction.</p>
-<p>The module requires that the reference has a DOI: the DOI in the
-paper’s reference list, or one looked up with
-<code>add_bib_match()</code> before the module runs (see
-<code>ref_table()</code>). References without a DOI are not checked.</p>
-<p>It is possible the authors are already aware that a study was
-retracted, but the module can’t evaluate this.</p>
-<p>The table gives the date of each notice
-(<code>retraction_date</code>, in the order of the notices in
-<code>retractionwatch</code>). For a paper with a publication date
-(<code>published_date</code> in <code>info</code>),
-<code>notice_after_paper</code> says whether every notice of a reference
-is dated after it: the authors could not have known of such a notice
-when they wrote the paper.</p>
-<p>The database can be manually updated with the rw_update function. For
-more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
-<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
-<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
-manual</a>.</p>
-</div>
-</details>
-<details>
-<summary>
-How Replication Check works
-</summary>
-<div class="fold">
-<p>This module checks references and warns for citations of original
-studies for which replication or reproduction studies exist in the FLoRA
-database.</p>
-<p>The Replication Check module compares the reference list against
-original studies in the FLoRA (FORRT Library of Reproduction and
-Replication Attempts) database based on the DOI. If a study in the
-database is found, a reminder is provided that a replication or
-reproduction of the original study exists, and should be cited.</p>
-<p>No reminder is given when the paper already cites that replication or
-reproduction, or is that replication. A reference matches when it has
-the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
-individual report of a study in a project paper, or that project paper),
-or when its text contains both the replication’s title (of at least 20
-characters, compared as words in lower case) and the surname of its
-first author. The title and surname also find a replication cited
-without a DOI or as another version, and keep apart replications with
-the same title by different authors. The paper itself counts as the
-replication when it has the replication’s DOI or its title.</p>
-<p>No reminder is given either for a replication or reproduction
-published more than a year after the paper, which the authors could not
-have cited: the year in brackets in FLoRA’s reference is compared with
-the year of the paper’s publication date (<code>published_date</code> in
-<code>info</code>). A paper without a publication date, such as a
-manuscript, gets every reminder.</p>
-<p>Original studies are found only by DOI: the DOI in the paper’s
-reference list, or one looked up with <code>add_bib_match()</code>
-before the module runs (see <code>ref_table()</code>). A cited original
-without a DOI is not checked.</p>
-<p>It is possible the original study was cited for other reasons than
-the empirical claim tested, or that the replication/reproduction in the
-FLoRA database is for only one of the studies in the paper, and not the
-study the authors discuss.</p>
-<p>The database can be manually updated with the
-<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
-<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
-Wallrich</p>
-<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
 manual</a>.</p>
 </div>
 </details>
