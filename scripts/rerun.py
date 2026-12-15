@@ -214,6 +214,12 @@ class Rerun:
         if args.pandoc and not self.env.get("RSTUDIO_PANDOC"):
             # rmarkdown's pandoc (outside RStudio it finds none by itself)
             self.env["RSTUDIO_PANDOC"] = args.pandoc
+        if args.llm_model:
+            # the power check's language model (rerun.R); e.g. the SURF GPU
+            # workspace's gpt-oss:120b through an SSH tunnel
+            self.env["RERUN_LLM_MODEL"] = args.llm_model
+            self.env["OLLAMA_BASE_URL"] = args.llm_url
+            args.server_power = False
         if args.rlib:
             self.env["R_LIBS"] = args.rlib + os.pathsep + self.env.get("R_LIBS", "")
         self.stop = False
@@ -446,8 +452,14 @@ class Rerun:
             # every check, as the hourly run asks for them (update.run_job()),
             # so the results are as theirs: the checks run as one chain there
             # (ethics_check reads the results of those before it)
+            # with a model here (--llm-model) the checks of the text are kept
+            # from this computer and the server runs only the repository chain
+            # and the code; otherwise (and when the checks here failed) every
+            # check, as the hourly run asks for them
+            whole = not self.args.llm_model or not out["modules"]
             fields = {"kind": "check", "report": "false", "paper": "false",
-                      "modules": update.MODULES, "run_code": "true", "crossref": "true",
+                      "modules": update.MODULES if whole else "codebook_check,scale_check",
+                      "run_code": "true", "crossref": "true",
                       "keep_files": "true", "rocrate": "true", "rocrate_name": i}
             if self.keys.get("OSF_PAT"):
                 fields["key_osf"] = self.keys["OSF_PAT"]
@@ -483,7 +495,8 @@ class Rerun:
             res = get(f"{SERVER}/jobs/{j['id']}/result")
             kept = update.fetch_crate(j["id"], status, update.fetch_kept_files(j["id"], status))
             server_modules = res.get("modules") or {}
-            missing = [m for m in ALL if (m in out["modules"] or not out["modules"]) and m not in server_modules]
+            need = ALL if whole else CHAIN + ["reproducibility_check"]
+            missing = [m for m in need if (m in out["modules"] or not out["modules"]) and m not in server_modules]
             if missing:
                 self.fail(i, f"server: no result for {', '.join(missing)}")
                 return
@@ -747,6 +760,8 @@ def main():
     p.add_argument("--stall-minutes", type=int, default=30,
                    help="stop a preprint's local checks after this many minutes")
     p.add_argument("--stack-seconds", type=int, default=900)
+    p.add_argument("--llm-model", help="the power check's language model here, e.g. ollama/gpt-oss:120b-capped")
+    p.add_argument("--llm-url", default="http://localhost:11435", help="its Ollama (OLLAMA_BASE_URL)")
     p.add_argument("--retry-failed", action="store_true")
     p.add_argument("--keep-failing", action="store_true", help="save a preprint also when a check failed")
     p.add_argument("--push", action="store_true")
