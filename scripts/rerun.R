@@ -48,6 +48,9 @@ source(file.path(here, "add_checks.R"), local = FALSE)   # helpers; its main par
 
 # the server's order (update.py MODULES, then worker.R .run_paper_code(): the
 # chain after the other checks)
+# lasting caches, above all the repositories' listings (rerun.py --cache-dir);
+# empty: none
+CACHE_DIR <- Sys.getenv("RERUN_CACHE_DIR")
 SERVER_ORDER <- c("power", "marginal", "prereg_check", "ref_pubpeer", "ref_retraction",
                   "ref_replication", "stat_check", "stat_p_exact", "stat_p_nonsig",
                   "stat_effect_size", "ethics_check", CHAIN, "reproducibility_check")
@@ -115,6 +118,20 @@ rerun_one <- function(job) {
     if (probe) {
       run <- c(run, "reproducibility_check")
       margs$reproducibility_check <- c(list(execute = FALSE, local_only = FALSE), fetch)
+    }
+    # metacheck's lasting caches (cache = TRUE) in one folder that outlives the
+    # run (RERUN_CACHE_DIR; rerun.py --cache-dir): above all the repositories'
+    # listings (.metacheck_repo_info_cache), so a later rerun does not ask OSF
+    # and the others again what a repository holds. cache = TRUE also keeps
+    # downloaded files: those go to this preprint's folder (session, where its
+    # earlier files.zip was unpacked, same layout), so they still end up in its
+    # files.zip and nowhere else. A listing is not refreshed by itself:
+    # metacheck::repo_info_cache_clear(), or delete the folder, for new ones.
+    if (nzchar(CACHE_DIR)) {
+      options(metacheck.cache.dir = CACHE_DIR, metacheck.repo_info_cache.dir = NULL,
+              metacheck.repo_cache.dir = session)
+      for (m in intersect(c("repo_check", "code_check", "data_check", "reproducibility_check"), run))
+        margs[[m]] <- c(margs[[m]], list(cache = TRUE))
     }
     metacheck::llm_use(FALSE)
     full <- metacheck::report_module_run(paper, run, margs)
