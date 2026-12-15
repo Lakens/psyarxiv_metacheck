@@ -44,6 +44,7 @@
 import argparse
 import concurrent.futures as cf
 import faulthandler
+import inspect
 import datetime as dt
 import json
 import os
@@ -343,6 +344,15 @@ class Rerun:
                 continue
             d = os.path.join(self.work, i)
             os.makedirs(d, exist_ok=True)
+            if result["paper"].get("text_withheld"):
+                # (medRxiv: a licence that does not allow sharing the text; the
+                # stored paper has none) converted again from the file on
+                # pCloud, used here only, and withheld again when saved
+                try:
+                    result["paper"] = self.convert_again(result)
+                except Exception as e:
+                    self.fail(i, f"its text is withheld and converting it again failed: {type(e).__name__}: {e}")
+                    continue
             src = os.path.join(d, "result.json")
             with open(src, "w", encoding="utf-8") as f:
                 json.dump(result, f, ensure_ascii=False)
@@ -399,10 +409,36 @@ class Rerun:
                 return
         self.save(job, out, server=None)
 
+    def convert_again(self, result):
+        # the paper as converted, from the preprint's file on pCloud, by the
+        # server (kind=convert: bibr, or GROBID when bibr fails)
+        was = result.get("pcloud") or {}
+        if not (self.args.pcloud_drive and was.get("folder") and was.get("preprint_file")):
+            raise RuntimeError("its file is not on pCloud")
+        path = os.path.join(pcloud_path(self.args.pcloud_drive, was["folder"]), was["preprint_file"])
+        with open(path, "rb") as f:
+            data = f.read()
+        name = was["preprint_file"]
+        ctype = "application/xml" if name.lower().endswith(".xml") else "application/pdf"
+        while not self.server_free():
+            time.sleep(30)
+        j = update.post_job({"kind": "convert", "crossref": "true"}, file=(name, data, ctype))
+        end = time.time() + 30 * 60
+        while time.time() < end:
+            time.sleep(10)
+            st = get(f"{SERVER}/jobs/{j['id']}")
+            if st.get("status") == "done":
+                return get(f"{SERVER}/jobs/{j['id']}/result")
+            if st.get("status") == "failed":
+                raise RuntimeError(st.get("error") or "the conversion failed")
+        raise RuntimeError("the conversion took longer than 30 minutes")
+
     def build_page(self, job, out, server_modules=None):
         # the page from the stored results with the new ones in their place
+        # (the result as given to R: with the full text also when it is withheld)
         i = job["id"]
-        result = update.load_result(self.papers_dir, i)
+        with open(job["result"], encoding="utf-8") as f:
+            result = json.load(f)
         result["modules"] = {**(result.get("modules") or {}), **out["modules"], **(server_modules or {})}
         src = os.path.join(self.work, i, "merged.json")
         with open(src, "w", encoding="utf-8") as f:
@@ -442,7 +478,8 @@ class Rerun:
     def server_one(self, job, out):
         i = job["id"]
         try:
-            result = update.load_result(self.papers_dir, i)
+            with open(job["result"], encoding="utf-8") as f:
+                result = json.load(f)
             data = json.dumps(result["paper"], ensure_ascii=False).encode("utf-8")
             downloaded = None
             z = earlier_zip(result, self.args.pcloud_drive)
@@ -619,7 +656,18 @@ class Rerun:
             result.setdefault("keys_removed", {})[name] = (result.get("keys_removed") or {}).get(name, 0) + n
         # (each preprint is saved by one thread only; the files are committed
         # once its id is in self.saved)
-        update.save_page(new["report_html"], self.args.site_dir, i, result.get("paper"))
+        # medRxiv: a licence that does not allow sharing the paper keeps its
+        # text out of the stored paper (kept as it was) and of the page
+        licence = (result.get("preprint") or {}).get("licence") or ""
+        page_paper = result.get("paper")
+        if hasattr(update, "OPEN_LICENCES") and licence not in update.OPEN_LICENCES:
+            page_paper = None
+            if isinstance(result.get("paper"), dict) and not result["paper"].get("text_withheld"):
+                result["paper"] = update.withhold_text(result["paper"])
+        if "licence" in inspect.signature(update.save_page).parameters:
+            update.save_page(new["report_html"], self.args.site_dir, i, page_paper, licence)
+        else:
+            update.save_page(new["report_html"], self.args.site_dir, i, page_paper)
         report_card.make(self.args.site_dir, i, result["preprint"]["title"])
         update.save_result_file(self.papers_dir, i, result)
         with LOCK:
