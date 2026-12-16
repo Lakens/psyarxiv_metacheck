@@ -253,7 +253,10 @@ class Rerun:
     def select(self):
         a = self.args
         index = {p["id"]: p for p in load(os.path.join(self.data_dir, "index.json"), {"papers": []})["papers"]}
-        ids = a.ids or [p["id"] for p in sorted(index.values(), key=published_key, reverse=True)]
+        # newest first; --oldest-first the other way round, to meet the sites'
+        # hourly run in the middle when it checks preprints again on the
+        # server (update.py queue_reruns(), newest first)
+        ids = a.ids or [p["id"] for p in sorted(index.values(), key=published_key, reverse=not a.oldest_first)]
         out = []
         for i in ids:
             if i not in index:
@@ -935,6 +938,8 @@ def main():
                    help="when the server has a free place and no job waits for it, it checks the "
                         "next preprint as a whole (with --llm-model: all but power and ethics_check, "
                         "which then run here)")
+    p.add_argument("--oldest-first", action="store_true",
+                   help="the oldest preprints first (the hourly run checks again from the newest)")
     p.add_argument("--big-repo", type=int, default=200,
                    help="with every check asked for: a preprint whose stored repositories hold more "
                         "files than this goes to the server as a whole (0: never)")
