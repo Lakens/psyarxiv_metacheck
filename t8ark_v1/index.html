@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Measuring Inter-Annotator Agreement in Emotion
+Annotation: A Systematic Review</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Measuring Inter-Annotator Agreement in Emotion Annotation: A Systematic Review">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/t8ark_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/t8ark_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Measuring Inter-Annotator Agreement in Emotion Annotation: A Systematic Review">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Measuring Inter-Annotator Agreement in Emotion Annotation: A Systematic
+Review
+</p>
+<p class="meta">
+2026-12-16 · Metacheck 0.6.0.19
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>17</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="na">Not applicable <span class="n">(17)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a review or meta-analysis named in the title or
+abstract; a literature search), so we do not expect an ethics
+statement.</p>
+<p>Ethics statement:</p>
+<blockquote>
+<p>Ethical approval was not required because this study was a systematic
+review of published literature and involved no new human participant
+data collection.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 157 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 157 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 157 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Inter-annotator agreement, or inter-rater reliability, is widely used to establish the quality of emotion datasets, yet the statistics reported as agreement differ substantially in what they measure and how they should be interpreted. To support researchers in selecting and evaluating agreement measures, we systematically review 151 publications comprising 278 emotion-annotation task records across text, speech, visual, and multimodal research. We examine three dimensions: (a) annotation design, including emotion targets and response formats; (b) agreement measurement, including the statistics employed, their compatibility with the annotation structure, and the properties of agreement they capture; and (c) reporting practices, including coefficient specifications, aggregation procedures, and uncertainty estimates. Measurements of human-human agreement were reported for 159 task records (57.2%). A further 39 (14.0%) reported other forms of consistency, such as aggregate-label stability, correspondence with reference labels, or consistency of experienced emotion, which cannot automatically be interpreted as agreement between independent annotators. Most measures were appropriate for a specific aspect of the annotation but did not necessarily establish agreement on the complete response or absolute correspondence between ratings; only four were incompatible with the claim attributed to them. We propose a task-structured framework for selecting, interpreting, and reporting agreement measures and identify methodological priorities for improving the comparability and reproducibility of emotion annotation research.</p>
+<h3>Introduction</h3>
+<p>Human annotation is central to empirical emotion research. Text corpora, speech databases, facialexpression datasets, and multimodal resources rely on human judgments to establish whether an emotion is present, which emotion category applies, how intense an emotion is, or where a stimulus lies in affective space. These judgments remain the reference point even as large language models are increasingly used to produce and evaluate emotion labels. Agreement among human annotators is then used as evidence about annotation quality. The statistic reported as &quot;agreement,&quot; however, varies markedly across studies. Percent agreement, Cohen&#x27;s κ, Fleiss&#x27; κ, Krippendorff&#x27;s α, intraclass correlation coefficients, Pearson or Spearman correlations, concordance coefficients, Jaccard overlap, Fscores, and distributional measures all appear in relevant literature. These statistics answer different questions and rely on different assumptions (Banerjee et al., 1999; Hallgren, 2012; Artstein &amp; Poesio, 2008; James, 2026). The situation resembles what Weidman et al. (2017) describe as a jingle fallacy in emotion assessment: a single label, here &quot;agreement,&quot; covers several distinct quantities.</p>
+<p>As an example, SemEval-2018 Affect in Tweets included intensity regression, ordinal intensity classification, valence tasks, and multilabel emotion classification within the same shared task. Its reliability analysis consequently used different summaries for different annotation regimes, including split-half correlations for intensity annotations and Fleiss&#x27; κ for multilabel emotion categories (Mohammad et al., 2018). CREMA-D reported Krippendorff&#x27;s α for nominal emotion labels and ratio-scale intensity judgments while also examining individual-rater correlations and self-consistency (Cao et al., 2014). GoEmotions collects fine-grained multilabel judgments over 27 emotion categories plus neutral, creating a set-valued annotation problem with substantial label imbalance (Demszky et al., 2020). Emotion lexicon construction has shown that apparently minor changes in the annotation question, such as asking whether a word is associated with an emotion rather than whether it evokes that emotion, can raise the share of unanimous judgments (Mohammad &amp; Turney, 2013).</p>
+<p>These examples point to a problem specific to emotion annotation: one research label covers several response structures, and each structure calls for a different agreement statistic. A coefficient suitable for a single nominal category does not automatically transfer to a multilabel set. Correlation between two intensity profiles does not establish absolute agreement. Per-label agreement may be high while agreement on complete multilabel sets remains low, and a pooled coefficient may conceal large differences among emotions. These points are familiar from the statistical literature, yet the reviewed studies contain few outright incompatible applications, such as agreement inferred from nonsignificant difference tests, or human-human reliability claimed from comparisons with an existing gold standard. Many more studies used measures that were appropriate only for a narrower comparison target than the one claimed, or that were not specified clearly enough to evaluate.</p>
+<p>This review examines how agreement is measured in published human emotion-annotation studies, which methodological choices are adequately reported, and which inferences the reported measures can support. The review corpus comprises 151 included reports and 278 dataset/task records. Because the data object being compared constrains the agreement problem, each reported measure is evaluated against the annotation structure to which it was applied. Single-label categorical, multilabel, ordinal, and continuous annotation are treated as distinct response structures because they make different assumptions about category membership, ordering, and distance.</p>
+<p>The review addresses three questions: • (RQ1) Which response formats and agreementrelated measures are reported?</p>
+<p>• (RQ2) To what extent are those measures compatible with the collected judgments and the inferences drawn?</p>
+<p>• (RQ3) What implementation and reporting information is available to interpret and reproduce the estimates?</p>
+<p>Our main contribution is a map between emotion annotation design and agreement measurement. Existing statistical reviews explain the coefficients, and existing NLP reviews survey their use across heterogeneous annotation tasks (Banerjee et al., 1999; Artstein &amp; Poesio, 2008; James, 2026). Reviews of emotion analysis focus primarily on emotion theories, datasets, modeling methods, and applications rather than on agreement measurement as a methodological problem (Plaza-del-Arco et al., 2024). The gap lies at their intersection: emotion research lacks a synthesis that treats agreement as a design-dependent measurement choice across categorical, set-valued, ordinal, continuous, and disaggregated affect annotations.</p>
+<h3>Existing Reviews of Agreement and Emotion Measurement</h3>
+<p>Existing reviews provide several foundations for examining agreement in emotion annotation. Statistical and computational-linguistic research has established approaches to agreement measurement across categorical, ordinal, and continuous annotation tasks (Artstein &amp; Poesio, 2008; Hallgren, 2012; James, 2026). Within affective science, methodological reviews have examined the construction and validation of emotion research resources. For example, Krumhuber et al. (2017) reviewed dynamic facial-expression datasets, Diconne This review extends the literature by systematically examining how agreement statistics are selected, calculated, interpreted, and reported across emotion annotation structures. Particular attention is given to the compatibility between recorded judgments and reported measures, the transparency of calculation and aggregation procedures, and the information available for interpreting disagreement. This cross-modal synthesis complements existing reviews of emotion measurement and dataset construction by examining the methodological adequacy of agreement statistics in relation to the annotation tasks for which they are used.</p>
+<h3>Agreement, Reliability, and What Changes the Estimate</h3>
+<p>Agreement measures quantify similarity among observations produced by raters. Reliability is a broader property of a measurement process and is often defined through the extent to which observed variation reflects systematic differences among the objects being measured rather than measurement error. The two ideas overlap, but the terminology is not fully standardized across statistics, psychometrics, content analysis, and NLP (Hallgren, 2012; Gwet, 2014). In corpus work, &quot;interannotator agreement&quot; often functions as an umbrella term for both observed agreement (e.g. &quot;annotators agreed on 72% of items&quot;) and chance-corrected reliability coefficients (e.g. κ, α, etc.). What is compared also depends on how emotion is conceptualized : Mulligan &amp; Scherer (2012) examine the criteria by which emotions can be defined and distinguished, questions that precede their operationalization as annotation categories. For emotion annotation, the first methodological decision is therefore the unit of comparison. Consider an item that may contain anger and sadness with intensities of 0.8 and 0.3. A single-label annotation reduces the item to one category. A multilabel annotation represents it as a set such as {anger, sadness}. A graded annotation represents each emotion on an ordered scale. A dimensional annotation may instead place the item at coordinates in valence-arousal space. These representations encode different information and create different opportunities for partial agreement.</p>
+<p>Observed agreement is the most direct summary for categorical judgments. If two annotators assign the same category to 80% of items, observed agreement is .80. Its interpretation depends on category prevalence because high agreement can occur when one category dominates. Chance-corrected coefficients address this by comparing observed agreement with an expected-agreement model. Scott&#x27;s π, Cohen&#x27;s κ, Fleiss&#x27; κ, and Krippendorff&#x27;s α differ in how expected agreement is defined and in the designs they accommodate (Scott, 1955; Cohen, 1960; Fleiss, 1971; Artstein &amp; Poesio, 2008). Their numerical values are consequently not interchangeable. Table 1 summarizes what each measure family estimates and its main limitations.</p>
+<p>Because chance-corrected coefficients depend on marginal distributions, the skew typical of emotion corpora matters, particularly when neutral is included or rare emotions are retained (Banerjee et al., 1999; Gwet, 2014). The interpretation of a neutral category also depends on its operational definition. Gasper (2018) distinguishes several conceptions of neutral affect, including minimal affect, intermediate affective states, and indifference. Although these distinctions were developed in the context of affective-state measurement, they are relevant to interpreting neutral labels in emotion annotation, where an absence of selected emotions need not represent a uniquely defined affective state.</p>
+<p>The same annotations can yield substantially different agreement estimates depending on how disagreement is defined. Consider two annotators who both identify anger in a text, but only one also identifies sadness. Exact-set agreement treats their responses as a complete mismatch, whereas per-label agreement preserves their agreement on anger and isolates their disagreement on sadness. Similar distinctions arise with intensity ratings: a difference between low and moderate intensity need not carry the same penalty as a difference between low and high intensity, which weighted coefficients address (Cohen, 1968). Conventional nominal coefficients, by contrast, assign equal weight to all category substitutions, regardless of their emotional or semantic relationships (e.g., an anger-disgust mismatch counts the same as an anger-joy mismatch). Set overlap has a similar blind spot: it recognizes that two annotators share fear, but not whether their unmatched labels are anger and disgust or anger and joy. The choice of metric therefore determines which aspects of annotator judgments are recognized as agreement or disagreement, and what a reported reliability coefficient can establish.</p>
+<p>Design choices also change the estimate. A larger taxonomy increases the number of possible distinctions and can expose disagreements that a coarse taxonomy merges (Williams et al., 2019). The wording of the annotation task can also alter agreement (Mohammad &amp; Turney, 2013). Emotion judgments are sensitive to contextual information (Barrett et al., 2019), and disagreement in other subjective annotation tasks has likewise been traced to context and interpretation (Jiang &amp; de Marneffe, 2022; Sandri et al., 2023). Crowdsourced emotion datasets often assign different subsets of annotators to different items; some coefficients require complete or balanced rating designs, whereas Krippendorff&#x27;s α was designed to accommodate missing observations (Krippendorff, 2018).</p>
+<p>Majority voting produces a single consensus label but removes the original disagreement pattern. Averaging continuous ratings removes between-rater scale differences and can increase the apparent reliability of the aggregate compared with a single rating. ICC terminology makes the distinction between reliability of individual measurements and reliability of averages explicit (Shrout &amp; Fleiss, 1979; McGraw &amp; Wong, 1996). Emotion datasets should state whether the reported coefficient evaluates raw annotations, adjudicated labels, or an aggregate.</p>
+<p>These factors apply across modalities. Modality does not determine the correct coefficient; the annotation scale and study design do.</p>
+<h3>A Task-Structured Framework for Emotion Agreement</h3>
+<p>Figure 1 relates common annotation structures to the measure families summarized in Table 1. Both are drawn from the methodological literature reviewed above and served as the criteria against which we assessed the measures reported in the included studies.</p>
+<p>Table 2 synthesizes the metric-selection framework. It links each response structure to the estimand, suitable measures, required reporting information, and central interpretive issue.</p>
+<p>The framework begins with the annotation object. A researcher should identify whether the recorded response is a category, a set, an ordered rating, a continuous value, or an annotator-specific response distribution. The next choice concerns the inferential target. If the question is exact reproducibility, an agreement coefficient is appropriate. If the question concerns ordering, correlation may be sufficient. If the question concerns absolute quantitative correspondence, ICC or concordance measures are more informative (McGraw &amp; Wong, 1996; Lin, 1989). If the annotation is multilabel, the definition of distance between sets should be stated explicitly; MASI is one such distance (Passonneau, 2006).</p>
+<p>Several measures can be reported together when they expose different properties. Observed agreement is often useful beside a chance-corrected coefficient. A global multiclass coefficient can be complemented by per-emotion diagnostics. Multilabel set similarity can be accompanied by per-label agreement. Continuous ratings can be described with both association and absolute-agreement measures when both interpretations are relevant. The goal is transparent specification of the estimand rather than accumulation of coefficients.</p>
+<h3>Reporting Recommendations for Emotion Annotation</h3>
+<p>1. State the annotation structure. Specify whether each item receives one category, several categories, an ordered rating, a continuous value, or another response object.</p>
+<p>2. Name the exact agreement statistic. &quot;Kappa&quot; and &quot;ICC&quot; are families of measures. Report the variant, weighting rule, and model assumptions required to reproduce the estimate.</p>
+<h3>3. Report the number and assignment of raters.</h3>
+<p>State how many judgments each item receives and whether the same raters annotate all items. structure Typical emotion task Suitable measures Report alongside Main caution Single-label nominal One emotion category per item Observed agreement; Cohen&#x27;s κ; Fleiss&#x27; κ; nominal Krippendorff α Class frequencies; confusion matrix; per-category diagnostics Prevalence can strongly affect chance-corrected coefficients Multilabel / setvalued Several emotions may apply Exact-set agreement; Jaccard; MASI; set-distance α; per-label binary agreement Set cardinality; label prevalence; co-occurrence matrix Whole-set and per-label analyses answer different questions Ordinal intensity Ordered categories such as none/low/high Weighted κ; ordinal α; rank correlation for ordering questions Weight definition; marginal distributions Weighting scheme defines the severity of disagreement Continuous / dimensional Valence, arousal, dominance, continuous intensity ICC; concordance correlation; Krippendorff α for quantitative data; Pearson/Spearman for association questions Scale distributions; rater effects; whether single or mean ratings are used Correlation alone does not establish absolute agreement Disaggregated / perspectivist Individual labels retained for modeling Conventional IAA plus entropy, distributions, annotator-specific stability, clustering Annotator identities; repeated judgments; item distributions Dispersion, reliability, and stable perspective are separate properties 4. Report label prevalence. For categorical and multilabel tasks, provide class frequencies or per-label prevalence so that chance-corrected coefficients can be interpreted. 5. Separate whole-set and per-label agreement in multilabel tasks. If both are reported, explain the inferential purpose of each. 6. Define any distance or weighting function. For weighted kappa, ordinal alpha, MASI-based alpha, or semantic-distance measures, provide the exact weights or distance rule. 7. Distinguish association from absolute agreement for quantitative ratings. Correlation can supplement reliability analysis but should not be described as absolute agreement unless the design supports that interpretation. 8. Identify the stage at which agreement is measured. Specify whether the statistic refers to independent raw annotations, post-discussion revisions, adjudicated labels, or aggregated ratings. 9. Include category-level diagnostics when a global coefficient can conceal heterogeneity. Confusion matrices and per-emotion summaries are particularly useful for fine-grained taxonomies. 10. Preserve raw annotations when future analyses may require them. Aggregated labels cannot recover annotator-level stability, clustering, or itemlevel response distributions.</p>
+<h3>Review Method</h3>
+<h3>Search and screening</h3>
+<p>Following the PRISMA 2020 guidelines (Page et al., 2021), we searched for reports of original human emotion annotation across text, speech, visual, music, physiological, and multimodal settings. Google Scholar and Crossref were searched through Publish or Perish (Harzing, 2007), version 8.19.5300.9483, and Semantic Scholar through its online portal, all on July 31, 2026. Each database search retrieved the top 1,000 records ranked by relevance, and 13 further records were added from the authors&#x27; knowledge of the field when they were found to be missing from the initial search; these were assessed against the same full-text criteria. The database searches yielded 3,000 records. After removing 1,411 duplicates, 1,589 titles and abstracts were screened, of which 1,341 were excluded. Full texts were sought for the remaining 248 reports and the 13 supplementary records (261 in total); 15 could not be retrieved. Of the 246 reports assessed at full text, 95 were excluded, leaving 151 included publications and 278 dataset/task extraction records. The inclusion criterion was an original human emotion-annotation procedure relevant to evaluating how agreement was, or could be, assessed. Papers applying models to existing labels without collecting original human judgments were not treated as independent original-annotation studies. We used methodological literature on agreement to interpret and contextualize the findings, without automatically counting every methodological citation as an included empirical report. A report could document multiple annotation tasks or datasets; conversely, distinct reports could describe related or reused annotation campaigns.</p>
+<h3>Extraction and classification</h3>
+<p>For each included report, the review recorded publication identity, dataset or annotation task, provenance of annotation procedures, stimulus modality, annotation target, response format, emotion scheme, multilabel and intensity design, item and rater counts where reported, assignment design, and aggregation or adjudication. Agreement-related fields recorded the named measure, comparison target, implementation details, numerical results, uncertainty estimates, and availability of individual ratings. The review distinguished agreement between independent human annotators from other forms of consistency, including comparisons with consensus or reference labels, model outputs, and aggregate-label stability. Supporting passages and PDF page or section references were retained in an evidence log. Coding additionally evaluated metric suitability for the stated target, implementation transparency, and limitations of the authors&#x27; interpretation. All extraction records were subsequently checked against the source publications. The complete list of 151 included publications is provided in Appendix A. The full extraction and coding audit, including task-level metric classifications and sourceverification records, will be made publicly available upon acceptance of the manuscript for publication. The coding dimensions and their analytical roles are specified in Table 3.</p>
+<p>For the descriptive synthesis, response formats and agreement-measure families were classified at the dataset/task level. The descriptive family comprises observed match rates without chance correction, such as percent agreement, exact-match agreement, Jaccard similarity, and pairwise F1. Figure 3 uses mutually exclusive measure-family categories, placing tasks reporting measures from more than one family in a separate category. Named-measure frequencies were analyzed independently and non-exclusively, so a task reporting both Fleiss&#x27; κ and Krippendorff&#x27;s α contributes to both counts. Metric suitability was evaluated separately from the comparison target and reporting adequacy. The assessment distinguished measures appropriate for their stated target, measures appropriate with qualifications, descriptive or indirect measures, measures incompatible with the claimed target, insufficiently specified applications, and cases for which a metric-suitability assessment was not applicable. We did not pool coefficients or conduct a meta-analysis: differing taxonomies, prevalence distributions, annotation units, rater assignments, and reporting conventions make unqualified numerical aggregation difficult to interpret.</p>
+<h3>Findings from the Included Literature</h3>
+<h3>Response formats and the unit of analysis</h3>
+<p>Of the final 278 extracted dataset/task records, multilabel or emotion-vector judgments formed the largest category (80 tasks, 28.8%), followed by single-category multiclass responses (70, 25.2%) and dimensional or intensity ratings (41, 14.7%). The remaining records comprised 36 mixed or otherwise complex responses, 21 span/unitized annotations, 17 continuous traces, eight binary tasks, and five explicitly ordinal-intensity tasks. These are task frequencies, not publication frequencies: the same publication can contribute several datasets, modalities, languages, or annotation regimes. BRIGHTER, for example, contributes 28 separately coded language-level records (Muhammad et al., 2025a). The mixed category retains heterogeneous response objects without forcing them into a nominal, ordinal, or continuous category.</p>
+<p>Figure 3 presents the distribution of reported agreement-measure families across annotation response formats. The cross-tabulation describes measurement practices rather than treating every reported statistic as an interchangeable estimate of human-human agreement. Measure families track response formats closely. Kappafamily coefficients are the largest category for multiclass tasks (23 of 70), followed by Krippendorff&#x27;s α (15), and four of the five ordinal-intensity tasks also report kappa. The largest cell for multilabel tasks is split-half stability (31 of 80), all from BRIGHTER (Muhammad et al., 2025a) and the SemEval-2025 overview (Muhammad et al., 2025b); the remaining multilabel tasks are spread across multiple families (13), kappa (11), and α (9), with only one classified under descriptive overlap alone. Dimensional and intensity tasks most often have no eligible measure (19 of 41), with the rest divided among α (6), correlation (6), multiple families (4), other or indirect measures (4), and ICC or concordance (2). Continuous traces follow a similar pattern: six of 17 have no eligible measure, five rely on other or indirect measures, and two report ICC or concordance. Kappa appears for none of the dimensional or continuous tasks, and six of the eight correlation-only tasks are dimensional ratings. Some tasks report independent annotator agreement, others report alternative consistency measures such as the splithalf stability of aggregate labels, and others report no established agreement statistic.</p>
+<h3>Which agreement measures are reported?</h3>
+<p>The review identified human-human inter-annotator agreement measures in 159 of the 278 dataset/task records (57.2%). A further 39 records (14.0%) reported other forms of consistency rather than independent human-human agreement. In 65 records (23.4%), no human-human agreement was established; 13 records (4.7%) were classified as not applicable, and one record each was classified as mixed or unclear. A statistic comparing aggregate labels, evaluating correspondence with a reference annotation, or characterizing consistency among participants&#x27; experiences does not necessarily estimate agreement between independent annotators. For example, BRIGHTER reports split-half class-match percentages (SHCMP) across 28 language-level task records and one intensity record, representing aggregatelabel stability within one publication (Muhammad et al., 2025a); the SemEval-2025 Task 11 overview reports the same statistic for two further records (Muhammad et al., 2025b). Named-measure frequencies are reported separately in Table 4 because individual tasks may use several coefficients.</p>
+<h3>Was the reported measure appropriate?</h3>
+<p>We assessed metric suitability for each task record, considering both the recorded response and the comparison target the authors claimed. Of the 207 task records that received a metric-suitability assessment, 39 used a measure appropriate for the recorded response and stated comparison target, and 104 used a measure that was appropriate with qualifications regarding aggregation, rater design, the unit of comparison, or the inference drawn. A further 46 records used descriptive or indirect agreement/consistency measures, four used a measure or inferential procedure that does not support the agreement claim attributed to it, and 14 lacked sufficient implementation information to support a firm judgment. Table 5 gives the complete classification, including the 71 records for which no metric-suitability assessment was applicable.</p>
+<p>Implementation documentation varied considerably across the reviewed studies. A named coefficient did not by itself make the calculation reproducible: reports differed in whether they specified the coefficient variant, weighting or distance function, rater assignment, aggregation procedure, and exact comparison unit. Numerical confidence intervals appeared in nine task records from three publications: six from Williams et al. (2019 2024), stated that intervals had been computed but reported no bounds. An agreement estimate can be interpreted and checked only when the report states how it was computed and which observations it covers.</p>
+<h3>Discussion and Limitations</h3>
+<p>The systematic synthesis identifies a methodological pattern across emotion annotation research: widely used coefficients generally have a sound application to some aspect of the collected judgments, but their interpretation frequently depends on a distinction left implicit in the report. The task-structured framework makes these distinctions explicit before an agreement statistic is interpreted.</p>
+<p>The first research question concerns the measures reported in published emotion annotation studies. Kappafamily coefficients dominate the extraction register, followed by Krippendorff&#x27;s α. Correlation, ICC, overlap measures, and observed matching appear less often. These frequencies are task counts, not preferences among independent studies. BRIGHTER, which contributes 29 of the 31 split-half records, explicitly distinguishes its SHCMP from inter-annotator agreement (Muhammad et al., 2025a); counting those records as humanhuman IAA would erase the distinction its authors draw. Publication-level and task-level summaries should therefore be presented together, and stability of a derived label should be named separately from agreement among the original annotators. Projection studies raise a similar distinction. XED compares English annotations projected onto Finnish subtitles with the subset of those subtitles that had also been annotated directly in Finnish, reporting an average Cohen&#x27;s κ of .44 (Öhman et al., 2020). The paper presents this as a point of comparison between projected and human annotation, and we recorded it as a related consistency measure; it does not estimate agreement among the annotators of either manual campaign.</p>
+<p>The prominence of kappa does not indicate that categorical agreement is the dominant form of affect measurement. Different elicitation methods lead researchers toward different statistics. RAVDESS used Fleiss&#x27; κ for perceived emotion categories and intraclass correlations for ratings of intensity and genuineness (Livingstone &amp; Russo, 2018). CREMA-D used Krippendorff&#x27;s α for both emotion categories and intensity ratings, adapting the distance model to the rating scale and the sparse overlap of crowdsourced raters (Cao et al., 2014). In SMEmo, the researchers separated emotion presence from graded intensity, reporting Fleiss&#x27; κ for the former and consistency-type ICCs for the latter (Paletz et al., 2024). These studies show that it is possible to measure several properties of the same annotation campaign without presenting the resulting coefficients as interchangeable. Which uses of agreement statistics are appropriate?</p>
+<p>The second research question requires two judgments: whether a coefficient is mathematically suitable for the observations entered into it, and whether its interpretation matches the original annotation question.</p>
+<p>A per-emotion binary kappa is valid for a multilabel task when the estimand is reproducibility of the presence or absence of that emotion. NRC EmoLex applied Fleiss&#x27; κ to separate term-emotion association decisions; the coefficient describes those decisions rather than the reliability of the full emotion profile (Mohammad &amp; Turney, 2013). GoEmotions primarily presented peremotion interrater correlations and supplied kappa values in its appendix, revealing major differences in reproducibility across emotion categories (Demszky et al., 2020). Barz et al. (2025) similarly reported different kappas for individual emotion indicators, including much weaker agreement for fear than for joy. None of these perlabel coefficients by itself establishes how consistently annotators select complete combinations of emotions.</p>
+<p>The problem is sharpened by IEMOCAP. Evaluators could assign more than one emotion to an utterance, and the paper reports Fleiss&#x27; κ for the categorical evaluations without stating how utterances with several labels entered the calculation (Busso et al., 2008). The reported coefficient remains meaningful for the comparison actually constructed; a separate set-valued analysis would be needed to establish reproducibility of every emotion assigned to an utterance. The same distinction applies to agreement on presence and agreement on intensity. Troiano et al. (2021) reported categorical kappa for emotionality decisions while separately studying conditional intensity and confidence ratings. A statistic on the presence decision cannot be assumed to characterize the reproducibility of conditional intensity ratings.</p>
+<p>Not all problematic examples are matters of limited scope. EmoLabel&#x27;s initial training rounds use Fleiss&#x27; κ appropriately for the judgments of three annotators; its later evaluation compares each annotator with the gold labels of an existing corpus (Aman &amp; Szpakowicz, 2007), reports these comparisons as Fleiss&#x27; κ, and interprets them as IAA, despite the different comparison structure (Canales et al., 2022). IMED pairs its twelve psychologist raters and treats nonsignificant sign tests on their 1-7 ratings of how well each video matched its emotion category as evidence that the raters agree, although failure to reject a difference hypothesis does not establish equivalence or agreement (Liliana et al., 2018).</p>
+<p>EMOTIC needs a more qualified assessment. The authors describe computing Fleiss&#x27; κ for each emotion category within a given image and then averaging across categories (Kosti et al., 2020). Standard Fleiss&#x27; κ requires observations across rating units to estimate expected agreement; the published description does not make the sampling and denominator used in these per-image coefficients sufficiently clear. This is an implementationverification problem, and it should not be collapsed into a categorical claim that the formula is invalid without access to the underlying calculation. For the same dataset, the standard deviation of dimensional ratings is a legitimate description of rater dispersion, but not a chance-corrected reliability coefficient. In AffectNet, percentage matching of independent face labels has a similarly valid descriptive role; its interpretation differs from a chance-corrected reliability estimate (Mollahosseini et al., 2019).</p>
+<p>For researchers who select or compare emotion datasets, the central implication is that a κ from a singlelabel task, an α computed separately for each emotion in a multilabel task, and a rank correlation over intensity ratings are not values on a common reliability scale. The suitability results point the same way: qualified applications far outnumber incompatible ones, so the main difficulty is identifying precisely what a reported statistic establishes. Comparative claims are strongest when the response object, rater assignment, distance assumptions, and estimand are shared. Differences in those features require the coefficients to be interpreted as evidence about different measurement processes, not ranked as if they measured one common property.</p>
+<h3>What do correlations and aggregate reliability estimates establish?</h3>
+<p>For numerical affect judgments, the central choice is whether the analysis concerns the ordering of stimuli, their relative variation, or reproducibility of absolute scores. The SemEval-2007 Affective Text task used annotator-versus-rest Pearson correlations between judges&#x27; emotion-intensity and valence annotations, providing evidence about co-variation of ratings rather than equality of assigned values (Strapparava &amp; Mihalcea, 2007). EmoBank compared each annotator with the aggregated corpus rating, by correlation and mean absolute error, separately for reader and writer perspectives; these figures describe agreement with a consensus that includes the annotator (Buechel &amp; Hahn, 2017). Gref et al. (2022) used Spearman correlations between pairs of annotators on separate 0-3 emotionintensity scales. These capture whether annotators rank segments alike while allowing them to use the intensity levels differently; showing that the same scores would be reproduced would take further evidence.</p>
+<p>Continuous traces add a further choice of unit. SEMAINE (McKeown et al., 2012) assessed trace reliability in two ways: between clips, using functionals such as mean level or the size of rises, and within clips, by computing Cronbach&#x27;s α between raters on 3-s bin averages. Neither is pointwise agreement on the original scale, because α on these values ignores constant offsets between raters. PMEmo computed Cronbach&#x27;s α across annotators on each song&#x27;s 2-Hz valence and arousal traces and reported a mean of .998 for both dimensions (Zhang et al., 2018). Because α ignores constant differences in level and rises with the number of annotators (at least ten per song), these values describe the reliability of the averaged trace rather than agreement between individual listeners. PMEmo treats these ratings as perceived emotion and records electrodermal activity as a separate measure of the felt response. Had listeners reported their own states instead, variation among them could reflect a real property of the stimulus-response relationship rather than annotation noise. The interpretation of any agreement coefficient must begin with whether raters are judging a common target or reporting their own states.</p>
+<p>The distinction between a single observer and an aggregate is important even when a conventional reliability statistic is appropriate. RAVDESS reports both single-measure and average-measure ICCs; SMEmo reports consistency ICCs for averaged emotion intensities (Livingstone &amp; Russo, 2018; Paletz et al., 2024). The reliability of a mean assembled from several annotators can be much higher than the reliability expected from one annotator. Reporting only the former can overstate what a downstream researcher can expect when collecting a single new judgment.</p>
+<h3>How do annotation design and reporting affect interpretation?</h3>
+<p>The third research question concerns whether published information is sufficient to interpret and reproduce agreement estimates. Several studies make the dependence on design observable. Williams et al. (2019) held the social-media material constant while comparing six emotion classification schemes. Their Krippendorff α values varied across schemes, and the paper reported bootstrap confidence intervals for the comparison. Mohammad &amp; Turney (2013) found different agreement patterns when annotators were asked whether words evoked emotions or were associated with them. Both cases demonstrate that the coefficient characterizes a combination of construct, taxonomy, instructions, and judgments. Neither an isolated coefficient nor a ranking of coefficients across unrelated corpora can establish which taxonomy is intrinsically more reliable.</p>
+<p>Filtering and calibration are additional parts of the measurement design. CREMA-D reports higher agreement for a subset selected because at least 80% of its raters agreed; this is a conditional estimate on more unambiguous clips, not the reliability of the full collection (Cao et al., 2014). XED retains subtitles primarily when at least two annotators agree, with an expertreviewed exception (Öhman et al., 2020). Such decisions may be sensible for constructing training resources, but estimates obtained after selection cannot characterize disagreement among the initially collected judgments. Jeong et al. (2026) report Fleiss&#x27; κ of .094 before a calibration workshop, .313 after it, and .231 in a third batch. All three batches had five raters, and the drop in the third batch shows that the post-workshop level was not stable, so a single before-after comparison cannot establish the effect of calibration.</p>
+<p>Confidence intervals were the rarest item in the extraction, although this reflects what reports document rather than what authors computed. For a multilabel collection, per-emotion prevalence and the number of labels selected per item are especially informative.</p>
+<h3>What remains specific to emotion annotation?</h3>
+<p>Emotion annotation adds conceptual choices that are poorly represented by generic reliability thresholds. The response may concern expressed emotion, perceived emotion, the speaker&#x27;s state, the annotator&#x27;s own response, or an emotion attributed to a character. EmoBank&#x27;s reader-writer perspectives and SMEmo&#x27;s separate post-content and annotator-reaction scales operationalize different targets (Buechel &amp; Hahn, 2017; Paletz et al., 2024). Disagreement among people evaluating a common expression and differences among people reporting their own experiences do not warrant the same substantive inference.</p>
+<h3>Category relations and access to individual judgments</h3>
+<p>Emotion categories also vary in prevalence, semantic proximity, and co-occurrence. Nominal statistics deliberately impose equal penalties on unequal category substitutions; introducing graded penalties requires a justified affective representation rather than an assumed universal geometry. Set overlap can preserve shared labels in a multilabel response but normally ignores relations among the labels that remain unmatched. The ability to reanalyze these choices depends on access to individual judgments. BRIGHTER (Muhammad et al., 2025a) and Barz et al. (2025) retain rater-level labels, which support further analysis of co-occurrence, individual label selection, and systematic disagreement. A consensus-only release cannot support the same analyses. Low IAA alone also does not establish stable annotator perspectives: repeated ratings or annotator-level information are required to distinguish stable differences from withinperson variability (Abercrombie et al., 2025; Plank, 2022).</p>
+<h3>Limitations</h3>
+<p>The review has three main limitations. First, it relies on what the published reports document: a variable that a report did not describe was coded as not found rather than assumed absent, so the findings characterize reporting practice rather than the annotation processes themselves. We code the statistical and inferential properties that can be established from published descriptions, without recalculating agreement from the underlying individual judgments. A measure classified as qualified or insufficiently specified is therefore not evidence that its implementation was mathematically wrong. Second, the 278 task records are not independent annotation campaigns; some publications contribute many related records, and some datasets are described in more than one publication. Third, the search was limited to three sources and to the records each returned. These constraints bear on the frequencies reported here, but not on the distinctions between agreement estimands on which the framework rests. Reanalysis of publicly released individual judgments could test directly how alternative set distances, prevalence distributions, and ordinal weights change reliability estimates for the same annotations.</p>
+<h3>Open Problems</h3>
+<h3>Multilabel reliability</h3>
+<p>A substantial methodological gap concerns multilabel emotion annotation, for which the reviewed task descriptions exhibit several incompatible units of comparison. No single reporting convention has become standard across emotion datasets. Whole-set overlap, perlabel binary agreement, chance-corrected set-distance coefficients, and distributional summaries each preserve different information. Comparative work is needed to establish how these choices behave under realistic combinations of label prevalence, set cardinality, and emotion co-occurrence.</p>
+<h3>Emotion-aware distance</h3>
+<p>A second open problem is how to treat semantic distance among emotion labels. Nominal metrics intentionally ignore such distance. Emotion theory provides several possible geometries, but no single geometry is appropriate for every annotation task. Empirical work should test whether theoretically motivated distance functions improve the interpretability or predictive validity of agreement estimates.</p>
+<h3>Confidence intervals and uncertainty in agreement estimates</h3>
+<p>Agreement values are estimates and should be accompanied by uncertainty when used to compare annotation protocols or taxonomies. General statistical reviews discuss standard errors and confidence intervals, and recent NLP guidance explicitly recommends them (Banerjee et al., 1999; James, 2026). The few intervals in the reviewed corpus were computed by bootstrap, by asymptotic standard error, or by an unstated method, so the procedure needs reporting as much as the bounds. Bootstrap procedures are attractive for complex designs, although resampling must respect the dependence structure among items and raters.</p>
+<h3>Comparability across taxonomies and populations</h3>
+<p>Agreement values from different emotion taxonomies are not directly comparable when the number of categories, prevalence distribution, or response format changes. Cross-language and cross-population comparisons add another layer because translated categories and rating scales may not function equivalently. Measurementinvariance methods provide a relevant psychometric framework for quantitative scales (Vandenberg &amp; Lance, 2000; Putnick &amp; Bornstein, 2016). Adaptation of comparability analysis to categorical and multilabel emotion annotation remains underdeveloped.</p>
+<h3>Conclusion</h3>
+<p>Emotion annotation does not have one agreement problem. A dataset that asks for one nominal emotion label produces a different comparison object from a dataset that permits several emotions, an ordered intensity score, or a continuous valence rating. Agreement measures should therefore be selected from the structure of the annotation and the intended inference.</p>
+<p>The general agreement literature already provides mature statistical foundations (Banerjee et al., 1999; Krippendorff, 2018; Gwet, 2014; Hallgren, 2012). Computational linguistics provides detailed surveys of corpus agreement and current NLP practice (Artstein &amp; Poesio, 2008; James, 2026). Emotion research contributes annotation designs in which category structure, co-occurrence, intensity, context, and subjective interpretation are unusually prominent, and what has been missing is a synthesis specific to those designs. This review provides one by connecting annotation design to the agreement statistics used to characterize reliability.</p>
+<p>The proposed reporting standard begins with the annotation response structure and inferential target, specifies the chance model and distance function, and documents aggregation and rater assignment. Categorylevel diagnostics and preserved individual judgments support reproducible reliability analysis and later investigation of human label variation. These practices would provide a consistent basis for evaluating agreement claims across emotion annotation research.</p>
+<h3>Acknowledgements</h3>
+<p>The authors thank Elissa Nakajima-Wickham for checking the reference list for compliance with formatting requirements.</p>
+<p>Funding This work was supported by JSPS KAKENHI Grant Number JP24K21058. Conference on Multimedia (pp. 5975-5984). Association for Computing Machinery. Jiang, W.-B., Liu, X.-H., Zheng, W.-L. &amp; Lu, B.-L. (2025). SEED-VII: A multimodal dataset of six basic emotions with continuous labels for emotion recognition. IEEE Transactions on Affective Computing, 16(2), 969-985. Jung, Y., Shin, H. &amp; Bergen, B. K. (2026). EVOKE: Emotion vocabulary of Korean and English. In Bagdon, C., Vishnubhotla, K., Lindquist, K. A., Ungar, L., Klinger, R. &amp; Mohammad, S. M. (Eds.), Proceedings of Computational Affective Science (CAS) at LREC 2026 (pp. 136-150). European Language Resources Association. Kajava, K., Öhman, E., Hui, P. &amp; Tiedemann, J. (2020). Emotion preservation in translation: Evaluating datasets for annotation projection. In S. Reinsone, I. Skadin , a, A. Baklāne &amp; J. Daugavietis (Eds.), Proceedings of the Digital Humanities in the Nordic Countries 5th Conference, Volume 2612 of CEUR Workshop Proceedings (pp. 38-50). CEUR-WS.org. Kang, S., Choi, W., Park, C. Y., Cha, N., Kim, A., Khandoker, A. H., Hadjileontiadis, L., Kim, H., Jeong, Y. &amp; Lee, U. (2023). K-EmoPhone: A mobile and wearable dataset with in-situ emotion, stress, and attention labels. Scientific Data, 10(1). Khorram, S., Jaiswal, M., Gideon, J., McInnis, M. &amp; Mower Provost, E. (2018). The PRIORI emotion dataset: Linking mood to emotion detected in-the-wild. In Proceedings of Interspeech 2018 (pp. 1903-1907). International Speech Communication Association. Kim, E. &amp; Klinger, R. (2018). Who feels what and why? Annotation of a literature corpus with semantic roles of emotions. In Bender, E. M., Derczynski, L. &amp; Isabelle, P. (Eds.), Proceedings of the 27th International Conference on Computational Linguistics (pp. 1345-1359). Association for Computational Linguistics. Koh, E. Y., Cheuk, K. W., Heung, K. Y., Agres, K. R. &amp; Herremans, D. (2023). MERP: A music dataset with emotion ratings and raters&#x27; profile information. Sensors, 23(1). Kolog, E. A., Montero, C. S. &amp; Sutinen, E. (2016). Annotation agreement of emotions in text: The influence of counsellors&#x27; emotional state on their emotion perception. In 2016 IEEE 16th International Conference on Advanced Learning Technologies (ICALT) (pp. 357-359). IEEE. Koptyra, B., Ngo, A., Radliński, Ł. &amp; Kocoń, J. (2023). CLARIN-Emo: Training emotion recognition models using human annotation and ChatGPT. In J. Mikyška, C. de Mulatier, M. Paszynski, V. V. Krzhizhanovskaya, J. J. Dongarra &amp; P. M. A. Sloot (Eds.), Computational science -ICCS 2023, Volume 14073 of Lecture Notes in Computer Science (pp. 365-379). Springer. Kosti, R., Alvarez, J. M., Recasens, A. &amp; Lapedriza, A. (2020). Context based emotion recognition using EMOTIC dataset. IEEE Transactions on Pattern Analysis and Machine Intelligence, 42(11), 2755-2766. Kutt, K., Drążyk, D., Żuchowska, L., Szelążek, M., Bobek, S. &amp; Nalepa, G. J. (2022). BIRAFFE2, a multimodal dataset for emotion-based personalization in rich affective game environments. Scientific Data, 9(1). Laskowski, K. &amp; Burger, S. (2006). Annotation and analysis of emotionally relevant behavior in the ISL Meeting Corpus. In Calzolari, N., Choukri, K., Gangemi, A., Maegaard, B., Mariani, J., Odijk, J. &amp; Tapias, D. (Eds.), Proceedings of the Fifth International Conference on Language Resources and Evaluation (LREC&#x27;06). European Language Resources Association. Lee, Y.-J., Lim, C.-G. &amp; Choi, H.-J. ( 2020). Korean-specific emotion annotation procedure using n-gram-based distant supervision and Korean-specific-feature-based distant supervision. In Calzolari, N., Béchet, F., Blache, P., Choukri, K., Cieri, C., Declerck, T., Goggi, S., Isahara, H., Maegaard, B., Mariani, J., Mazo, H., Moreno, A., Odijk, J. &amp; Piperidis, S. (Eds.), Proceedings of the Twelfth Language Resources and Evaluation Conference (pp. 1603-1610). European Language Resources Association. Li, W., Cui, Y., Ma, Y., Chen, X., Li, G., Zeng, G., Guo, G. &amp; Cao, D. (2023). A spontaneous driver emotion facial expression (DEFE) dataset for intelligent vehicles: Emotions triggered by video-audio clips in driving scenarios. IEEE Transactions on Affective Computing, 14(1), 747-760. Li, W., Li, K., Bai, Z., Zeng, Y., Li, H., Wu, X., Chen, G., Xie, J., Zhang, S., Wu, F., Zhou, J. &amp; Wu, K. ( 2026). FEEL: A fNIRS-EEG emotion dataset and benchmark library. IEEE Transactions on Affective Computing. Li, Y., Gan, W., Lu, K., Jiang, D. &amp; Jain, R. (2025). AVES: An audio-visual emotion stream dataset for temporal emotion detection. IEEE Transactions on Affective Computing, 16(1), 438-450. Liliana, D. Y., Basaruddin, T. &amp; Oriza, I. I. D. (2018). The Indonesian mixed emotion dataset (IMED): A facial expression dataset for mixed emotion recognition. In Proceedings of the 2018 International Conference on Artificial Intelligence and Virtual Reality (pp. 56-60). Association for Computing Machinery. Litman, D. J. &amp; Forbes-Riley, K. (2004). Annotating student emotional states in spoken tutoring dialogues. In Proceedings of the 5th SIGdial Workshop on Discourse and Dialogue at HLT-NAACL 2004 (pp. 144-153). Association for Computational Linguistics. Liu, C., Osama, M. &amp; de Andrade, A. (2019). DENS: A dataset for multi-class emotion analysis. In Inui, K., Jiang, J., Ng, V. &amp; Wan, X. (Eds.), Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP) (pp. 6293-6298). Association for Computational Linguistics. Liu, H., Zhu, Z., Iwamoto, N., Peng, Y., Li, Z., Zhou, Y., Bozkurt, E. &amp; Zheng, B. (2022a). BEAT: A large-scale semantic and emotional multi-modal dataset for conversational gestures synthesis. In S. Avidan, G. Brostow, M. Cissé, G. M. Farinella &amp; T. Hassner (Eds.), Computer vision -ECCV 2022, Volume 13667 of Lecture Notes</p>
+<h3>Author contributions</h3>
+<p>Emily Öhman: Conceptualization, methodology, investigation, data curation, formal analysis, writing -original draft, writing -review and editing, supervision, project administration, funding acquisition.</p>
+<p>Eleale Nusi Tee: Investigation, data curation, validation, methodological assessment of agreement measures, writing -review and editing.</p>
+<p>Both authors reviewed and approved the final manuscript.</p>
+<h3>Ethical considerations</h3>
+<p>Ethical approval was not required because this study was a systematic review of published literature and involved no new human participant data collection.</p>
+<h3>Consent to participate</h3>
+<p>Not applicable.</p>
+<h3>Consent for publication</h3>
+<p>Not applicable.</p>
+<h3>Conference on Language Resources and Evaluation (LREC 2006).</h3>
+<p>Plank, B. (2022). The &quot;problem&quot; of human label variation: On ground truth in data, modeling and evaluation.</p>
+<p>In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing (pp. 10671-10682). Association for Computational Linguistics. Plaza-del-Arco, F. M., Cercas Curry, A. A., Cercas Curry, A. &amp; Hovy, D. (2024). Emotion analysis in NLP: Trends, gaps and roadmap for future directions. In Proceedings of the 2024 Joint International Conference on Computational Linguistics, Language Resources and Evaluation (LREC-COLING 2024) (pp. 5696-5710). Torino, Italia: ELRA and ICCL. Putnick, D. L. &amp; Bornstein, M. H. (2016). Measurement invariance conventions and reporting: The state of the art and future directions for psychological research. Developmental review, 41, 71-90. Sandri, M., Leonardelli, E., Tonelli, S. &amp; Jezek, E. (2023). Why don&#x27;t you do it right? analysing annotators&#x27; disagreement in subjective tasks. In Proceedings of the 17th Conference of the European Chapter of the Association for Computational Linguistics (pp. 2428-2441). Association for Computational Linguistics. Schuhmann, C., Kaczmarczyk, R., Rabby, G., Kraus, M., Friedrich, F., Nguyen, H., Krishna, K. S., Nadi, K., Kersting, K. &amp; Auer, S. (2025). EmoNet-Face: An expert-annotated benchmark for synthetic emotion recognition. In Advances in Neural Information Processing Systems (NeurIPS 2025), Datasets and Benchmarks Track. Scott, W. A. (1955). Reliability of content analysis: The case of nominal scale coding. Public Opinion Quarterly, 19(3), 321-325. Shrout, P. E. &amp; Fleiss, J. L. (1979). Intraclass correlations: Uses in assessing rater reliability. Psychological Bulletin, 86(2), 420-428. Strapparava, C. &amp; Mihalcea, R. (2007). SemEval-2007 task 14: Affective text. In Agirre, E., Màrquez, L. &amp; Wicentowski, R. (Eds.), Proceedings of the Fourth International Workshop on Semantic Evaluations (SemEval-2007) (pp. 70-74). Association for Computational Linguistics. Troiano, E., Padó, S. &amp; Klinger, R. (2021). Emotion ratings: How intensity, annotation confidence and agreements are entangled. In Proceedings of the Eleventh Workshop on Computational Approaches to Subjectivity, Sentiment and Social Media Analysis (pp. 40-49). Association for Computational Linguistics. Vandenberg, R. J. &amp; Lance, C. E. (2000). A review and synthesis of the measurement invariance literature: Suggestions, practices, and recommendations for organizational research. Organizational research methods, 3(1), 4-70. Weidman, A. C., Steckler, C. M. &amp; Tracy, J. L. (2017). The jingle and jangle of emotion assessment: Imprecise measurement, casual scale usage, and conceptual fuzziness in emotion research. Emotion, 17(2), 267-295. Williams, L., Arribas-Ayllon, M., Artemiou, A. &amp; Spasić, I. 2019. Comparing the utility of different classification schemes for emotive language analysis. Journal of Classification, 36(3), 619-648. Zhang, F., Chen, J., Tang, Q. &amp; Tian, Y. (2024).</p>
+<p>Evaluation of emotion classification schemes in social media text: An annotation-based approach. BMC Psychology, 12, 503. Zhang, K., Zhang, H., Li, S., Yang, C. &amp; Sun, L. (2018).</p>
+<p>The PMEmo dataset for music emotion recognition.</p>
+<h3>In Proceedings of the 2018 ACM on International Conference on Multimedia Retrieval (pp. 135-142).</h3>
+<p>Association for Computing Machinery.</p>
+<h3>References</h3>
+<p>Abercrombie, G., Dinkar, T., Cercas Curry, A., Rieser, V. &amp; Hovy, D. (2025). Consistency is key: Disentangling label variation in natural language processing with intra-annotator agreement. In Proceedings of the 4th Workshop on Perspectivist Approaches to NLP (pp. 63-74). Association for Computational Linguistics.</p>
+<p>Aman, S. &amp; Szpakowicz, S. (2007). Identifying expressions of emotion in text. In V. Matoušek &amp; P. Mautner (Eds.), Text, speech and dialogue, Volume 4629 of Lecture Notes in Computer Science (pp. 196- 205). Springer.</p>
+<p>Artstein, R. &amp; Poesio, M. (2008). Inter-coder agreement for computational linguistics. Computational Linguistics, 34(4), 555-596.</p>
+<p>Banerjee, M., Capozzoli, M., McSweeney, L. &amp; Sinha, D. (1999). Beyond kappa: A review of interrater agreement measures. The Canadian Journal of Statistics, 27(1), 3-23.</p>
+<p>Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M. &amp; Pollak, S. D. (2019). Emotional expressions reconsidered: Challenges to inferring emotion from human facial movements. Psychological Science in the Public Interest, 20(1), 1-68.</p>
+<p>Barz, C. S., Siegel, M., Hanss, D. &amp; Wiegand, M. (2025). Understanding disagreement: An annotation study of sentiment and emotional language in environmental communication. In Proceedings of the 19th Linguistic Annotation Workshop (LAW-XIX-2025) (pp. 1-20). Association for Computational Linguistics.</p>
+<p>Bhowmick, P. K., Mitra, P. &amp; Basu, A. (2010). Do we agree? Measuring agreement on the human judgments in emotion annotation of news sentences. Cybernetics and Systems: An International Journal, 41(7), 469-488.</p>
+<p>Bian, Y., Kim, H. &amp; Krumhuber, E. G. (2026). A systematic review of 128 spontaneous and dynamic facial expression databases. Emotion Review. Advance online publication.</p>
+<p>Buechel, S. &amp; Hahn, U. (2017). EmoBank: Studying the impact of annotation perspective and representation format on dimensional emotion analysis. In Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics: Volume 2, Short Papers (pp. 578-585).</p>
+<p>Busso, C., Bulut, M., Lee, C.-C., Kazemzadeh, A., Mower, E., Kim, S., Chang, J. N., Lee, S. &amp; Narayanan, S. S. (2008). IEMOCAP: Interactive emotional dyadic motion capture database. Language Resources and Evaluation, 42(4), 335-359.</p>
+<p>Canales, L., Daelemans, W., Boldrini, E. &amp; Martínez- Barco, P. (2022). EmoLabel: Semi-automatic methodology for emotion annotation of social media text. IEEE Transactions on Affective Computing, 13(2), 579-591.</p>
+<p>Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A. &amp; Verma, R. (2014). CREMA-D: Crowd- sourced emotional multimodal actors dataset. IEEE Transactions on Affective Computing, 5(4), 377-390.</p>
+<p>Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37-46.</p>
+<p>Cohen, J. (1968). Weighted kappa: Nominal scale agreement provision for scaled disagreement or partial credit. Psychological Bulletin, 70(4), 213-220.</p>
+<p>Demszky, D., Movshovitz-Attias, D., Ko, J., Cowen, A., Nemade, G. &amp; Ravi, S. (2020). GoEmotions: A dataset of fine-grained emotions. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4040-4054). Online: Association for Computational Linguistics.</p>
+<p>Diconne, K., Kountouriotis, G. K., Paltoglou, A. E., Parker, A. &amp; Hostler, T. J. (2022). Presenting KAPODI -the searchable database of emotional stimuli sets. Emotion Review, 14(1), 84-95.</p>
+<p>D&#x27;Mello, S., Kappas, A. &amp; Gratch, J. (2018). The affective computing approach to affect measurement. Emotion Review, 10(2), 174-183.</p>
+<p>Fleiss, J. L. (1971). Measuring nominal scale agreement among many raters. Psychological Bulletin, 76(5), 378-382.</p>
+<p>Gasper, K. (2018). Utilizing neutral affective states in research: Theory, assessment, and recommendations. Emotion Review, 10(3), 255-266.</p>
+<p>Gref, M., Matthiesen, N., Venugopala, S. H., Satheesh, S., Vijayananth, A., Ha, D. B., Behnke, S. &amp; Köhler, J. (2022). A study on the ambiguity in human annotation of German oral history interviews for perceived emotion recognition and sentiment analysis. In Proceedings of the Thirteenth Language Resources and Evaluation Conference (pp. 2022- 2031). European Language Resources Association.</p>
+<p>Gwet, K. L. (2014). Handbook of Inter-Rater Reliability: The Definitive Guide to Measuring the Extent of Agreement among Raters (4 Ed.). Advanced Analytics, LLC.</p>
+<p>Hallgren, K. A. (2012). Computing inter-rater reliability for observational data: An overview and tutorial. Tutorials in Quantitative Methods for Psychology, 8(1), 23-34.</p>
+<p>Harzing, A. W. (2007). Publish or perish. https://harzing.com/resources/publish-or-perish. Computer software, version 8.</p>
+<p>James, J. H. F. (2026). Counting on consensus: Selecting the right inter-annotator agreement metric for NLP annotation and evaluation. In Proceedings of the Fifteenth Language Resources and Evaluation Conference (pp. 4434-4446). Palma de Mallorca, Spain: ELRA Language Resource Association.</p>
+<p>Jeong, C., Liao, J., Lu, A., Song, Y., Rashidian, C., Krogh, D., Krogh, E., Rasouli, M., Lee, J.-A., Dutt, N., Gibbs, L., Sultzer, D., Rousseau, J., Ludlow, J., Galvez, M., Nuth, A., Khay, C., Brunswicker, S. &amp; Nyamathi, A. (2026). DementiaBank- Emotion: A multi-rater emotion annotation corpus for Alzheimer&#x27;s disease speech (version 1.0). In Proceedings of the 1st Workshop on Linguistic Analysis for Health (HeaLing 2026) (pp. 314-337). Association for Computational Linguistics.</p>
+<p>Jiang, N.-J. &amp; de Marneffe, M.-C. (2022). Investigating reasons for disagreement in natural language inference. Transactions of the Association for Computational Linguistics, 10, 1357-1374.</p>
+<p>Kosti, R., Alvarez, J. M., Recasens, A. &amp; Lapedriza, A. (2020). Context based emotion recognition using EMOTIC dataset. IEEE Transactions on Pattern Analysis and Machine Intelligence, 42(11), 2755- 2766. Krippendorff, K. (2018). Content Analysis: An Introduction to Its Methodology (4 Ed.). SAGE Publications.</p>
+<p>Krumhuber, E. G., Skora, L., Küster, D. &amp; Fou, L. (2017). A review of dynamic datasets for facial expression research. Emotion Review, 9(3), 280-292.</p>
+<p>Liliana, D. Y., Basaruddin, T. &amp; Oriza, I. I. D. (2018). The Indonesian mixed emotion dataset (IMED): A facial expression dataset for mixed emotion recognition. In Proceedings of the 2018 International Conference on Artificial Intelligence and Virtual Reality (pp. 56-60). Association for Computing Machinery.</p>
+<p>Lin, L. I.-K. (1989). A concordance correlation coefficient to evaluate reproducibility. Biometrics, 45(1), 255- 268. Livingstone, S. R. &amp; Russo, F. A. (2018). The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal expressions in North American English. PLOS ONE, 13(5).</p>
+<p>McGraw, K. O. &amp; Wong, S. P. (1996). Forming inferences about some intraclass correlation coefficients. Psychological Methods, 1(1), 30-46.</p>
+<p>McKeown, G., Valstar, M. F., Cowie, R., Pantic, M. &amp; Schröder, M. (2012). The SEMAINE database: Annotated multimodal records of emotionally colored conversations between a person and a limited agent. IEEE Transactions on Affective Computing, 3(1), 5-17.</p>
+<p>Mohammad, S., Bravo-Marquez, F., Salameh, M. &amp; Kiritchenko, S. (2018). SemEval-2018 task 1: Affect in tweets. In Proceedings of the 12th International Workshop on Semantic Evaluation (pp. 1-17). New Orleans, Louisiana: Association for Computational Linguistics.</p>
+<p>Mohammad, S. M. &amp; Turney, P. D. (2013). Crowdsourc- ing a word-emotion association lexicon. Computa- tional Intelligence, 29(3), 436-465.</p>
+<p>Mollahosseini, A., Hasani, B. &amp; Mahoor, M. H. (2019). AffectNet: A database for facial expression, valence, and arousal computing in the wild. IEEE Transactions on Affective Computing, 10(1), 18-31.</p>
+<p>Muhammad, S. H., Ousidhoum, N., Abdulmumin, I., Wahle, J. P., Ruas, T., Beloucif, M., de Kock, C., Surange, N., Teodorescu, D., Ahmad, I. S., Adelani, D. I., Aji, A. F., Ali, F. D. M. A., Alimova, I., Araujo, V., Babakov, N., Baes, N., Bucur, A.-M., Bukula, A., Cao, G., Tufiño, R., Chevi, R., Chukwuneke, C. I., Ciobotaru, A., Dementieva, D., Gadanya, M. S., Geislinger, R., Gipp, B., Hourrane, O., Ignat, O., Lawan, F. I., Mabuya, R., Mahendra, R., Marivate, V., Panchenko, A., Piper, A., Ferreira, C. H. P., Protasov, V., Rutunda, S., Shrivastava, M., Udrea, A. C., Wanzare, L. D. A., Wu, S., Wunderlich, F. V., Zhafran, H. M., Zhang, T., Zhou, Y. &amp; Mohammad, S. M. (2025a). BRIGHTER: Bridging the gap in human-annotated textual emotion recognition datasets for 28 languages. In Che, W., Nabende, J., Shutova, E. &amp; Pilehvar, M. T. (Eds.), Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics, Volume 1 (pp. 8895-8916). Association for Computational Linguistics.</p>
+<p>Muhammad, S. H., Ousidhoum, N., Abdulmumin, I., Yimam, S. M., Wahle, J. P., Ruas, T., Beloucif, M., De Kock, C., Belay, T. D., Ahmad, I. S., Surange, N., Teodorescu, D., Adelani, D. I., Aji, A. F., Ali, F., Araujo, V., Ayele, A. A., Ignat, O., Panchenko, A., Zhou, Y. &amp; Mohammad, S. M. (2025b). SemEval- 2025 task 11: Bridging the gap in text-based emotion detection. In Proceedings of the 19th International Workshop on Semantic Evaluation (SemEval-2025) (pp. 2558-2569). Vienna, Austria: Association for Computational Linguistics.</p>
+<p>Mulligan, K. &amp; Scherer, K. R. (2012). Toward a working definition of emotion. Emotion Review, 4(4), 345- 357.</p>
+<p>Öhman, E., Pàmies, M., Kajava, K. &amp; Tiedemann, J. (2020). XED: A multilingual dataset for sentiment analysis and emotion detection. In Scott, D., Bel, N. &amp; Zong, C. (Eds.), Proceedings of the 28th International Conference on Computational Linguis- tics (pp. 6542-6552). International Committee on Computational Linguistics.</p>
+<p>Page, M. J., McKenzie, J. E., Bossuyt, P. M., Boutron, I., Hoffmann, T. C., Mulrow, C. D., Shamseer, L., Tetzlaff, J. M., Akl, E. A., Brennan, S. E., Chou, R., Glanville, J., Grimshaw, J. M., Hróbjartsson, A., Lalu, M. M., Li, T., Loder, E. W., Mayo-Wilson, E., McDonald, S., McGuinness, L. A., Stewart, L. A., Thomas, J., Tricco, A. C., Welch, V. A., Whiting, P. &amp; Moher, D. (2021). The PRISMA 2020 statement: an updated guideline for reporting systematic reviews.</p>
+<p>BMJ, 372.</p>
+<p>Paletz, S. B. F., Golonka, E. M., Pandža, N. B., Stanton, G., Ryan, D., Adams, N., Rytting, C. A., Murauskaite, E. E., Buntain, C., Johns, M. A. &amp; Bradley, P. (2024). Social media emotions annotation guide (SMEmo): Development and initial validity. Behavior Research Methods, 56(5), 4435-4485.</p>
+<p>Passonneau, R. J. (2006). Measuring agreement on set-valued items (masi) for semantic and pragmatic annotation. In Proceedings of the Fifth International Publications Included in the Systematic Review</p>
+<p>Aka Uymaz, H. &amp; Kumova Metin, S. (2023). Collaborative emotion annotation: Assessing the intersection of human and AI performance with GPT models. In Proceedings of the 15th International Joint Conference on Knowledge Discovery, Knowledge Engineering and Knowledge Management, Volume 1 (pp. 298-305). SciTePress.</p>
+<p>Alaei, A., Wang, Y., Bui, V. &amp; Stantic, B. (2023). Target-oriented data annotation for emotion and sentiment analysis in tourism related social media data. Future Internet, 15(4).</p>
+<p>Alm, C. O., Roth, D. &amp; Sproat, R. (2005). Emotions from text: Machine learning for text-based emotion prediction. In Mooney, R., Brew, C., Chien, L.-F. &amp; Kirchhoff, K. (Eds.), Proceedings of Human Language Technology Conference and Conference on Empirical Methods in Natural Language Processing (pp. 579-586). Association for Computational Linguistics.</p>
+<p>Almahdawi, A. J. &amp; Teahan, W. J. (2019). A new Arabic dataset for emotion recognition. In Arai, K., Bhatia, R. &amp; Kapoor, S. (Eds.), Intelligent computing: Proceedings of the 2019 Computing Conference, Volume 2 (pp. 200-216). Springer.</p>
+<p>Aman, S. &amp; Szpakowicz, S. (2007). Identifying expressions of emotion in text. In V. Matoušek &amp; P. Mautner (Eds.), Text, speech and dialogue, Volume 4629 of Lecture Notes in Computer Science (pp. 196-205). Springer.</p>
+<p>Aung, K. P. P., Yin, H. L., Ma, T. F., Zheng, W. L. &amp; Lu, B. L. (2024). A multimodal Myanmar emotion dataset for emotion recognition. In 2024 46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC) (pp. 1-4). IEEE.</p>
+<p>Bagher Zadeh, A., Liang, P. P., Poria, S., Cambria, E. &amp; Morency, L.-P. (2018). Multimodal language analysis in the wild: CMU-MOSEI dataset and interpretable dynamic fusion graph. In Gurevych, I. &amp; Miyao, Y. (Eds.), Proceedings of the 56th annual meeting of the Association for Computational Linguistics, Volume 1 (pp. 2236-2246). Association for Computational Linguistics.</p>
+<p>Banik, S., Sen, S., Saha, S. &amp; Ghosh, S. (2024). Towards reducing continuous emotion annotation effort during video consumption: A physiological response profiling approach. Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies, 8(3), 91:1-91:32.</p>
+<p>Bänziger, T., Mortillaro, M. &amp; Scherer, K. R. (2012). Introducing the Geneva multimodal expression corpus for experimental research on emotion perception. Emotion, 12(5), 1161-1179.</p>
+<p>Barros, P., Churamani, N., Lakomkin, E., Siqueira, H., Sutherland, A. &amp; Wermter, S. (2018). The OMG-emotion behavior dataset. In 2018 International Joint Conference on Neural Networks (IJCNN) (pp. 1408-1414). IEEE.</p>
+<p>Barz, C. S., Siegel, M., Hanss, D. &amp; Wiegand, M. (2025). Understanding disagreement: An annotation study of sentiment and emotional language in environmental communication. In Proceedings of the 19th Linguistic Annotation Workshop (LAW-XIX-2025) (pp. 1-20). Association for Computational Linguistics.</p>
+<p>Belay, T. D., Azime, I. A., Ayele, A. A., Sidorov, G., Klakow, D., Slusallek, P., Kolesnikova, O. &amp; Yimam, S. M. (2025). Evaluating the capabilities of large language models for multi-label emotion understanding. In Rambow, O., Wanner, L., Apidianaki, M., Al-Khalifa, H., Di Eugenio, B. &amp; Schockaert, S. (Eds.), Proceedings of the 31st International Conference on Computational Linguistics (pp. 3523-3540). Association for Computational Linguistics.</p>
+<p>Bertero, D., Siddique, F. B. &amp; Fung, P. (2016). Towards a corpus of speech emotion for interactive dialog systems. In 2016 Conference of the Oriental Chapter of International Committee for Coordination and Standardization of Speech Databases and Assessment Techniques (O-COCOSDA) (pp. 241-246). IEEE.</p>
+<p>Bhowmick, P. K., Basu, A. &amp; Mitra, P. (2010a). Determining reliability of subjective and multi-label emotion annotation through novel fuzzy agreement measure. In Calzolari, N., Choukri, K., Maegaard, B., Mariani, J., Odijk, J., Piperidis, S., Rosner, M. &amp; Tapias, D. (Eds.), Proceedings of the seventh International Conference on Language Resources and Evaluation (LREC&#x27;10). European Language Resources Association.</p>
+<p>Bhowmick, P. K., Mitra, P. &amp; Basu, A. (2010b). Do we agree? Measuring agreement on the human judgments in emotion annotation of news sentences. Cybernetics and Systems, 41(7), 469-488.</p>
+<p>Bota, P. J., Cesar, P., Fred, A. &amp; da Silva, H. P. (2024). Exploring retrospective annotation in long-videos for emotion recognition. IEEE Transactions on Affective Computing, 15(3), 1514-1525.</p>
+<p>Buechel, S. &amp; Hahn, U. (2017a). EmoBank: Studying the impact of annotation perspective and representation format on dimensional emotion analysis. In Lapata, M., Blunsom, P. &amp; Koller, A. (Eds.), Proceedings of the 15th Conference of the European Chapter of the Association for Computational Linguistics: Volume 2, short papers (pp. 578-585). Association for Computational Linguistics.</p>
+<p>Buechel, S. &amp; Hahn, U. (2017b). Readers vs. Writers vs. Texts: Coping with Different Perspectives of Text Understanding in Emotion Annotation. In Proceedings of the 11th Linguistic Annotation Workshop (pp. 1-12). Association for Computational Linguistics.</p>
+<p>Burkhardt, F., Paeschke, A., Rolfes, M., Sendlmeier, W. F. &amp; Weiss, B. (2005). A database of German emotional speech. In Proceedings of Interspeech 2005 (pp. 1517-1520). International Speech Communication Association.</p>
+<p>Busso, C., Bulut, M., Lee, C.-C., Kazemzadeh, A., Mower, E., Kim, S., Chang, J. N., Lee, S. &amp; Narayanan, S. S. (2008). IEMOCAP: Interactive emotional dyadic motion capture database. Language Resources and Evaluation, 42(4), 335-359.</p>
+<p>Cai, X., Dai, D., Wu, Z., Li, X., Li, J. &amp; Meng, H. (2021). Emotion controllable speech synthesis using emotion- unlabeled dataset with the assistance of cross-domain speech emotion recognition. In 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) (pp. 5734-5738). IEEE.</p>
+<p>Calix, R. A. &amp; Knapp, G. M. (2011). Affect corpus 2.0: An extension of a corpus for actor level emotion magnitude detection. In Proceedings of the 2011 ACM Multimedia Systems Conference (pp. 129-132). Association for Computing Machinery.</p>
+<p>Callejas, Z. &amp; López-Cózar, R. (2008). Influence of contextual information in emotion annotation for spoken dialogue systems. Speech Communication, 50(5), 416-433.</p>
+<p>Canales, L., Daelemans, W., Boldrini, E. &amp; Martínez-Barco, P. (2022). EmoLabel: Semi-automatic methodology for emotion annotation of social media text. IEEE Transactions on Affective Computing, 13(2), 579-591.</p>
+<p>Cao, H., Cooper, D. G., Keutmann, M. K., Gur, R. C., Nenkova, A. &amp; Verma, R. (2014). CREMA-D: Crowd-sourced emotional multimodal actors dataset. IEEE Transactions on Affective Computing, 5(4), 377-390.</p>
+<p>Chaksangchaichot, C. (2025). Design and evaluation of a Thai speech emotion recognition corpus with ambiguous annotations. Master&#x27;s thesis, Chulalongkorn University.</p>
+<p>Chen, J., Ro, T. &amp; Zhu, Z. (2022). Emotion recognition with audio, video, EEG, and EMG: A dataset and baseline approaches. IEEE Access, 10, 13229-13242.</p>
+<p>Chen, Y., Lee, S. Y. M. &amp; Huang, C.-R. (2009). A cognitive-based annotation system for emotion computing. In Proceedings of the Third Linguistic Annotation Workshop (pp. 1-9). Association for Computational Linguistics.</p>
+<p>Cheng, Z., Cheng, Z.-Q., He, J.-Y., Sun, J., Wang, K., Lin, Y., Lian, Z., Peng, X. &amp; Hauptmann, A. G. (2024). Emotion-LLaMA: Multimodal Emotion Recognition and Reasoning with Instruction Tuning. In Advances in Neural Information Processing Systems, Volume 37 (pp. 110805-110853). Curran Associates, Inc.</p>
+<p>Ciobotaru, A., Constantinescu, M. V., Dinu, L. P. &amp; Dumitrescu, S. (2022). RED v2: Enhancing RED dataset for multi-label emotion detection. In Calzolari, N., Béchet, F., Blache, P., Choukri, K., Cieri, C., Declerck, T., Goggi, S., Isahara, H., Maegaard, B., Mariani, J., Mazo, H., Odijk, J. &amp; Piperidis, S. (Eds.), Proceedings of the Thirteenth Language Resources and Evaluation Conference (pp. 1392-1399). European Language Resources Association.</p>
+<p>Conneau, A.-C., Hajlaoui, A., Chetouani, M. &amp; Essid, S. (2017). EMOEEG: A new multimodal dataset for dynamic EEG-based emotion recognition with audiovisual elicitation. In 2017 25th European Signal Processing Conference (EUSIPCO) (pp. 738-742). IEEE.</p>
+<p>Crocker, R. O. N. &amp; Fazekas, G. (2026). FME-24: A film, music, and emotion dataset. International Journal of Multimedia Information Retrieval, 15(2).</p>
+<p>Cui, C., Ren, Y., Liu, J., Chen, F., Huang, R., Lei, M. &amp; Zhao, Z. (2021). EMOVIE: A Mandarin emotion speech dataset with a simple emotional text-to-speech model. In Proceedings of Interspeech 2021 (pp. 2766-2770). International Speech Communication Association.</p>
+<p>Das, D. &amp; Bandyopadhyay, S. (2010a). Extracting emotion topics from blog sentences: Use of voting from multi-engine supervised classifiers. In Proceedings of the 2nd International Workshop on Search and Mining User-Generated Contents (pp. 119-126). Association for Computing Machinery.</p>
+<p>Das, D. &amp; Bandyopadhyay, S. (2010b). Labeling emotion in Bengali blog corpus -A fine grained tagging at sentence level. In Hussain, S., Sornlertlamvanich, V. &amp; Riza, H. (Eds.), Proceedings of the Eighth Workshop on Asian Language Resources (pp. 47-55). Coling 2010 Organizing Committee.</p>
+<p>Das, R. K., Islam, N., Ahmed, M. R., Islam, S., Shatabda, S. &amp; Islam, A. M. (2022). BanglaSER: A speech emotion recognition dataset for the Bangla language. Data in Brief, 42.</p>
+<p>Demszky, D., Movshovitz-Attias, D., Ko, J., Cowen, A., Nemade, G. &amp; Ravi, S. (2020). GoEmotions: A dataset of fine-grained emotions. In Jurafsky, D., Chai, J., Schluter, N. &amp; Tetreault, J. (Eds.), Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (pp. 4040-4054). Association for Computational Linguistics.</p>
+<p>Derhem, S., Al-Mekhlafi, E., Al-Majmar, N. A. &amp; Al-Makhlafi, M. (2025). YSED: Yemeni speech emotion dataset. Data in Brief, 63.</p>
+<p>Du, Q.</p>
+<p>&amp; Hoste, V. (2025). Another approach to agreement measurement and prediction with emotion annotations. In Peng, S. &amp; Rehbein, I. (Eds.), Proceedings of the 19th Linguistic Annotation Workshop (LAW-XIX-2025) (pp. 87-102). Association for Computational Linguistics.</p>
+<p>Du, Q., Labat, S., Demeester, T. &amp; Hoste, V. (2023). Unimodalities count as perspectives in multimodal emotion annotation. In Abercrombie, G., Basile, V., Bernardi, D., Dudy, S., Frenda, S., Havens, L., Leonardelli, E. &amp; Tonelli, S. (Eds.), Proceedings of the 2nd Workshop on Perspectivist Approaches to NLP (NLPerspectives 2023), co-located with the 26th European Conference on Artificial Intelligence (ECAI 2023), Volume 3494. CEUR-WS.org.</p>
+<p>Du, Y. (2026). SymbolFusion uses relation constraints in neurosymbolic graph learning to model literary structure and emotion trajectories. Discover Artificial Intelligence, 6.</p>
+<p>Esuli, A., Sebastiani, F. &amp; Urciuoli, I. (2008). Annotating expressions of opinion and emotion in the Italian Content Annotation Bank. In Calzolari, N., Choukri, K., Maegaard, B., Mariani, J., Odijk, J., Piperidis, S. &amp; Tapias, D. (Eds.), Proceedings of the Sixth International Conference on Language Resources and Evaluation (LREC&#x27;08). European Language Resources Association.</p>
+<p>Etienne, A., Battistelli, D. &amp; Lecorvé, G. (2022). A (psycho-)linguistically motivated scheme for annotating and exploring emotions in a genre-diverse corpus. In Calzolari, N., Béchet, F., Blache, P., Choukri, K., Cieri, C., Declerck, T., Goggi, S., Isahara, H., Maegaard, B., Mariani, J., Mazo, H., Odijk, J. &amp; Piperidis, S. (Eds.), Proceedings of the Thirteenth Language Resources and Evaluation Conference (pp. 603-612). European Language Resources Association.</p>
+<p>Fan, W., Xu, X., Xing, X., Chen, W. &amp; Huang, D. (2021). LSSED: A large-scale dataset and benchmark for speech emotion recognition. In 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) (pp. 641-645). IEEE.</p>
+<p>Firdaus, M., Chauhan, H., Ekbal, A. &amp; Bhattacharyya, P. (2020). MEISD: A multimodal multi-label emotion, intensity and sentiment dialogue dataset for emotion recognition and sentiment analysis in conversations. In Scott, D., Bel, N. &amp; Zong, C. (Eds.), Proceedings of the 28th International Conference on Computational Linguistics (pp. 4441-4453). International Committee on Computational Linguistics.</p>
+<p>Gao, Z., Cui, X., Wan, W., Zheng, W. &amp; Gu, Z. (2021). ECSMP: A dataset on emotion, cognition, sleep, and multi-model physiological signals. Data in Brief, 39.</p>
+<p>Ghosh, S., Priyankar, A., Ekbal, A. &amp; Bhattacharyya, P. (2023). Multitasking of sentiment detection and emotion recognition in code-mixed Hinglish data. Knowledge-Based Systems, 260.</p>
+<p>Gómez-Cañón, J. S., Gutiérrez-Páez, N., Porcaro, L., Porter, A., Cano, E., Herrera-Boyer, P., Gkiokas, A., Santos, P., Hernández-Leo, D., Karreman, C. &amp; Gómez, E. (2023). TROMPA-MER: An open dataset for personalized music emotion recognition. Journal of Intelligent Information Systems, 60(2), 549-570.</p>
+<p>Gref, M., Matthiesen, N., Venugopala, S. H., Satheesh, S., Vijayananth, A., Ha, D. B., Behnke, S. &amp; Köhler, J. (2022). A study on the ambiguity in human annotation of German oral history interviews for perceived emotion recognition and sentiment analysis. In Proceedings of the Thirteenth Language Resources and Evaluation Conference (pp. 2022-2031). European Language Resources Association.</p>
+<p>Gutiérrez Páez, N. F., Gómez-Cañón, J. S., Porcaro, L., Santos, P., Hernández-Leo, D. &amp; Gómez, E. (2021). Emotion annotation of music: A citizen science approach. In D. Hernández-Leo, R. Hishiyama, G. Zurita, B. Weyers, A. Nolte &amp; H. Ogata (Eds.), Collaboration technologies and social computing, Volume 12856 of Lecture Notes in Computer Science (pp. 51-66). Springer.</p>
+<p>Haider, T., Eger, S., Kim, E., Klinger, R. &amp; Menninghaus, W. (2020). PO-EMO: Conceptualization, annotation, and modeling of aesthetic emotions in German and English poetry. In Calzolari, N., Béchet, F., Blache, P., Choukri, K., Cieri, C., Declerck, T., Goggi, S., Isahara, H., Maegaard, B., Mariani, J., Mazo, H., Moreno, A., Odijk, J. &amp; Piperidis, S. (Eds.), Proceedings of the Twelfth Language Resources and Evaluation Conference (pp. 1652-1663). European Language Resources Association.</p>
+<p>He, L., Zhang, L., Zhang, W., Wang, Y. &amp; Qi, L. (2026). EmoScene: A dual-space dataset for controllable affective image generation. arXiv preprint.</p>
+<p>Hung, H.-T., Ching, J., Doh, S., Kim, N., Nam, J. &amp; Yang, Y.-H. (2021). EMOPIA: A multi-modal pop piano dataset for emotion recognition and emotion-based music generation. In Lee, J. H., Lerch, A., Duan, Z., Nam, J., Rao, P., van Kranenburg, P. &amp; Srinivasamurthy, A. (Eds.), Proceedings of the 22nd International Society for Music Information Retrieval Conference (pp. 318-325). International Society for Music Information Retrieval.</p>
+<p>Islam, M., Tabassuma, Singha, A., Ghosh, K. P., Paul, S. K. &amp; Roy, A. (2025). A deep learning approach to speech emotion recognition in Bengali code-mixed speech. In 2025 IEEE 7th International Conference on Sustainable Technologies for Industry 5.0 (STI) (pp. 1-6). IEEE.</p>
+<p>Islam, M. A., Mukta, M. S. H., Olivier, P. &amp; Rahman, M. M. (2022). Comprehensive guidelines for emotion annotation. In Campos, J. &amp; Heylen, D. (Eds.), Proceedings of the 22nd ACM International Conference on Intelligent Virtual Agents. Association for Computing Machinery.</p>
+<p>Jaiswal, M., Bara, C.-P., Luo, Y., Burzo, M., Mihalcea, R. &amp; Provost, E. M. (2020). MuSE: A multimodal dataset of stressed emotion. In Calzolari, N., Béchet, F., Blache, P., Choukri, K., Cieri, C., Declerck, T., Goggi, S., Isahara, H., Maegaard, B., Mariani, J., Mazo, H., Moreno, A., Odijk, J. &amp; Piperidis, S. (Eds.), Proceedings of the Twelfth Language Resources and Evaluation Conference (pp. 1499-1510). European Language Resources Association.</p>
+<p>Jeong, C., Liao, J., Lu, A., Song, Y., Rashidian, C., Krogh, D., Krogh, E., Rasouli, M., Lee, J.-A., Dutt, N., Gibbs, L., Sultzer, D., Rousseau, J., Ludlow, J., Galvez, M., Nuth, A., Khay, C., Brunswicker, S. &amp; Nyamathi, A. (2026). DementiaBank-Emotion: A multi-rater emotion annotation corpus for Alzheimer&#x27;s disease speech (version 1.0). In Proceedings of the 1st Workshop on Linguistic Analysis for Health (HeaLing 2026) (pp. 314-337). Association for Computational Linguistics.</p>
+<p>Jia, A., He, Y., Zhang, Y., Uprety, S., Song, D. &amp; Lioma, C. (2022). Beyond emotion: A multi-modal dataset for human desire understanding. In Carpuat, M., de Marneffe, M.-C. &amp; Meza Ruiz, I. V. (Eds.), Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (pp. 1512-1522). Association for Computational Linguistics.</p>
+<p>Jiang, W.-B., Liu, X.-H., Zheng, W.-L. &amp; Lu, B.-L. (2023). Multimodal adaptive emotion transformer with flexible modality inputs on a novel dataset with continuous labels. In Proceedings of the 31st ACM International Prepared using sagej.cls in Computer Science (pp. 612-630). Springer.</p>
+<p>Liu, R., Zuo, H., Lian, Z., Xing, X., Schuller, B. W. &amp; Li, H. (2024). Emotion and intent joint understanding in multimodal conversation: A benchmarking dataset. arXiv preprint.</p>
+<p>Liu, S., Zhang, X. &amp; Yang, J. (2022b). SER30K: A large-scale dataset for sticker emotion recognition. In Proceedings of the 30th ACM International Conference on Multimedia (pp. 33-41). Association for Computing Machinery.</p>
+<p>Livingstone, S. R. &amp; Russo, F. A. (2018). The Ryerson Audio-Visual Database of Emotional Speech and Song (RAVDESS): A dynamic, multimodal set of facial and vocal expressions in North American English. PLOS ONE, 13(5).</p>
+<p>Lotfian, R. &amp; Busso, C. (2019). Building naturalistic emotionally balanced speech corpus by retrieving emotional speech from existing podcast recordings. IEEE Transactions on Affective Computing, 10(4), 471-483.</p>
+<p>Lucey, P., Cohn, J. F., Kanade, T., Saragih, J., Ambadar, Z. &amp; Matthews, I. (2010). The extended Cohn-Kanade dataset (CK+): A complete dataset for action unit and emotion-specified expression. In 2010 IEEE Computer Society Conference on Computer Vision and Pattern Recognition Workshops (pp. 94-101). IEEE.</p>
+<p>McKeown, G., Valstar, M. F., Cowie, R., Pantic, M. &amp; Schröder, M. (2012). The SEMAINE database: Annotated multimodal records of emotionally colored conversations between a person and a limited agent. IEEE Transactions on Affective Computing, 3(1), 5-17.</p>
+<p>Mertens, L., Yargholi, E., Op de Beeck, H., Van den Stock, J. &amp; Vennekens, J. (2024). FindingEmo: An image dataset for emotion recognition in the wild. In Globerson, A., Mackey, L., Belgrave, D., Fan, A., Paquet, U., Tomczak, J. &amp; Zhang, C. (Eds.), Advances in neural information processing systems, Volume 37 (pp. 4956-4996). Curran Associates, Inc.</p>
+<p>Mirzaee, H., Peymanfard, J., Habibzadeh Moshtaghin, H. &amp; Zeinali, H. (2025). ArmanEmo: A Persian dataset for text-based emotion detection. Language Resources and Evaluation, 59(3), 2565-2587.</p>
+<p>Mohammad, S. M. &amp; Turney, P. D. (2013). Crowdsourcing a word-emotion association lexicon. Computational Intelligence, 29(3), 436-465.</p>
+<p>Mollahosseini, A., Hasani, B. &amp; Mahoor, M. H. (2019). AffectNet: A database for facial expression, valence, and arousal computing in the wild. IEEE Transactions on Affective Computing, 10(1), 18-31.</p>
+<p>Moskvina, A. &amp; Kirina, M. (2026). Fear and loathing in Russian literature: A case of emotion annotation of short stories of the 20th century. In M. Bakaev, R. Bolgov, A. Chizhik, A. Chugunov, Y. Kabanov, R. Pereira, E. R &amp; W. Zhang (Eds.), Internet and Modern Society. Human-Computer Communication, Volume 2534 of Communications in Computer and Information Science (pp. 113-129). Springer. First online 1 October 2025; PDF bears a 2026 copyright/imprint year.</p>
+<p>Muhammad, S. H., Ousidhoum, N., Abdulmumin, I., Wahle, J. P., Ruas, T., Beloucif, M., de Kock, C., Surange, N., Teodorescu, D., Ahmad, I. S., Adelani, D. I., Aji, A. F., Ali, F. D. M. A., Alimova, I., Araujo, V., Babakov, N., Baes, N., Bucur, A.-M., Bukula, A., Cao, G., Tufiño, R., Chevi, R., Chukwuneke, C. I., Ciobotaru, A., Dementieva, D., Gadanya, M. S., Geislinger, R., Gipp, B., Hourrane, O., Ignat, O., Lawan, F. I., Mabuya, R., Mahendra, R., Marivate, V., Panchenko, A., Piper, A., Ferreira, C. H. P., Protasov, V., Rutunda, S., Shrivastava, M., Udrea, A. C., Wanzare, L. D. A., Wu, S., Wunderlich, F. V., Zhafran, H. M., Zhang, T., Zhou, Y. &amp; Mohammad, S. M. (2025a). BRIGHTER: Bridging the gap in human-annotated textual emotion recognition datasets for 28 languages. In Che, W., Nabende, J., Shutova, E. &amp; Pilehvar, M. T. (Eds.), Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics, Volume 1 (pp. 8895-8916). Association for Computational Linguistics.</p>
+<p>Muhammad, S. H., Ousidhoum, N., Abdulmumin, I., Yimam, S. M., Wahle, J. P., Lima Ruas, T., Beloucif, M., De Kock, C., Belay, T. D., Ahmad, I. S., Surange, N., Teodorescu, D., Adelani, D. I., Aji, A. F., Ali, F. D. M., Araujo, V., Ayele, A. A., Ignat, O., Panchenko, A., Zhou, Y. &amp; Mohammad, S. (2025b). SemEval-2025 task 11: Bridging the gap in text-based emotion detection. In Rosenthal, S., Rosá, A., Ghosh, D. &amp; Zampieri, M. (Eds.), Proceedings of the 19th International Workshop on Semantic Evaluation (SemEval-2025) (pp. 2558-2569). Association for Computational Linguistics.</p>
+<p>Nasr, L. I., Masmoudi, A. &amp; Belguith, L. H. (2024). Dimensional emotion annotation for spontaneous Tunisian dialect speech. In 2024 32nd International Conference on Enabling Technologies: Infrastructure for Collaborative Enterprises (WETICE) (pp. 98-103). IEEE.</p>
+<p>Nasr, L. I., Masmoudi, A. &amp; Belguith, L. H. (2025). Tunisian dialect speech corpus: Construction and emotion annotation. In Proceedings of the 17th International Conference on Agents and Artificial Intelligence (ICAART 2025), Volume 3 (pp. 360-367). SciTePress.</p>
+<p>Navarretta, C. (2012). Annotating and analyzing emotions in a corpus of first encounters. In 2012 IEEE 3rd International Conference on Cognitive Infocommunications (CogInfoCom) (pp. 433-438). IEEE.</p>
+<p>Novielli, N., Calefato, F. &amp; Lanubile, F. (2018). A gold standard for emotion annotation in Stack Overflow. In Proceedings of the 15th International Conference on Mining Software Repositories (pp. 14-17). Association for Computing Machinery.</p>
+<p>Nugroho, K. S., Bachtiar, F. A., Mahmudy, W. F., Henry, M. M., Isnan, M., Pangestu, G. &amp; Pardamean, B. (2026). EmoTweetID: A dataset of Indonesian tweets for emotion classification and word embedding construction. Data in Brief, 68.</p>
+<p>Obaidi, M., Herrmann, M., Schmid, E., Ochsner, R., Schneider, K. &amp; Klünder, J. (2025). A German gold- standard dataset for sentiment analysis in software engineering. In 2025 IEEE 33rd International Requirements Engineering Conference Workshops (REW) (pp. 107-114). IEEE.</p>
+<p>Öhman, E., Pàmies, M., Kajava, K. &amp; Tiedemann, J. (2020). XED: A multilingual dataset for sentiment analysis and emotion detection. In Scott, D., Bel, N. &amp; Zong, C. (Eds.), Proceedings of the 28th International Conference on Computational Linguistics (pp. 6542-6552). International Committee on Computational Linguistics.</p>
+<p>Öhman, E. S. &amp; Koufakou, A. (2026). Quality and agreement in multilabel emotion annotation: A case study and evaluation framework. In Bagdon, C., Vishnubhotla, K., Lindquist, K. A., Ungar, L., Klinger, R. &amp; Mohammad, S. M. (Eds.), Proceedings of Computational Affective Science (CAS) @ LREC 2026 (pp. 1-15). European Language Resources Association.</p>
+<p>Okayama, M. &amp; Hasegawa, T. (2025). Dataset construction and effectiveness evaluation of spoken-emotion recognition for human machine interaction. IEEE Access, 13, 79084-79097.</p>
+<p>Ong, D. C., Wu, Z., Tan, Z.-X., Reddan, M., Kahhale, I., Mattek, A. &amp; Zaki, J. (2021). Modeling emotion in complex stories: The Stanford Emotional Narratives Dataset. IEEE Transactions on Affective Computing, 12(3), 579-594.</p>
+<p>Paletz, S. B. F., Golonka, E. M., Pandža, N. B., Stanton, G., Ryan, D., Adams, N., Rytting, C. A., Murauskaite, E. E., Buntain, C., Johns, M. A. &amp; Bradley, P. (2024). Social media emotions annotation guide (SMEmo): Development and initial validity. Behavior Research Methods, 56(5), 4435-4485.</p>
+<p>Palotti, J., Narula, G., Raheem, L. &amp; Bay, H. (2023). Analysis of emotion annotation strength improves generalization in speech emotion recognition models. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (pp. 5829-5837). IEEE.</p>
+<p>Pant, S., Yang, H.-J., Lim, E., Kim, S.-H. &amp; Yoo, S.-B. (2023). PhyMER: Physiological dataset for multimodal emotion recognition with personality as a context. IEEE Access, 11, 107638-107656.</p>
+<p>Park, C. Y., Cha, N., Kang, S., Kim, A., Khandoker, A. H., Hadjileontiadis, L., Oh, A., Jeong, Y. &amp; Lee, U. (2020).</p>
+<p>K-EmoCon, a multimodal sensor dataset for continuous emotion recognition in naturalistic conversations. Scientific Data, 7(1).</p>
+<p>Paternoster, A. (2019). Emotive figures as &quot;shown&quot; emotion in Italian post-unification conduct books (1860-1900). Informal Logic, 39(4), 433-463.</p>
+<p>Pei, Y., Zhao, S., Xie, L., Luo, Z., Zhou, D., Ma, C., Yan, Y. &amp; Yin, E. (2025). Identifying stable EEG patterns in manipulation task for negative emotion recognition. IEEE Transactions on Affective Computing, 16(3), 2033-2047.</p>
+<p>Pessanha, F., Padovani, I., van Klaveren, J., Kaya, H., Akdag, A. &amp; Masthoff, J. (2025). Listening to oral history: Emotion annotation and recognition in the ACT UP Oral History Project. In SUMAC &#x27;25: Proceedings of the 7th International Workshop on analySis, Understanding and proMotion of heritAge Contents (pp. 41-50). Association for Computing Machinery.</p>
+<p>Piyapasuntra, S., Angkapanichkit, J., Charoenporn, T., Chookeaw, A., Suebsor, K., Sirichanasub, W. &amp; Khamlord, J. (2022). Thai emotion corpus creation: A study on simultanoeus verbal and nonverbal annotation. In 2022 13th International Congress on Advanced Applied Informatics Winter (IIAI-AAI-Winter) (pp. 17-20). IEEE.</p>
+<p>Poria, S., Hazarika, D., Majumder, N., Naik, G., Cambria, E. &amp; Mihalcea, R. (2019). MELD: A multimodal multi-party dataset for emotion recognition in conversations. In Korhonen, A., Traum, D. &amp; Màrquez, L. (Eds.), Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (pp. 527-536). Association for Computational Linguistics.</p>
+<p>Putra, O. V., Wasmanson, F. M., Harmini, T. &amp; Utama, S. N. (2020). Sundanese Twitter dataset for emotion classification. In 2020 International Conference on Computer Engineering, Network, and Intelligent Multimedia (CENIM) (pp. 391-395). IEEE.</p>
+<p>Quan, C. &amp; Ren, F. (2009). Construction of a blog emotion corpus for Chinese emotional expression analysis. In Koehn, P. &amp; Mihalcea, R. (Eds.), Proceedings of the 2009 Conference on Empirical Methods in Natural Language Processing (pp. 1446-1454). Association for Computational Linguistics.</p>
+<p>Raheel, A., Majid, M. &amp; Anwar, S. M. (2021). DEAR-MULSEMEDIA: Dataset for emotion analysis and recognition in response to multiple sensorial media. Information Fusion, 65, 37-49.</p>
+<p>Rahman, M. M. &amp; Hasan, K. A. (2025). Emotion-aided hate speech detection in Bangla social media text. In 2025 7th International Conference on Electrical Information and Communication Technology (EICT) (pp. 1-6). IEEE.</p>
+<p>Ramamoorthy, S., Gunti, N., Mishra, S., Suryavardan, S., Reganti, A., Patwa, P., Das, A., Chakraborty, T., Sheth, A., Ekbal, A. &amp; Ahuja, C. (2022). Memotion 2: Dataset on sentiment and emotion analysis of memes. In A. Das, T. Chakraborty, A. Ekbal &amp; A. Sheth (Eds.), Proceedings of the Workshop on Multi-Modal Fake News and Hate-Speech Detection (DE-FACTIFY 2022), Volume 3199 of CEUR Workshop Proceedings. CEUR-WS.org.</p>
+<p>Riccosan &amp; Saputra, K. E. (2023). Multilabel multiclass sentiment and emotion dataset from Indonesian mobile application review. Data in Brief, 50.</p>
+<p>Riccosan, Saputra, K. E., Pratama, G. D. &amp; Chowanda, A. (2022). Emotion dataset from Indonesian public opinion. Data in Brief, 43.</p>
+<p>Saganowski, S., Komoszyńska, J., Behnke, M., Perz, B., Kunc, D., Klich, B., Kaczmarek, Ł. D. &amp; Kazienko, P. (2022). Emognition dataset: Emotion recognition with self-reports, facial expressions, and physiology using wearables. Scientific Data, 9(1).</p>
+<p>Said, F. &amp; Villaneau, J. (2026). Multi-source emotion annotation in children&#x27;s language: When LLM consensus diverges from human judgment. In Bagdon, C., Vishnubhotla, K., Lindquist, K. A., Ungar, L., Klinger, R. &amp; Mohammad, S. M. (Eds.), Proceedings of Computational Affective Science (CAS) @ LREC 2026 (pp. 125-135). European Language Resources Association.</p>
+<p>Schmidt, T., Dennerlein, K. &amp; Wolff, C. (2021). Towards a corpus of historical German plays with emotion annotations. In Gromann, D., Sérasset, G., Declerck, T., McCrae, J. P., Gracia, J., Bosque-Gil, J., Bobillo, F. &amp; Heinisch, B. (Eds.), 3rd Conference on Language, Data and Knowledge (LDK 2021), Volume 93 (p. 9). Schloss Dagstuhl-Leibniz-Zentrum für Informatik.</p>
+<p>Schmidt, T., Jakob, M. &amp; Wolff, C. (2019a). Annotator-centered design: Towards a tool for sentiment and emotion annotation. In Draude, C., Lange, M. &amp; Sick, B. (Eds.), INFORMATIK 2019: 50 Jahre Gesellschaft für Informatik -Informatik für Gesellschaft (Workshop-Beiträge) (pp. 77-85). Gesellschaft für Informatik.</p>
+<p>Schmidt, T., Winterl, B., Maul, M., Schark, A., Vlad, A. &amp; Wolff, C. (2019b). Inter-rater agreement and usability: A comparative evaluation of annotation tools for sentiment annotation. In Draude, C., Lange, M. &amp; Sick, B. (Eds.), INFORMATIK 2019: 50 Jahre Gesellschaft für Informatik -Informatik für Gesellschaft (Workshop-Beiträge) (pp. 121-133). Gesellschaft für Informatik.</p>
+<p>Schuff, H., Barnes, J., Mohme, J., Padó, S. &amp; Klinger, R. (2017). Annotation, modelling and analysis of fine-grained emotions on a stance and sentiment detection corpus. In Balahur, A., Mohammad, S. M. &amp; van der Goot, E. (Eds.), Proceedings of the 8th Workshop on Computational Approaches to Subjectivity, Sentiment and Social Media Analysis (pp. 13-23). Association for Computational Linguistics.</p>
+<p>Schuhmann, C., Kaczmarczyk, R., Rabby, G., Kraus, M., Friedrich, F., Nguyen, H., Krishna, K. S., Nadi, K., Kersting, K. &amp; Auer, S. (2025). EmoNet-Face: An expert-annotated benchmark for synthetic emotion recognition. In Advances in Neural Information Processing Systems (NeurIPS 2025), Datasets and Benchmarks Track, Volume 38 (pp. 107134-107169). Curran Associates.</p>
+<p>Shanker, R. G. R., Gupta, B. M., Koushik, B. V. &amp; Alluri, V. (2023). Tollywood emotions: Annotation of valence-arousal in Telugu song lyrics. arXiv preprint.</p>
+<p>Sharma, K., Castellini, C., Stulp, F. &amp; van den Broek, E. L. (2020). Continuous, real-time emotion annotation: A novel joystick-based analysis framework. IEEE Transactions on Affective Computing, 11(1), 78-84.</p>
+<p>Shen, G., Wang, X., Duan, X., Li, H. &amp; Zhu, W. (2020). MEmoR: A dataset for multimodal emotion reasoning in videos. In Proceedings of the 28th ACM International Conference on Multimedia (pp. 493-502). Association for Computing Machinery.</p>
+<p>Shui, X., Zhang, M., Li, Z., Hu, X., Wang, F. &amp; Zhang, D. (2021). A dataset of daily ambulatory psychological and physiological recording for emotion research. Scientific Data, 8.</p>
+<p>Siegert, I., Böck, R. &amp; Wendemuth, A. (2014). Inter-rater reliability for emotion annotation in human-computer interaction: Comparison and methodological improvements. Journal on Multimodal User Interfaces, 8(1), 17-28.</p>
+<p>Sintsova, V., Musat, C. &amp; Pu, P. (2013). Fine-grained emotion recognition in Olympic tweets based on human computation. In Balahur, A., van der Goot, E. &amp; Montoyo, A. (Eds.), Proceedings of the 4th Workshop on Computational Approaches to Subjectivity, Sentiment and Social Media Analysis (pp. 12-20). Association for Computational Linguistics.</p>
+<p>Sosea, T. &amp; Caragea, C. (2020). CancerEmo: A dataset for fine-grained emotion detection. In Webber, B., Cohn, T., He, Y. &amp; Liu, Y. (Eds.), Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing (EMNLP) (pp. 8892-8904). Association for Computational Linguistics.</p>
+<p>Sprugnoli, R. (2020). MultiEmotions-It: A new dataset for opinion polarity and emotion analysis for Italian. In Monti, J., Dell&#x27;Orletta, F. &amp; Tamburini, F. (Eds.), Proceedings of the Seventh Italian Conference on Computational Linguistics (CLiC-it 2020) (pp. 300-306). CEUR Workshop Proceedings.</p>
+<p>Sprugnoli, R. &amp; Redaelli, A. (2024). How to annotate emotions in historical Italian novels: A case study on I promessi sposi. In Sprugnoli, R. &amp; Passarotti, M. (Eds.), Proceedings of the Third Workshop on Language Technologies for Historical and Ancient Languages (LT4HALA) @ LREC-COLING-2024 (pp. 105-115). ELRA and ICCL.</p>
+<p>Strapparava, C. &amp; Mihalcea, R. (2007). SemEval-2007 task 14: Affective text. In Agirre, E., Màrquez, L. &amp; Wicentowski, R. (Eds.), Proceedings of the Fourth International Workshop on Semantic Evaluations (SemEval- 2007) (pp. 70-74). Association for Computational Linguistics.</p>
+<p>Sun, H., Zhao, J., Wang, X., Zhao, S., Zhou, J., Wang, H., Yang, X., Wang, Y. &amp; Lin, Y. (2026). EmotionTalk: An interactive Chinese multimodal emotion dataset with rich annotations. In Liakata, M., Moreira, V. P., Zhang, J. &amp; Jurgens, D. (Eds.), Findings of the Association for Computational Linguistics: ACL 2026 (pp. 9054-9071). Association for Computational Linguistics.</p>
+<p>Tafreshi, S. &amp; Diab, M. (2018). Sentence and clause level emotion annotation, detection, and classification in a multi-genre corpus. In Calzolari, N., Choukri, K., Cieri, C., Declerck, T., Goggi, S., Hasida, K., Isahara, H., Maegaard, B., Mariani, J., Mazo, H., Moreno, A., Odijk, J., Piperidis, S. &amp; Tokunaga, T. (Eds.), Proceedings of the Eleventh International Conference on Language Resources and Evaluation (LREC 2018). European Language Resources Association.</p>
+<p>Troiano, E., Padó, S. &amp; Klinger, R. (2021). Emotion ratings: How intensity, annotation confidence and agreements are entangled. In De Clercq, O., Balahur, A., Sedoc, J., Barriere, V., Tafreshi, S., Buechel, S. &amp; Hoste, V. (Eds.), Proceedings of the Eleventh Workshop on Computational Approaches to Subjectivity, Sentiment and Social Media Analysis (pp. 40-49). Association for Computational Linguistics.</p>
+<p>Vaudable, C. &amp; Devillers, L. (2012). Negative emotions detection as an indicator of dialogs quality in call centers. In 2012 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) (pp. 5109-5112). IEEE.</p>
+<p>Volkova, E. P., Mohler, B. J., Meurers, D., Gerdemann, D. &amp; Bülthoff, H. H. (2010). Emotional perception of fairy tales: Achieving agreement in emotion annotation of text. In Inkpen, D. &amp; Strapparava, C. (Eds.), Proceedings of the NAACL HLT 2010 Workshop on Computational Approaches to Analysis and Generation of Emotion in Text (pp. 98-106). Association for Computational Linguistics.</p>
+<p>Wang, F., Ma, H., Xia, R., Yu, J. &amp; Cambria, E. (2024). SemEval-2024 task 3: Multimodal emotion cause analysis in conversations. In Ojha, A. K., Doğruöz, A. S., Madabushi, H. T., Da San Martino, G., Rosenthal, S. &amp; Rosá, A. (Eds.), Proceedings of the 18th International Workshop on Semantic Evaluation (SemEval-2024) (pp. 2039-2050). Association for Computational Linguistics.</p>
+<p>Weber, S., Greschner, L. &amp; Klinger, R. (2026). Less is more? The role of demographic author information in emotion classification of ambiguous text. In Piperidis, S., Bel, N., van den Heuvel, H., Ide, N., Krek, S. &amp; Toral, A. (Eds.), Proceedings of the Fifteenth Language Resources and Evaluation Conference (pp. 8147-8161). European Language Resources Association.</p>
+<p>Wiebe, J., Wilson, T. &amp; Cardie, C. (2005). Annotating expressions of opinions and emotions in language. Language Resources and Evaluation, 39(2-3), 165-210.</p>
+<p>Williams, L., Arribas-Ayllon, M., Artemiou, A. &amp; Spasić, I. (2019). Comparing the utility of different classification schemes for emotive language analysis. Journal of Classification, 36(3), 619-648.</p>
+<p>Wood, I. D., McCrae, J. P., Andryushechkin, V. &amp; Buitelaar, P. (2018). A comparison of emotion annotation approaches for text. Information, 9(5).</p>
+<p>Xue, T., El Ali, A., Zhang, T., Ding, G. &amp; Cesar, P. (2023). CEAP-360VR: A continuous physiological and behavioral emotion annotation dataset for 360deg VR videos. IEEE Transactions on Multimedia, 25, 243-255.</p>
+<p>Yang, M., McCormack, J., Llano, M. T. &amp; Su, W. (2025a). Exploring the feasibility of LLMs for automated music emotion annotation. In Nam, J., Jeong, D., Choi, K., Su, L., Fuentes, M., Nakano, T., Hu, X. &amp; Wen, H. (Eds.), Proceedings of the 26th International Society for Music Information Retrieval Conference (pp. 150-157). International Society for Music Information Retrieval.</p>
+<p>Yang, Q., Bai, D., Peng, Y.-X. &amp; Wei, X. (2025b). Omni-Emotion: Extending video MLLM with detailed face and audio modeling for multimodal emotion analysis. arXiv preprint.</p>
+<p>Zaghouani, W. &amp; Biswas, M. R. (2025). EmoHopeSpeech: An annotated dataset of emotions and hope speech in English and Arabic. In Angelova, G., Kunilovskaya, M., Escribe, M. &amp; Mitkov, R. (Eds.), Proceedings of the 15th International Conference on Recent Advances in Natural Language Processing-Natural Language Processing in the Generative AI Era (pp. 1406-1412). INCOMA Ltd.</p>
+<p>Zhang, F., Chen, J., Tang, Q. &amp; Tian, Y. (2024). Evaluation of emotion classification schemes in social media text: An annotation-based approach. BMC Psychology, 12, 503.</p>
+<p>Zhang, K., Zhang, H., Li, S., Yang, C. &amp; Sun, L. (2018). The PMEmo dataset for music emotion recognition. In Proceedings of the 2018 ACM on International Conference on Multimedia Retrieval (pp. 135-142). Association for Computing Machinery.</p>
+<p>et al. (2022) systematically examined emotional stimulus sets, and Bian et al. (2026) synthesized 128 spontaneous and dynamic facial-expression databases. These reviews document substantial variation in how emotional stimuli and datasets are constructed, measured, and validated. Additionally, D&#x27;Mello et al. (2018) examined the conceptual and computational foundations of affect measurement, including the relationship between human affect judgments and automated measurement systems.</p>
+<p>Figure 1. Compatibility overview relating common annotation response structures to agreement-measure families. Compatibility presupposes a specified estimand and suitable rater design.</p>
+<p>Figure 2. PRISMA flow diagram showing identification, screening, eligibility assessment, and inclusion of publications. The final review corpus comprises 151 publications and 278 dataset/task extraction records.</p>
+<p>), one fromBhowmick et al. (2010) (A m = .754, 95% CI .712-.794), and two fromSchuhmann et al. (2025) (mean α = .19, 95% CI .16-.22; α = .09, 95% CI .09-.09). The three publications obtained their intervals in different ways: Williams et al. (2019) bootstrapped the annotated tweets, Bhowmick et al. (2010) used an asymptotic standard error, and Schuhmann et al. (2025) did not state a method. Five further task records, all from Zhang et al. (</p>
+<p>Figure3. Task-level cross-tabulation of annotation response format and reported agreement-measure family across 278 extraction records. Tasks reporting more than one measure family are grouped separately. Reported consistency measures do not necessarily estimate agreement between independent human annotators. Counts refer to dataset/task records rather than independent publications.</p>
+<p>Table 1. Agreement-measure families, estimands, and principal interpretive requirements.</p>
+<p>Table 2. Practical reporting framework by emotion annotation structure.</p>
+<p>Table 3. Coding framework used to extract annotation design, agreement measurement, and reporting information.</p>
+<p>Table 4. Named agreement or related consistency measures in the review, regardless of comparison target. Counts are not mutually exclusive; a record contributes to each named measure it reports. Paired values follow the order of the measures named in the row. Measures used only for model evaluation or recognition of an intended emotion are excluded.</p>
+<p>Table 5. Metric suitability of reported agreement measures (278 task records).</p>
+<p>Prepared using sagej.cls</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
