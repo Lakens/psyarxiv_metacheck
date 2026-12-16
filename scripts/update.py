@@ -122,8 +122,8 @@ BACKFILL_LIMIT = 1000           # older preprints sent to the server, at most
 # pCloud), after new preprints and before older days; the page of totals counts
 # only current results. Raise these two to check every preprint again after a
 # later improvement of metacheck.
-CURRENT_FROM = "0.4.4.25"
-CURRENT_SINCE = "2026-11-19T09:10:35+00:00"   # metacheck 0.4.4.25 installed on the server
+CURRENT_FROM = "0.6.0.10"
+CURRENT_SINCE = "2026-12-15T00:00:00+00:00"   # the rerun of 15 December 2026 (rerun.py, then the hourly run on the server)
 MAX_REQUEST = 495 * 1024 ** 2   # the server takes at most 500 MB in one request (api.R)
 FIRST_DAY = dt.date(2016, 9, 1)  # PsyArXiv's first preprints
 # files the report page carries inside it that the site has too
