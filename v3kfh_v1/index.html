@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: The Rhetoric of Machines: A Systematic Review
+of the Persuasive Power of Large Language Models</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: The Rhetoric of Machines: A Systematic Review of the Persuasive Power of Large Language Models">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/v3kfh_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/v3kfh_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: The Rhetoric of Machines: A Systematic Review of the Persuasive Power of Large Language Models">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+The Rhetoric of Machines: A Systematic Review of the Persuasive Power of
+Large Language Models
+</p>
+<p class="meta">
+2026-12-17 · Metacheck 0.6.0.19
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>15</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="info">For information <span class="n">(2)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>You cited 2 references with comments in PubPeer.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>You cited 1 article in the RetractionWatch database.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(15)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>We found 4 OSF links, but no registrations.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: a review or meta-analysis named in the title or
+abstract; a literature search; coding of published papers), so we do not
+expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>To provide an integrative account, we conducted a systematic review
+of randomized controlled experiments (k = 47) examining the
+persuasiveness of LLM-generated messages against three types of message
+benchmarks: (1) human-generated messages; (2) alternative types of
+LLM-generated messages; and (3) no or irrelevant messages.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 41 references with DOIs. You cited 2 references with
+comments in PubPeer.</p>
+<p>Pubpeer is a platform for post-publication peer review. We have
+filtered out Pubpeer comments by ‘Statcheck’. You can check out the
+comments by visiting the URLs below:</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Reference</th><th class="dt-right">Comments</th><th>Commenters</th><th>PubPeer Link</th></tr></thead><tbody><tr><td>Almog Simchon, Matthew Edwards, Stephan Lewandowsky, Katherine Ognyanova. (2024). The persuasive effects of political microtargeting in the age of generative artificial intelligence. PNAS nexus, 3(2), pgae035</td><td class="dt-right">1</td><td>Drosera kaieteurensis</td><td><a href="https://pubpeer.com/publications/3909179315058A866BE1C0B45FA9C4" target="_blank">link</a></td></tr><tr><td>Thomas H Costello, Gordon Pennycook, David G Rand. (2024). Durably reducing conspiracy beliefs through dialogues with AI. Science, 385(6714), eadq1814</td><td class="dt-right">4</td><td>Federico Leva, Zingiber gramineum, Tom Stafford, Notropis jemezanus</td><td><a href="https://pubpeer.com/publications/30E28D5C8057B13D393FEAB6AECB86" target="_blank">link</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 41 references with DOIs. You cited 1 article in the
+RetractionWatch database.</p>
+<p>Check if you are aware of the retraction, correction, or expression
+of concern for each reference, and consider whether it still supports
+your claims.</p>
+<div class="dt-static-wrap"><table class="dt-static"><thead><tr><th>Reference</th><th>RW Type</th><th>Notice date</th></tr></thead><tbody><tr><td>Thomas H Costello, Gordon Pennycook, David G Rand. (2024). Durably reducing conspiracy beliefs through dialogues with AI. Science, 385(6714), eadq1814</td><td>Expression of concern;Correction</td><td>2026-06-11; 2026-10-22</td></tr></tbody></table></div>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 41 references with DOIs. No citations to articles in the
+FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>As large language models (LLMs) such as ChatGPT become increasingly integrated into public communication, understanding their persuasive power is essential. Research on this topic is still at an early stage, with much of the evidence scattered across various domains. To provide an integrative account, we conducted a systematic review of randomized controlled experiments (k = 47) examining the persuasiveness of LLM-generated messages against three types of message benchmarks: (1) human-generated messages; (2) alternative types of LLM-generated messages; and (3) no or irrelevant messages. Our findings suggest that, overall, LLM-generated messages can be as persuasive as, and often more persuasive than, human-authored messages across issue-related and message-related outcomes. LLM-generated messages showed the most consistent advantage over human-generated ones when the LLMs could personalize their responses to participants’ specific concerns and beliefs through chatbot-based dialogues. Comparisons among LLM-generated messages revealed that persuasiveness varied by message characteristics. Disclosure of an LLM source relative to concealment or mislabeling as human produced mixed effects, largely moderated by message features, recipient characteristics, and topical domains. Finally, LLM-generated messages reliably outperformed control conditions involving no message or irrelevant content. Together, these findings provide timely insights for advancing theory and informing practice in AI-based persuasion.</p>
+<p>Keywords: large language models, generative AI, communication, persuasion</p>
+<p>Shilin Xia (Corresponding author), Department of Communication, University of Maryland-College Park, Skinner Building, 4300 Chapel Ln, College Park, MD 20742; Email: sphxia37@umd.edu</p>
+<p>Xiaoli Nan, Department of Communication, University of Maryland-College Park, 2102 Skinner Building, 4300 Chapel Ln., College Park, MD 20742; Email: nan@umd.edu</p>
+<p>Acknowledgement of Generative AI Use: The authors used generative artificial intelligence (AI) tools (OpenAI GPT-4o and GPT-5, and Claude Opus 5.5) in three ways during the preparation of this manuscript. First, these tools assisted with language editing to improve clarity and readability. Second, they generated Figures 3 and 5 based on the authors’ detailed instructions. Third, GPT-5 independently coded a subset of the included studies as a supplementary check on the lead author’s coding. The authors reviewed and verified the accuracy of all content and took full responsibility for the integrity of the manuscript.</p>
+<p>Manuscript word count: 8,992</p>
+<h3>The Rhetoric of Machines: A Systematic Review of the Persuasive Power of Large Language Models</h3>
+<p>Generative artificial intelligence (AI) such as large language models (LLMs) has rapidly become integral to how people interact with information, ideas, and each other. Once viewed merely as tools for generating coherent text, LLMs are increasingly being examined for their ability to shape beliefs, attitudes, and behaviors. Their persuasive capabilities raise profound questions about the evolving dynamics of communication, influence, and trust in a digital age. Can LLMs generate messages that are as persuasive as or even more persuasive than those written by humans? Under what conditions do they succeed or fail? And what are the ethical and societal implications of machines that can convincingly advocate for ideas?</p>
+<p>Initial findings suggest that LLMs are not just adept mimics of human language but can outperform humans in certain persuasive tasks. Compared to human-generated content, LLM-authored messages often exhibit higher linguistic sophistication and more effective use of rhetorical strategies, such as personalization and moral framing. In several domains including health promotion, environmental advocacy, and anti-racism messaging, LLM-generated content has been found to outperform human-authored alternatives in influencing attitudes and intentions. There is growing interest in and research on the persuasive power of LLMs, with much of the current work scattered across diverse domains such as health communication, environmental advocacy, political debate, and advertising. To date, no systematic effort has synthesized this growing literature, a task that is both timely and necessary given the profound societal implications of persuasive AI. In the absence of such synthesis, it remains difficult to derive coherent conclusions, identify convergent patterns, or delineate critical gaps warranting further empirical investigation.</p>
+<p>This systematic review addresses that gap by examining experimental research on the persuasive effects of LLM-generated messages around three questions: (1) Are LLM-generated messages more persuasive than those written by humans? (2) Are some LLM-generated messages more persuasive than others? (3) Do LLM-generated messages have persuasive impact relative to no-message or irrelevant-message controls? By synthesizing evidence across these dimensions, we aim to offer a comprehensive overview of how and when LLMs influence persuasion. In doing so, this review contributes to scholarly understanding of AI-driven communication, and offers practical insights for developers, policymakers, and communicators navigating the ethical and strategic implications of persuasive machines.</p>
+<h3>Conceptual Background</h3>
+<h3>Is AI More Persuasive Than Humans?</h3>
+<p>A central question in AI persuasion research is whether generative AI such as LLMs can produce messages that are equally or more persuasive than those written by humans. Emerging research shows that LLMs are more persuasive than humans, in part due to LLMs’ linguistic sophistication and ability to employ persuasive strategies more effectively. This research argues that LLM- (versus human-generated) messages feature higher lexical and grammatical sophistication, which can prompt deeper cognitive engagement with persuasive content. In addition, LLMs are more competent than humans in using persuasive strategies, such as delivering personalized messages based on audience characteristics in online settings and employing persuasive techniques (e.g., moral framing) more frequently.</p>
+<p>Despite the promise of LLM-generated persuasive messages, researchers have identified source disclosure as a crucial moderating factor. For example, Lim &amp; Schmälzle found that participants rated LLM-generated messages as more effective than those written by humans when the source of the message was not disclosed. Once the source was revealed, perceived effectiveness of both types of messages was similar. Likewise, Parshakov et al. found that people initially preferred LLM-generated messages over human-generated ones, but this preference disappeared when they learned that the messages had been created by an LLM. These findings suggest that the persuasiveness of AI-generated content is not driven solely by message quality, but is strongly contingent on the perceived authorship and the attendant credibility judgments. In other words, when recipients believe a message originates from a human they may assign higher trust or authenticity to it, thereby narrowing or eliminating the advantage of LLM-produced content. Consequently, any assessment of LLM-mediated persuasion must account for disclosure effects, as failure to do so may overestimate the actual influence of machines in real-world communication contexts.</p>
+<p>A meta-analytical effort to synthesize existing evidence comparing the effectiveness of AI- and human-generated messages revealed that, overall, AI was less effective than humans in shaping behavioral intentions, and it did not differ significantly from humans in influencing perceptions, attitudes, or actual behaviors. However, this research examined AI agents broadly, including virtual assistants, recommendation systems, and automated curators, and thus offers limited insight into the distinctive persuasive mechanisms and affordances of LLMs. Given its timing, it also did not capture the growing body of research on the newest generation of LLMs produced by frontier labs such as OpenAI and Anthropic. In light of the rapid advances in generative AI and the widespread integration of LLMs into communication and decision-making contexts, a systematic examination of how LLM-generated messages shape beliefs, attitudes, and behaviors is both timely and necessary. Such a synthesis can clarify whether, when, and why LLMs function as effective persuasive agents, thereby advancing theoretical understanding and guiding the ethical and practical deployment of persuasive LLM.</p>
+<h3>Are Some LLM-Generated Messages More Persuasive Than Others?</h3>
+<p>Beyond LLM–human comparisons, another line of inquiry concerns the relative persuasiveness of different types of LLM-generated messages. Recent studies have begun to examine how variations in message features, generation processes, and source manipulations shape persuasive outcomes. Message features refer to the form and content of persuasive messages—for example, the degree of personalization, the inclusion of statistical evidence, or the linguistic style. Generation processes, in contrast, pertain to the specific LLM used, the prompts provided to the model, and the extent of human involvement in producing AI-generated messages, such as human-guided prompt design, selection, drafting, or post-editing. Source manipulation variations concern how the authorship of a message is presented, encompassing whether the LLM origin is revealed (e.g., source disclosure) and how the LLM source is disclosed (e.g., source labeling). Investigating the relative persuasiveness of these message types is critical for understanding not only the mechanisms through which LLMs exert influence, but also how human-AI collaboration may enhance or constrain persuasive effectiveness. Such research can illuminate optimal strategies for integrating LLMs into message design and help delineate the boundaries between fully automated and human-augmented persuasion, an issue central to both the theoretical advancement and ethical governance of AI-mediated communication.</p>
+<p>The relative effects of different LLM-generated messages may be conditioned upon contextual and individual-level factors. For instance, LLM (versus human) source labels may increase persuasion in technical or data-driven domains through a positive machine heuristic (e.g., the belief that machines are systematic and objective), but decrease it in sociopolitical domains, where judgment and experience carry more weight, through a negative machine heuristic (e.g., lower perceived credibility). Empirically, Baek et al. found that disclosing (versus concealing) the source of LLM-generated advertisements reduced positive attitudes toward and perceived credibility of the advertisements, especially when the AI was perceived as machine-like (versus human-like). Other studies revealed that additional factors, such as topic domain (health versus politics), message appeal (agentic versus communal), and political identity (Republican versus Democrat), moderated the effects of different LLM-generated messages.</p>
+<p>Overall, the persuasiveness of LLM-generated messages varies widely depending on message features, generation processes, and source disclosure, with effects that are often context dependent. Because existing findings are scattered and methodologically heterogeneous, a systematic review is needed to synthesize the evidence, clarify consistent patterns, and identify key moderators of persuasive effectiveness.</p>
+<h3>Are LLM-Generated Messages Persuasive Overall?</h3>
+<p>A final area of investigation concerns how LLM-generated messages perform relative to no-message or irrelevant-message conditions: comparisons that reveal the absolute persuasive effects of AI-generated communication. This line of inquiry is particularly important because it establishes whether LLMs can move attitudes, beliefs, or intentions at all. Demonstrating persuasive impact relative to a null control offers foundational evidence for the efficacy of LLM-generated content as a tool for influence, intervention, or public communication. By and large, empirical studies suggest that LLM-generated messages can indeed alter mental states such as beliefs and attitudes compared to no message, yet the strength, stability, and boundary conditions of these effects remain to be systematically assessed.</p>
+<h3>The Current Systematic Review</h3>
+<p>An increasing number of studies have examined the persuasiveness of LLM-generated messages across diverse domains. To fully harness this potential, a comprehensive and integrative understanding of how LLM-generated messages influence audiences is essential. Yet, to the best of our knowledge, no systematic review or meta-analysis has specifically synthesized empirical findings to map the persuasiveness of LLM-generated messages across different benchmarks. This review seeks to fill that gap by systematically synthesizing evidence from recent randomized controlled experiments that assess the persuasive effects of LLM-generated messages.</p>
+<p>Our evidence synthesis was guided by three themes that emerge from the literature, comparing the persuasive power of LLMs against three distinct benchmarks: 1) human-generated messages, 2) different types of LLM-generated messages, and (3) a no message or irrelevant message condition. Under each theme and when appropriate, we examined moderating factors such as source disclosure and issue topic. Our research provides an overview of empirical evidence pertaining to the persuasive power of LLMs, offering important insights into AI-driven persuasion as the field of LLMs continues to evolve rapidly.</p>
+<h3>Method</h3>
+<p>This review followed the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines. We searched and screened articles systematically based on established protocols (see Figure 1). Each subsection below summarizes the key procedures. Full details on the search strategy, eligibility criteria, and coding scheme are provided in the Supplementary Material.</p>
+<h3>Search Strategy</h3>
+<p>We searched three multidisciplinary databases (Scopus, PubMed, and Web of Science) using the following search string across subject headings, keywords, titles, and abstracts: (persuasion OR persuasive OR attitude change) AND (artificial intelligence OR generative artificial intelligence OR GPT OR ChatGPT OR large language model OR machine learning OR natural language generation OR deep learning OR chatbot). Searches were limited to articles published in English. We supplemented these searches with Google Scholar and backward and forward citation tracking of the included articles. Searches were conducted iteratively from July 2023 through January 2025, and an updated search of the same three databases was conducted in January 2026 using the same search string.</p>
+<h3>Screening Process</h3>
+<p>After removing duplicates, we screened the remaining articles first by title and abstract and then by full text. Articles were included if they (a) reported at least one randomized controlled experiment comparing LLM-generated messages with a benchmark condition (e.g., human-generated messages, other LLM-generated messages, or a control condition); (b) tested messages explicitly designed to persuade; and (c) measured at least one issue-related or message-related persuasive outcome. Given the rapidly evolving nature of this field, we included both peer-reviewed articles and preprints.</p>
+<h3>Coding Process</h3>
+<p>For publications reporting multiple experiments, each experiment was coded separately. Each study was coded on three sets of characteristics: (a) general study characteristics, such as publication year, participant location, sample, and study topic; (b) design characteristics, such as comparison conditions, the LLM message generation process, and the type of persuasive message; and (c) study results, including main effects, moderators, and persuasive outcomes.</p>
+<h3>Results</h3>
+<h3>Study Characteristics</h3>
+<p>The final set consisted of 47 individual studies from 36 publications. Details of the screening process and study characteristics are provided in the Supplementary Material.</p>
+<h3>Main Findings</h3>
+<p>Below, we summarize the persuasive effects of LLM-generated messages relative to three comparison benchmarks, along with their moderators. The Supplementary Material provides a summary of key findings for each included study (Table 1), a summary of moderator findings (Table 2), and visual summaries of the relative effects of LLM-generated messages across the three comparison benchmarks (Figures 3–5).</p>
+<h3>Relative Persuasive Effects of LLM- versus Human-Generated Messages</h3>
+<p>Main Effects. A total of 21 studies assessed the relative persuasive effects of LLM- versus human-generated messages. For issue-relevant outcomes (i.e., beliefs, attitudes, intentions, and/or behaviors toward the advocated issue), six studies found LLM-generated messages to be as persuasive as human-generated ones. Specifically, LLM-generated messages were just as effective as human-authored ones in increasing support for a smoking ban and a carbon tax increase. Another study reported no significant difference between LLM-generated and human-generated narratives about skin cancer on attitudes toward skin protection and intentions to engage in skin protection behaviors. Chen et al. found no difference between an LLM chatbot and a human-generated video in policy support, both immediately and five weeks later. A follow-up study replicated this null difference immediately post-treatment across three policy issues. Hornsey et al. found that an LLM conversation and an Intergovernmental Panel on Climate Change (IPCC) press release did not differ overall in participants&#x27; confidence in their own initial climate-change statements, climate skepticism, policy support, or pro-environmental action intentions.</p>
+<p>Six studies found that LLM-generated messages were more persuasive than those created by humans. Karinshak et al. found that LLM-generated pro-COVID-19 vaccination messages produced more favorable attitudes toward vaccination than CDC-generated messages, a finding replicated in a follow-up study. Schoenegger et al. found that, across domains such as forecasting and misinformation, LLMs elicited greater compliance than human persuaders in steering participants toward correct or incorrect answers, leading to higher belief accuracy under truthful persuasion and lower belief accuracy under deceptive persuasion. Notably, three of the six studies compared human-generated generic messages to interactive LLM-generated messages personalized to the individual’s specific beliefs or concerns, all reporting an advantage for the LLM condition. Specifically, Jennings et al. reported that a conversation with an LLM instructed to argue against one’s position on a political issue significantly reduced belief perseverance (i.e., mitigated ideological polarization) more than a human-generated news article. Xu et al. found that, relative to a CDC-generated brochure, LLM dialogues personalized to each participant’s specific concerns increased participants’ intentions to vaccinate their (current or future) children against HPV. Another study reported that a personalized LLM conversation addressing participants’ climate change reservations reduced those reservations more than an unrelated LLM conversation followed by a human-generated scientific consensus message, both immediately after exposure and one month later.</p>
+<p>Six studies yielded mixed findings, with effects varying across outcomes and message types. Specifically, Chu and Liu reported that an LLM-authored story produced more favorable attitudes toward the main character than a human-authored one, but both were equally effective in shaping story-consistent beliefs. Zhang and Gosline found that LLM-generated campaign messages were more effective than human-generated ones in motivating readers to take the advocated actions, whereas LLM-generated advertising messages were only as effective as human-generated ones in increasing willingness to pay. Hackenburg et al. found that LLM-generated messages were more effective than those from professional political consultants at shifting participants’ support on political issues (e.g., vaccine mandates, immigrant deportation) in the intended direction, whether arguing for or against an issue; however, LLM messages tailored to participants’ political party language and beliefs outperformed consultant-generated messages only when arguing for an issue. Sehgal et al. found that both a single tailored LLM-generated message and a tailored LLM chatbot increased intention to take a stool test, relative to an expert-written message, but had no effect on intention to undergo colonoscopy. In the context of vaccination misinformation correction, Lu found that a human-generated generic correction led to a greater reduction in vaccine misbelief than an LLM-generated correction tailored to target pseudoscientific beliefs, though they did not differ on vaccination attitudes. However, when compared against an LLM-generated correction tailored to appeal to extraverted personality traits, the human-generated generic correction did not differ from it on either outcome. Lastly, Hou et al. found that parents who used an LLM chatbot (versus regular human-led HPV promotion) were more likely to get their daughters vaccinated or scheduled and consult a health professional at the two-week follow-up, but showed no change in their willingness to vaccinate their daughters or their confidence in the vaccine.</p>
+<p>Beyond issue-relevant outcomes, message-related outcomes, such as perceptions of the source or message and message engagement (e.g., reactance, transportation), also provide valuable insights. Four studies reported a persuasive advantage of LLM-generated messages over human-generated ones on message-related outcomes. Across two studies, Karinshak et al. found that LLM-generated messages were perceived as more effective and stronger in argumentation than similar messages produced by the CDC. Additionally, Zhang and Gosline found higher satisfaction with LLM-generated advertising and campaign messages than with those created by human experts. Chen et al. found that images generated by ChatGPT-4, Gemini-1, and Stable-Diffusion-3 were rated more favorably than human-created images on several dimensions (e.g., excitement) and increased perceived anthropomorphism. Three additional studies, however, reported mixed findings. Bai et al. found that LLM message authors were perceived as more factual, logical, and less angry, but less unique and weaker in storytelling vividness, than human authors, with no differences on most other dimensions (e.g., warmth, authenticity, creativity). Lastly, Sehgal et al. found that both a single tailored LLM-generated message and a tailored LLM chatbot were rated as more empathetic than expert-generated colorectal cancer screening materials, but only the single tailored message was rated as more effective in persuasion.</p>
+<p>With respect to message engagement, Chu and Liu compared LLM- and human-generated narratives across three studies. An LLM-generated novel elicited less counterarguing but similar transportation (Study 1); an LLM-generated obesity story reduced self-referencing (i.e., perceived personal relevance) but did not differ in transportation, counterarguing, or reactance (Study 2); and an LLM-generated skin cancer narrative elicited less counterarguing but did not differ in transportation or reactance (Study 3).</p>
+<p>Moderators. Three studies identified message personalization and source disclosure as moderators of the relative persuasiveness of LLM- versus human-generated messages on issue-relevant outcomes.</p>
+<h3>Relative Persuasive Effects of Different Types of LLM Messages</h3>
+<p>Main Effects. Twenty-six studies examined the relative persuasive effects of different types of LLM-generated messages, 18 of which examined message features.</p>
+<p>Personalization. Three studies reported that personalized LLM-generated messages had no overall persuasive advantage over generic LLM-generated messages. In two studies, Argyle et al. found that a microtargeted message (i.e., a one-shot LLM-generated message personalized to respondents’ demographics and prior views) generated comparable effects to non-personalized LLM-generated messages on attitudes or willingness to vote. Salvi et al. found that, in a human-LLM debate, participants were more likely to agree with the LLM’s arguments when the content was personalized to their sociodemographic characteristics than when it was generic. Relatedly, Yang et al. examined customization (i.e., user-initiated selection rather than creator-driven tailoring), showing that participants who customized a global warming poster’s visual elements reported greater psychological ownership, responsibility, and more positive attitudes toward the poster than those who viewed a non-customized version.</p>
+<p>Another three studies examined whether messages matched (versus mismatched) to personal characteristics were more persuasive, with mixed results. Across two studies, Simchon et al. found that political advertisements matched to participants&#x27; openness levels were perceived as more persuasive in one study, but not in the other. Similarly, Hackenburg et al. found that politically aligned (versus misaligned) role-playing LLM messages did not differ overall in issue support, except that aligned messages increased support when arguing for rigged elections and against vaccine mandates.</p>
+<p>Finally, Lu examined the effects of personalization based on different targeting bases, showing that LLM-generated messages tailored to extraversion (versus pseudoscientific belief) led to a greater reduction in vaccine misbelief but had no effect on vaccination attitudes.</p>
+<p>Other Message Strategies. Many studies examined message strategies beyond personalization. Teigen et al. found that LLM-generated statistical messages were perceived as more persuasive than narrative messages across health, finance, and political domains. Chang et al. found that, in AI-generated smoking cessation messages, humor (versus threat) appeals increased counterarguing, decreased positive thought valence and risk perceptions, but had no effects on perceived message effectiveness, threat to freedom, quit intention, or source credibility. Huber found that a chatbot conversation challenging participants’ misconceptions and one validating their views did not differ in effects on the perceived credibility of a subsequent counter-attitudinal article attributed to the same chatbot. Lastly, Danry et al. found that truthful (versus deceptive) LLM-generated explanations reduced belief in false news headlines and increased belief in true ones.</p>
+<p>Several studies examined the persona or conversational style of the LLM. Hackenburg et al. found that messages in which the LLM role-played a Democrat or a Republican were no more persuasive than non-role-play messages. Zhou et al. found that a social-oriented (i.e., friendly and aimed at building affective ties) LLM elicited greater pro-social intention than a task-oriented (i.e., professional and problem-focused) LLM. In the misinformation context, Boissin et al. found that a human-like (versus neutral) debunking style had no effect on reducing confidence in conspiracy or epistemically unwarranted beliefs.</p>
+<p>Lastly, Hornsey et al. found that, among climate sceptics, a three-round (versus six-round) LLM conversation had no effects on climate skepticism, confidence in initial statements, climate mitigation policy support, or pro-environmental action intentions.</p>
+<p>Message Generation Process. Another three studies examined the relative effects of different LLM-generated messages, focusing on their varying generation processes. Bai et al. found that human-selected (versus unselected) LLM-generated messages had no effect on policy support. Zhang and Gosline found that augmented LLM messages (i.e., human-written drafts edited by an LLM) and LLM-only messages did not differ in willingness to pay or message satisfaction, regardless of whether the LLM source was undisclosed, partially disclosed, or fully disclosed.</p>
+<p>Beyond message features, studies examined two source-related features: source disclosure (whether the LLM source is disclosed) and source labeling (to which source an LLM-generated message is attributed).</p>
+<p>Source Disclosure. Three studies reported largely mixed findings of disclosing (versus not disclosing) the LLM source. Specifically, Gallegos et al. found no effects of revealing (versus concealing) LLM source of LLM-generated messages on policy support, confidence in support, perceived message accuracy, or intention to share the message, across four public policy issues (e.g., geoengineering). Karinshak et al. found that disclosing (versus concealing) source of LLM-generated messages promoting COVID-19 vaccination led to higher perceived message quality, but had no effects on vaccination attitudes. Baek et al. reported that disclosing (versus concealing) the source of an LLM-generated pro-social advertisement reduced positive attitudes toward and perceived credibility of the advertisement.</p>
+<p>Source Labeling. Five studies examined whether attributing an LLM-generated message to an LLM (versus a human) affected persuasion. Three out of five studies found no difference between LLM and human source labels. Specifically, Gallegos et al. found that, across four public policy issues, LLM (versus human) labels had no effect on policy support, confidence in support, perceived message accuracy, or intention to share. Similarly, Boissin et al. found that debunking dialogues labeled as LLM-authored versus human expert–authored did not differ in reducing participants’ confidence in conspiracy or epistemically unwarranted beliefs. Rodriguez-Sanchez et al. found that LLM and human labels yielded comparable effects in changing awareness of consequences, moral obligation, attitudes toward water scarcity, and perceived source credibility. The remaining two studies presented a more mixed picture, with human source labels showing an advantage on at least one outcome. Teigen et al. found that human-labeled messages were rated as more persuasive than LLM-labeled messages, with expert-human sources rated highest across all three domains. Lastly, Chang et al. found that LLM and human-expert labels had equivalent effects on most outcomes (e.g., perceived message effectiveness, intentions to quit), but human sources were rated as more credible than LLM sources. Beyond the human–LLM contrast, Zhang and Hur found that labeling LLM-generated images as used for privacy protection, visual appeal, or cost efficiency produced equivalent effects on both attitude and preference toward the image.</p>
+<p>Moderators. Five studies examined moderators of the effects of different types of LLM-generated messages. One study found that misinformation type moderated the relative effectiveness of different LLM-generated correction strategies on fake-news detection. The other four studies identified moderators of source-related effects. Source disclosure effects were moderated by perceptions of the AI (machine-like versus human-like) and political orientation, and source labeling effects were moderated by message appeal type (agentic versus communal) and topic domain.</p>
+<h3>Absolute Persuasive Impact of LLM-Generated Messages</h3>
+<p>Main Effects. Twenty studies examined the absolute persuasive impact of LLM-generated messages. Thirteen consistently found that LLM-generated messages were more persuasive than no-message or unrelated-message controls. In three studies, Bai et al. showed that LLM-generated messages increased policy support compared to an unrelated message. Moreover, LLM-generated messages selected by humans, compared to an unrelated message, enhanced policy support. Jakesch found that both techno-optimist and techno-pessimist AI-generated messages, compared to no message, shifted attitudes toward social media in the expected direction. Several studies found absolute effects of LLM-generated messages embedded in interactive conversations. Xu et al. found that personalized LLM-generated messages, compared to irrelevant messages, in an online dialogue increased parents’ intentions to vaccinate their children against HPV. Schoenegger et al. found that LLM messages in an online conversation (versus no message) increased belief accuracy when truthful and decreased it when deceptive. Chen et al. found that an LLM chatbot (versus an unrelated video) increased support for the advocated policy position immediately and at a five-week follow-up. Costello et al. found that a personalized LLM dialogue correcting participants’ conspiracy beliefs (versus an unrelated LLM conversation) reduced those beliefs immediately, at 10 days, and at 2 months, and also reduced belief in unrelated conspiracies immediately and at 2 months. Costello et al. further revealed that the chatbot successfully reduced belief in the focal conspiracy and increased willingness to both unfollow and argue against people who hold that belief. Jennings et al. found that an LLM chatbot debating participants from an opposing political stance (versus an unrelated article) decreased participants’ belief perseverance. Two additional studies showed that both static and interactive LLM messages outperformed no-message or irrelevant control conditions. Argyle et al. found that four LLM-based conditions (i.e., a one-shot generic message, a one-shot micro-targeted message, interactive direct persuasion, and interactive motivational interviewing) each increased favorable attitudes toward and voting intentions for the LLM-endorsed candidate relative to an interactive but unrelated control. Similarly, Sehgal et al. found that a tailored LLM-generated message and a tailored LLM chatbot (versus no message) each increased intentions to receive a stool test and undergo a colonoscopy.</p>
+<p>However, six studies yielded mixed results regarding the persuasive effects of LLM-generated messages relative to an irrelevant control. Czarnek et al. found that personalized LLM-generated messages (versus unrelated messages) reduced climate change reservations and increased most climate-related outcomes (e.g., belief in climate change, policy support), but had no effect on perceived personal threat. These messages also reduced nearly all types of reservations (e.g., fatalism, misinformation endorsement), except distrust in institutions and concerns about personal responsibility. Argyle et al. found that four types of LLM-generated messages (i.e., one-shot generic, one-shot microtargeted, interactive direct persuasion, and interactive motivational interviewing) each increased attitude change relative to an unrelated interactive control, but only the first three increased voting intention for the LLM-endorsed candidate. Bretter et al. found that an LLM chatbot (versus an unrelated control) lowered misinformation agreement and increased electric vehicle (EV) policy support and purchase intentions immediately post-intervention, but only the reduction in misinformation agreement persisted at 10 days. In Chang et al., LLM-generated smoking cessation messages increased perceived message effectiveness, threat to freedom, fear, and risk perceptions, yet had no effect on intention to quit. Lu found that extraversion-targeting and pseudoscientific-belief-targeting LLM corrections each reduced vaccine misbelief more than an unrelated control but had no effect on vaccination attitudes. Huber found that corrective and understanding-focused LLM dialogues (versus an unrelated conversation) did not increase the perceived credibility of a subsequent counter-attitudinal article attributed to the LLM, but the understanding-focused chatbot, framed as a political candidate, did, however, increase intention to vote for it.</p>
+<p>Lastly, Meyer et al. found that an LLM conversation prompting participants to reflect on the reasons for and reservations about their conspiracy belief (versus an unrelated control) had no effect on conspiracy-belief strength.</p>
+<p>Moderators. Four studies identified individual-level moderators of the absolute persuasive impact of LLM-generated messages: political ideology, institutional trust, trust in generative AI, prior discussion of cancer screening with a doctor, and extraversion.</p>
+<h3>Discussion</h3>
+<h3>Summary of Key Findings</h3>
+<p>Overall, the reviewed studies indicate that LLM-generated messages can be as persuasive as, and often more persuasive than, human-authored messages, across issue-relevant beliefs, attitudes, and intentions. Several studies found that LLM-generated content outperformed that of government agencies (e.g., CDC), domain experts, and even professional writers, underscoring LLMs’ potential to rival authoritative human sources. Notably, LLM superiority clustered in studies comparing static, generic human-generated messages with personalized, interactive LLM dialogues. Although this design confounds message source (LLM versus human) with message form (static versus interactive; generic versus personalized), it suggests that LLMs may be especially persuasive in personalized dialogues that respond to individuals’ specific concerns in real time. For message-related outcomes (e.g., perceived effectiveness, argument strength, satisfaction, empathy) and message engagement (e.g., counterarguing, transportation), LLM-generated messages generally matched or exceeded human-generated ones. Note that the few instances of human superiority were confined to storytelling, where human-written narratives were more unique and vivid and elicited greater self-referencing; this advantage, however, did not extend to perceived persuasiveness or quality.</p>
+<p>Two factors moderated the relative persuasiveness of LLM- versus human-generated messages: source disclosure and personalization. Evidence in this review, together with broader work on LLM labeling, suggests that LLM-generated messages are often judged more persuasive when their origin is concealed or mislabeled as human, whereas their advantage diminishes or disappears when explicitly disclosed as LLM-generated. This pattern is consistent with dual-process models and the MAIN model, which posit that source cues can activate heuristics that shape message processing and persuasive outcomes. Relative to humans, LLMs are frequently perceived as less credible, less capable of self-control and intentional action (i.e., perceived agency), and less able to feel and sense internal emotions (i.e., perceived experience), perceptions that may explain why disclosing LLM authorship can reduce or eliminate its persuasive advantage. Regarding personalization, this review revealed that LLM-generated messages tailored to recipients’ sociodemographic characteristics outperformed human-generated messages, whereas LLM-generated messages without such tailoring performed comparably to or worse than human-generated ones. Among LLM-generated messages, however, personalized messages (based on sociodemographic characteristics and, in some cases, prior views) generally did not differ from generic ones, and messages matched (versus mismatched) to social-psychological characteristics (e.g., openness, political orientation) did not consistently differ. Generation processes (e.g., fully automated versus human-augmented) also did not consistently alter persuasive effects, whereas tone (statistical versus narrative), content veracity (truthful versus deceptive), and conversational style (social- versus task-oriented) did.</p>
+<p>A growing body of research examined source disclosure and labeling effects in LLM-based persuasion. One line of studies compared messages whose LLM source was disclosed versus concealed. Findings were mixed, with positive, negative, and null effects, and were moderated by individual factors such as political ideology and perceptions of AI. Another research line compared LLM-generated messages labeled as LLM- versus human-authored. Overall, the two labels did not differ in persuasive outcomes; in some cases, however, human labels were perceived as more persuasive and credible, and no study found an advantage for LLM labels. These labeling effects varied by message type and topical domain. Taken together, the effects of source disclosure and labeling are highly context-dependent, varying by audience characteristics, message features, and issue domain.</p>
+<p>Finally, our review found strong evidence for the absolute persuasive power of LLM-generated messages. LLMs predominantly outperformed control conditions with no message or irrelevant message exposure, producing significant shifts in issue-relevant beliefs, attitudes, and intentions. The largely absence of negative effects of LLM-generated messages relative to unrelated or no-message controls suggests that LLM-generated messages are not counterproductive relative to no communication at all.</p>
+<h3>Theoretical and Practical Implications</h3>
+<p>The findings of this review carry several theoretical and practical implications. Theoretically, this review advances debates in persuasion and human-computer interaction by revealing how source cues interact with message content, individual predispositions, and topical domains. Existing theories in persuasion and human-machine communication, such as the Elaboration Likelihood Model, the CASA paradigm, and the MAIN model, explain how source cues, receiver characteristics, and message factors shape message processing and persuasive outcomes. Scholars have argued, however, that AI introduces complexities that these theories do not fully capture. Dehnert and Mongeau, for example, argued that both thin AI, whose role in message production is concealed, and thick AI, whose presence is disclosed, complicate persuasion: thin AI obscures the actual persuasive source, and thick AI may reshape information processing through diverse social cues and AI-human interaction. Consistent with this argument, the present review synthesized empirical evidence showing that source cues interact with message content, individual predispositions, and topical domains to shape the persuasiveness of LLM-generated messages. In doing so, this review invites scholars to revisit existing persuasion models to account for the growing complexity of AI-generated communication, including how source credibility, emotional resonance, resistance to persuasion, and message engagement may operate differently when audiences know they are interacting with LLMs, how a message’s actual and perceived sources may diverge and exert distinct effects when LLM involvement is concealed or attributed to humans, and how dual-process constructs, such as argument quality and heuristic cues, operate when LLM chatbot messages are adapted to audiences in real time rather than fixed in format.</p>
+<p>Practically, the persuasive capacity of LLMs documented in this review presents both opportunities and risks. In terms of opportunities, LLMs may offer a scalable and cost-effective alternative to human writers in various contexts where message quality is critical. In health and risk communication, LLMs can be used to develop campaign messages that can frequently match or exceed those from authoritative agencies such as the CDC, journalists, and medical experts in shaping persuasive outcomes. Health communicators can also develop LLM-driven chatbots that integrate evidence-based strategies to reach individuals who hold deep-rooted beliefs, who are prone to psychological reactance, or who have limited access to clinical or social support, groups that one-size-fits-all messages (whether static or delivered through rule-based chatbots) often fail to engage. In politics, this review showed that LLM-generated messages can be used to increase voting intentions for endorsed candidates, advocate for public policies, and reduce belief perseverance (a process that may help mitigate political polarization). Because LLM-generated political messages often matched or outperformed those of professional political consultants and partisan news articles, LLMs may enable ordinary citizens and grassroots groups to produce high-quality political content and participate more effectively in public debates. In commerce, LLM-generated content was generally evaluated more favorably than professionally produced material, but these favorable evaluations did not reliably translate into consumer decisions such as willingness to pay. LLMs may therefore be most valuable to practitioners for capturing consumers’ attention and building favorable message evaluations. Across different domains, LLMs may also serve as an effective tool for correcting misperceptions, with benefits that may persist for weeks to months and even extend to conspiracy beliefs that were not directly targeted. LLMs’ ability to personalize content and adapt stylistically in interactive contexts further suggests their potential to reach diverse audiences with precision and consistency.</p>
+<p>On the other hand, LLMs can be misused in ways that produce undesirable persuasive and social consequences. This review found that LLMs can generate deceptive and false content that steers people toward erroneous and potentially harmful beliefs. Mitigating these risks calls for policy and platform efforts to identify and flag harmful LLM-generated content, as well as AI literacy communication that helps the public evaluate LLM-generated messages critically.</p>
+<p>This review also carries implications for source disclosure and labeling in LLM-based persuasion. Candid disclosure has long been regarded as a moral imperative that allows audiences to make informed evaluations, and is typically associated with greater trust and persuasion. In LLM-based persuasion, however, disclosing AI authorship may undermine persuasion, and different source labels can yield varying effects. While LLMs may produce more compelling content, audiences’ trust and acceptance are shaped by beliefs about LLMs. Thus, practitioners should consider message type, topic, and audience factors when designing source disclosure and labeling strategies that maximize persuasive effectiveness within ethical and regulatory bounds.</p>
+<h3>Limitations and Future Research</h3>
+<p>While this review offers valuable insights into the persuasive power of LLMs, several limitations must be acknowledged. First, our review is a qualitative synthesis, which is appropriate for a research area spanning heterogeneous topics. As experimental work on LLM-based persuasion accumulates within specific topics, future research may provide quantitative syntheses (e.g., meta-analyses) on well-defined topics.</p>
+<p>Second, the evidence base in this review remains limited to immediate, self-reported outcomes such as attitudes and intentions. However, persuasion often unfolds over time and manifests in behavior change, not just in expressed beliefs. Future experiments should incorporate longitudinal designs that assess whether persuasive effects persist or decay after initial exposure. Additionally, researchers should go beyond hypothetical or attitudinal measures to examine real-world behaviors (e.g., signing a petition, donating to a cause, or making a health-related decision) as more concrete indicators of LLM effectiveness.</p>
+<p>Third, nearly all included studies relied on online samples, predominantly from Western, educated, industrialized, rich, and democratic (WEIRD) populations. This restricts the generalizability of findings across cultural contexts and communication environments. Future research should expand the scope of investigation beyond the predominantly WEIRD samples that characterize most current studies. Understanding how LLM-generated persuasive messages function across diverse cultural contexts, socioeconomic backgrounds, and age groups is essential for developing a global picture of AI-driven influence. Cultural differences in trust toward AI, communication norms, and heuristics used in message evaluation may significantly moderate persuasive outcomes. In particular, future studies should consider how political orientation, race and ethnicity, digital literacy, and prior experience with AI technologies shape receptiveness to machine-generated messages.</p>
+<p>Fourth, as noted in the Results section, some studies in this review confounded multiple factors in their design (e.g., LLM versus human sources conflated with media format). Given our goal of comprehensively mapping this early literature, we included and transparently reported these findings; they indicate general patterns but should be interpreted, and applied to real-world settings, with caution. Future randomized controlled trials in this field should strengthen the internal validity so that persuasive effects can be reliably attributed to the manipulated factors.</p>
+<p>Finally, evidence synthesized in this review is almost exclusively focused on ChatGPT, yet other LLMs such as Claude, Gemini, LLaMA, and open-source alternatives may differ in tone, coherence, or rhetorical strategy. Comparative studies are needed to determine whether persuasive efficacy varies across LLM platforms and to identify features that make some models more compelling than others. In addition, the expansion of AI into multimodal communication (e.g., text paired with AI-generated images or voice) opens new questions about how visual and auditory elements interact with textual content to shape persuasive outcomes.</p>
+<h3>Conclusion</h3>
+<p>This review highlights both the promise and complexity of LLMs as persuasive agents. While evidence suggests that LLMs can rival—and in some cases surpass—humans in influencing audiences, their effectiveness depends on message characteristics, disclosure practices, and audience perceptions. As LLMs continue to evolve and permeate communicative contexts, rigorous, interdisciplinary, and ethically attuned research will be essential to harness their power responsibly.</p>
+<p>Figure 1</p>
+<p>PRISMA Flowchart of the Search and Screening Process</p>
+<h3>Supplementary Material</h3>
+<h3>Methods</h3>
+<h3>Search Strategy</h3>
+<p>To identify relevant articles on large language models (LLMs) and persuasion, we conducted comprehensive searches across three major multidisciplinary databases: Scopus, PubMed, and Web of Science. We used the following search string to locate pertinent studies: (persuasion OR persuasive OR attitude change) AND (artificial intelligence OR generative artificial intelligence OR GPT OR ChatGPT OR large language model OR machine learning OR natural language generation OR deep learning OR chatbot). Searches were conducted across subject headings, keywords, titles, and abstracts, with filters applied to include only articles published in English. To supplement these searches, we also queried Google Scholar using all combinations of terms from the following groups: (1) persuasive, persuade, persuasion and (2) GPT OR ChatGPT. To minimize the inclusion of irrelevant results, we restricted the search to articles published from 2022 onward and retained the first 500 results sorted by relevance. In addition to database and Google Scholar searches, we conducted citation tracking—both backward and forward—on the included articles to identify additional relevant publications. We conducted iterative literature searches starting from July 2023 through January 2025. To capture any additional relevant publications, we conducted a supplementary search in January 2026 using the same search string across the same three databases (Scopus, PubMed, and Web of Science). Article searches were conducted by the two authors collaboratively.</p>
+<h3>Screening Process</h3>
+<p>After removing duplicates, we screened the remaining articles in two stages: first by title and abstract, followed by a full-text review of eligible records. Articles were evaluated based on several inclusion and exclusion criteria. First, eligible articles had to report at least one empirical study that tested the persuasive effects of LLM-generated messages using a randomized controlled experiment. The experiment needed to compare the persuasive impact of LLM-generated messages against a benchmark condition, such as human-generated messages, other LLM-generated messages, or a control condition (e.g., no message or an irrelevant message). We included studies in which messages were generated solely by an LLM or in collaboration with humans (e.g., providing a draft, selecting outputs, or proofreading), as long as the LLM played a primary role in message generation.</p>
+<p>Second, the article had to assess the effects of messages explicitly designed to persuade. Regardless of the message format, such as generic persuasive statements, narratives, or debate arguments, studies were included if they clearly tested messages aimed to promote or advocate for an issue or behavior. Studies focused solely on LLM-generated educational messages without a focus on persuasion, for example, were excluded. Third, eligible articles had to report at least one outcome variable assessing the persuasive effects. These outcomes could be issue-related (direct measures of persuasion) or message-related (indirect indicators of persuasive impact).</p>
+<p>Forth, given the emerging nature of research on LLMs and persuasion, it was important to capture not only established findings but also cutting-edge developments that may not yet have undergone peer review. As the field is evolving rapidly, many relevant studies are first disseminated as preprints before appearing in peer-reviewed journals. Therefore, we included both peer-reviewed publications and preprints, which allowed us to provide a more comprehensive and up-to-date overview of the current state of the literature.</p>
+<h3>Coding Process</h3>
+<p>For publications that report multiple experiments, each one was coded separately. Each experiment or study included in this review was coded based on several general characteristics, including the year of publication, data collection period, participant location, participant type (i.e., general adults, special populations), sample size, recruitment methods (i.e., online panel or other), study topic, and the presence of one or more pre-registered hypotheses.</p>
+<p>In addition, we coded design characteristics of each randomized controlled experiment. We coded the number of experimental conditions, which typically included an LLM message condition and a comparison condition, such as a human-generated message or another LLM message. For human-generated messages, we coded their sources (e.g., non-experts, experts, government). If a control condition was present, we coded whether the control was a no message or irrelevant message condition. Furthermore, we recorded several characteristics of the LLM message generation process, including the specific LLM used, the prompts provided to the model, and the extent of human involvement (i.e., whether messages were exclusively generated by the LLM or generated by LLM with some level of human involvement). When human input was involved, we recorded the specific tasks performed by the human (e.g., drafting, selecting, or editing). For the LLM-generated messages used as experimental stimuli, we coded the type of persuasive messages (e.g., generic persuasive messages, narratives) and whether the LLM message source was disclosed to participants.</p>
+<p>In terms of the study results, we coded the main effects of experimental manipulations (e.g., LLM versus human, LLM versus LLM, LLM versus control) and moderators of the main effects (i.e., interaction effects), if any was present. Additionally, we coded the persuasive outcomes, including issue-related outcomes (e.g., attitudes, intentions, behaviors) and message-related outcomes (e.g., source perceptions, message engagement). We recorded the specific measure used for each outcome variable and noted whether it was an immediate or delayed measure of message effects.</p>
+<p>The two authors independently coded 45% of the included studies. Intercoder reliability for numerically coded variables was satisfactory, ranging from 0.81 to 1 for Cohen’s Kappa and 0.808 to 1 for Krippendorff’s Alpha. Discrepancies for both quantitatively and qualitatively coded categories were resolved through discussion. The lead author then coded the remaining studies and discussed ambiguous cases with the second author. To further enhance coding accuracy, the lead author’s codes were cross-validated against an independent set of codes generated by GPT-5, and all discrepancies were verified and resolved.</p>
+<h3>Results</h3>
+<h3>Study Selection</h3>
+<p>An initial database search yielded 11 records, and the Google Scholar search retrieved 500 records. Four additional articles were added based on the authors’ personal knowledge. After removing duplicates, 515 articles were assessed for eligibility. Of the 515 records screened by title and abstract, fifteen were deemed eligible for full-text review. Additionally, twenty new articles were identified, including 12 from backward (n = 6) and forward (n = 6) citation searching, and eight additional articles from personal knowledge. Of the 35 articles subject to full-text screening, twenty were deemed ineligible because the studies did not investigate the persuasiveness of LLM-generated messages (n = 11), did not include randomized controlled trials (n = 6), did not examine issue- or message-related outcomes (n = 2), or was not quantitative (n = 1). The initial search yielded 21 individual studies from 15 publications.</p>
+<p>An updated database search using the same search strategy identified 1,300 additional records. After removing duplicates, ninety-five articles were assessed for eligibility. Of the 95 records screened by title and abstract, forty-nine were deemed eligible for full-text review. Seven additional articles were added from personal knowledge. Of the 56 articles subject to full-text screening, 35 were deemed ineligible because the studies did not investigate the persuasiveness of LLM-generated messages (n = 16), did not include randomized controlled trials (n = 10), did not examine issue- or message-related outcomes (n = 7), or reported insufficient statistics for coding the main effects (n = 2). The updated search yielded 26 individual studies from 21 publications. Across both search rounds, the final set consisted of 47 individual studies from 36 publications. A detailed description of the screening process is provided in Supplementary Material.</p>
+<h3>Study Characteristics</h3>
+<p>Of the total of 47 studies, most (n = 39) were drawn from peer-reviewed journal articles, while the remaining (n = 8) were pre-print articles. The majority of the studies were published in journals or as pre-prints in 2025 (n = 27) and the rest of the studies were published in 2024 (n = 11), 2026 (n = 4), 2023 (n = 4), and 2022 (n = 1). Most studies involved participants from the United States (n = 36); the rest studies recruited participants from China (n = 5), the UK (n = 3), Spain (n = 1), and Australia and UK (n = 1). One study did not report location of its recruited participants. Most studies (n = 40) focused on a single topic, while seven studies investigated multiple topics. The topics spanned a range of domains, such as politics and public policy (n = 11), public health (n = 10), misinformation (n = 7), climate change (n = 5), advertising (n = 4), immigration (n = 4), pro-social behavior (e.g., donation; n = 3), social media (n = 2), novels (n = 1), narrative persuasion (n = 1), and finance (n = 1). Most studies involved general adult samples, while some focused on specific subpopulations, including individuals holding certain misbeliefs (n = 4), university students (n = 2), adults with a driving license who owned a petrol or diesel car but not an EV (n = 1), adults with potential health risks such as current US smokers (n = 1) or those who had never undergone colorectal cancer screening (n = 1), democrats (n = 1), American HPV-vaccine-hesitant parents (n = 1), parents of female middle-school students without the HPV vaccine (n = 1), UK adults (n = 1), and adults residing in Australia or the UK (n = 1). The combined sample size of the studies was 57,147 (M = 1,242, SD = 1204.94, minimum = 123, maximum = 5,267, median = 952). Twenty-nine out of the 47 studies (61.7%) had one or more pre-registered hypotheses, indicating that most studies adhered to recommended practices for research transparency and rigor.</p>
+<p>Regarding the LLMs used to generate persuasive messages, most of the studies employed ChatGPT. These included GPT-4 (n = 9), GPT-4-Turbo (n = 7), GPT-4o (n = 3), GPT-3 (n = 8), ChatGPT with no version specified (n = 8), DALL·E 3—an AI image generator integrated into ChatGPT (n = 4), GPT-3.5 (n = 1), GPT-4.1 (n = 1), and GPT-2 (n = 1). One study employed three different models (ChatGPT-4, Gemini 1, and Stable Diffusion 3 Medium), and one study used a generative LLM tool without specifying the model. A smaller number of studies (n = 3) used Claude, including Claude 3.5 Sonnet (n = 2) and Claude 3.7 Sonnet (n = 1). See Figure 2 for summaries of the LLMs used.</p>
+<p>A slight majority of the included studies (n = 27) examined the effects of static LLM-generated messages, while 16 studies examined the effects of LLM-generated messages delivered through interactive, LLM-based chatbots. The remaining four studies examined the effects of both static and interactive LLM-generated messages. Approximately one-third of the studies (n = 17) prompted the LLM to generate generic persuasive messages, while the remaining studies (n = 30) used it to produce specific types of persuasive messages, including misinformation-correction messages (n = 11), advertising or campaign messages (n = 7), motivational interviewing (n = 3), narratives (n = 3), news stories (n = 2), live debate arguments (n = 1), headline explanations (n = 1), role-playing messages (n = 1), and interactive customer service messages (n = 1).</p>
+<p>A considerable number of the included studies (n = 21) compared the effects of LLM-generated messages with human-generated messages. Of these, 17 studies explicitly reported the source of the human-generated messages, which included non-experts (n = 5), experts (n = 3), the Centers for Disease Control and Prevention (CDC; n = 3), novelists (n = 2), news reporters (n = 2), the Intergovernmental Panel on Climate Change (IPCC; n = 1), and advertising campaigners (n = 1).</p>
+<p>Regarding the involvement of human collaboration, the majority of the studies (n = 31) focused on messages generated solely by LLMs, with no human input in the generation or selection process. The remaining studies generated LLM messages through varying degrees of human involvement, including providing specific instructions, substantial evidence, and iterative feedback (n = 6); pre-validating messages for accuracy, relevance, and persuasive intent (n = 5); prompting the LLM to generate messages based on human-authored drafts (n = 4); and supplementing LLM-generated messages with existing advertising material (n = 1).</p>
+<p>A wide range of persuasive outcomes were assessed across the included studies. All but four studies examined one or more issue-related outcomes, including attitude toward the issue (n = 37), belief about the issue (n = 31), and intention to conduct an advocated behavior related to the issue (n = 19). Additionally, twenty-two out of 47 studies examined message-related outcomes, including perceptions toward the message (n = 17), message engagement (n = 5), source-related outcome: perceptions of the message source (n = 4), and information-sharing outcome: intentions to share the message (n = 2). All studies measured outcomes immediately post-intervention, eight of which also examined delayed effects.</p>
+<p>Table 1</p>
+<p>Summary of All Included Studies (k = 47)</p>
+<p>Table 2</p>
+<p>Moderators of the Persuasive Effects of LLM-generated Messages by Comparison Benchmark</p>
+<p>Figure 2.</p>
+<p>Types of LLMs Employed in the Included Studies.</p>
+<p>Note: The ‘Others’ category combines five single-occurrence categories: GPT-3.5 (n = 1), GPT-4.1 (n = 1), GPT-2 (n = 1), an unspecified generative LLM tool (n = 1), and three LLM models (i.e., ChatGPT-4, Gemini 1, and Stable Diffusion 3 Medium; n = 1).</p>
+<p>Figure 3.</p>
+<p>Relative Effects of LLM-generated versus Human-generated Messages</p>
+<p>Figure 4.</p>
+<p>Relative Effects of Different Types of LLM-generated Messages</p>
+<p>Figure 5.</p>
+<p>Relative Effects of LLM-generated versus No/unrelated Control Messages</p>
+<h3>Notes.</h3>
+<h3>References</h3>
+<p>Carlos Carrasco-Farre. (2024). Large language models are as persuasive as humans, but how? About the cognitive effort and moral-emotional language of LLM arguments. arXiv preprint arXiv:2404.09329</p>
+<p>Gabriela Czarnek, Reed Orchinik, Hause Lin, Henry G Xu, Thomas Costello, Gordon Pennycook, David G Rand. (2025). Addressing climate change skepticism and inaction using human-AI dialogues. Preprint at psyArxiv https://doi.org/10.31234/osf.io/mqcwj_v1</p>
+<p>Guanxiong Huang, Sai Wang. (2023). Is artificial intelligence more persuasive than humans? A meta-analysis. Journal of Communication, 73(6), 552-562</p>
+<p>Sue Lim, Ralf Schmälzle. (2024). The effect of source disclosure on evaluation of AI-generated messages. Computers in Human Behavior: Artificial Humans, 2(1), 100058</p>
+<p>Petr Parshakov, Iuliia Naidenova, Sofia Paklina, Nikita Matkin, Cornel Nesseler. (2025). Users Favor LLM-Generated Content--Until They Know It&#x27;s AI. arXiv preprint arXiv:2503.16458</p>
+<p>Yunhao Zhang, Renée Gosline. (2023). Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation. Judgment and Decision Making, 18, e41</p>
+<p>Lisa P Argyle, Ethan C Busby, Joshua R Gubler, Alex Lyman, Justin Olcott, Jackson Pond, David Wingate. (2025). Testing theories of political persuasion using AI. Proceedings of the National Academy of Sciences, 122(18), e2412815122</p>
+<p>Francesco Salvi, Manoel Horta Ribeiro, Riccardo Gallotti, Robert West. (2025). On the conversational persuasiveness of GPT-4. Nature Human Behaviour, 9(8), 1645-1653</p>
+<p>Hui Bai, Jan G Voelkel, Johannes C Eichstaedt, Robb Willer. (2023). Artificial intelligence can persuade humans on political issues. OSF Preprints, 5</p>
+<p>S Shyam Sundar, Jinyoung Kim. (2019). Machine heuristic: When we trust computers more than humans with our personal information. Proceedings of the 2019 CHI Conference on human factors in computing systems, 1-9</p>
+<p>Sai Wang, Guanxiong Huang. (2024). The impact of machine authorship on news audience perceptions: A meta-analysis of experimental studies. Communication Research, 51(7), 815-842</p>
+<p>Tae Hyun Baek, Jungkeun Kim, Jeong Hyun Kim. (2026). Effect of disclosing AI-generated content on prosocial advertising evaluation. International Journal of Advertising, 45(1), 171-192</p>
+<p>Cassandra Teigen, Jens Koed Madsen, Nicole Lauren George, Sayeh Yousefi. (2024). Persuasiveness of arguments with AI-source labels. Proceedings of the annual meeting of the cognitive science society, 46</p>
+<p>Maurice Jakesch, Advait Bhat, Daniel Buschek, Lior Zalmanson, Mor Naaman. (2022). Interacting with opinionated language models changes users’ views. Arxiv Open Access</p>
+<p>Henry G Xu, Thomas H Costello, Jason L Schwartz, Linda M Niccolai, Gordon Pennycook, David G Rand. (2025). Personalized dialogues with AI effectively address parents’ concerns about HPV vaccination. Preprint at https://osf.io/gv52j/download</p>
+<p>David Moher, Alessandro Liberati, Jennifer Tetzlaff, Douglas G Altman, t PRISMA Group*. (2009). Preferred reporting items for systematic reviews and meta-analyses: the PRISMA statement. Annals of internal medicine, 151(4), 264-269</p>
+<p>Haoran Chu, Sixiao Liu. (2024). Can AI tell good stories? Narrative transportation and persuasion with ChatGPT. Journal of Communication, 74(5), 347-358</p>
+<p>Zhongren Chen, Joshua Kalla, Quan Le, Shinpei Nakamura-Sakai, Jasjeet Sekhon, Ruixiao Wang. (2025). A framework to assess the persuasion risks large language model chatbots pose to democratic societies. Journal of Experimental Political Science, 1-14</p>
+<p>Matthew J Hornsey, Samuel Pearson, Christian Bretter, Sarah MacInnes, Jarren L Nylund, Saphira Rekker. (2025). The promise and limitations of using GenAI to reduce climate scepticism. Nature Climate Change, 15(11), 1183-1189</p>
+<p>Elise Karinshak, Sunny Xun Liu, Joon Sung Park, Jeffrey T Hancock. (2023). Working with AI to persuade: Examining a large language model&#x27;s ability to generate pro-vaccination messages. Proceedings of the ACM on Human-Computer Interaction, 7(CSCW1), 1-29</p>
+<p>Philipp Schoenegger, Francesco Salvi, Jiacheng Liu, Xiaoli Nan, Ramit Debnath, Barbara Fasolo, Evelina Leivada, Gabriel Recchia, Fritz Günther, Ali Zarifhonarvar. (2025). Large language models are more persuasive than incentivized human persuaders. arXiv e-prints, arXiv: 2505.09662</p>
+<p>Freddie J Jennings, Marco Dehnert, Nicholas Purintun. (2025). The Depolarizing Effect of AI Chatbots: Effects of Interactive News on Belief Perseverance and Information Seeking. Journal of Broadcasting &amp; Electronic Media, 69(4), 418-436</p>
+<p>Kobi Hackenburg, Lujain Ibrahim, Ben M Tappin, Manos Tsakiris. (2026). Comparing the persuasiveness of role-playing large language models and human experts on polarized US political issues. AI &amp; SOCIETY, 41(1), 351-361</p>
+<p>Neil KR Sehgal, Manuel Tonneau, Andy Tan, Shivan J Mehta, Alison Buttenheim, Lyle Ungar, Anish K Agarwal, Sharath Chandra Guntuku. (2025). Effect of static vs. conversational AI-generated messages on colorectal cancer screening intent: a randomized controlled trial. arXiv preprint arXiv:2507.08211</p>
+<p>Hang Lu. (2025). Generative AI for vaccine misbelief correction: Insights from targeting extraversion and pseudoscientific beliefs. Vaccine, 54, 127018</p>
+<p>Zhiyuan Hou, Zhengdong Wu, Zhiqiang Qu, Liubing Gong, Hui Peng, Mark Jit, Heidi J Larson, Joseph T Wu, Leesa Lin. (2025). A vaccine chatbot intervention for parents to improve HPV vaccination uptake among middle school girls: a cluster randomized trial. Nature Medicine, 31(6), 1855-1862</p>
+<p>Qingqing Chen, Danyelle Greene, Yanzhao Liang, Marius Portmann, Sara Dolnicar. (2026). Can AI Models Be Used to Generate High‐Quality Pictorial Stimuli for Consumer Behavior Change Interventions?. Psychology &amp; Marketing, 43(5), 1040-1059</p>
+<p>John Yang, Ahreum Maeng, Sang-Uk Jung. (2026). The impact of AI-powered Ad customization: Exploring the impact of engagement, psychological ownership, responsibility, and attitude on behavioral intentions. Journal of Advertising, 55(3), 283-306</p>
+<p>Almog Simchon, Matthew Edwards, Stephan Lewandowsky, Katherine Ognyanova. (2024). The persuasive effects of political microtargeting in the age of generative artificial intelligence. PNAS nexus, 3(2), pgae035</p>
+<p>Wan-Lun Chang, Xiaomei Cai, Xiaoquan Zhao. (2025). Can AI generate useful messages for smoking cessation campaigns? A test with different emotional appeals and source attribution. International Journal of Environmental Research and Public Health, 22(10), 1540</p>
+<p>Raphael Huber. (2025). Countering division with friendliness: How feeling understood by a friendly AI triggers both openness and resistance. Computers in Human Behavior, 108870</p>
+<p>Valdemar Danry, Pat Pataranutaporn, Matthew Groh, Ziv Epstein, Pattie Maes. (2024). Deceptive AI systems that give explanations are more convincing than honest AI systems and can amplify belief in misinformation. arXiv preprint arXiv:2408.00024</p>
+<p>Yuanyuan Zhou, Jun Wang, Yixin Ding, Xinyu Meng, Ang Gao. (2025). Beyond consumption-relevant outcomes: The role of AI customer service chatbots’ communication styles in promoting societal welfare. Journal of Systems Science and Systems Engineering, 34(4), 448-470</p>
+<p>Esther Boissin, Thomas H Costello, Daniel Spinoza-Martín, David G Rand, Gordon Pennycook. (2025). Dialogues with large language models reduce conspiracy beliefs even when the AI is perceived as human. PNAS nexus, 4(11), pgaf325</p>
+<p>Isabel O Gallegos, Chen Shani, Weiyan Shi, Federico Bianchi, Izzy Gainsburg, Dan Jurafsky, Robb Willer. (2026). Labeling messages as AI-generated does not reduce their persuasive effects. PNAS nexus, 5(2), pgag008</p>
+<p>Carla Rodriguez-Sanchez, Franco Manuel Sancho-Esper, Luis Vicente Casaló, Manuela López. (2025). Generative AI as a source of information on environmental problems: Understanding its influence on Generation Z. Technology in Society, 103036</p>
+<p>Lei Zhang, Chung Hur. (2025). The impact of generative AI images on consumer attitudes in advertising. Administrative Sciences, 15(10), 395</p>
+<p>Zehang Xie, Hui Hui, Yunxiang Xie. (2025). Fake or fact? Evaluating chatbots’ performance to help users detect fake news in human-computer communities. Journalism, 14648849251395797</p>
+<p>Sarah Kreps, R Miles McCain, Miles Brundage. (2022). All the news that’s fit to fabricate: AI-generated text as a tool of media misinformation. Journal of experimental political science, 9(1), 104-117</p>
+<p>Yaqi Chen, Haizhong Wang, Sally Rao Hill, Binglian Li. (2024). Consumer attitudes toward AI-generated ads: Appeal types, self-efficacy and AI’s social role. Journal of Business Research, 185, 114867</p>
+<p>Thomas H Costello, Gordon Pennycook, David G Rand. (2024). Durably reducing conspiracy beliefs through dialogues with AI. Science, 385(6714), eadq1814</p>
+<p>Christian Bretter, Samuel Pearson, Matthew J Hornsey, Sarah MacInnes, Kai Sassenberg, Belinda Wade, Kevin Winter. (2025). Mapping, understanding and reducing belief in misinformation about electric vehicles. Nature Energy, 10(7), 869-879</p>
+<p>Marco Meyer, Adam Enders, Casey Klofstad, Justin Stoler, Joseph Uscinski. (2024). Using an AI-powered “street epistemologist” chatbot and reflection tasks to diminish conspiracy theory beliefs. Harvard Kennedy School Misinformation Review, 5(6)</p>
+<p>Richard E Petty, John T Cacioppo. (1986). The elaboration likelihood model of persuasion. Advances in experimental social psychology, 19, 123-205</p>
+<p>S Shyam Sundar. (2008). The MAIN model: A heuristic approach to understanding technology effects on credibility</p>
+<p>Marcel Finkel, Nicole C Krämer. (2022). Humanoid robots–artificial. Human-like. Credible? Empirical comparisons of source credibility attributions between humans, humanoid robots, and non-human-like devices. International Journal of Social Robotics, 14(6), 1397-1411</p>
+<p>Heather M Gray, Kurt Gray, Daniel M Wegner. (2007). Dimensions of mind perception. science, 315(5812), 619-619</p>
+<p>Clifford Nass, Youngme Moon, Brian J Fogg, Byron Reeves, D Christopher Dryer. (1995). Can computer personalities be human personalities?. International Journal of Human-Computer Studies, 43(2), 223-239</p>
+<p>Marco Dehnert, Paul A Mongeau. (2022). Persuasion in the age of artificial intelligence (AI): Theories and complications of AI-based persuasion. Human Communication Research, 48(3), 386-403</p>
+<p>Alizée Morias, Dimitri Renmans. (2026). Conversational agents and equity in health care systems: a scoping review. Journal of HealtH equity, 3(1), 2606723</p>
+<p>Davy Tsz Kit Ng, Jiahong Su, Jac Ka Lok Leung, Samuel Kai Wah Chu. (2024). Artificial intelligence (AI) literacy education in secondary schools: a review. Interactive Learning Environments, 32(10), 6204-6224</p>
+<p>Joseph J Avery, Patricia Sánchez Abril, Alissa Del Riego. (2024). Attributing AI authorship: towards a system of icons for legal and ethical disclosure. Nw. J. Tech. &amp; Intell. Prop., 22, 1</p>
+<p>Jason T Peifer, Jared Meisinger. (2021). The value of explaining the process: How journalistic transparency and perceptions of news media importance can (sometimes) foster message credibility and engagement intentions. Journalism &amp; Mass Communication Quarterly, 98(3), 828-853</p>
+<p>Kreps et al. (2022, Study 2) reported recruiting more than 1,500 participants without specifying the exact number. For the purpose of calculating the combined sample size, the study was counted as having 1,500 participants.</p>
+<p>Carlos Carrasco-Farre, &quot;Large language models are as persuasive as humans, but how? About the cognitive effort and moral-emotional language of LLM arguments,&quot; arXiv preprint arXiv:2404.09329 (2024).</p>
+<p>Gabriela Czarnek et al., &quot;Addressing climate change skepticism and inaction using human-AI dialogues,&quot; Preprint at psyArxiv https://doi.org/10.31234/osf.io/mqcwj_v1 (2025).</p>
+<p>Guanxiong Huang and Sai Wang, &quot;Is artificial intelligence more persuasive than humans? A meta-analysis,&quot; Journal of Communication 73, no. 6 (2023).</p>
+<p>Huang and Wang, &quot;Is artificial intelligence more persuasive than humans? A meta-analysis.&quot;</p>
+<p>Czarnek et al., &quot;Addressing climate change skepticism and inaction using human-AI dialogues.&quot;</p>
+<p>Carrasco-Farre, &quot;Large language models are as persuasive as humans, but how? About the cognitive effort and moral-emotional language of LLM arguments.&quot;</p>
+<p>Sue Lim and Ralf Schmälzle, &quot;The effect of source disclosure on evaluation of AI-generated messages,&quot; Computers in Human Behavior: Artificial Humans 2, no. 1 (2024).</p>
+<p>Lim and Schmälzle, &quot;The effect of source disclosure on evaluation of AI-generated messages.&quot;</p>
+<p>Petr Parshakov et al., &quot;Users Favor LLM-Generated Content--Until They Know It&#x27;s AI,&quot; arXiv preprint arXiv:2503.16458 (2025).</p>
+<p>Yunhao Zhang and Renée Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation,&quot; Judgment and Decision Making 18 (2023).</p>
+<p>Huang and Wang, &quot;Is artificial intelligence more persuasive than humans? A meta-analysis.&quot;</p>
+<p>Lisa P Argyle et al., &quot;Testing theories of political persuasion using AI,&quot; Proceedings of the National Academy of Sciences 122, no. 18 (2025)., Studies 1–2; Francesco Salvi et al., &quot;On the conversational persuasiveness of GPT-4,&quot; Nature Human Behaviour 9, no. 8 (2025).</p>
+<p>Hui Bai et al., &quot;Artificial intelligence can persuade humans on political issues,&quot; OSF Preprints 5 (2023); Zhang and Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation.&quot;</p>
+<p>S Shyam Sundar and Jinyoung Kim, &quot;Machine heuristic: When we trust computers more than humans with our personal information&quot; (paper presented at the Proceedings of the 2019 CHI Conference on human factors in computing systems, 2019).</p>
+<p>Sai Wang and Guanxiong Huang, &quot;The impact of machine authorship on news audience perceptions: A meta-analysis of experimental studies,&quot; Communication Research 51, no. 7 (2024).</p>
+<p>Tae Hyun Baek, Jungkeun Kim, and Jeong Hyun Kim, &quot;Effect of disclosing AI-generated content on prosocial advertising evaluation,&quot; International Journal of Advertising 45, no. 1 (2026)., Study 1</p>
+<p>Cassandra Teigen et al., &quot;Persuasiveness of arguments with AI-source labels&quot; (paper presented at the Proceedings of the annual meeting of the cognitive science society, 2024).</p>
+<p>Maurice Jakesch et al., &quot;Interacting with opinionated language models changes users’ views,&quot; Arxiv Open Access (2022); Henry G Xu et al., &quot;Personalized dialogues with AI effectively address parents’ concerns about HPV vaccination,&quot; Preprint at https://osf.io/gv52j/download (2025).</p>
+<p>David Moher et al., &quot;Preferred reporting items for systematic reviews and meta-analyses: the PRISMA statement,&quot; Annals of internal medicine 151, no. 4 (2009).</p>
+<p>Bai et al., &quot;Artificial intelligence can persuade humans on political issues.&quot;, Study 1</p>
+<p>Bai et al., &quot;Artificial intelligence can persuade humans on political issues.&quot;, Study 2</p>
+<p>Haoran Chu and Sixiao Liu, &quot;Can AI tell good stories? Narrative transportation and persuasion with ChatGPT,&quot; Journal of Communication 74, no. 5 (2024)., Study 3</p>
+<p>Zhongren Chen et al., &quot;A framework to assess the persuasion risks large language model chatbots pose to democratic societies,&quot; Journal of Experimental Political Science (2025)., Study 1a</p>
+<p>Chen et al., &quot;A framework to assess the persuasion risks large language model chatbots pose to democratic societies.&quot;, Study 2</p>
+<p>Matthew J Hornsey et al., &quot;The promise and limitations of using GenAI to reduce climate scepticism,&quot; Nature Climate Change 15, no. 11 (2025)., Study 1</p>
+<p>Elise Karinshak et al., &quot;Working with AI to persuade: Examining a large language model&#x27;s ability to generate pro-vaccination messages,&quot; Proceedings of the ACM on Human-Computer Interaction 7, no. CSCW1 (2023)., Study 2</p>
+<p>Karinshak et al., &quot;Working with AI to persuade: Examining a large language model&#x27;s ability to generate pro-vaccination messages.&quot;, Study 3</p>
+<p>Philipp Schoenegger et al., &quot;Large language models are more persuasive than incentivized human persuaders,&quot; arXiv e-prints (2025).</p>
+<p>Schoenegger et al., &quot;Large language models are more persuasive than incentivized human persuaders.&quot;</p>
+<p>Freddie J Jennings, Marco Dehnert, and Nicholas Purintun, &quot;The Depolarizing Effect of AI Chatbots: Effects of Interactive News on Belief Perseverance and Information Seeking,&quot; Journal of Broadcasting &amp; Electronic Media 69, no. 4 (2025).</p>
+<p>Xu et al., &quot;Personalized dialogues with AI effectively address parents’ concerns about HPV vaccination.&quot;</p>
+<p>Czarnek et al., &quot;Addressing climate change skepticism and inaction using human-AI dialogues.&quot;</p>
+<p>Chu and Liu, &quot;Can AI tell good stories? Narrative transportation and persuasion with ChatGPT.&quot;, Study 1</p>
+<p>Chu and Liu, &quot;Can AI tell good stories? Narrative transportation and persuasion with ChatGPT.&quot;, Study 1</p>
+<p>Zhang and Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation.&quot;</p>
+<p>Zhang and Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation.&quot;</p>
+<p>Kobi Hackenburg et al., &quot;Comparing the persuasiveness of role-playing large language models and human experts on polarized US political issues,&quot; AI &amp; SOCIETY 41, no. 1 (2026).</p>
+<p>Neil KR Sehgal et al., &quot;Effect of static vs. conversational AI-generated messages on colorectal cancer screening intent: a randomized controlled trial,&quot; arXiv preprint arXiv:2507.08211 (2025).</p>
+<p>Hang Lu, &quot;Generative AI for vaccine misbelief correction: Insights from targeting extraversion and pseudoscientific beliefs,&quot; Vaccine 54 (2025).</p>
+<p>Zhiyuan Hou et al., &quot;A vaccine chatbot intervention for parents to improve HPV vaccination uptake among middle school girls: a cluster randomized trial,&quot; Nature Medicine 31, no. 6 (2025).</p>
+<p>Karinshak et al., &quot;Working with AI to persuade: Examining a large language model&#x27;s ability to generate pro-vaccination messages.&quot;, Study 2-3</p>
+<p>Zhang and Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation.&quot;</p>
+<p>Qingqing Chen et al., &quot;Can AI Models Be Used to Generate High‐Quality Pictorial Stimuli for Consumer Behavior Change Interventions?,&quot; Psychology &amp; Marketing 43, no. 5 (2026).</p>
+<p>Bai et al., &quot;Artificial intelligence can persuade humans on political issues.&quot;, Studies 1–2</p>
+<p>Sehgal et al., &quot;Effect of static vs. conversational AI-generated messages on colorectal cancer screening intent: a randomized controlled trial.&quot;</p>
+<p>Chu and Liu, &quot;Can AI tell good stories? Narrative transportation and persuasion with ChatGPT.&quot;</p>
+<p>Salvi et al., &quot;On the conversational persuasiveness of GPT-4.&quot;; Lu, &quot;Generative AI for vaccine misbelief correction: Insights from targeting extraversion and pseudoscientific beliefs.&quot;; Zhang and Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation.&quot;</p>
+<p>Argyle et al., &quot;Testing theories of political persuasion using AI.&quot;, Studies 1-2</p>
+<p>Salvi et al., &quot;On the conversational persuasiveness of GPT-4.&quot;</p>
+<p>John Yang, Ahreum Maeng, and Sang-Uk Jung, &quot;The impact of AI-powered Ad customization: Exploring the impact of engagement, psychological ownership, responsibility, and attitude on behavioral intentions,&quot; Journal of Advertising 55, no. 3 (2026)., Study 1</p>
+<p>Almog Simchon et al., &quot;The persuasive effects of political microtargeting in the age of generative artificial intelligence,&quot; PNAS nexus 3, no. 2 (2024)., Study 2b</p>
+<p>Simchon et al., &quot;The persuasive effects of political microtargeting in the age of generative artificial intelligence.&quot;, Study 2a</p>
+<p>Hackenburg et al., &quot;Comparing the persuasiveness of role-playing large language models and human experts on polarized US political issues.&quot;</p>
+<p>Lu, &quot;Generative AI for vaccine misbelief correction: Insights from targeting extraversion and pseudoscientific beliefs.&quot;</p>
+<p>Teigen et al., &quot;Persuasiveness of arguments with AI-source labels.&quot;</p>
+<p>Teigen et al., &quot;Persuasiveness of arguments with AI-source labels.&quot;</p>
+<p>Wan-Lun Chang, Xiaomei Cai, and Xiaoquan Zhao, &quot;Can AI generate useful messages for smoking cessation campaigns? A test with different emotional appeals and source attribution,&quot; International Journal of Environmental Research and Public Health 22, no. 10 (2025).</p>
+<p>Raphael Huber, &quot;Countering division with friendliness: How feeling understood by a friendly AI triggers both openness and resistance,&quot; Computers in Human Behavior (2025)., Study 2</p>
+<p>Valdemar Danry et al., &quot;Deceptive AI systems that give explanations are more convincing than honest AI systems and can amplify belief in misinformation,&quot; arXiv preprint arXiv:2408.00024 (2024).</p>
+<p>Hackenburg et al., &quot;Comparing the persuasiveness of role-playing large language models and human experts on polarized US political issues.&quot;</p>
+<p>Yuanyuan Zhou et al., &quot;Beyond consumption-relevant outcomes: The role of AI customer service chatbots’ communication styles in promoting societal welfare,&quot; Journal of Systems Science and Systems Engineering 34, no. 4 (2025)., Study 3</p>
+<p>Esther Boissin et al., &quot;Dialogues with large language models reduce conspiracy beliefs even when the AI is perceived as human,&quot; PNAS nexus 4, no. 11 (2025).</p>
+<p>Hornsey et al., &quot;The promise and limitations of using GenAI to reduce climate scepticism.&quot;, Study 2</p>
+<p>Bai et al., &quot;Artificial intelligence can persuade humans on political issues.&quot;</p>
+<p>Zhang and Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation.&quot;</p>
+<p>Isabel O Gallegos et al., &quot;Labeling messages as AI-generated does not reduce their persuasive effects,&quot; PNAS nexus 5, no. 2 (2026).</p>
+<p>Karinshak et al., &quot;Working with AI to persuade: Examining a large language model&#x27;s ability to generate pro-vaccination messages.&quot;, Study 3</p>
+<p>Baek, Kim, and Kim, &quot;Effect of disclosing AI-generated content on prosocial advertising evaluation.&quot;, Study 1</p>
+<p>Gallegos et al., &quot;Labeling messages as AI-generated does not reduce their persuasive effects.&quot;</p>
+<p>Boissin et al., &quot;Dialogues with large language models reduce conspiracy beliefs even when the AI is perceived as human.&quot;</p>
+<p>Carla Rodriguez-Sanchez et al., &quot;Generative AI as a source of information on environmental problems: Understanding its influence on Generation Z,&quot; Technology in Society (2025)., Study 1</p>
+<p>Teigen et al., &quot;Persuasiveness of arguments with AI-source labels.&quot;</p>
+<p>Chang, Cai, and Zhao, &quot;Can AI generate useful messages for smoking cessation campaigns? A test with different emotional appeals and source attribution.&quot;</p>
+<p>Lei Zhang and Chung Hur, &quot;The impact of generative AI images on consumer attitudes in advertising,&quot; Administrative Sciences 15, no. 10 (2025)., Study 3</p>
+<p>Zehang Xie, Hui Hui, and Yunxiang Xie, &quot;Fake or fact? Evaluating chatbots’ performance to help users detect fake news in human-computer communities,&quot; Journalism (2025).</p>
+<p>Baek, Kim, and Kim, &quot;Effect of disclosing AI-generated content on prosocial advertising evaluation.&quot;</p>
+<p>Sarah Kreps, R Miles McCain, and Miles Brundage, &quot;All the news that’s fit to fabricate: AI-generated text as a tool of media misinformation,&quot; Journal of experimental political science 9, no. 1 (2022).</p>
+<p>Yaqi Chen et al., &quot;Consumer attitudes toward AI-generated ads: Appeal types, self-efficacy and AI’s social role,&quot; Journal of Business Research 185 (2024).</p>
+<p>Teigen et al., &quot;Persuasiveness of arguments with AI-source labels.&quot;</p>
+<p>Bai et al., &quot;Artificial intelligence can persuade humans on political issues.&quot;, Studies 1–3</p>
+<p>Bai et al., &quot;Artificial intelligence can persuade humans on political issues.&quot;, Studies 1–3</p>
+<p>Bai et al., &quot;Artificial intelligence can persuade humans on political issues.&quot;, Studies 1–2</p>
+<p>Jakesch et al., &quot;Interacting with opinionated language models changes users’ views.&quot;</p>
+<p>Xu et al., &quot;Personalized dialogues with AI effectively address parents’ concerns about HPV vaccination.&quot;</p>
+<p>Schoenegger et al., &quot;Large language models are more persuasive than incentivized human persuaders.&quot;</p>
+<p>Chen et al., &quot;A framework to assess the persuasion risks large language model chatbots pose to democratic societies.&quot;, Study 1-2</p>
+<p>Chen et al., &quot;A framework to assess the persuasion risks large language model chatbots pose to democratic societies.&quot;, Study 1</p>
+<p>Thomas H Costello, Gordon Pennycook, and David G Rand, &quot;Durably reducing conspiracy beliefs through dialogues with AI,&quot; Science 385, no. 6714 (2024)., Study 1</p>
+<p>Costello, Pennycook, and Rand, &quot;Durably reducing conspiracy beliefs through dialogues with AI.&quot;, Study 2</p>
+<p>Jennings, Dehnert, and Purintun, &quot;The Depolarizing Effect of AI Chatbots: Effects of Interactive News on Belief Perseverance and Information Seeking.&quot;</p>
+<p>Argyle et al., &quot;Testing theories of political persuasion using AI.&quot;, Study 2</p>
+<p>Sehgal et al., &quot;Effect of static vs. conversational AI-generated messages on colorectal cancer screening intent: a randomized controlled trial.&quot;</p>
+<p>Czarnek et al., &quot;Addressing climate change skepticism and inaction using human-AI dialogues.&quot;</p>
+<p>Argyle et al., &quot;Testing theories of political persuasion using AI.&quot;, Study 1</p>
+<p>Christian Bretter et al., &quot;Mapping, understanding and reducing belief in misinformation about electric vehicles,&quot; Nature Energy 10, no. 7 (2025)., Study 3</p>
+<p>Chang, Cai, and Zhao, &quot;Can AI generate useful messages for smoking cessation campaigns? A test with different emotional appeals and source attribution.&quot;</p>
+<p>Lu, &quot;Generative AI for vaccine misbelief correction: Insights from targeting extraversion and pseudoscientific beliefs.&quot;</p>
+<p>Huber, &quot;Countering division with friendliness: How feeling understood by a friendly AI triggers both openness and resistance.&quot;, Study 2</p>
+<p>Huber, &quot;Countering division with friendliness: How feeling understood by a friendly AI triggers both openness and resistance.&quot;, Study 2</p>
+<p>Marco Meyer et al., &quot;Using an AI-powered “street epistemologist” chatbot and reflection tasks to diminish conspiracy theory beliefs,&quot; Harvard Kennedy School Misinformation Review 5, no. 6 (2024).</p>
+<p>Sehgal et al., &quot;Effect of static vs. conversational AI-generated messages on colorectal cancer screening intent: a randomized controlled trial.&quot;; Costello, Pennycook, and Rand, &quot;Durably reducing conspiracy beliefs through dialogues with AI.&quot;; Lu, &quot;Generative AI for vaccine misbelief correction: Insights from targeting extraversion and pseudoscientific beliefs.&quot;; Czarnek et al., &quot;Addressing climate change skepticism and inaction using human-AI dialogues.&quot;</p>
+<p>Lim and Schmälzle, &quot;The effect of source disclosure on evaluation of AI-generated messages.&quot;; Parshakov et al., &quot;Users Favor LLM-Generated Content--Until They Know It&#x27;s AI.&quot;</p>
+<p>Richard E Petty and John T Cacioppo, &quot;The elaboration likelihood model of persuasion,&quot; in Advances in experimental social psychology (Elsevier, 1986).</p>
+<p>S Shyam Sundar, The MAIN model: A heuristic approach to understanding technology effects on credibility (MacArthur Foundation Digital Media and Learning Initiative, Cambridge, MA, 2008).</p>
+<p>Marcel Finkel and Nicole C Krämer, &quot;Humanoid robots–artificial. Human-like. Credible? Empirical comparisons of source credibility attributions between humans, humanoid robots, and non-human-like devices,&quot; International Journal of Social Robotics 14, no. 6 (2022).</p>
+<p>Heather M Gray, Kurt Gray, and Daniel M Wegner, &quot;Dimensions of mind perception,&quot; science 315, no. 5812 (2007).</p>
+<p>Gray, Gray, and Wegner, &quot;Dimensions of mind perception.&quot;</p>
+<p>Petty and Cacioppo, &quot;The elaboration likelihood model of persuasion.&quot;</p>
+<p>Clifford Nass et al., &quot;Can computer personalities be human personalities?,&quot; International Journal of Human-Computer Studies 43, no. 2 (1995).</p>
+<p>Sundar, The MAIN model: A heuristic approach to understanding technology effects on credibility.</p>
+<p>Marco Dehnert and Paul A Mongeau, &quot;Persuasion in the age of artificial intelligence (AI): Theories and complications of AI-based persuasion,&quot; Human Communication Research 48, no. 3 (2022).</p>
+<p>Czarnek et al., &quot;Addressing climate change skepticism and inaction using human-AI dialogues.&quot;; Xu et al., &quot;Personalized dialogues with AI effectively address parents’ concerns about HPV vaccination.&quot;</p>
+<p>Alizée Morias and Dimitri Renmans, &quot;Conversational agents and equity in health care systems: a scoping review,&quot; Journal of HealtH equity 3, no. 1 (2026).</p>
+<p>Hackenburg et al., &quot;Comparing the persuasiveness of role-playing large language models and human experts on polarized US political issues.&quot;; Jennings, Dehnert, and Purintun, &quot;The Depolarizing Effect of AI Chatbots: Effects of Interactive News on Belief Perseverance and Information Seeking.&quot;</p>
+<p>Zhang and Gosline, &quot;Human favoritism, not AI aversion: People’s perceptions (and bias) toward generative AI, human experts, and human–GAI collaboration in persuasive content generation.&quot;</p>
+<p>Costello, Pennycook, and Rand, &quot;Durably reducing conspiracy beliefs through dialogues with AI.&quot;, Study 1</p>
+<p>Davy Tsz Kit Ng et al., &quot;Artificial intelligence (AI) literacy education in secondary schools: a review,&quot; Interactive Learning Environments 32, no. 10 (2024).</p>
+<p>Joseph J Avery, Patricia Sánchez Abril, and Alissa Del Riego, &quot;Attributing AI authorship: towards a system of icons for legal and ethical disclosure,&quot; Nw. J. Tech. &amp; Intell. Prop. 22 (2024).</p>
+<p>Jason T Peifer and Jared Meisinger, &quot;The value of explaining the process: How journalistic transparency and perceptions of news media importance can (sometimes) foster message credibility and engagement intentions,&quot; Journalism &amp; Mass Communication Quarterly 98, no. 3 (2021).</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
