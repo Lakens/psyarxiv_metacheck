@@ -221,10 +221,27 @@ def remove_keys(obj, found):
     # obj (a result: dictionaries, lists, text) with every key in its text
     # replaced by KEY_REMOVED, in the names of dictionary entries too;
     # `found` counts the keys removed, by pattern
-    whole = json.dumps(obj, ensure_ascii=False).lower()
-    # only the patterns with a keyword somewhere in obj, tried on each text
-    patterns = [p for p in key_patterns()
-                if not p["keywords"] or any(k in whole for k in p["keywords"])]
+    # only the patterns with a keyword somewhere in obj, tried on each text.
+    # The keywords are looked for text by text, not in obj written out as one
+    # JSON text: for a result with thousands of files that text, and its
+    # lowercase copy, did not fit in memory (PsyArXiv a7kdx_v9, 5,077 files,
+    # MemoryError on 17 December 2026)
+    all_patterns = key_patterns()
+    wanted = {k for p in all_patterns for k in p["keywords"]}
+    present = set()
+    stack = [obj]
+    while stack and present != wanted:
+        x = stack.pop()
+        if isinstance(x, str):
+            low = x.lower()
+            present.update(k for k in wanted - present if k in low)
+        elif isinstance(x, dict):
+            stack.extend(x.keys())
+            stack.extend(x.values())
+        elif isinstance(x, list):
+            stack.extend(x)
+    patterns = [p for p in all_patterns
+                if not p["keywords"] or any(k in present for k in p["keywords"])]
     if not patterns:
         return obj
 
