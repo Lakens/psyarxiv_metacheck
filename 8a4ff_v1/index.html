@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Memory Versus Generalization During Category
+Learning: An Extension of the Retrieving Effectively from Memory Model
+Author information</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Memory Versus Generalization During Category Learning: An Extension of the Retrieving Effectively from Memory Model">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/8a4ff_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/8a4ff_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Memory Versus Generalization During Category Learning: An Extension of the Retrieving Effectively from Memory Model">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Memory Versus Generalization During Category Learning: An Extension of
+the Retrieving Effectively from Memory Model Author information
+</p>
+<p class="meta">
+2026-12-17 · Metacheck 0.6.0.19 · DOI 10.1037/mac0000048
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to fix</span></span><span class="count improve zero"><b>0</b><span>to check</span></span><span class="count decide zero"><b>0</b><span>to decide by
+hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="info">For information <span class="n">(1)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag info">Info</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>We found 1 replication for 1 original you cited.</p>
+</div>
+</div>
+</div>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-1">Ethics Approval Check</a></p>
+</div>
+<div class="d">
+<p>No papers appeared to report data about people or animals that need
+an ethics statement.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-1">
+<summary>
+Ethics Approval Check
+</summary>
+<div class="fold">
+<p>The paper does not appear to report data about individual people or
+animals (we found: simulations; a statement that there are no data), so
+we do not expect an ethics statement.</p>
+<p>We based this on:</p>
+<blockquote>
+<p>No data were generated or analyzed during the current study.</p>
+</blockquote>
+</div>
+</details>
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 54 references with DOIs. No references with comments in
+PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 54 references with DOIs. No citations to articles in the
+RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 54 references with DOIs. We found 1 replication for 1
+original you cited.</p>
+<p>Check if you are aware of the replication studies, and cite them
+where appropriate.</p>
+<div class="dt-static-wrap"><table class="dt-static"><colgroup><col style="width:50%" /><col style="width:50%" /></colgroup><thead><tr><th>Reference</th><th>Replication</th></tr></thead><tbody><tr><td>Markant, D. B., &amp; Gureckis, T. M. (2014). Is it better to select or to receive? Learning via active and passive hypothesis testing. Journal of Experimental Psychology: General, 143, 94- 122. https://doi.org/10.1037/a0032108</td><td>Boyce, V., Mathur, M., &amp; Frank, M. C. (2023). Eleven years of student replication projects provide evidence on the correlates of replicability in psychology. Royal Society Open Science, 10(11). <a href="https://doi.org/10.1098/rsos.231240" target="_blank">doi:10.1098/rsos.231240</a></td></tr></tbody></table></div>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>If you want to extend the package to be able to download information
+from other preregistration sites, reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>The database can be manually updated with the
+<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>No data were generated or analyzed during the current study.</p>
+<h3>1. Introduction</h3>
+<p>Category learning is a fundamental cognitive capacity and as such plays a prominent role in various complex tasks like problem solving, judgment, decision making, and causal inference, as well as in education and instruction (Corral &amp; Kurtz, 2026; Goldwater &amp; Schalk, 2016; Murphy &amp; Medin, 1985; Nosofsky &amp; McDaniel, 2019). Although there has been extensive research on category learning, the learning strategies that best aid concept acquisition largely remain an open question. Two common approaches that have been examined and which correspond to basic learning strategies that occur in the real world are learning through (a) classification and through (b) observation. To demonstrate these two approaches, consider a child at an animal sanctuary. In one scenario, the child observes various animals while their parent provides names for each, representing observational learning. In the other scenario, the child actively points out animals, names them, and receives feedback from their parent, which falls under classification learning. In either case (i.e., classification or observation), the child can learn to distinguish among a given set of categories (e.g., furry mammals, slithering reptiles, soaring birds).</p>
+<p>In the laboratory, classification learning typically involves presenting the subject a stimulus and asking them to make a classification judgment. After responding, the subject is presented corrective feedback, wherein they are shown whether their response was correct along with the correct answer. In contrast, for observation learning, a stimulus is presented with the corresponding category label, and the subject is asked to carefully study the stimulus.</p>
+<p>One important question to consider is whether concept learning differs based on learning that occurs through classification versus observation. On the one hand, both learning strategies provide learners with identical information about the to-be-learned concept(s), and thus it is reasonable to expect that both would be equally effective. On the other hand, contrasting predictions can be derived from different theoretical frameworks about which learning mode should produce superior concept learning. First, we note that classification allows learning through error signaling, wherein corrective feedback enables participants to update and correct an incorrect response; error signaling has been noted as a critical learning mechanism (Holroyd &amp; Coles, 2002; Kruschke, 1992; Nosofsky, 1986; Rescola &amp; Wagner, 1972; Schultz et al., 1997; Sinclair et al., 2021; Sutton &amp; Barto, 1981). Critically, the opportunity to learn through error signaling is not directly afforded to learners who engage in observation, as they are not required to make explicit classification judgments. Furthermore, because classification requires making category judgments, it might encourage greater amounts of hypothesis generation and testing than observation learning. These properties are notable, because both hypothesis generation and hypothesis testing can improve concept acquisition by increasing engagement and attention (Chechile &amp; Soraci, 1999; Hunt, 1965; Johnson &amp; Krems, 2001; Klahr &amp; Dunbar, 1988; Markant, 2019; Markant &amp; Gureckis, 2014; Schober &amp; Clark, 1989; Steyvers et al., 2003). Recent work has also noted that classification learning seems to invoke principles of retrieval practice (Corral &amp; Carpenter, 2024; Lee &amp; Ahn, 2018; Yang &amp; Shanks, 2018), as learners must store and retrieve a given hypothesis on each trial, which might improve their memory of said hypotheses. Given that retrieval practice typically leads to better learning and memory than more passive learning approaches, such as studying (Carpenter, 2009 (Carpenter, , 2011;; Chang et al., 2024; Chang et al., 2025; Corral &amp; Carpenter, 2025), when learners discover the correct hypothesis for a to-be-learned category, those who engage in classification might better retrieve this hypothesis than learners who engage in observation. Taken together, this work leads to the prediction that classification should lead to better concept learning than observation.</p>
+<p>In contrast, the opposite prediction can be derived from cognitive load theory, which holds that learning can be impaired if a task places too much load on working memory (Sweller, 1988). With regard to classification and observation learning, it is important to note that the former might divide attention and place a greater load on working memory than the latter. To elaborate, on any given classification trial, because learners do not know the category of the stimulus, they might have to consider and test hypotheses from each of the to-be-learned categories. Once these participants receive feedback, they might also have to track which hypotheses lead to a correct prediction and may then have to update each of the hypotheses that they were considering. During this process, classification learners must also presumably retrieve and hold such hypotheses in working memory and must remember their response for that trial.</p>
+<p>For learners who engage in observation, however, because each stimulus is labeled, on each trial they only need to consider and update hypotheses for the corresponding category (Corral &amp; Carpenter, 2024). Additionally, unlike for classification, observation does not require learners to remember their response for a given trial (since they are not asked to make classification judgments).</p>
+<p>To summarize, we have outlined three predictions about learning through classification versus observation: (a) both learning strategies are equally effective, (b) classification leads to better learning, and (c) observation leads to better learning.</p>
+<p>Interestingly, the research on this topic has produced mixed results, which have provided support for all three of these predictions. Specifically, some studies have demonstrated an advantage of classification learning over observation learning (e.g., Ashby et al., 2002; Chang et al., 2025; Edmunds et al., 2015; Jacoby et al., 2010; Markant &amp; Gureckis, 2014; Steininger et al., 2022; Yang &amp; Shanks, 2018), whereas other studies did not find a reliable difference between the two (Corral &amp; Carpenter, 2024; Lee &amp; Ahn, 2018; Levering &amp; Kurtz, 2015; Patterson &amp; Kurtz, 2020, Experiment 1). Furthermore, Patterson and Kurtz (2020) found an overall advantage of observation learning over classification learning when training included paired comparisonspairs from the same category or different categories (for similar findings, also see Perri et al., 2025; Perri et al., 2026b; Sarakpo et al., 2026).</p>
+<p>Although these findings are somewhat inconclusive, they do suggest that the learning mode that is most effective varies as a function of various other factors. However, pinpointing these factors is challenging, because contrasting findings have been observed across numerous overlapping contexts. For instance, one set of experiments showed that when learning to distinguish among paintings from different artists, classification led to better learning than observation (Yang &amp; Shanks, 2018), but another set of experiments using paintings from a different set of artists failed to replicate a classification advantage (Lee &amp; Ahn, 2018). Similarly, other studies have reported a classification advantage with artificial, featural categories (Ashby et al., 2002; Chang et al., 2024), whereas other studies have either found no differences in feature learning between classification and observation (Perri et al., 2026a) or have found suggestive evidence of an observation advantage (Levering &amp; Kurtz, 2015; Perri et al., 2026b). Critically, these inconsistencies apply to a broad range of other contexts, including relational categories (Perri et al., 2026b; Patterson &amp; Kurtz, 2020), natural categories (Jacoby et al., 2010; Perri et al., 2025; Perri et al., 2026b; Sarakpo et al., 2026) and educationally relevant concepts (Corral &amp; Carpenter, 2024; Steininger et al., 2022). These inconsistencies thus underscore the critical need to systematically investigate the factors that impact the learning advantage that arises from classification and observation.</p>
+<p>One approach to examining this question is to conduct a series of experiments that systematically investigate a multitude of factors that might interact with learning mode. Through trial and error, this approach might enable the discovery of some of the factors that interact with the benefits of classification and observation learning. It is important to note, however, that many of the extant studies on classification and observation learning vary across many factors (e.g., single-item trials vs. two-item trials, featural vs. relational categories, artificial vs. natural categories, complexity of materials, complexity of procedures). Attempting to carefully test whether these factors interact with learning mode might thus be a cumbersome and protracted process, which could still fail to yield consistent findings.</p>
+<p>One alternative is to take a more directed approach by leveraging computational modeling to generate a priori predictions about some of the instances in which the benefits of classification and observation vary. Critically, these predictions can then be used to guide future behavioral experiments. This approach is viable because computational models are designed to describe and test hypothesized learning processes and can do so at a level of precision and specificity that is not typically achieved through behavioral experiments alone (Lewandowsky &amp; Farrell, 2011). To this end, numerous models have focused on learning through classification (e.g., Ashby &amp; Townsend, 1986; Corral &amp; Jones, 2012; 2014; Kruschke, 1992; Kurtz, 2007; Love et al., 2004; Minda &amp; Smith, 2001; Nosofsky, 1986; Reed, 1972; Smith &amp; Minda, 1998), yet these approaches have not explicitly addressed the mixed empirical findings regarding when classification learning is advantageous relative to observation learning, and vice versa. In particular, previous work has not derived explicit, formal predictions about the conditions under which one learning mode should outperform the other nor has it considered the implications of an observation advantage for extant theories of category learning.</p>
+<p>In this paper, we aim to bridge this gap by extending one particularly long-standing and successful model of recognition memory, the Retrieving Effectively from Memory (REM) model (Shiffrin &amp; Steyvers, 1997), to category learning, with a specific focus on how learning occurs through observation and classification. Our overarching goal is to use this extension to derive formal predictions about the conditions under which classification or observation learning should yield performance advantages.</p>
+<p>REM is a core computational model of recognition memory that has been applied across a wide range of recognition and memory-based tasks (e.g., Aytaç et al., 2024; Criss et al., 2011; Criss &amp; Shiffrin, 2005; Diller et al., 2001; Malmberg et al., 2004; Malmberg &amp; Shiffrin, 2005; Schooler et al., 2001). This breadth of application reflects, in part, its explicit characterization of how recognition judgments are computed and how study and retrieval events modify stored representations. These properties make REM particularly well suited for examining how different learning modes-such as classification and observation-shape memory representations and, consequently, subsequent performance. We detail these characterizations below.</p>
+<p>In REM, recognition decisions are based on evidence generated by comparing a memory probe to a set of incomplete and imperfect traces stored in episodic memory. For example, visiting an animal sanctuary creates multidimensional memory traces, each representing a different animal. However, the child may not remember seeing every animal or every detailsuch as what sound the peacock made. REM assumes that the system follows a rational, Bayesian decision process in which the child&#x27;s noisy memories from the initial visit are compared to the features of the animal the child is currently attempting to recognize. A match between the probe and a memory trace increases the overall evidence for recognition, whereas mismatching features decrease it. These comparisons jointly give rise to a sense of familiarity. This process is known as the global matching process, in which a probe is matched against all stored memory traces within a given context. If this familiarity is sufficiently strong, the child recognizes the animal.</p>
+<p>The strength of familiarity depends on the amount of information available in each memory trace. This point brings us to REM&#x27;s second formal mechanism, which proposes that additional opportunities for learning (e.g., longer study time, repetition, testing) may result in a more complete and accurate representation of events in memory. For example, visiting the animal sanctuary again updates the child&#x27;s memory of the sounds animals make by filling in previously missing information. This process, in turn, increases the self-match of that memory to itself and decreases its similarity to other items (Aytaç et al., 2024; Kılıç et al., 2017; Shiffrin &amp; Steyvers, 1997). According to REM, this updating of memory traces gives rise to differentiation (i.e., differentiating one memory from another). These mechanisms provide a principled basis for examining how different learning modes may differentially shape stored memory traces and, consequently, give rise to distinct performance advantages under classification and observation.</p>
+<p>The aims of the present work are threefold: (a) to extend the REM model to the domain of category learning and knowledge generalization, (b) to formalize how learning unfolds under observation and classification within this framework, and (c) to derive predictions about the conditions under which each learning mode should yield performance advantageous. Following a review of REM, we describe its adaptation to a categorization task, with particular emphasis on how category learning unfolds under observation versus classification. We then report model simulations and examine their implications for understanding when each learning mode may be optimal.</p>
+<h3>1.1. Retrieving Effectively from Memory</h3>
+<p>REM describes episodic memory through memory traces representing our life experiences. These traces are represented as vectors, with each element corresponding to a unique feature. Take, for instance, going to an animal sanctuary. In this case, each animal is stored as an individual vector, representing its characteristics (e.g., the parrot as a bird, with vibrant and colorful feathers, its ability to mimic sounds). In REM, it is assumed that each vector consists of twenty feature values, and each feature value v is a positive integer randomly sampled from a geometric distribution with a parameter g:</p>
+<p>When a memory trace is formed, each feature is assumed to be stored with the probability parameter u. Elements of the vector corresponding to non-stored features are assigned a value of zero. Additionally, the accuracy of this storage is governed by the probability c. In cases where this accuracy is not maintained, which is anticipated to occur with the complementary probability of 1-c, a random value is stored instead (this random value is sampled from the same geometric distribution from which v is sampled). For example, the feature representing the class of the parrot may either not be stored in memory at all or might be incorrectly stored as, for example, &quot;mammal&quot;. Overall, these processes are expected to create memory traces comprising correct, incorrect, and absent features, reflecting the inherent incompleteness and susceptibility to errors in human memory.</p>
+<p>In REM, the retrieval process relies on a global matching process, wherein a probe item is compared with the existing memory traces. This comparison process assesses the extent to which the features in the probe align with or differ from those present in each trace among a total of N traces. For a probe item j: with v indexing feature values in an ith episodic trace.</p>
+<p>To remind the reader, c corresponds to the probability that a feature is correctly stored. The g parameter controls the geometric distribution from which feature values are sampled. Smaller g values produce wider distributions, which increases the probability of larger feature values. In contrast, larger g values lead to distributions with smaller feature values that are more common. The g parameter thus controls the diagnosticity of features in memory, as less common feature values offer stronger evidence when they match an item in memory than do feature values that are more common. The first term in Eq. 2, (1-𝑐) $ ! , penalizes features that do not match, whereas the product of likelihood ratios for features that do match accumulates evidence from these matches. The number of non-zero features that mismatch is nq, whereas the number of non-zero features that match is nm. Features that do not contain information (i.e., features with a value of zero) are not considered. That is, while incorrectly stored features decrease the similarity of the trace to its probe, absent features do not impact this similarity. These matches are averaged across traces, which yields an odds ratio Φ:</p>
+<p>This ratio captures the relative support that the probe item was previously encountered.</p>
+<p>When the odds ratio is higher than the decision criterion (typically set to 1), the item is endorsed as &quot;old&quot;. Conversely, if the odds ratio is lower than the criterion, the probe item is not endorsed (i.e., it is judged to be &quot;new&quot;).</p>
+<p>In the following section, we describe the Retrieving Effectively from Memory model extended to categorization (REM-C).</p>
+<h3>1.2. REM-C: A Model of Categorization</h3>
+<p>For REM to describe categorization, we first need to establish how categories are represented in memory. We begin by assuming that unique characteristics of categories are represented by shared features common to all items belonging to that category. Take, for example, parrots, owls, and pigeons, which all fall under the category of birds and share features such as wings and feathers. In the proposed model, each exemplar of the bird category (e.g., parrot, owl, pigeon) is represented as an individual vector that shares common features (e.g., having wings and feathers) with all other exemplars. In this case, these common features are assigned the same integer value, standing in the same position for all exemplars (see Schooler et al., 2001, for the implementation of a similar idea to manipulate similarity between items). Illustration of the Retrieving Effectively from Memory -Categorization Model Note. The figure illustrates a toy example with two categories (e.g., birds and mammals) and their exemplars. Items in the same category list share a common feature representing the characteristics of that category. Studying via either task-classification or observation-results in the creation of multiple lists composed of memory traces representing category-specific exemplars.</p>
+<p>During the test, a probe (in this example, an old item parrot) is compared to the memory traces from each category list separately. Whichever category list provides the highest similarity is then selected by the model. The model&#x27;s operation during the study phase is partially dependent on the task at hand, such as whether it involves observation or classification learning. Therefore, we will first begin by describing the learning process during the observation learning task and then move on to the classification learning task.</p>
+<p>In the case of observation learning, where the item&#x27;s category label is provided during its presentation, a memory trace representing the presented item is stored in the corresponding category list. This storage is imperfect and incomplete, as discussed earlier, due to the probabilities of u and c that are applied. The task results in the creation of multiple lists, one list for each category, each consisting of item-memory traces of category-specific exemplars (see Figure 1). In the present model, these category lists are treated as distinct. Prior work with REM, however, has represented lists using partially overlapping context representations (e.g., Shiffrin &amp; Steyvers, 1997; see also Criss &amp; Shiffrin, 2005), which can introduce ambiguity in how items are associated with lists. 1 It is important to note that in the observation learning task, items are always associated with the correct category, marking a notable distinction from the classification learning task.</p>
+<p>We now turn our focus to classification learning, where participants are initially presented with an item and asked to make a category judgment during the training phase. After making a classification judgment, participants receive feedback indicating the item&#x27;s correct category before proceeding to the next item. In order to model the classification learning task, we assume that the initial decision about the item&#x27;s category in the study is made by comparing the 1 The lists representing categories could alternatively be appended as vectors to item representations. During category judgments, the model could implement a two-step retrieval process (e.g., REM.4; Shiffrin &amp; Steyvers, 1997, pp. 155-156), in which exemplars are first activated based on the similarity of their category vectors to reinstated category information. However, lists represented with partially overlapping context representations can give rise to source confusions in which items are activated from incorrect lists. Such context-based confusions would introduce a more general source of noise that is not specific to either observation or classification learning, nor should it vary differentially between these learning modes. As a result, although overall performance may be reduced, it should not affect the qualitative differences between learning modes.</p>
+<p>item with the existing exemplars studied thus far from each category. The model then returns the category with the highest similarity as an answer (i.e., the model&#x27;s classification judgment).</p>
+<p>The critical question concerns what changes occur in memory following the classification decision. We consider two theoretically motivated encoding mechanisms, each of which leads to distinct predictions about when classification learning should confer an advantage.</p>
+<p>One approach, and perhaps the most intuitive, to modeling the classification task is to have two learning opportunities: (a) after the initial category judgment and (b) after feedback. In this case, the item is first stored with the category that corresponds to the classification judgment.</p>
+<p>Then, upon receiving feedback, if the category judgment was correct, the just-stored memory trace is updated. This updating occurs by replacing the trace&#x27;s empty features with integers through a probabilistic process, involving encoding parameters u and c (therefore, some features might remain unchanged). The eventual outcome is expected to be a more complete and accurate representation of the item in memory. This process, as previously discussed, is referred to as differentiation (see Aytaç et al., 2024; Kılıç et al., 2017; 2021; Shiffrin &amp; Steyvers, 1997). In contrast, if the initial judgment was incorrect, the item is additionally associated with the correct category corresponding to the corrective feedback. Consequently, the item becomes associated with two categories: one reflecting the initial (incorrect) judgment and the other reflecting the correct category.</p>
+<p>Critically, however, despite the well-known benefits of differentiation, this approach is expected to negatively impact performance on subsequent category judgments in cases where participants are more likely to make errors, as incorrect judgments can result in the erroneous storage of items in the wrong category list. We further elaborate on this point in the Model Simulations section of the paper.</p>
+<p>An alternative approach also assumes two learning opportunities but incorporates feedback gating: feedback prevents the erroneous association of an exemplar with the incorrect category following an incorrect judgment. In this case, an initial incorrect category judgment does not influence memory. Instead, encoding and updating occur only when the category judgment aligns with subsequent feedback. Thus, memory traces are encoded after feedback and strengthened only when the classification response is confirmed as correct.</p>
+<p>This approach has been examined in recent work by Kılıç et al. (2021), which found that including feedback during testing reduced interference from the tested items. Interpreting this finding within the REM framework, Kılıç et al. (2021) suggested that feedback might decrease the tendency for erroneous modifications to memory, such as incorrect updating of memory traces after a false judgment. Their model-fitting results suggest that after feedback is provided, people store the item as a new memory trace, rather than making modifications to existing knowledge (i.e., memory traces) that are based on a false &quot;old&quot; judgment. Therefore, this second approach, which we propose here to model a classification learning task, aligns with and extends recent findings. 2We explore both of these approaches in the following sections, where we report model simulations and their predictions.</p>
+<h3>2. Model Simulations</h3>
+<p>We report model simulations below to evaluate the consequences of the representational, encoding, and category judgment assumptions that define the REM-C framework. Specifically, we examine whether this extension of REM can account for core aspects of category learning and knowledge generalization, and whether the interaction of these assumptions generates systematic differences between observation and classification training that might offer insight into the inconsistencies in the literature regarding the benefits of classification versus observation.</p>
+<p>In this set of simulations, we created two different category list items from two nonoverlapping prototypes that contained twenty features each (l = 20). Items that are in the same category shared one common feature with each other, which represents the main characteristic of that category (l s = 1). The shared feature among items in the same category resulted in a 5% overlap. We opted to use this value based on prior literature using the REM model to manipulate similarity, as it seems to provide a suitable level for controlling similarity among category items (e.g., Criss, 2006; Schooler et al., 2001). However, later in the paper, we also examine the model&#x27;s predictions across different l s values. These features representing the items, including the characteristics of categories, were randomly sampled from a geometric distribution with the parameter g, as described in Eq. 1.</p>
+<h3>2.1. Study Phase</h3>
+<p>We simulated the study phase, where participants study exemplars from each category through either mere observation or classification followed by feedback. In each simulation, the study phase contained 50 items from each category, for a total of 100 items. Each item was presented only once in a randomized order. For the purposes of these simulations, we randomly sampled values for the storage parameter u and the storage-accuracy parameter c from uniform distributions (see Table 1). In the case of the observation learning task, this simulation generated two category lists containing incomplete and error-prone memory traces of their exemplars. In the classification learning task, each item presentation initiated the category judgment process, as the task necessitates making a category judgment before revealing the item&#x27;s category. Specifically, each item presentation commenced an evaluation of the item&#x27;s category (i.e., whether it is a member of category A or B) by comparing its features with those of the items encountered thus far (see Eqs. 2-3); on the first trial, the model randomly selects one of the categories, since the model does not yet have a representation of the category exemplars. We now turn to the model simulations for each classification approach described earlier.</p>
+<h3>2.1.1. Classification Learning with Double Storage</h3>
+<p>In classification learning, there are two potential opportunities for storage: (1) after a classification judgment and (2) after subsequent feedback. Under the first classification approach, each feature was first stored with probability u (and correctly copied with probability c) into a memory trace associated with the initial category judgment. After feedback, if the judgment was correct, the existing trace was updated. If the judgment was incorrect, an additional trace was stored in the correct category list. This updating/additional storage occurred according to the same parameters (u and c). By assigning identical parameter values to both the judgment and feedback phases, the model assumes that learning operates equivalently following judgment and feedback.</p>
+<p>A consequence of this two-storage approach is the introduction of additional noise when the initial category judgment does not align with feedback. In such cases, traces representing the same item are stored in both category lists, resulting in duplicate representations in conflicting categories. This redundancy is expected to impair learning performance.</p>
+<h3>2.1.2. Classification Learning with Feedback-Gated Storage</h3>
+<p>Because classification learning includes an explicit category judgment prior to feedback, feedback may operate on a representation that has already been shaped by the learner&#x27;s decision.</p>
+<p>In contrast, in observation learning, category information is presented without a preceding judgment, and no such pre-feedback representation is assumed to be formed. Consequently, the computational role of feedback could differ across the two learning modes, motivating an alternative implementation within the model.</p>
+<p>Accordingly, we implemented a feedback-gated storage mechanism that prevents the erroneous encoding of exemplars into incorrect category lists (for a precursor implementation in item-recognition memory, see Kılıç et al., 2021). In this version, storage following the initial category judgment benefits learning only when that judgment is correct. When feedback confirms the preceding judgment, the trace encoded after the category judgment is updated with probabilities u and c. However, when the initial judgment is incorrect, no trace is retained in the erroneously selected category list; instead, the item is encoded only once, following feedback, in the correct category list. Thus, this model preserves the updating mechanism of the doublestorage version when judgment and feedback align, while eliminating the additional noise that would otherwise arise from duplicate traces in conflicting category lists.foot_1</p>
+<h3>2.2. Test Phase</h3>
+<p>We conducted simulations of the test phase, which reflects the phase during which participants make category judgments on previously studied items as well as new items. In a comparable manner, our simulations included a test list comprising all previously studied items alongside an equal number of new items. Specifically, the test list contained 100 old items, allowing a direct evaluation of memory for those items, and 100 new items, facilitating an assessment of the generalization and transfer of that memory to novel cases. These new items were generated using the same logic as the old items; that is, within-category items share a single identical feature that represents the defining characteristic of their category. For each item presented in the test, the model compared the features in the probe with those in the item traces from each category separately (see Eq. 2). Subsequently, these matches were averaged across traces separately for each category, resulting in two distinct odds ratios (see Eq. 3). The odds ratios from each category were then compared, and the category with the highest odds ratio was returned as the answer by the model, indicating the item&#x27;s category (see Figure 1).</p>
+<p>Given that the model presented here was originally designed for recognition memory, we also aimed to evaluate its performance in item recognition to ensure it still accurately distinguishes between target and foil items. This evaluation is crucial, as our goal is to extend the model to a different task and develop a unified framework without compromising its original capabilities. To achieve this goal, the model compared the probe item against all stored memory traces and calculated the average likelihood ratio (i.e., odds ratio), which was then assessed against a criterion value (Eqs. 2 and 3). It is important to emphasize that this approach follows the original model&#x27;s framework, allowing us to verify whether the model&#x27;s item recognition capabilities remain intact.</p>
+<p>To assess whether the relative performance of the three models reflects structural properties of the model rather than particular parameter settings, we conducted a broad parameter-space exploration. For each model variant, we ran 250 simulations using parameter values randomly sampled from wide ranges. The parameters 𝑢, 𝑐, and 𝑔 were drawn from uniform distributions, whereas the decision criterion was sampled from a log-normal distribution to reflect its strictly positive scale. Each simulation comprised 1,000 synthetic participants, and model predictions were averaged across participants within each parameter draw.</p>
+<h3>3. Model Predictions</h3>
+<p>We first consider the model&#x27;s performance in categorization. Across the sampled parameter space, category judgment accuracy ranged from near-chance levels to high performance, with higher accuracy generally predicted for studied than transfer items (e.g., Chang et al., 2025; Jacoby et al., 2010; Patterson &amp; Kurtz, 2020; Sarakpo et al., 2025). These findings indicate that the extension of REM to classification judgments and knowledge generalization preserves expected empirical patterns, lending support to its applicability beyond recognition memory.</p>
+<p>All three models produced above-chance category judgment performance. For studied items, median accuracy was .87 for the observation model, .72 for the double-storage classification model, and .89 for the feedback-gated classification model. For transfer items, median accuracy was .71, .61, and .72, respectively. In each case, performance was higher for studied than transfer items, demonstrating that the extended model supports coherent generalization behavior across parameter configurations.</p>
+<p>Having established that the model produces reasonable overall categorization performance, we now turn to our next question of how the different learning modes shape category judgment outcomes. To ensure a fair comparison, all model variants were evaluated using the same set of parameter values, such that differences reflect mechanistic changes rather than differences in parameter values.</p>
+<p>Across 250 parameter draws, the observation learning model outperformed the classification learning model with double storage in 99.2% of simulations for category judgment accuracy on studied items (median Δ = .14) and for transfer items (median Δ = .10). The rare cases in which observation did not exceed double-storage classification occurred only when overall accuracy was near floor (.5) (see the top panels of Figure 2).</p>
+<p>Similarly, the classification model with feedback-gated storage outperformed the classification model with double storage in 99.2% of simulations for category accuracy of studied items (median Δ = .15) and of transfer items (median Δ = .11). Again, the rare cases were limited to parameter combinations producing near-floor accuracy (see the middle panels of Figure 2).</p>
+<p>Finally, the feedback-gated classification model showed a modest advantage over the observation model in 94% of simulations for category judgment accuracy of studied items (median Δ = .02) and in 88% of simulations for category judgment of transfer items (median Δ = .01; see the bottom panels of Figure 2).</p>
+<p>Across the sampled parameter space, a consistent ordering emerged: the classification model with double storage performed worst, the observation model performed better, and the classification model with feedback-gated storage performed best, although only slightly. This hierarchical pattern indicates that the predicted differences do not depend on fine-tuned parameter settings, but instead reflect structural consequences of the underlying storage architecture. Differences in Category Judgment Accuracy across Models Note. Differences in category judgment accuracy (Δ Accuracy) between models for old and transfer items across the sampled parameter space. Each panel shows the distribution of accuracy differences computed from 250 parameter draws, with predictions averaged across 1,000 simulated participants per draw. Positive values indicate higher accuracy for the first model listed in the panel subtitle. Dashed vertical lines represent the median differences.</p>
+<p>We next examined recognition performance to ensure that the storage manipulations underlying the models did not produce unintended distortions in memory. Across the sampled parameter space, recognition behaved as expected under REM-C: hit rates substantially exceeded false alarm rates, with median hit rates ranging from .83 to .87 and median false alarm rates ranging from .16 to .21 across models.</p>
+<p>Differences in hit rates and false alarm rates were generally centered around zero (see Figure 3). Double-storage classification tended to produce slightly higher hit rates accompanied by slightly elevated false alarm rates, consistent with increased trace accumulation (see also Ensor et al., 2021). In contrast, feedback-gated storage modestly reduced false alarms while maintaining comparable hit rates. Differences in Recognition Memory across Models KNOWLEDGE GENERALIZATION AND CATEGORY LEARNING 21 Note. Differences in recognition performance between model variants. Panels show Δ hit rates (left column) and Δ false alarm rates (middle column) and Δ d′ (right column) computed across 250 parameter draws, with predictions averaged over 1,000 simulated participants per draw.</p>
+<p>Positive values indicate higher rates for the first model named in each panel. Dashed vertical lines represent the median differences.</p>
+<p>To summarize recognition sensitivity, we computed d′ for each simulation. All three models produced positive sensitivity across parameter configurations (median d′ = .47 for observation, .54 for double storage, and .67 for feedback-gated classification). The double storage classification model yielded higher d′ than the observation model, despite producing lower category judgment accuracy. Similarly, the feedback-gated storage classification model showed greater recognition sensitivity than the observation model (see Table 2). To provide a concrete illustration of the mechanisms underlying these effects, we next present a representative simulation from the sampled parameter space.</p>
+<h3>3.1. Representative Example</h3>
+<p>For illustration, we selected a representative parameter draw where category-judgment and recognition accuracy was closest to the median values observed across the full parameter space.</p>
+<p>In the case of observation learning, the model&#x27;s accuracy in category judgments is 86% for studied items and 68% for transfer items.</p>
+<p>Furthermore, the model identifies 64% of old items and 32% of new items as old (d′ = .8; see Figure 4). These predictions closely align with Yüksel Illustration of the Model Predictions on Categorization and Item Recognition Note. The figure illustrates the predictions of REM-C for category judgment accuracy (left panel) and item recognition (right panel) as a function of learning mode. Classification learning is implemented in two ways: (a) double-storage classification, in which exemplars are stored both after the initial category judgment and after feedback; and (b) feedback-gated classification, in which feedback prevents an erroneous storage. Solid bars represent performance for studied Looking at the model&#x27;s predictions for the classification learning task involving double storage attempts, the model predicts 71% accuracy for old items and 60% accuracy for new items (see Figure 4). As noted previously, we expected this model to yield lower performance on the test compared to observation learning because incorrect category judgments committed in the classification learning task result in erroneous encoding of these items in the wrong category lists. However, the double-storage model demonstrated slightly higher hit rates (70%) in the item recognition task compared to the observation learning model, while the false alarm rate remained comparable at 34% to the observation learning model (d′ = .92; see Figure 4).</p>
+<p>Finally, looking at the classification model with feedback-gated storage, which allows for double storage but also prevents erroneous storage of exemplars in the wrong category, the category accuracy for studied items is 88% and 70% for new items (see Figure 4), slightly surpassing the model&#x27;s performance under observation learning. Furthermore, the hit rate is 67%, while the false alarm rates dropped to 28%, yielding the highest item recognition performance achieved thus far (d′ = 1.03). Notably, these results are consistent with findings from previous work, which have shown benefits of classification over observation in both categorization and item recognition (e.g., Jacoby et al., 2010).</p>
+<p>In the next two sections, we explore whether categorization outcomes change when varying shared features within-and between-category items.</p>
+<h3>3.1.1. Varying Shared Features Within Category Items</h3>
+<p>For completeness, we also ran simulations in which items from the same category shared more than one common feature to examine whether and how increasing similarity among exemplars within a category influences the model&#x27;s predictions. Specifically, within-category items shared more than 5% of their features; we examined within-category similarity at the following levels: (a) 10%, (b) 15%, (c) 20%, and (d) 25%. It is important to note that shared features manipulated here refer to the diagnostic features that define the to-be-learned categories (e.g., feathers and wings), rather than to irrelevant features that may coincidentally match across items (e.g., color). Model Predictions as a Function of the Number of Shared Diagnostic Features Note. The figure illustrates the predictions of the models on category-judgment accuracy as a function of the number of shared diagnostic features in items from the same category. The parameters used in the simulations were as follows: l = 20, g = 0.475, u = 0.601, and c = 0.436.</p>
+<p>As shown in Figure 5, increasing within-category similarity improves categorization accuracy for both studied items and transfer items, regardless of the learning task. However, the relative pattern of category judgment accuracy across learning tasks predicted by the model remains unchanged.</p>
+<h3>3.1.2. Varying Shared Features Between Categories</h3>
+<p>Next, we varied the number of overlapping features shared by items from different categories. These overlapping features are diagnostic for defining each category but are not sufficient to differentiate between the two categories being learned. For example, being warmblooded is a characteristic of birds that distinguishes them from other animal classes, such as reptiles. However, this feature alone does not differentiate birds from mammals, because mammals are also warm-blooded. Increasing the number of such overlapping features therefore increases the confusability between the two categories. Model Predictions as a Function of the Number Shared Features between Categories Note. The figure illustrates the predictions of the model on category-judgment accuracy as a function of the number of shared features in items from different categories. The parameters used in the simulations were as follows: l = 20, l s = 5, g = 0.475, u = 0.601, and c = 0.436.</p>
+<p>As shown in Figure 6, category-judgment accuracy decreases for both old and new items as the similarity between the categories increases. This occurs because increasing overlap makes the categories more confusable. For new items in particular, accuracy approaches to chance level when diagnostic features fully overlap, leaving no information that distinguish the two categories. However, the relative pattern of category judgment accuracy across learning tasks predicted by the model remains unchanged.</p>
+<p>Taken together, these simulations suggest that the relative learning benefits of observation and classification depend on how feedback influences memory updating. When feedback effectively prevents erroneous encoding and supports accurate updating of memory traces, classification tends to yield a slight advantage over observation. In contrast, when learners are less likely to update their memory based on feedback, observation learning tends to produce better outcomes than classification. Importantly, in these simulations, we constrained the encoding parameters governing feature storage (u) to be equal during category judgment and feedback in classification learning in order to isolate the effect of the feedback mechanism. In the next section, we relax this constraint to allow for the possibility that active classification and error signaling may increase learners&#x27; attention to feedback and thus enhance learning from feedback relative to initial judgments.</p>
+<h3>3.1.3. Varying Learning Rates</h3>
+<p>Figure 7 illustrates how category judgment accuracy varies as a function of the encoding parameters governing learning after category judgment (u cj ) and feedback (u fb ) across the two classification models. In the double-storage model, decreasing u cj leads to an increase in performance, particularly for studied items, because weaker encoding following initial judgments reduces the influence of erroneous associations between exemplars and incorrect categories on category judgments (top left panel of Figure 7). Similarly, although increasing u fb improves performance, this improvement is insufficient to overcome the cost of erroneous encoding, and classification does not surpass observation learning (bottom left panel of Figure 7). In contrast, in the feedback-gated model, changes in u cj have little impact on performance, with only slight improvements as u cj increases, because incorrect initial judgments do not result in storage. Instead, learning is driven primarily by u fb , with higher values leading to systematic improvements, particularly in studied-item accuracy (see the right panel of Figure 7).</p>
+<p>While distinct in mechanisms, the double-storage and feedback-gated models can produce partially overlapping predictions. For example, reducing the effectiveness of feedbackbased learning (e.g., lowering u fb ) in the feedback-gated model can lead to poorer performance, approaching patterns observed under double storage. 4 The feedback-gated model, however, does not permit erroneous encoding following incorrect judgments, and so does not fully reproduce the performance costs associated with double storage. Importantly, these models should not be viewed as mutually exclusive-rather, they can be understood as capturing different aspects of how learners use feedback. In particular, feedback itself may operate probabilistically, rather than as a strictly all-or-none gating process. We return to this possibility in the Discussion.</p>
+<p>Taken together, improvements in classification performance appear to depend on (i) whether feedback supports updating of existing knowledge, (ii) whether it prevents erroneous encoding, and (iii) how well individuals learn from feedback. In the next section, we evaluate these models against empirical data.</p>
+<h3>4. Model Evaluation Against Representative Empirical Findings</h3>
+<p>In this section, we evaluate the model&#x27;s predictions against data from three studies that report differing advantages of observation and classification. Specifically, we fit REM-C to data from Perri et al. (2025), which shows an observation advantage, Corral and Carpenter (2024), which shows no advantage for either observation or classification, and Edmunds et al. (2015), which shows a classification advantage.</p>
+<p>Rather than pursuing precise quantitative fits to individual participant data, we adopt an approach consistent with prior work using REM. REM is not typically evaluated through quantitative fitting to individual participant data; instead, it is often assessed qualitatively, with modelers manually exploring the parameter space to gain insight into cognitive processes instantiated by the model (but see Starns et al., 2010; see also Navarro, 2019; Shiffrin &amp; Nobel, 1997, for further discussion). Accordingly, we evaluate the model primarily at a qualitative level by examining its behavior across a range of parameter values, with the goal of assessing its predictions rather than obtaining precise quantitative fits to individual participants.</p>
+<h3>4.1. Observation Advantage: Perri et al. (2025)</h3>
+<p>Perri et al. ( 2025) conducted a study comparing the benefits of observation versus classification learning for concept learning using natural rock categories. These are naturalistic rich stimuli that consist of eight category-relevant feature dimensions.</p>
+<p>Participants in the observation condition were presented with exemplars along with its category label and were asked to study each exemplar carefully. In the classification condition, participants were required to classify each exemplar and then they received corrective feedback.</p>
+<p>Although Perri et al. (2025) also included conditions in which exemplar pairs were presented from the same (match) or different (mismatch) categories, we restrict our analysis to single-item trials, as these most closely align with our model simulations (and with typical category learning paradigms).</p>
+<p>Concept learning was assessed using an endorsement task administered every fifth trial during training and again at the end of training. In this task, participants were shown an exemplar paired with a category label and judged whether the label correctly identified the exemplar. After 140 training trials (Experiment 2), participants completed a final endorsement test involving two randomly selected training exemplars and two novel exemplars from each category (eight trials total). Perri et al. (2025) reported a reliable observation advantage during the embedded endorsement task and a marginal advantage on the final test, with participants in the observation condition outperforming those in the classification condition (Experiment 2; also see Perri et al., 2026b).</p>
+<p>We followed Perri et al.&#x27;s design exactly for the single-item condition, including all aspects of the study and test phases. Specifically, we generated 12 exemplars for each of the two categories, each defined over eight diagnostic dimensions (l s = 8). Two exemplars from each category were randomly assigned as transfer items, and the remaining 10 were used for training.</p>
+<p>Training consisted of 20 single-item trials per block, with every 5 th trial serving as an embedded endorsement probe. The order of exemplars was randomized within each training block, and training comprised seven blocks prior to the final endorsement task.</p>
+<p>We then ran the models introduced in the present study: the observation learning model and two classification models-one with double storage and one with an additional feedbackgated mechanism. Parameters were held constant across models. With the exception of the number of features (l = 20) and the number of shared diagnostic features (l s = 8), parameter values were explored to identify parameter combinations that qualitatively reproduced the observed data. Each simulation consisted of 1,000 synthetic participants, and the model predictions were averaged across said participants.</p>
+<p>Turning to the simulation results, the observation model and the double-storage classification model provided the best fit to the data, capturing the disadvantage of classification relative to observation. Both models also captured the slight improvement in performance from the embedded endorsement task to the final endorsement task (Figure 8). Qualitative Model Fits to Data from Perri et al.&#x27;s (2025) Single-item Trials Note. The figure illustrates the qualitative model fits to the data from Perri et al. (2025), Experiment 2. Solid bars represent observed category judgment accuracy from the embedded endorsement task, whereas hatched bars represent observed category judgment accuracy from the final endorsement task. Points indicate model predictions. In the classification task, black points indicate the double-storage model&#x27;s predictions and green points indicate the feedback-gated model&#x27;s predictions. The parameters used for model fitting were as follows: l = 20, l s = 8, g = .35, u = u cj = u fb = .05, and c = .5.</p>
+<p>Taken together, these results suggest that in Perri et al.&#x27;s (2025) classification condition, learners may have had difficulty updating their incorrect initial category representations following feedback. Within the classification models, this pattern arises when erroneous encoding is not effectively prevented or when learning from feedback is limited (i.e., doublestorage classification model). One possibility is that the complexity of the stimuli-natural rock categories varying along multiple dimensions-made it difficult for learners to form and revise category representations.</p>
+<p>Another possibility is that the relatively brief feedback duration limited the extent to which learners could benefit from corrective feedback. In Perri et al. (2025), participants were shown feedback for 2 s on each trial, but it is possible that with the rich stimuli defined over eight category-relevant dimensions, those who learned through classification did not have enough time to fully update their incorrect category representations. We return to this point in the Discussion.</p>
+<h3>4.2. Equal Levels of Learning: Corral &amp; Carpenter (2024)</h3>
+<p>Corral and Carpenter (2024) conducted a study to examine the benefits of observation versus classification learning for concept learning using complex, ecologically valid learning materials (i.e., examples of true versus non-true experimental design) across six experiments. In addition to the learning mode, they also manipulated feedback type such that participants either received whether the scenarios was a true or non-true experiment (corrective feedback) or an explanation of why it is a true or non-true experiment (explanation feedback). Each feedback stayed on the screen longer than a typical categorization task (30 seconds). During training, all participants were presented 12 exemplars (half that were true experiments and half that were non-true experiments).</p>
+<p>Across six experiments, Corral and Carpenter (2024) found no learning differences between classification and observation even when posttest was immediately applied or after various delays (e.g., 10-minute, 2-day, one-week); the primary posttest consisted of 12 novel exemplars (again half that were true experiments and half that were non-true experiments). That is, classification and observation training produced comparable learning and transfer. They found an advantage of explanation feedback compared to corrective feedback.</p>
+<p>We fit the models to the combined data reported by Corral and Carpenter (2024), which yielded the same pattern of results described above. In our simulations, we replicated their design exactly, including the same number of exemplars, categories, and all aspects of the study and test phases. As before, parameter values were held constant across models, and only the encoding parameter (u) was allowed to vary between the corrective feedback and explanation feedback conditions, given the better learning observed following explanation feedback. Parameters were explored to identify parameter combinations that qualitatively reproduced the observed data.</p>
+<p>Each simulation consisted of 1,000 synthetic participants, and the model predictions were averaged across said participants.</p>
+<p>The observation model and the feedback-gated classification model provided the best fits to the data, capturing observed category judgment accuracy for novel items in both the correctanswer and explanation feedback conditions. These models also predicted comparable levels of performances across learning modes (Figure 9) and accounted for the advantage of explanation feedback through higher learning rates (u = .5 vs. u = .1). In contrast, the double-storage classification model without feedback gating produced lower performance than the observation model and did not show a substantial advantage for the explanation feedback condition. Qualitative Model Fits to the Combined Data from Corral and Carpenter (2024) Note. The figure illustrates the model fits to the classification posttest data from Corral and Carpenter (2024). Solid bars represent observed category judgment accuracy for novel exemplars in the correct-answer feedback condition, whereas hatched bars represent observed accuracy for novel exemplars in the explanation feedback condition. Points indicate model predictions. In the classification task, black points indicate the feedback-gated model&#x27;s predictions, while orange points indicate the double-storage model&#x27;s predictions. The parameters used for model fitting were as follows: l = 20, l s = 1, g = .35, and c = .5.</p>
+<p>For the correct-answer feedback condition, u = u cj = u fb = .1; for the explanation feedback condition, u = u cj = u fb = .5.</p>
+<p>These results provide insight into the results observed by Corral and Carpenter (2024), who found comparable learning across classification and observation conditions. Within the classification models, this pattern arises when feedback prevents erroneous encoding and supports effective updating, allowing the additional learning opportunity in classification to be realized (i.e., feedback-gated classification model). One possibility is that the relatively long feedback duration (30 seconds) allowed learners to effectively utilize corrective feedback. Under such conditions, classification may yield a slight but comparable advantage relative to observation, as observed in Corral and Carpenter (2024). Indeed, this outcome directly aligns with the predictions that are specified in the previous section.</p>
+<h3>4.3. Classification Advantage: Edmunds et al. (2015)</h3>
+<p>Participants were trained using either an observation or classification learning procedure.</p>
+<p>In the observation condition, participants were shown the correct category label before the stimulus and were then required to make a response to ensure that they attended to each trial. In the classification condition, participants first classified the stimulus and then received corrective feedback. The study examined performance across both rule-based and information-integration category structures using stimuli varying along two perceptual dimensions (e.g., line length and orientation).</p>
+<p>Category learning was assessed across training blocks, with accuracy measured on test trials without feedback. Across two experiments, classification training consistently led to higher categorization accuracy than observation training, for both rule-based and informationintegration categories.</p>
+<p>For model fitting, we followed Edmunds et al.&#x27;s design exactly in all respects for the rulebased category structure. We assumed relatively higher values of the geometric parameter (g &gt; .5), given that the conjunction category structure is defined over two dimensions (l s = 2) and the stimuli provide limited distinctive features. Parameter values were explored to identify combinations that qualitatively reproduced the observed data. Parameter values were held constant across models, but additional flexibility was allowed in the learning-rate parameters (u cj , u fb ) to account for the greater advantage of classification over observation learning.</p>
+<p>Both the observation model and the classification model with a feedback-gating mechanism provided good fits to the data, capturing mean category judgment accuracy and its improvements over the course of training (Figure 10). In contrast, the double-storage classification model without feedback gating fell short, as it predicted lower performance than the observation model. These simulation results suggest that the classification learning provides an additional opportunity for learning, but that this advantage depends on feedback preventing erroneous encoding, allowing learners to revise incorrect category beliefs, and supporting stronger learning from feedback than from the initial category judgment (u fb = .15 &gt; u cj = .05). Qualitative Model Fits to Data from Edmunds et al.&#x27;s (2015) Rule-Based Category Structure Note. The figure illustrates the model fits to the data from Edmunds et al. (2015), Experiment 1. The left panel shows mean category judgment accuracy for novel items across learning modes, and the right panel shows mean accuracy for novel items across test blocks. Bars represent the observed data, and points indicate model predictions. The parameters used for model fitting were as follows: l = 20, l s = 2, g = .7, u = .05, u cj = .05, u fb = .15, and c = .2.</p>
+<h3>5. Discussion</h3>
+<p>The present work extends a prominent computational model of human memory (REM; Shiffrin &amp; Steyvers, 1997) to category learning by incorporating category-specific feature structure and similarity-based decision processes. In this framework, category judgments are based on a probe&#x27;s similarity to stored exemplars within each category, allowing the model to account for both recognition and categorization within a unified system. Importantly, this extension provides a natural account of generalization: novel items are classified by comparing them to previously learned exemplars and aggregating similarity within each category. This aligns with prior work suggesting that generalization depends on processes beyond simple memory retrieval (e.g., Corral &amp; Carpenter, 2020 , 2025; Corral et al., 2021; Corral et al., 2023) and highlights how retrieval and categorization jointly support knowledge generalization.</p>
+<p>The present modeling results also provide insight into the inconsistent findings that have been reported regarding the relative benefits of observation and classification learning. Some studies report an advantage for observation (e.g., Patterson &amp; Kurtz, 2020; Perri et al., 2025; Sarakpo et al., 2025), others find comparable performance (Corral &amp; Carpenter, 2024; Lee &amp; Ahn, 2018), and still others report a classification advantage (e.g., Chang et al., 2025; Edmunds et al., 2015; Jacoby et al., 2010; Steininger et al., 2022). The present models suggest that these discrepancies arise from differences in how feedback interacts with learners&#x27; initial category judgments. When classification leads to incorrect initial judgments, exemplars may be erroneously associated with the wrong categories, resulting in poorer learning relative to observation. In contrast, when initial judgments are consistent with feedback, classification can facilitate stronger learning than observation. Consistent with this account, prior work shows that incorrect representations that develop early in learning proactively interfere with subsequent learning, even once the correct concept is acquired (Corral &amp; Carpenter, 2023; Corral &amp; Jones, 2026; Corral et al., 2020; Lewandowsky et al., 2000; Taylor &amp; Ahn, 2012). As such, the relative effectiveness of observation and classification may depend on learners&#x27; ability to detect and update incorrect representations during learning.</p>
+<p>Critically, in a two-category learning task, those who learn through classification might be more likely to form incorrect representations than those who learn through observation, especially when the stimuli are relatively rich or complex (e.g., Corral &amp; Carpenter, 2024; Perri et al., 2025). To elaborate, on each trial, classification learners do not know the category of the stimulus and must therefore consider hypotheses for both categories. In contrast, for observation learning, the category label is presented with the stimulus on each trial. As such, observation learners know the category of the stimulus and must only consider hypotheses for the corresponding category. For these reasons, observation learners can consider half as many hypotheses as classification learners, which might make the former less likely to form incorrect category representations than the latter. Under conditions where the feedback duration is not sufficient for learners to update their incorrect category representations (e.g., Perri et al., 2025), observation learning may therefore be more beneficial for learning than classification learning, as those who learn through observation have a lower probability of forming incorrect representations.</p>
+<p>This discussion leads to the insight that the effect of learning mode might vary as a function of stimulus complexity and feedback duration, in which relatively simple stimuli require a shorter feedback duration, whereas more complex stimuli require a longer feedback duration.</p>
+<p>Critically, when feedback duration is insufficient for learners to update their incorrect representations, such as when rich or complex stimuli are used, those who learn through classification might be at a greater disadvantage than those who learn through observation.</p>
+<p>Under such conditions, an observation advantage should be observed.</p>
+<p>However, feedback duration might be less important in cases where simple stimuli are used (e.g., two-dimensional stimuli), as learners might not need much time to update their incorrect category representations (e.g., Edmunds et al., 2015). One way to interpret this difference is in terms of cognitive load (Sweller, 1988): simpler stimuli may impose lower demands, whereas more complex stimuli may increase the difficulty of integrating feedback and revising representations. Under such conditions, feedback may be more challenging to use effectively. In general, when feedback duration is sufficient for learners to update their incorrect representations (regardless of stimulus complexity), both types of learning might be equally effective or might result in a classification advantage given the aforementioned benefits that are posited to result from classification (e.g., generation, hypothesis testing, retrieval practice; Chechile &amp; Soraci, 1999; Markant &amp; Gureckis, 2014; Yang &amp; Shanks, 2018).</p>
+<p>The present work thus directly specifies the particular conditions under which the effect of learning should vary. We leave it to future work to empirically test these predictions with human learners.</p>
+<p>The similarity-based decision rule in REM-C aligns with exemplar models such as the Generalized Context Model (GCM; Nosofsky, 1986) and ALCOVE (Kruschke, 1992), in which category judgments are based on a probe&#x27;s similarity to stored exemplars. However, in their standard formulations, these models do not explicitly distinguish between observation and classification learning. For example, in ALCOVE, learning is driven by discrepancies between category activation and a teacher signal, leading to error-driven adjustments to attention and associative weights, computed independently of whether a response is overtly generated. As a result, differences between observation and classification would require additional assumptions, such as distinct encoding mechanisms. In contrast, REM-C captures differences between learning modes through encoding and feedback processes that shape the organization and differentiation of memory traces, thereby generating predictions about when classification or observation should be advantageous.</p>
+<p>We do not propose REM-C as a comprehensive replacement for existing models of categorization and category learning, which capture a wide range of benchmark phenomena across rule-based, exemplar, and hybrid approaches. Rather, REM-C addresses a more specific question: why the relative benefits of classification and observation learning can vary across studies. By linking instructional format to encoding and updating dynamics within a unified framework, the model explains how learning conditions shape representational structure and, in turn, influence both recognition and generalization. In this sense, REM-C complements existing theories by providing a mechanistic account of how learning format modulates concept learning, while leaving open the need for future work to evaluate its scope and integration with broader models of categorization.</p>
+<p>In REM-C, differences between observation and classification are not fully captured by encoding assumptions alone (e.g., single vs. double storage). In the feedback-gated model, learning begins from virtually zero knowledge, leading to many incorrect initial responses.</p>
+<p>Although erroneous encoding is prevented, these early errors reduce the number of trials on which correct updating can occur. However, as learning progresses and correct responses become more frequent, opportunities for trace updating increase, allowing classification to exceed observation. This pattern is broadly consistent with trends visible in Edmunds et al. (2015), where classification performance appears to improve more over time, a pattern also captured by REM-C&#x27;s predictions.</p>
+<p>These results suggest that differences between learning modes may not only depend on encoding mechanisms, but also on learning dynamics over time. Future work should further examine how learning unfolds across extended training across observation and classification modes.</p>
+<p>The present findings also suggest a possible refinement of the classification models evaluated here. Rather than treating the double-storage and feedback-gated classification models as fully distinct models, future work could formalize them within a unified framework by implementing a probabilistic feedback-gating process that allows graded updating following feedback. Such an approach may provide a more parsimonious account of classification learning by integrating feedback sensitivity and error prevention within a single mechanism.</p>
+<p>Last but not least, the present work focuses on category structures defined by independent features. However, category learning tasks also involve relational or correlated features, such as XOR structures, in which category membership depends on combinations of features rather than individual feature values (e.g., Chang et al., 2025). In its current form, REM-C assumes independence among features and therefore does not directly capture such relational structure.</p>
+<p>Nevertheless, REM-C can be extended to represent associative information, for example, by incorporating additional associative features or relational representations that are distinct from item features (Criss &amp; Shiffrin, 2005; Cox &amp; Criss, 2017). Extending REM-C in this matter would allow the model to account for category learning in tasks that require feature interactions, thereby broadening its applicability.</p>
+<p>The authors declare that no funds, grants, or other support were received during the preparation of this manuscript.</p>
+<p>The authors have no relevant financial or non-financial interests to disclose.</p>
+<p>Corral, D., Carpenter, S. K., &amp; Clingan-Siverly, S. (2021). The effects of delayed versus immediate explanatory feedback on complex concept learning. Quarterly Journal of</p>
+<h3>References</h3>
+<p>Ashby F. G., Maddox, W. T., &amp; Bohil C. J. (2002). Observational versus feedback training in rule-based and information-integration category learning. Memory and Cognition, 30(5), 666-677. https://doi.org/10.3758/BF03196423</p>
+<p>Ashby, F. G., &amp; Townsend, J. T. (1986). Varieties of perceptual independence. Psychological Review, 93(2), 154-179. https://doi.org/10.1037/0033-295X.93.2.154</p>
+<p>Aytaç, S., Kılıç, A., Criss, A. H., &amp; Kellen, D. (2024). Retrieving effectively from source memory: Evidence for differentiation and local matching processes. Cognitive Psychology, 149, 101617. https://doi.org/10.1016/j.cogpsych.2023.101617</p>
+<p>Carpenter, S. K. (2009). Cue strength as a moderator of the testing effect: The benefits of elaborative retrieval. Journal of Experimental Psychology: Learning, Memory, and Cognition, 35(6), 1563-1569. https://doi.org/10.1037/a0017021</p>
+<p>Carpenter, S. K. (2011). Semantic information activated during retrieval contributes to later retention: Support for the mediator effectiveness hypothesis of the testing effect. Journal of Experimental Psychology: Learning, Memory, and Cognition, 37(6), 1547- 1552. https://doi.org/10.1037/a0024140</p>
+<p>Chang, Y., Aytaç, S., Mendoza Gonzalez, C. G, Kalish, M., &amp; Corral, D. (2024). Extending the locally Bayesian learning model to exemplar-based categorization with continuous features. Proceedings of the 46 th Annual Meeting of the Cognitive Science Society (pp. 4048-4054). Austin, TX: Cognitive Science Society.</p>
+<p>Chang, Y., Kalish, M., &amp; Corral, D. (2025). Training methods in categorization: A comparison of classification and observation on rule adoption. Proceedings of the 47 th Annual Meeting of the Cognitive Science Society. Austin, TX: Cognitive Science Society.</p>
+<p>Chechile, R., &amp; Soraci, S. (1999). Evidence for a multiple-process account of the generation effect. Memory, 7, 483-508. https://doi.org/10.1080/741944921</p>
+<p>Corral, D., &amp; Carpenter, S. K. (2020). Facilitating transfer through incorrect examples and explanatory feedback. Quarterly Journal of Experimental Psychology, 73, 1340-1359. https://doi.org/10.1177/1747021820909454</p>
+<p>Cox &amp; Criss (2017). Parallel interactive retrieval of item and associative information from event memory. Cognitive Psychology, 97, 31-61. https://doi.org/10.1016/j.cogpsych.2017.05.004</p>
+<p>Criss, A. H. (2006). The consequences of differentiation in episodic memory: Similarity and the strength based mirror effect. Journal of Memory and Language, 55(4), 461-478. https://doi.org/10.1016/j.jml.2006.08.003</p>
+<p>Criss, A. H., Malmberg, K. J., &amp; Shiffrin, R. M. (2011). Output interference in recognition memory. Journal of Memory and Language, 64(4), 316-326. https://doi.org/10.1016/j.jml.2011.02.003</p>
+<p>Criss, A. H., &amp; Shiffrin, R. M. (2005). List discrimination in associative recognition and implications for representation. Journal of Experimental Psychology: Learning, Memory, and Cognition, 31(6), 1199-1212. https://doi.org/10.1037/0278-7393.31.6.1199</p>
+<p>Diller, D. E., Nobel, P. A., &amp; Shiffrin, R. M. (2001). An ARC-REM model for accuracy and response time in recognition and recall. Journal of Experimental Psychology: Learning, Memory, and Cognition, 27(2), 414-435. https://doi.org/10.1037/0278-7393.27.2.414</p>
+<p>Edmunds, C. E. R., Milton, F., &amp; Wills, A. J. (2015). Feedback can be superior to observational training for both rule-based and information-integration category structures. Quarterly Journal of Experimental Psychology, 68(6), 1203-1222. https://doi.org/10.1080/17470218.2014.978875</p>
+<p>Ensor, T. M., Surprenant, A. M., &amp; Neath, I. (2021). Modeling list-strength and spacing effects using version 3 of the retrieving effectively from memory (REM.3) model and its superimposition-of-similar-images assumption. Behavior Research Methods, 53(1), 4-21. https://doi.org/10.3758/s13428-019-01324-z</p>
+<p>Goldwater, M. B., &amp; Schalk, L. (2016). Relational categories as a bridge between cognitive and educational research. Psychological Bulletin, 142, 729- 757. https://doi.org/10.1037/bul0000043</p>
+<p>Hunt, E. (1965). Selection and reception conditions in grammar and concept learning. Journal of Verbal Learning and Verbal Behavior, 4, 211-215. https://doi.org/10.1016/S0022-5371(65)80022-6</p>
+<p>Holroyd, C. B., &amp; Coles, M. G. H. (2002). The neural basis of human error processing: Reinforcement learning, dopamine, and the error-related negativity. Psychological Review, 109(4), 679-709. https://doi.org/10.1037/0033-295X.109.4.679</p>
+<p>Jacoby, L. L., Wahlheim, C. N., &amp; Coane, J. H. (2010). Test-enhanced learning of natural concepts: Effects on recognition memory, classification, and metacognition. Journal of Experimental Psychology: Learning, Memory, and Cognition, 36(6), 1441-1451. https://doi.org/10.1037/a0020636</p>
+<p>Johnson, T. R., &amp; Krems, J. F. (2001). Use of current explanations in multicausal abductive reasoning. Cognitive Science, 25, 903-939. https://doi.org/10.1016/S0364-0213(01)00059-3</p>
+<p>Kılıç, A., Criss, A. H., Malmberg, K. J., &amp; Shiffrin, R. M. (2017). Models that allow us to perceive the world more accurately also allow us to remember past events more accurately via differentiation. Cognitive Psychology, 92, 65-86. https://doi.org/10.1016/j.cogpsych.2016.11.005</p>
+<p>Kılıç, A., Fontaine, J., Malmberg, K. J., &amp; Criss, A. H. (2021). The moderating role of feedback on forgetting in item recognition. Computational Brain and Behavior, 4, 178-190. https://doi.org/10.1007/s42113-020-00090-y</p>
+<p>Klahr, D., &amp; Dunbar, K. (1988). Dual space search during scientific reasoning. Cognitive Science, 12(1), 1-48. https://doi.org/10.1207/s15516709cog1201_1</p>
+<p>Kruschke, J. K. (1992). ALCOVE: An exemplar-based connectionist model of category learning. Psychological Review, 99(1), 22-44. https://doi.org/10.1037/0033-295X.99.1.22</p>
+<p>Kurtz, K. (2007). The divergent autoencoder (DIVA) model of category learning. Psychonomic Bulletin and Review, 14(4), 560-576. https://doi.org/10.3758/BF03196806</p>
+<p>Lee, H. S., &amp; Ahn, D. (2018). Testing prepares students to learn better: The forward effect of testing in category learning. Journal of Educational Psychology, 110(2), 203. https://doi.org/10.1037/edu0000211</p>
+<p>Levering, K. R., &amp; Kurtz, K. J. (2015). Observation versus classification in supervised category learning. Memory and Cognition, 43(2), 266-282. https://doi.org/10.3758/s13421-014-</p>
+<p>Lewandowsky, S., Kalish, M., &amp; Griffiths, T. L. (2000). Competing Strategies in Categorization: Expediency and resistance to knowledge restructuring. Journal of Experimental Psychology: Learning, Memory, and Cognition, 26, 1666-1684. https://doi.org/10.1037//0278-7393.26.6.1666</p>
+<p>Lewandowsky, S., &amp; Farrell, S. (2011). Computational modeling in cognition: Principles and practice. SAGE Publications Ltd.</p>
+<p>Love, B. C., Medin, D. L., &amp; Gureckis, T. M. (2004). SUSTAIN: A network model of category learning. Psychological Review, 111(2), 309-332. https://doi.org/10.1037/0033-295X.111.2.309</p>
+<p>Malmberg, K. J., Holden, J. E., &amp; Shiffrin, R. M. (2004). Modeling the effects of repetitions, similarity, and normative word frequency on old-new recognition and judgments of frequency. Journal of Experimental Psychology: Learning, Memory, and Cognition, 30(2), 319-331. https://doi.org/10.1037/0278-7393.30.2.319</p>
+<p>Malmberg, K. J., &amp; Shiffrin, R. M. (2005). The &quot;one-shot&quot; hypothesis for context storage. Journal of Experimental Psychology: Learning, Memory, and Cognition, 31(2), 322-336. https://doi.org/10.1037/0278-7393.31.2.322</p>
+<p>Markant, D. B. (2019). Effects of biased hypothesis generation on self-directed category learning. Journal of Experimental Psychology: Learning, Memory, and Cognition, 45(9), 1552-1568. https://doi.org/10.1037/xlm0000671</p>
+<p>Markant, D. B., &amp; Gureckis, T. M. (2014). Is it better to select or to receive? Learning via active and passive hypothesis testing. Journal of Experimental Psychology: General, 143, 94- 122. https://doi.org/10.1037/a0032108</p>
+<p>Minda, J. P., &amp; Smith, J. D. (2001). Prototypes in category learning: The effects of category size, category structure, and stimulus complexity. Journal of Experimental Psychology: Learning, Memory, and Cognition, 27(3), 775-799. https://doi.org/10.1037/0278-7393.27.3.775</p>
+<p>Murphy, G. L., &amp; Medin, D. L. (1985). The role of theories in conceptual coherence. Psychological Review, 92(3), 289-316. https://doi.org/10.1037/0033-295X.92.3.289</p>
+<p>Navarro, D. J. (2019). Between the devil and the deep blue sea: Tensions between scientific judgement and statistical model selection. Computational Brain and Behavior, 2(1), 28- 34. https://doi.org/10.1007/s42113-018-0019-z</p>
+<p>Nosofsky, R. M. (1986). Attention, similarity, and the identification-categorization relationship. Journal of Experimental Psychology: General, 115(1), 39-57. https://doi.org/10.1037/0096-3445.115.1.39</p>
+<p>Nosofsky, R. M., &amp; McDaniel, M. A. (2019). Recommendations from cognitive psychology for enhancing the teaching of natural-science categories. Policy Insights from the Behavioral and Brain Sciences, 6(1), 21-28. https://doi.org/10.1177/2372732218814861</p>
+<p>Patterson, J. D., &amp; Kurtz, K. J. (2020). Comparison-based learning of relational categories (you&#x27;ll never guess). Journal of Experimental Psychology: Learning, Memory, and Cognition, 46(5), 851-871. https://doi.org/10.1037/xlm0000758</p>
+<p>Perri, R., Chang, Y., Kalish, M., &amp; Corral, D. (2026a). The role of category confusability in classification versus observation learning. In A. Doumas, J. F. Kominsky, E. Bonawitz, &amp; S. Mehr (Eds.), Proceedings of the 48 th Annual Meeting of the Cognitive Science Society. Austin, TX: Cognitive Science Society.</p>
+<p>Perri, R., Kalish, M., &amp; Corral, D. (2026b). The role of comparison in observation versus classification learning. Under review.</p>
+<p>Perri, R., Kalish, M., &amp; Corral, D. (2025). Classification versus observation through within-and between-category comparison. Proceedings of the 47 th Annual Meeting of the Cognitive Science Society. Austin, TX: Cognitive Science Society.</p>
+<p>Perri, R., Sarakpo, E., Kalish, M., &amp; Corral, D. (2026). Classification versus observation training with featural and relational categories. Manuscript in preparation.</p>
+<p>Reed, S. K. (1972). Pattern recognition and categorization. Cognitive Psychology, 3(3), 382-407. https://doi.org/10.1016/0010-0285(72)90014-X</p>
+<p>Sarakpo, E., Perri, R., Kalish, M., &amp; Corral, D. (2026). Learning natural categories through observation versus classification training. Manuscript in preparation.</p>
+<p>Schober, M. F., &amp; Clark, H. H. (1989). Understanding by addressees and overhearers. Cognitive Psychology, 21(2), 211-232. https://doi.org/10.1016/0010-0285(89)90008-X</p>
+<p>Schooler, L. J., Shiffrin, R. M., &amp; Raaijmakers, J. G. (2001). A Bayesian model for implicit effects in perceptual identification. Psychological Review, 108(1), 257-272. https://doi.org/10.1037/0033-295X.108.1.257</p>
+<p>Schultz, W., Dayan, P., &amp; Montague, P. R. (1997). A neural substrate of prediction and reward. Science (New York, N.Y.), 275(5306), 1593-1599. https://doi.org/10.1126/science.275.5306.1593</p>
+<p>Shiffrin, R. M., &amp; Nobel, P. A. (1997). The art of model development and testing. Behavior Research Methods, Instruments, &amp; Computers, 29(1), 6-14. https://doi.org/10.3758/BF03200560</p>
+<p>Shiffrin, R. M., &amp; Steyvers, M. (1997). A model for recognition memory: REM-retrieving effectively from memory. Psychonomic Bulletin and Review, 4(2), 145-166. https://doi.org/10.3758/BF03209391</p>
+<p>Sinclair, A. H., Manalili, G. M., Brunec, I. K., Adcock, R. A., &amp; Barense, M. D. (2021). Prediction errors disrupt hippocampal representations and update episodic memories. Proceedings of the National Academy of Sciences, 118(51), https://doi.org/10.1073/pnas.2117625118</p>
+<p>Smith, J. D., &amp; Minda, J. P. (1998). Prototypes in the mist: The early epochs of category learning. Journal of Experimental Psychology: Learning, Memory, and Cognition, 24(6), 1411-1436. https://doi.org/10.1037/0278-7393.24.6.1411</p>
+<p>Starns, J. J., White, C. N., &amp; Ratcliff, R. (2010). A direct test of the differentiation mechanism: REM, BCDMEM, and the strength-based mirror effect in recognition memory. Journal of Memory and Language, 63(1), 18-34. https://doi.org/10.1016/j.jml.2010.03.004</p>
+<p>Steininger, T., Wittwer, J. &amp; Voss, T. (2022). Classifying examples is more effective for learning Relational categories than reading or generating examples. Instructional Science, 50, 771-788. https://doi.org/10.1007/s11251-022-09584-7</p>
+<p>Steyvers, M., Tenenbaum, J., Wagenmakers, E., &amp; Blum, B. (2003). Inferring causal networks from observations and interventions. Cognitive Science, 27, 453-489. https://doi.org/10.1016/S0364-0213(03)00010-7</p>
+<p>Sutton, R. S., &amp; Barto, A. G. (1981). Toward a modern theory of adaptive networks: Expectation and prediction. Psychological Review, 88(2), 135-170. https://doi.org/10.1037/0033-295X.88.2.135</p>
+<p>Sweller, J. (1988). Cognitive load during problem solving: Effects on learning. Cognitive Science, 12, 257-285. https://doi.org/10.1016/0364-0213(88)90023-7</p>
+<p>Taylor, E. G., &amp; Ahn, W. K. (2012). Causal imprinting in causal structure learning. Cognitive Psychology, 65, 381-413. https://doi.org/10.1016/j.cogpsych.2012.07.001</p>
+<p>Yang, C., &amp; Shanks, D. R. (2018). The forward testing effect: Interim testing enhances inductive learning. Journal of Experimental Psychology: Learning, Memory, and Cognition, 44(3), 485-492. https://doi.org/10.1037/xlm0000449</p>
+<p>Yüksel, E. M, Knabe, M. L, Green, C., &amp; Vlach, H. (2024). Interleaving benefits category learning but not item memory. Proceedings of the Annual Meeting of the Cognitive Science Society, 46. Retrieved from https://escholarship.org/uc/item/8183g19c</p>
+<p>Figure 1 illustrates how the model represents items from the same category through a shared feature.</p>
+<p>Figure1</p>
+<p>Figure2</p>
+<p>Figure3</p>
+<p>et al.&#x27;s (2024) findings, which demonstrated a high false alarm rate when participants studied paintings from different artists via observation learning and were subsequently tested on item recognition and categorization tasks.</p>
+<p>Figure 4</p>
+<p>Figure 5</p>
+<p>Figure6</p>
+<p>Figure7</p>
+<p>Figure8</p>
+<p>Figure 9</p>
+<p>Figure10</p>
+<p>Table 1 Model Parameters: Descriptions, Theoretical Bounds, and Values Used in Simulations</p>
+<p>Table 2 Median Performance Differences Between Model Variants</p>
+<p>Note thatKılıç et al. (2021) do not rule out the possibility of erroneous modifications to memory after initial judgments about test items, prior to receiving corrective feedback. They acknowledge that incorrect updating might nevertheless occur with initial judgments, alongside the storage of new traces following feedback. They highlight the importance of further research to distinguish between these two possibilities.</p>
+<p>We additionally considered a classification model involving a single storage attempt, which occurs only after feedback has been provided. Under this approach, the model is expected to produce results comparable to those of the observation learning task, as it is identical to observation learning from a modeling perspective-given that the initial category decision does not influence memory. Therefore, we did not simulate this version separately.</p>
+<p>Although the variation in learning (𝑢 &quot;# ) enables the model to capture a wide range of performance patterns, it may not fully reflect how feedback operates. In particular, if feedback reliability and learning from feedback are intrinsically linked, then lower values of 𝑢 &quot;# under a feedback-gated mechanism may be less plausible. This idea suggests that a more realistic account may involve a probabilistic feedback-gating process, in which the probability of preventing erroneous encoding is coupled with the strength of learning from feedback.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
