@@ -44,6 +44,22 @@ def browser():
     return None
 
 
+
+def stop_browser(profile):
+    # on Windows, msedge.exe hands the work to processes that keep running after
+    # the picture is made: 144 of them were left on 18 December 2026 (8 GB of
+    # memory), and R crashed for lack of it. Those of this card are the ones
+    # started with its own --user-data-dir; they are stopped here.
+    if os.name != "nt":
+        return
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name='msedge.exe'\" | "
+          "Where-Object { $_.CommandLine -like '*" + profile.replace("'", "''") + "*' } | "
+          "ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }")
+    try:
+        subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
 def picture(page, out):
     # the picture of the page's top in `out`; raises when it cannot be made
     from PIL import Image, ImageChops
@@ -80,6 +96,7 @@ def picture(page, out):
         im = Image.open(shot).convert("RGB")
     finally:
         os.remove(source)
+        stop_browser(profile)
         shutil.rmtree(profile, ignore_errors=True)
     try:
         os.remove(shot)
