@@ -1242,6 +1242,9 @@ def check_one(item, state, index, papers_dir, site_dir):
             state.setdefault("not_stored", {})[osf_id] = str(e)[:300]
             print(f"{osf_id}: not stored on pCloud: {e}", flush=True)
     state["tries"].pop(osf_id, None)
+    # a new check that failed earlier (the earlier report stayed) and now
+    # succeeded is no longer listed as failed
+    state.get("rerun_failed", {}).pop(osf_id, None)
     preprint = preprint_of(rec, osf_id, name)
     save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir)
     plan_again(state, osf_id, result.get("modules") or {})
