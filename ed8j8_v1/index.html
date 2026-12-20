@@ -1,0 +1,1998 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>MetaCheck Report: Simulating the perfect mismatch: How looking
+away while driving causes front-to-rear crashes</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+<style>.back-to-main{display:inline-block;padding:4px 12px;border:1px solid var(--green,#2F6F1C);border-radius:3px;background:#fff;color:var(--green,#2F6F1C);font-size:0.9rem;font-weight:600;text-decoration:none}.back-to-main:hover{background:var(--green,#2F6F1C);color:#fff}.back-bar{max-width:900px;margin:14px auto 0;padding:0 16px}@media print{.back-bar{display:none}}</style><meta property="og:type" content="article">
+<meta property="og:site_name" content="Metacheck">
+<meta property="og:title" content="MetaCheck Report: Simulating the perfect mismatch: How looking away while driving causes front-to-rear crashes">
+<meta property="og:description" content="These reports are used to improve and validate Metacheck.">
+<meta property="og:url" content="https://lakens.github.io/psyarxiv_metacheck/ed8j8_v1/">
+<meta property="og:image" content="https://lakens.github.io/psyarxiv_metacheck/ed8j8_v1/card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MetaCheck Report: Simulating the perfect mismatch: How looking away while driving causes front-to-rear crashes">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body><p class="back-bar"><a class="back-to-main" id="back-to-main" href="../">← Back to the main page</a></p>
+
+
+
+
+
+
+
+<style>
+
+@font-face {
+font-family: "Cabin";
+src: url("../fonts/Cabin.ttf") format("truetype");
+font-weight: 400 700;
+font-stretch: 75% 100%;
+font-style: normal;
+}
+:root {
+color-scheme: light;
+--green: #2F6F1C;
+--green-dark: #1E4A10;
+--green-tint: #E3ECDF;
+--bg: #E9E8E5;
+--card: #F4F3F1;
+--line: #CFCDC8;
+--text: #262624;
+--muted: #5E5C58;
+--fix: #9B2C1F;
+--fix-tint: #F6E3DF;
+--improve: #7A4F00;
+--improve-tint: #F4E7C9;
+--improve-line: #C08A1E;
+--decide: #2C5577;
+--decide-tint: #DFE8EF;
+--na-tint: #E4E2DE;
+}
+* { box-sizing: border-box; }
+html, body { background: var(--bg); }
+body {
+margin: 0;
+color: var(--text);
+font-family: "Cabin", "Segoe UI", sans-serif;
+font-size: 17px;
+line-height: 1.55;
+-webkit-font-smoothing: antialiased;
+}
+a { color: var(--green); text-underline-offset: 2px; }
+a:hover { color: var(--green-dark); }
+code, pre { font-family: "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 0.84em; }
+code { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; overflow-wrap: anywhere; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow: auto; }
+pre code { background: none; border: 0; padding: 0; font-size: 1em; }
+
+.masthead { text-align: center; max-width: 900px; margin: 0 auto; padding: 32px 16px 0; }
+.logos { display: flex; justify-content: center; align-items: center; gap: 28px; margin-bottom: 8px; }
+.logos img { height: 64px; width: auto; }
+.masthead h1 { margin: 0; font-size: 2.2rem; font-weight: 700; line-height: 1.2; }
+.masthead .subtitle { margin: 2px 0 0; font-size: 1.15rem; color: var(--muted); overflow-wrap: anywhere; }
+.masthead .meta { margin: 6px 0 0; padding-bottom: 16px; font-size: 0.88rem; color: var(--muted);
+border-bottom: 1px solid var(--green); }
+.mc-main { max-width: 900px; margin: 0 auto; padding: 0 16px 48px; }
+.mc-intro { margin: 22px 0 18px; }
+
+.counts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 22px 0 32px; }
+.count { display: block; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--line);
+border-radius: 4px; padding: 10px 12px; text-decoration: none; color: var(--text); }
+a.count:hover { color: var(--text); background: #fff; }
+.count b { display: block; font-size: 1.9rem; line-height: 1.1; }
+.count span { font-size: 0.92rem; color: var(--muted); }
+.count.fix { border-top-color: var(--fix); } .count.fix b { color: var(--fix); }
+.count.improve { border-top-color: var(--improve-line); } .count.improve b { color: var(--improve); }
+.count.decide { border-top-color: var(--decide); } .count.decide b { color: var(--decide); }
+.count.fine { border-top-color: var(--green); } .count.fine b { color: var(--green); }
+.count.zero { opacity: 0.55; }
+@media (max-width: 640px) { .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+h2 { font-size: 1.35rem; margin: 36px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 .n { color: var(--muted); font-weight: 400; }
+
+.check { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--line);
+border-radius: 4px; padding: 14px 18px 12px; margin: 0 0 14px; }
+.check.fix { border-left-color: var(--fix); }
+.check.improve { border-left-color: var(--improve-line); }
+.check.decide { border-left-color: var(--decide); }
+.check-head p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; }
+.check-title { font-weight: 700; font-size: 1.12rem; }
+.where { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+.tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; line-height: 1.6;
+text-transform: uppercase; padding: 0 8px; border-radius: 3px; white-space: nowrap; }
+.tag.fix { color: var(--fix); background: var(--fix-tint); }
+.tag.improve { color: var(--improve); background: var(--improve-tint); }
+.tag.decide { color: var(--decide); background: var(--decide-tint); }
+.tag.fine { color: var(--green); background: var(--green-tint); }
+.tag.info, .tag.na { color: var(--muted); background: var(--na-tint); }
+.rows { display: grid; grid-template-columns: 8.5em minmax(0, 1fr); gap: 6px 14px; }
+.rows > .label { font-weight: 700; font-size: 0.92rem; color: var(--muted); padding-top: 1px; }
+.rows > .text { min-width: 0; }
+.rows > .text.todo { font-weight: 600; }
+.rows p { margin: 0 0 4px; }
+.rows ul, .rows ol { margin: 0 0 4px; padding-left: 1.1em; }
+@media (max-width: 640px) {
+.rows { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.rows > .label { padding-top: 6px; }
+}
+details { margin-top: 10px; }
+details > summary { cursor: pointer; color: var(--green); font-weight: 600; font-size: 0.95rem; }
+details > summary:hover { color: var(--green-dark); }
+details[open] > summary { margin-bottom: 8px; }
+.fold { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 10px 12px; overflow-x: auto; }
+.fold > p:first-child { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th { text-align: left; background: var(--green-tint); color: var(--text); font-weight: 700; }
+th, td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th.dt-right, td.dt-right { text-align: right; }
+table strong { color: var(--fix); }
+
+.done { background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.done-row { display: grid; grid-template-columns: 7.5em 15em minmax(0, 1fr); gap: 4px 12px;
+padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.done-row:last-child { border-bottom: 0; }
+.done-row > div { min-width: 0; }
+.done-row .tag { justify-self: start; align-self: start; margin-top: 2px; }
+.done-row .t { font-weight: 600; }
+.done-row .d { color: var(--muted); }
+.done-row p { margin: 0 0 4px; }
+@media (max-width: 720px) { .done-row { grid-template-columns: minmax(0, 1fr); } }
+.more > details { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; margin: 0 0 10px; }
+.more > details > summary { font-size: 1rem; }
+footer { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; border-top: 1px solid var(--green);
+text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media print {
+html, body { background: #fff; }
+.check, .done-row, .count { break-inside: avoid; }
+}
+</style>
+<header class="masthead">
+<div class="logos">
+<a class="logo-home" href="../" aria-label="Back to the main page"><img role="img" aria-label="logo" src="../images/logo.png" alt="logo"></a>
+</div>
+<h1>
+MetaCheck Report
+</h1>
+<p class="subtitle">
+Simulating the perfect mismatch: How looking away while driving causes
+front-to-rear crashes
+</p>
+<p class="meta">
+2026-12-20 · Metacheck 0.6.1.2
+</p>
+</header>
+<div class="mc-main">
+<nav class="counts" aria-label="Results">
+<span class="count fix zero"><b>0</b><span>to
+fix</span></span><a class="count improve" href="#improve"><b>1</b><span>to
+check</span></a><span class="count decide zero"><b>0</b><span>to decide
+by hand</span></span><span class="count fine zero"><b>0</b><span>fine</span></span><a class="count na" href="#na"><b>16</b><span>not
+applicable</span></a>
+</nav>
+<h2 id="improve">To check <span class="n">(1)</span></h2>
+<div class="check improve">
+<div class="check-head">
+<p><span class="tag improve">To check</span> <span class="check-title">Ethics Approval Check</span></p>
+</div>
+<div class="rows">
+<div class="label">
+<p>What we found</p>
+</div>
+<div class="text">
+<p>For 1 of 1 paper we could not tell whether it reports data about
+people or animals, and found no ethics statement.</p>
+</div>
+</div>
+<details>
+<summary>
+Show details
+</summary>
+<div class="fold">
+<p>We could not tell whether this paper reports data about people or
+animals: the signs we look for were missing or pointed both ways. If it
+does, it needs an ethics statement, and we found none.</p>
+</div>
+</details>
+</div>
+<h2 id="na">Not applicable <span class="n">(16)</span></h2>
+<div class="done">
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-2">Power Analysis Check</a></p>
+</div>
+<div class="d">
+<p>No power analyses were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Preregistration Check</p>
+</div>
+<div class="d">
+<p>No preregistration links were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Marginal Significance</p>
+</div>
+<div class="d">
+<p>No effects were described with terms related to ‘marginally
+significant’.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>StatCheck</p>
+</div>
+<div class="d">
+<p>No detectable t- or F-tests. StatCheck currently only detects
+statistics written in APA format.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Exact P-Values</p>
+</div>
+<div class="d">
+<p>We detected no <em>p</em> values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Non-Significant P Value Check</p>
+</div>
+<div class="d">
+<p>We detected no nonsignificant p values.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Effect Sizes in t-tests and F-tests</p>
+</div>
+<div class="d">
+<p>No t-tests or F-tests were detected.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Repository Check</p>
+</div>
+<div class="d">
+<p>We found no links to repositories on the Open Science Framework,
+Github, GitLab, ResearchBox, DSpace, EPrints (ReShare and others),
+Invenio (Zenodo and others), Dataverse, Figshare, Dryad,
+4TU.ResearchData, Mendeley Data, DataONE, LDbase, CKAN data portals,
+GEO, SRA, ENA, DDBJ, ArrayExpress, CRAN, or ICPSR (openICPSR, AEA Data
+and Code Repository), and no link to or name of another repository
+registered at re3data.org.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Code Check</p>
+</div>
+<div class="d">
+<p>We found 0 R, 0 Python, 0 SAS, 0 SPSS, 0 Stata, 0 Mplus, 0 MATLAB,
+and 0 JASP code files.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Data Check</p>
+</div>
+<div class="d">
+<p>We found no files to analyse.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Codebook Check</p>
+</div>
+<div class="d">
+<p>We found no extracted data columns to check against a codebook.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Scale Check</p>
+</div>
+<div class="d">
+<p>We found no columns in the shared data that could be the items of a
+scale.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p>Reproducibility Check</p>
+</div>
+<div class="d">
+<ul>
+<li>We found no R or Python code files to assess for
+reproducibility.</li>
+</ul>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-15">PubPeer Comments</a></p>
+</div>
+<div class="d">
+<p>No references with comments in PubPeer were found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-16">RetractionWatch</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the RetractionWatch database were
+found.</p>
+</div>
+</div>
+<div class="done-row">
+<div class="tagcell">
+<p><span class="tag na">N/A</span></p>
+</div>
+<div class="t">
+<p><a href="#detail-17">Replication Check</a></p>
+</div>
+<div class="d">
+<p>No citations to articles in the FLoRA database were found.</p>
+</div>
+</div>
+</div>
+<h2 id="more-detail">More detail</h2>
+<div class="more">
+<details id="detail-2">
+<summary>
+Power Analysis Check
+</summary>
+<div class="fold">
+<p>No power analyses were detected.</p>
+<details>
+<summary>
+Learn More
+</summary>
+<p>Power analyses need to contain the following information to be
+interpretable: the type of power analysis, the statistical test, the
+software used, sample size, critical alpha criterion, power level,
+effect size, and an effect size metric. In addition, it is recommended
+to make sure the power analysis is reproducible (by sharing the code, or
+a screenshot, of the power analysis), and to provide good arguments for
+why the study was designed to detect an effect of this size.</p>
+<p>For an a-priori power analysis, where the sample size is determined,
+reporting all information would look like:</p>
+<blockquote>
+<p>An a priori power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that for a Cohen’s d = 0.5, an alpha level of 0.05, and a
+desired power level of 80% required at least 64 participants in each
+group.</p>
+</blockquote>
+<p>For a sensitivity power analysis, this sentence would look like:</p>
+<blockquote>
+<p>A sensitivity power analysis for an independent samples t-test,
+conducted using the pwr.t.test function from pwr (Champely, 2020),
+indicated that with 64 participants in each group, and an alpha level of
+0.05, a desired power level of 80% was reached for an effect size of d =
+0.5.</p>
+</blockquote>
+</details>
+</div>
+</details>
+<details id="detail-15">
+<summary>
+PubPeer Comments
+</summary>
+<div class="fold">
+<p>We checked 61 of 68 references; 7 had no DOI. No references with
+comments in PubPeer were found.</p>
+</div>
+</details>
+<details id="detail-16">
+<summary>
+RetractionWatch
+</summary>
+<div class="fold">
+<p>We checked 61 of 68 references; 7 had no DOI. No citations to
+articles in the RetractionWatch database were found.</p>
+</div>
+</details>
+<details id="detail-17">
+<summary>
+Replication Check
+</summary>
+<div class="fold">
+<p>We checked 61 of 68 references; 7 had no DOI. No citations to
+articles in the FLoRA database were found.</p>
+</div>
+</details>
+<details>
+<summary>
+How Ethics Approval Check works
+</summary>
+<div class="fold">
+<p>This module searches for statements of ethics approval, IRB approval,
+institutional review board approval, and related terms.</p>
+<p>Patterns are designed to capture:</p>
+<p><strong>Human research committee names</strong> -
+<code>Institutional Review Board</code> / IRB (US standard), also
+<code>Internal Review Board</code> -
+<code>Independent Ethics Committee</code> / IEC (ICH-GCP international
+clinical trial term); not <code>IEC</code> followed by a number, which
+is a technical standard - <code>Ethical/Ethics Review Board</code>
+(generic) -
+<code>Ethics (Advisory/Review) Committee/Board/Panel/Sub-committee/Commission</code>,
+in the singular or plural -
+<code>Research Ethics Committee/Board/Panel</code> (UK/Canada/Australia)
+- <code>Medical Ethics Committee</code>,
+<code>Bioethics Committee/Commission</code>,
+<code>Ethikkommission</code> -
+<code>Ethical Review Authority/Unit/Office/Agency</code> -
+<code>Human Subjects/Research Committee</code> /
+<code>Human Research Ethics (Advisory) Panel</code> -
+<code>Human Research Protection Office/Program</code>,
+<code>Office for Human Subjects Protection</code> -
+<code>Committee for/on the Protection of Human Subjects</code> -
+<code>Committee(s) on/for (Medical and Health) Research Ethics</code> -
+<code>Office of Research Ethics</code> - Abbreviations: IEC, REC, REB,
+ERB, METC, DEC. REC/REB/ERB/DEC are short enough to collide with
+unrelated jargon (e.g. <code>REC</code> as a recognition-heuristic model
+abbreviation, <code>DEC</code> as a decision-task label,
+<code>Reb</code> as an author surname), so these four require an
+ethics/approval/committee/board/panel/institutional/ protocol word
+within ~30 characters in the same sentence. IRB and IEC are kept
+unconstrained as they are not observed to collide in practice. - Dutch:
+<code>Medisch-ethische toetsingscommissie</code> (METC) - French:
+<code>Comité d&#39;éthique</code> / <code>Comité d&#39;Ethique</code></p>
+<p><strong>Animal research committee names</strong> -
+<code>Institutional Animal Care and Use Committee</code> / IACUC (US
+standard) - Any sentence containing <code>animal(s)</code> and
+<code>committee</code> (or <code>board</code>/<code>panel</code>) within
+~5 words of each other — catches
+<code>Experimental Animal Care and Use Committee</code>,
+<code>Animal Ethics Committee</code>, <code>Animal Welfare Board</code>,
+<code>Animal Welfare Ethical Review Body</code>, etc. - UK:
+<code>Animal Welfare Ethical Review Body</code> / AWERB - Dutch:
+<code>Dierexperimentencommissie</code> / DEC (see DEC constraint above);
+<code>Instantie voor Dierenwelzijn</code> / IvD - German:
+<code>Tierversuchskommission</code> / TvK (advisory committee under §15
+Tierschutzgesetz) - French:
+<code>Comité d&#39;éthique en expérimentation animale</code> / CEEA;
+<code>Comité d&#39;éthique animale</code> - Spanish:
+<code>Comité de ética en experimentación animal</code> / CEEA</p>
+<p><strong>Approval phrasing</strong> -
+<code>Ethics/Ethical (approval|clearance) [was] (granted|obtained|received|given|secured)</code>
+- <code>Ethically approved</code> -
+<code>Approved by the (ethics|irb|institutional|independent|local|review|research) ...</code>
+-
+<code>This/The study/protocol/experiment/procedures/methods/research [was] (approved|reviewed) by</code>
+- <code>Study was ethically approved</code> -
+<code>(Followed|met|follow) the ethical (guidelines|standards|requirements)</code>
+- <code>In accordance with ... ethical (guidelines|standards)</code> -
+<code>Ethics protocol</code> -
+<code>Approved under (protocol|reference|number)</code></p>
+<p><strong>Waiver / exemption</strong> -
+<code>Ethics/Ethical (waiver|exemption)</code> -
+<code>IRB (waiver|exemption|exempt)</code> -
+<code>Exempted from (ethics|irb|institutional review)</code> -
+<code>Waived by the (ethics|irb|institutional|review) (committee|board)</code>
+- <code>Deemed exempt</code> - Ethics review that was not needed:
+<code>Ethics review was not required</code>,
+<code>did not require further ethical review</code>,
+<code>exempt from formal human   research ethics review</code>,
+<code>no new institutional ethics review</code></p>
+<p>A template line the authors have not filled in (“[Add ethics approval
+… here.]”) is not a statement.</p>
+<p><strong>Declaration of Helsinki</strong> -
+<code>Declaration of Helsinki</code> /
+<code>Helsinki Declaration</code></p>
+<p>Patterns are NOT designed to capture: - General ethical
+considerations or ethical dilemmas in study content - Mentions of
+“ethics” in theoretical or philosophical contexts - Author approval of a
+manuscript (e.g. “all authors approved the final version”) - Ethical
+behaviour as a measured variable (e.g. “ethical decision-making”) - URLs
+containing “ethics” in path components</p>
+<p><strong>When a statement is expected</strong></p>
+<p>The module sorts each paper by where its data came from (the internal
+<code>.data_source()</code>; the signs and how the rule was tested are
+described in <code>R/data-source.R</code>): - <code>own</code>: the
+authors collected data from people or animals, for this paper, in an
+earlier study of their own, or (a protocol) will collect them; -
+<code>existing_records</code>: records about individual people that the
+authors obtained for this study, such as hospital records or a cohort; -
+<code>existing_unclear</code>: existing data about people from a source
+the module could not identify; - <code>open_resource</code>: an open
+resource any researcher can use, such as UK Biobank or NHANES; -
+<code>none</code>: no data about people or animals (a review,
+simulation, commentary, theory, tutorial, coding of published papers, or
+figures about groups); - <code>uncertain</code>: the signs were missing
+or pointed both ways; - <code>no_text</code>: the paper has no text.</p>
+<p>A statement is expected for <code>own</code>,
+<code>existing_records</code> and <code>existing_unclear</code>. A paper
+without a statement in these classes, or in <code>uncertain</code>, is
+flagged. The module reads the text, and the results of
+<code>power</code>, <code>stat_p_exact</code>, <code>stat_check</code>,
+<code>repo_check</code>, <code>data_check</code> and
+<code>prereg_check</code> when they ran before it (run it after them);
+without <code>stat_p_exact</code>, it finds the p-values in the
+text.</p>
+<p>On 199 PsyArXiv and medRxiv preprints labelled after the rule was
+fixed, the module decided right whether a statement is needed for 86.9%
+(the earlier live-data search: 83.4%). Its main errors: other people’s
+studies described in the words of a new study, records and specimens
+described only as counts, and open resources the paper does not call
+open.</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ethics-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Power Analysis Check works
+</summary>
+<div class="fold">
+<p>This module uses regular expressions to identify sentences that
+contain a statistical power analysis. If specified by the user, it also
+uses a large language model (LLM) to extract information reported in
+power analyses, including the statistical test, sample size, alpha
+level, desired level of power, and magnitude and type of effect
+size.</p>
+<p>The Power Analysis Check module uses regular expressions to identify
+sentences that contain a statistical power analysis. Without the use of
+an LLM, the module uses regular expressions to classify the power
+analysis as a-priori, sensitivity or post-hoc. With the use of an LLM,
+it checks if the power analysis is reported with all required
+information.</p>
+<p>The regular expressions can miss power analyses, or fail to classify
+them correctly. The type of power analysis is often difficult to
+classify, which can easily be solved by explicitly specifying the type
+of power analysis as ‘a-priori’, ‘sensitivity’, or ‘post-hoc’. Note that
+‘post-hoc’ or ‘observed’ power is rarely useful. The LLM can fail to
+identify information in the paper, and will not have access to
+information in paragraphs in the paper other than those that contain the
+word ‘power’. This package was validated by the Metacheck team on
+articles in Psychological Science.</p>
+<p>This module was developed by Lisa DeBruine, Daniel Lakens and
+Cristian Mesquida</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-power.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 128 papers with 246 instances of power
+statements, 203 were correctly detected (true positives), 22 were missed
+(false negatives) and 21 were incorrectly detected (false positives).
+Overall, among all instances flagged as power statements, 90.6% were
+correct (positive predictive value).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Preregistration Check works
+</summary>
+<div class="fold">
+<p>Retrieve information from preregistrations in a standardised way, and
+make them easier to check.</p>
+<p>The Preregistration Check module identifies preregistrations on the
+OSF and AsPredicted based on links in the manuscript, retrieves the
+preregistration text, and organizes the information into a template. The
+module retrieves text from the OSF with its API, and from AsPredicted
+with ResearchBox’s API when a ResearchBox key is set (see
+<code>rbox_token()</code>), or else from the preregistration’s web page.
+The information in the preregistration is returned. An AsPredicted link
+that could not be read is named in the report, with the reason.</p>
+<p>The module can’t extract information from non-structured
+preregistration templates (i.e., where the preregistration is uploaded
+in a single text field) and it can’t retrieve information in
+preregistrations that are stored as text documents on the OSF.</p>
+<p>When the article links an OSF project and not the registration, the
+registrations made from that project are read, and the report says that
+the article links the project. When the sentence with the link says the
+study was registered, and no registration was made from the project, the
+report says so and the check is yellow: a project can be changed after
+the fact. An Open-Ended Registration, the OSF’s free-text template that
+is also used to store a fixed copy of files, counts as a preregistration
+only when the article says, without denying it, that the study was
+preregistered, or the sentence with the link says it was registered;
+otherwise it is named in the report and not counted
+(<code>open_ended_not_counted</code>). The OSF is asked once per linked
+id, and the answers are kept for the session
+(<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
+<p>The summary table also says what the article itself states:
+<code>not_preregistered</code> (with the sentence in
+<code>not_preregistered_statement</code>) when it says the study was not
+preregistered, and <code>registered_report</code> when the article type
+or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
+<p>If you want to extend the package to be able to download information
+from other registries, reach out to the Metacheck development team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Marginal Significance works
+</summary>
+<div class="fold">
+<p>List all sentences that describe an effect as ‘marginally
+significant’.</p>
+<p>The marginal module searches for regular expressions that match a
+predefined pattern. The list of terms is a subset of those listed in a
+<a href="https://web.archive.org/web/20251001114321/https://mchankins.wordpress.com/2013/04/21/still-not-significant-2/">blog
+post by Matthew Hankins</a>. The module returns all sentences that match
+terms describing ‘marginally significant’ results.</p>
+<p>Some of the terms identified might not be problematic in some
+contexts, and there are ways to describe ‘marginal significance’ that
+are not detected by the module.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-marginal.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 51 papers with 87 statements, this module
+correctly identified 38 statements (true positives) and incorrectly
+flagged 22 statements (false positives). It failed to detect 27
+statements. Thus, among all statements flagged by the module, 63% were
+genuine cases (positive predictive value). However, the module missed
+42% of all true statements (false negative rate). This validation was
+made with an earlier, looser pattern; the pattern now requires
+“significant” or “significance” to follow the trigger word closely
+(#695).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How StatCheck works
+</summary>
+<div class="fold">
+<p>Check consistency of p-values and test statistics</p>
+<p>The Statcheck module runs Statcheck. Statcheck searches for regular
+expressions that match a predefined pattern, and identifies APA reported
+statistical tests. More information on the package can be found at <a href="https://github.com/cran/statcheck" class="uri">https://github.com/cran/statcheck</a>. The module only
+returns Statcheck results for t-tests and F-tests, as these are the only
+tests which have been validated, see <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a>.</p>
+<p>Statcheck was developed by Michèle Nuijten and Sascha Epskamp.</p>
+<p>Statcheck considers p = 0.000 an error, as you should report p &lt;
+0.001. Furthermore, p &lt; 0.03 is an error if the p-value was 0.031,
+and one should simply report exact p-values (p = 0.031). When the
+sentence of a test says it is one-sided (“one-tailed”, “one-sided” or
+“directional”), a p-value that fits a one-sided test counts as
+consistent (statcheck’s <code>OneTailedTxt</code> setting; #695). When
+the paper says anywhere that its tests are one-sided, a p-value that
+fits a one-sided test in either direction counts as consistent too: half
+the two-sided p, or 1 minus that half for an effect against the
+predicted direction. Equivalence tests (TOST) are left out, as their
+p-values do not test the difference. A statistic written with “&lt;” or
+“&gt;” is read as a bound, and in a sentence about equal variances an
+F-test’s two-sided p (twice the one-tailed p) counts as consistent. For
+more information, see <a href="https://statcheck.io/">StatCheck</a>.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 685 tests with 34 instances of
+inconsistent reporting, Statcheck correctly detected 34 of them, and
+incorrectly identified 26. Therefore 0% of true instances were missed,
+and 43% of detections were false positives. See <a href="https://osf.io/preprints/psyarxiv/tcxaj_v1/" class="uri">https://osf.io/preprints/psyarxiv/tcxaj_v1/</a> for more
+details of the validation.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Exact P-Values works
+</summary>
+<div class="fold">
+<p>List any p-values reported with insufficient precision (e.g., p &lt;
+.05 or p = n.s.), reported as exactly zero (e.g., p = .000), or
+impossible (below 0 or above 1, e.g., p = -.22).</p>
+<p>This module uses regular expressions to identify p-values. It will
+flag any values reported as p &gt; ? or p &lt; numbers greater than
+.001. It will also flag p-values reported as exactly zero (e.g., p =
+.000, p = 0.00), which are mathematically impossible — p-values are
+never exactly zero and should instead be reported as p &lt; .001.</p>
+<p>A p-value that is not the result of a test is not flagged: a table
+note (“* p &lt; .05, ** p &lt; .01”), a figure legend (“Asterisks
+indicate significant differences (p &lt; .05)”, “Values in bold are
+significant at p &lt; .05”) or a stated threshold (“p &lt; .05 was
+considered significant”, “thresholded at p &lt; .001”). GROBID often
+puts such notes into the running text, so each p-value is judged by the
+words in its own clause (the text up to a “;” or a full stop), and never
+left out when a test statistic belongs to it (“F(1, 7) = 8.03, # p &lt;
+.05”). The column <code>not_a_test</code> of the table says why a
+p-value was left out (“marker”, “threshold”, “legend” or “named”).</p>
+<p>A p-value with the name of a correction or a test after the p (“pFWE
+&lt; .05”, “padj &lt; 0.05”, “p Wilcoxon = .02”) is flagged only when a
+test statistic comes before it in its clause (“t(37) = 7.17, p FWE &lt;
+.05”). Without one it is mostly the rule that decided what was
+significant (“genes with padj &lt; 0.05 were selected”); such a p-value
+is “named” in <code>not_a_test</code>. Notes in other forms, such as a
+marker after the p-value (“p &lt; .05 (*)“), are still flagged.</p>
+<p>A p-value below 0 or above 1 is impossible; it is listed apart and
+not also as imprecise. Often the statistic before it, or its minus sign,
+was copied into it (“t(134) = -2.32, p = -.13”, “Z = 3.091, P = 3.091”).
+A value above 1 is listed only after a test statistic in its clause:
+without one, a “P” above 1 was nearly always another quantity (a
+proportion, pH, a group’s mean, a model parameter). A number in
+scientific notation whose power of ten was lost when the PDF was read
+(“p = 2.4 x 10 -9” read as 2.4) is not listed. A “p” that is the
+subscript of another symbol (“r p = .64”, “²p = .02” for partial eta
+squared, “Δp = .33”), or a quantity with a unit, a logarithm or a ratio
+(“P = 2.9 µm”, “-log10 P = 7.5”, “Ca/P = 1.67”), is not read as a
+p-value at all (see <code>extract_p_values()</code>). Each p-value has
+its own row, also when the same one is written twice in a sentence.</p>
+<p>This module sometimes flags false positives when sentences discuss
+how p-value thresholds were set. It can also miss an imprecise p-value
+that is reported against a threshold (“decreased at the p &lt; .05
+significance threshold”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in tables (as
+opposed to a table’s footnote text, which the module does see and tries
+to exclude — see above).</p>
+<p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on 226 Psychological Science papers with 5,019
+hand-coded p-values, 438 of them imprecise (scienceverse/validation,
+branch stat_p_exact). Version 0.4.4.3 reported 419 p-values as
+imprecise, 388 of them correctly (93%), and missed 50 (89% found). Of
+the misses, 13 are starred table notes (“*p &lt; .05”) that the module
+leaves out on purpose and 11 are p-values it did not find; of the wrong
+reports, 20 are p-values the ground truth does not contain (such as “ps
+&lt; .05”) and 6 use ≤ or ≥. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Non-Significant P Value Check works
+</summary>
+<div class="fold">
+<p>This module checks for imprecisely reported p values. If p &gt; .05
+is detected, it warns for misinterpretations.</p>
+<p>The nonsignificant p-value check searches for regular expressions
+that match a predefined pattern. The module identifies all p-values in a
+manuscript and selects those that are not reported to be smaller than or
+equal to 0.05. It returns all sentences containing non-significant
+p-values.</p>
+<p>In the future, the Metacheck team aims to incorporate a machine
+learning classifier to only return sentences likely to contain
+misinterpretations. If you want to help to improve the module, reach out
+to the Metacheck development team.</p>
+<p>A p-value in a table note (“† p &lt; .10, * p &lt; .05”) or a figure
+legend (“dashed lines indicate non-significant paths (p &gt; .05)”) is
+left out, as in stat_p_exact; the column <code>not_a_test</code> says
+why. A p-value next to words that state a threshold is kept, because
+such sentences often report a result against that level (“not
+significant at the conventional threshold (p = .054)”).</p>
+<p>This module only checks p-values reported in the running text of the
+manuscript. It cannot (yet) process p-values reported only in
+tables.</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: Validated on three hand-coded sets of papers
+(scienceverse/validation: 249 Psychological Science, 250 Economics and
+250 MDPI papers). Of 1,783 non-significant p-values in the ground truth,
+version 0.4.4.3 found 1,719 (3.6% missed), and 94.8% of its 1,814
+detections were in the ground truth. Some differences come from the
+ground truth: it lacks p-values with a correction name (“p Bonf =
+.061”), and counts partial eta squared written with its subscript after
+it (“η 2 p = .05”), “p = .05”, and some table notes and figure legends
+(“† p &lt; .10, *p &lt; .05”), which this module leaves out, as
+non-significant p-values. These figures measure agreement with the
+hand-coding, which has known errors in both directions
+(scienceverse/validation#48).</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Effect Sizes in t-tests and F-tests works
+</summary>
+<div class="fold">
+<p>The Effect Size module checks if effect sizes are correctly reported
+in t-tests and F-tests.</p>
+<p>The Effect Size check searches for regular expressions that match
+typical ways in which effect sizes are reported. It subsequently checks
+different ways in which Cohen’s d, g, and ηp2 can be computed against
+the reported value, and the R² of a regression model against its F test.
+Omega squared (ω2, ωp2) is found but not checked, because it depends on
+the total sample size. R² (or “42% of the variance”) counts as the
+effect size of an F test only, not of a t test in the same sentence; an
+adjusted R² or a change in R² is not checked. Partial eta-squared is
+also read when it is written with a letter that looks like η (ƞ, Ƞ, ɳ)
+or as “np2” or “n2p”. If effects are missing, or might be incorrect, you
+the module provides a warning. The module was validated on APA reported
+statistical tests, and might miss effect sizes that were reported in
+other reporting styles. It was validated by the Metacheck team on papers
+published in Psychological Science.</p>
+<p>This module only checks statistical results reported in the running
+text of the manuscript. It cannot (yet) process statistics reported only
+in tables.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-effect-size.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: In a sample of 161 papers with 1469 tests, this module
+correctly detected 1106 reported effect sizes (true positives) and
+correctly identified 295 cases where no effect size was present (true
+negatives). However, it missed 23 that were reported (false negatives),
+and incorrectly identified 45 effect sizes when none were reported
+(false positives). Among all instances detected by the module, 96% were
+true cases (positive predictive value). In a validation against 221
+reported Cohen’s d effect sizes, it correctly indicated coherence in 218
+cases (99%). In a validation against 485 partial eta-squared effect
+sizes, it correctly indicated coherence in 480 (99%)</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Repository Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories.</p>
+<p>The Repository Check module lists files on the OSF, GitHub,
+ResearchBox, DSpace (PsychArchives and other legacy- and DSpace 7-based
+installations), Zenodo, Dataverse, Figshare, Dryad, ReShare,
+4TU.ResearchData, Mendeley Data, DataONE (Arctic Data Center, KNB, and
+other member nodes), and LDbase based on links in the manuscript.</p>
+<p>A link to a file-sharing service (Google Drive, Dropbox, OneDrive,
+Box, WeTransfer, MEGA, iCloud Drive, Baidu Netdisk, SURFdrive; see
+[file_share_links()]) gets a warning and makes the light yellow: such
+services are not repositories, as files can be changed or deleted at any
+time, get no DOI, and the link stops working when the account is closed.
+The report advises a stable repository such as Zenodo instead. Their
+files are not read, and <code>summary_table$file_share_n</code> counts
+the links. A link that stands only in the reference list is a source the
+paper cites and gets no warning, unless a sentence citing that reference
+says data or code are available there.</p>
+<p>The supplementary files a publisher hosts with the article, which a
+paper read from the publisher’s XML lists ([supplement_links()],
+[supplement_files()]), are listed in a section of their own, and counted
+in <code>summary_table$supplement_n</code>. A publisher’s page is not a
+repository: the files are not counted among the repositories’ files, get
+no advice about READMEs, zip files or file names, and do not change the
+traffic light. A supplementary file that is also in a repository the
+paper links to (the same name and size) is marked as a copy. The others
+that can be downloaded (a file with its own DOI, or Europe PMC’s zip of
+the supplementary files of an article in PubMed Central) are added to
+<code>table</code>, so that data_check and code_check read them; all are
+in <code>supplement_files</code>. Wiley and SAGE refuse automatic
+downloads: their files are listed with the page a reader can get them
+from.</p>
+<p>Deposits in archives for sequence and expression data (GEO, the INSDC
+archives BioProject, SRA, ENA and DDBJ, and ArrayExpress; see
+[seq_archive_links()]), mostly named by accession number, are read for
+whose deposit they are. The authors’ own are listed with what they hold
+([seq_archive_size()]) and are not downloaded or checked as data and
+code; <code>summary_table$archive_own_n</code> counts them.</p>
+<p>R packages on CRAN ([cran_links()], [cran_info()]) are the paper’s
+own when a paper author is a package author and the paper presents the
+package; the paper’s own are listed with their version and not checked
+(<code>summary_table$cran_own_n</code>). A Handle link
+(<code>hdl.handle.net/...</code>) that leads to a repository read here
+is checked as a link to that repository ([handle_links()]).</p>
+<p>Listing a repository’s files never requires an API key, but some
+hosts answer faster or more completely with one: OSF allows 100
+requests/hour unauthenticated versus 10,000/day with a token (see
+[osf_pat()]), and Dryad enforces a strict per-IP daily quota on repeated
+listing (see <code>cache</code> below). Dryad is a special case beyond
+rate limits: listing a Dryad dataset’s files works without a key, but
+actually downloading file CONTENTS from Dryad fails with HTTP 401 unless
+a key is set, even for a fully public dataset (see [dryad_pat()] or
+[dryad_auth()]). Since this module only lists files and never downloads
+their contents itself, that limitation applies to
+<code>data_check</code> and <code>code_check</code> (which do download
+content), not here – see their own documentation.</p>
+<p>When a linked OSF page is a registration, its
+<code>registered_from</code> project (the one it was registered from,
+which the manuscript itself may never link directly) is also checked: if
+that project is public its files are listed under its own URL, and if it
+is closed or otherwise inaccessible the report flags it explicitly,
+since some registrations only describe their content rather than
+mirroring it.</p>
+<p>Whose deposit is each link? The <code>ownership</code> table gives,
+for every repository linked in the text and (with
+<code>references = TRUE</code>) every deposit cited in the reference
+list, one of seven labels: <code>own_this</code> (made by the authors
+for this paper), <code>own_earlier_data</code> or
+<code>own_earlier_code</code> (the authors’ own, from earlier work),
+<code>others_data</code> or <code>others_code</code> (made by other
+people, reused here), <code>not_data</code> (a publication such as a
+preprint, not a deposit), or <code>preregistration</code> (an OSF page
+of the paper’s own that is its preregistration or protocol, see below),
+with <code>ownership_group</code> (“own”, “others”, “not_data”; a
+preregistration is “not_data”) and the reason. It is decided without a
+language model, from the sentence or reference that cites the link, the
+paper’s authors (names, ORCID iDs, affiliations), and what the deposit’s
+own record and files say (who made it, what it names, when, whether it
+is a software package; for an OSF project cited only in the reference
+list, its record alone). On a round of labelled links the rules had not
+been written from, the three groups were right for 98% of links in the
+main text (93 of 95) and 90% in reference lists (74 of 82); the labels
+were made by Claude agents from each link’s evidence, and disputed ones
+checked against the deposits. Telling this paper’s own deposit from the
+authors’ earlier one is less certain.</p>
+<p>Only the deposits that are this paper’s own are checked. A deposit
+linked in the text that holds other people’s work
+(<code>others_data</code>, <code>others_code</code>) or the authors’
+earlier work (<code>own_earlier_data</code>,
+<code>own_earlier_code</code>) is listed in the report, with the reason,
+but its files are left out of <code>table</code> and kept in
+<code>table_not_checked</code>: they count toward nothing here (files
+that do not belong in a repository, naming, READMEs, studies, the
+traffic light), and code_check, data_check and reproducibility_check,
+which read <code>table</code>, do not check them either.
+reproducibility_check still puts the files of theirs that the paper’s
+code names in the folder the code runs in, as a re-analysis needs the
+data it re-analyses. An OSF link of the paper’s own through which no
+data or code file was reached is a preregistration or protocol
+(<code>preregistration</code>), not a deposit, when it is a registration
+under a preregistration template, or when the sentence that links it
+calls it a preregistration, registration or protocol and names no data,
+code or materials; it is listed in the report and set aside in the same
+way, and prereg_check reads it. A registration through which data or
+code were reached stays a deposit, whatever its template, and so does an
+Open-Ended Registration, which is also used to keep a fixed copy of
+files, unless the sentence calls it a preregistration. When every linked
+deposit is set aside, the traffic light is “na”. A deposit that is the
+paper’s own is counted as such when its README, title or description
+names the paper (its title or DOI).</p>
+<p>If you want to extend the package to be able to download files from
+additional data repositories reach out to the Metacheck development
+team.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-repo-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+repo_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Code Check works
+</summary>
+<div class="fold">
+<p>This module retrieves information from repositories checked by
+repo_check about code files (R, Python, SAS, SPSS, Stata, Mplus,
+MATLAB).</p>
+<p>The Code Check module checks R (also R Markdown and Quarto), Python
+(also Jupyter notebooks), SAS, SPSS, Stata, Mplus, and MATLAB files,
+using regular expressions to check the code; JASP files are listed but
+not read. The language of a Quarto document or a notebook is read from
+the file itself (its engine or kernel), not from its extension. The
+regular expression search will detect the number of comments, the lines
+at which libraries/imports are loaded, attempts to detect absolute paths
+to files, <code>setwd()</code> and <code>install.packages()</code>
+calls, and lists files that are loaded, and checks if these files are in
+the repository; R code is also parsed. The module will return
+suggestions to improve the code if there are no comments, if
+libraries/imports are loaded in lines further than 4 lines apart, if
+files that are loaded are not in the repository, if absolute file paths,
+<code>setwd()</code> or <code>install.packages()</code> are found, and
+if R code cannot be parsed.</p>
+<p>The regular expressions can miss information in code files, or
+falsely detect parts of the code as a fixed file path. Libraries/imports
+might be loaded in one block, even if there are more than 3 intermittent
+lines. The module was tried out internally on papers published in
+Psychological Science, but has not been formally validated. There might
+be valid reasons why some loaded files can’t be shared, but the module
+can’t evaluate these reasons, and always gives a warning.</p>
+<p>The module also checks whether the repository pins the R/package
+versions the analysis actually depended on: an <code>renv.lock</code>
+file (parsed for the R version and every locked package + its
+version/source), a
+<code>sessionInfo()</code>/<code>sessioninfo::session_info()</code> text
+dump (matched by filename —
+<code>sessionInfo.txt</code>/<code>session_info.txt</code> and similar,
+or embedded in a README), or a
+<code>groundhog::groundhog.library()</code>/<code>checkpoint::checkpoint()</code>
+date-pin call in the code (a bare
+<code>library(groundhog)</code>/<code>library(checkpoint)</code> does
+not count — the pinning call itself must be present). When none of these
+is found, the report flags it as a reproducibility gap: package versions
+may drift between when the analysis was run and any later reproduction
+attempt.</p>
+<p>If you want to extend the package to perform additional checks on
+code files, or make the checks work on other types of code files, reach
+out to the Metacheck development team.</p>
+<p>Checking code requires downloading its file contents. For a paper
+whose repository is on Dryad, this never succeeds unless a Dryad API key
+is set: Dryad requires one to download file bytes, even from a fully
+public dataset (listing the repository’s files does not need one).
+Without a key, every Dryad-hosted code file is listed but unchecked, and
+a warning naming Dryad and
+<code>?dryad_pat</code>/<code>?dryad_auth</code> is included among the
+download failures recorded in the manifest.</p>
+<p>This module was developed by Daniel Lakens and Raphael Merz</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-code-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+code_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Data Check works
+</summary>
+<div class="fold">
+<p>This module classifies the files in a repository into semantic types
+(data, codebook, code, software, output, supplemental, readme, asset,
+other) and, for tabular data files, extracts each column’s type and
+summary statistics.</p>
+<p>The Data Check module consumes the file list produced by
+<code>repo_check</code> (or any files added via
+<code>local_path</code>). Each file is classified with rule-based
+heuristics layered over metacheck’s <code>file_category()</code> and
+<code>file_types</code>: file names matching README / codebook patterns
+win first, then an extension crosswalk, then format-locked extension
+overrides. For every file classified as tabular <code>data</code> that
+is available locally, the module reads the file head, describes each
+column with <code>data_col_facets()</code> and computes summary
+statistics for numeric columns. Every sheet of a spreadsheet that holds
+a table is read: a file with several such sheets has its columns under
+<code>source_file = &quot;file.xlsx [sheet]&quot;</code>, and the
+<code>sheet</code> column names the sheet of any spreadsheet with
+several sheets; a sheet of notes or a codebook is treated as
+documentation when the file has another table. Following DDI, a column
+is described by orthogonal facets rather than a single type:
+<code>representation</code> (numeric/text/datetime/code — how it is
+stored), <code>measurement_level</code> (nominal/ordinal/interval/ratio,
+“continuous” for interval or ratio, “empty”, “constant” and “unknown”),
+<code>concept</code> (what it measures:
+reaction_time/age/gender/likert/id/…), <code>role</code>
+(identifier/measure/condition/timestamp), <code>unit</code>, and a
+<code>quality</code> state (ok/empty/constant). Concepts are detected by
+name+value rules (the demographic concepts via
+<code>data_check_demographic()</code>); when <code>llm_use(TRUE)</code>
+the model fills concepts and measurement levels the rules left blank.
+Qualtrics survey exports are recognised
+(<code>data_check_is_qualtrics()</code>): their extra header rows are
+stripped so columns type correctly, and the reserved response-metadata
+columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
+3–20-unique integers, ambiguous character columns) fall back to
+<code>continuous</code> / <code>text</code> respectively. When
+<code>llm_use(TRUE)</code>, ambiguous columns and unresolved file types
+(<code>other</code>) are sent to <code>llm()</code> for optional
+refinement, and every file is assigned a study group (<code>ex1</code>,
+<code>pilot2</code>, <code>shared</code>, …) so that multi-study
+repositories can be recognised (used by <code>psychds_check</code>).
+Without an LLM the study <code>group</code> is left <code>NA</code>
+(unknown).</p>
+<p>Column extraction requires files to be readable from disk. Files
+fetched by <code>repo_check</code> from OSF/GitHub/etc. without a local
+copy (<code>file_location</code> is <code>NA</code>) are classified but
+not column-extracted; pass <code>local_path</code> to point at a
+downloaded copy of the repository.</p>
+<p>For a paper whose repository is on Dryad, this means column
+extraction never happens unless a Dryad API key is set: Dryad requires
+one to download file bytes, even from a fully public dataset (dataset
+listing and metadata do not need one). Without a key, every Dryad file
+stays classified but un-downloaded, column_n is 0, and a warning naming
+Dryad and <code>?dryad_pat</code>/<code>?dryad_auth</code> is included
+among the download failures. A one-time session message is also shown
+(see repo_check) the first time a Dryad dataset is encountered with no
+key set.</p>
+<p>Every downloaded text file the authors wrote (code, settings, survey
+definitions such as Qualtrics <code>.qsf</code> files, documentation,
+outputs) is searched for keys: API keys, access tokens and private keys,
+which let anyone who downloads the file use a paid service at the
+authors’ cost. Of a tabular data file only the column names and first 3
+rows of the table as read are searched: its values come from
+participants, but a key the authors set for a whole survey (as embedded
+data in a Qualtrics survey flow) is exported in every response. The
+search uses the rules of the secret scanner betterleaks (<a href="https://github.com/betterleaks/betterleaks" class="uri">https://github.com/betterleaks/betterleaks</a>, MIT licence)
+of high and medium confidence. A key found turns the traffic light red;
+the report and the <code>keys</code> table give its file, line and type,
+and only its beginning. Other files over 25 MB and binary files are not
+searched. A key is never tested with its provider. Every module’s result
+has any whole key replaced by “<span class="math display"><em>k</em><em>e</em><em>y</em><em>r</em><em>e</em><em>m</em><em>o</em><em>v</em><em>e</em><em>d</em></span>”
+(see <code>module_run()</code>).</p>
+<p>This module was developed by Daniel Lakens and Levi Baruch</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-data-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+data_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Codebook Check works
+</summary>
+<div class="fold">
+<p>This module checks whether the data columns in a repository are
+documented in a codebook or README. It locates codebook/readme files,
+extracts the variable definitions they contain, matches those
+definitions against the data columns extracted by
+<code>data_check</code>, and reports documentation coverage: how many
+data columns are documented, and which documented variables are never
+used.</p>
+<p>The Codebook Check module consumes the columns and file
+classification produced by <code>data_check</code> (and, transitively,
+<code>repo_check</code>). Files classified as <code>codebook</code> or
+<code>readme</code> are parsed with <code>parse_codebook()</code>, which
+reads structured tables (CSV/TSV/Excel with a variable-name column and a
+label column), embedded labels in haven files (SPSS/Stata/SAS), and
+plain text from rich-text formats (docx/pdf/rtf/odt). Embedded haven
+labels from data files are also harvested directly.</p>
+<p>Each data column is then matched against the parsed variable
+definitions with <code>match_column_labels()</code>, using
+normalised-name matching with experiment-group scoping, haven-label
+priority, and rule-based label-equivalence merging.</p>
+<p>Beyond the variable label, the module harvests the DDI-style
+per-variable properties a source supplies: the <strong>value labels /
+code list</strong> (the 1=“Strongly disagree”…5=“Strongly agree” mapping
+— from SPSS/Stata value labels and from a codebook “values”/“coding”
+column), the <strong>missing-value scheme</strong> (which codes denote
+missingness, from haven declared missings and labels that read as
+“refused”/“n/a”), and <strong>question text</strong> and columns when
+present. These are carried onto the matched data columns and exported
+into the Psych-DS <code>variableMeasured</code> (as a schema.org code
+list plus namespaced <code>metacheck:</code> fields).</p>
+<p>The module defaults to <strong>rules-only</strong> when
+<code>llm_use(FALSE)</code>. When <code>llm_use(TRUE)</code>, three
+optional LLM tiers run: parsing unstructured codebook text that the
+rules could not handle, fuzzy-matching still-unlabelled columns to
+still-unmatched codebook variables, and merging conflicting label
+definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
+<p><strong>Finding and naming scales: what works.</strong> What authors
+can do so that the scales in their data are found and named
+(<code>extract_scales = TRUE</code>), with how often each worked on
+1,361 scales labelled by hand in 303 shared data files (measured
+2026-12-13 with <code>scale_method = &quot;rule&quot;</code> and no LLM; the
+selection rule’s weights were fitted on these files, so the rates are
+somewhat optimistic; scienceverse-database,
+work/scale_eval/35_best_practices.R):</p>
+<ul>
+<li>Name the item columns of a scale with one shared start and the item
+number (<code>DASS_1</code> to <code>DASS_21</code>, <code>pi1</code> to
+<code>pi7</code>). Such scales were found 84% of the time, other scales
+43%.</li>
+<li>Give the wording of each item: as variable labels in the data file
+(SPSS .sav, Stata .dta, jamovi .omv, JASP .jasp), in a codebook, or in
+the Qualtrics .qsf file. With numbered columns, 94% of the scales were
+found, against 78% without the wording.</li>
+<li>Define the instrument in the paper with its abbreviation (“the
+Depression Anxiety Stress Scales (DASS-21)”), and begin the item columns
+with that same abbreviation. Only then does metacheck name a scale
+without an LLM: 81% of such scales with numbered columns were found and
+named correctly, 25% of those without numbered columns (16 scales), and
+1% or less of the scales the paper gives no abbreviation for. With the
+item wording as well, 10 of 10 scales (in 4 data files) were found and
+named, too few to promise it.</li>
+<li>A subscale’s columns can add its name after the abbreviation
+(<code>DASS_Stress_1</code>): an English word there is added to the
+scale’s name (“Depression Anxiety Stress Scales: Stress”). Not measured
+yet.</li>
+<li>Without the paper’s abbreviation, a scale is named, with low
+confidence, by the English words its column names begin with
+(<code>National_Identification_1</code>: “National Identification”); 9%
+of all scales were found and named correctly that way.</li>
+</ul>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-codebook-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+codebook_check module have unknown error rates. Carefully evaluate the
+output of this module. You can help improve this module by reporting an
+issue on GitHub.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Scale Check works
+</summary>
+<div class="fold">
+<p>This module reports the scales in the shared data: the sets of
+columns that are the items of one questionnaire. It lists the scales it
+recognised, and the columns that could be a scale but that it could not
+recognise as one, with what the authors can do so that they are
+recognised. It says nothing when the data hold no columns that could be
+a scale.</p>
+<p>The scales are found by <code>codebook_check</code> (its
+<code>extract_scales = TRUE</code>), from the columns and files of
+<code>data_check</code>: the names of the columns, their answers, the
+labels of a codebook, the authors’ scripts and stored scores propose
+sets of columns, and a selection rule keeps the likely scales (see
+<code>codebook_check</code> for what makes a scale easy to find and
+name). When <code>codebook_check</code> ran with
+<code>extract_scales = TRUE</code> before this module in the same run
+(<code>report()</code>, <code>report_module_run()</code>), its results
+are used and nothing is read again; give it
+<code>scale_report = FALSE</code> there, so that the scales are reported
+once, by this module. Otherwise this module runs
+<code>codebook_check</code> itself, which reads the data again.</p>
+<p>The result is “na” when no set of columns could be a scale, green
+when every scale found was matched with high confidence to a named
+instrument and no file has rating columns left over, and yellow when
+something could be a scale but was not recognised as one: a set of
+columns without a name or with a name of medium or low confidence, a set
+named after what the paper says it measures and not after an instrument
+(scale_source “topic”), a score without its items, or a file with five
+or more rating columns that are in no scale.</p>
+<p>Returns the scales as <code>scales_osd</code> (OpenScales records,
+OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
+<code>table</code> (one row per scale), <code>scale_unassigned</code>
+(per data file, the rating columns in no scale) and
+<code>scale_groups_dropped</code> (sets of columns proposed and
+rejected).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
+manual</a>.</p>
+<div class="validation">
+<p>Validation: This module has not been validated. All checks in the
+scale_check module have unknown error rates. Carefully evaluate the
+output of this module.</p>
+</div>
+</div>
+</details>
+<details>
+<summary>
+How Reproducibility Check works
+</summary>
+<div class="fold">
+<p>This module assesses whether a paper’s R and Python code can be run
+on its data. It works in two phases. The <strong>static</strong> phase
+(always run) collects the package dependencies the code declares,
+rewrites the data-file paths that do not work in the repository as the
+authors organised it, works out the order the scripts must run in, and
+diagnoses why any referenced input file is unavailable — reporting what
+a reproduction attempt would involve and where it is likely to break.
+The <strong>execution</strong> phase (opt-in,
+<code>execute = TRUE</code>) then actually runs the code: it copies the
+repository into a throwaway directory, optionally installs the declared
+dependencies into a throwaway library, runs each script in order in an
+isolated subprocess with a per-script timeout, and captures the outcome
+and full output of each run.</p>
+<p>By default (<code>execute = FALSE</code>) the module does <strong>not
+run any code</strong> — it performs only static analysis: reading
+dependencies with the same extractors as <code>code_check</code>,
+finding the files the code references in the repository, and building a
+run-order dependency graph. It reports what <em>would</em> be installed
+and run rather than doing it.</p>
+<p>When <code>execute = TRUE</code>, the module additionally
+<strong>runs the downloaded code on your machine</strong> — a
+deliberate, opt-in action gated behind that argument (<code>callr</code>
+is required for R code). Each script runs in an isolated subprocess so a
+crash cannot take down the R session; note this isolates crashes,
+<strong>not</strong> the filesystem or network. Installs (when
+<code>install_missing = TRUE</code>) and the throwaway run library never
+touch your main R library. Each script’s outcome is one of
+<code>ran_ok</code>, <code>errored</code>, <code>timed_out</code>,
+<code>dependency_unavailable</code>, <code>not_parsed</code>,
+<code>run_by_source</code> (an R script another script runs with
+<code>source()</code>, which is run only inside that script, since on
+its own it lacks the packages and objects the sourcing script sets up
+first), <code>run_by_import</code> (a Python file other files import, a
+module rather than a script, unless it has an
+<code>if __name__ == &quot;__main__&quot;:</code> block), <code>jags_model</code>
+(a JAGS or BUGS model saved with an R extension, which another script
+reads) or <code>not_r_content</code> (a file that is not R at all, such
+as a JSON or HTML dump); these last two are not run and are not
+failures. <code>python2</code> marks Python 2 code that was not run.
+With <code>sandbox = &quot;docker&quot;</code> such code runs with Python 2.7
+(option <code>metacheck.docker_image_py2</code>; FALSE turns this off),
+which <code>modifications</code> records; it is never converted, since
+that can change results. <code>defines_functions</code> is a file that
+only defines functions, which is used, not run
+(<code>table$used_by</code> names the scripts that use it), and
+<code>not_analysis</code> is a file of software rather than of the
+analysis: a package’s code, tests, documentation or
+<code>setup.py</code>, a copy of a tool, a web application, a script a
+program wrote (<code>table$not_analysis_why</code> says which); neither
+is run or counted as a script. <code>docker_failed</code> means the
+container never started, which says nothing about the script, so it
+keeps the light from being green but does not make it red.
+<code>needs_a_person</code> is a script that stopped because it asks a
+person to choose a file or answer a question, or that starts an app, and
+<code>needs_internet</code> one that stopped because the network is off
+in a Docker run, or, with <code>internet = TRUE</code>, could not reach
+what it asked for; <code>download_too_large</code> is a script stopped
+for downloading more than the limits allow (see <code>internet</code>),
+and <code>out_of_memory</code> one that, or a program it started (such
+as a compiler), ran out of the memory each script may use. All four are
+treated the same way. <code>not_downloaded</code> is a script that
+stopped on a file the repository lists but that was not downloaded, such
+as one over <code>max_file_size</code>: it could not be tried, so it is
+not counted as a script that did not reproduce
+(<code>summary_table$repro_not_downloaded_n</code> counts them apart).
+<code>not_read</code> is a file metacheck could not read, so it was not
+run; the light is then not green, as the file may read and run on
+another computer, and <code>table$error_message</code> says why, naming
+a package that is installed but cannot be loaded on the computer that
+ran the check. <code>empty</code> is a file with nothing in it, which is
+not run or counted as a script. For a script that did not run through,
+<code>table$error_message</code> is its error, short (at most 300
+characters): the error line of its output, which names a package that is
+not there, with the address it asked for when it needed the internet, or
+the time limit it reached; <code>table$reason</code> sorts it into a
+kind. A timeout means “still running at the cutoff”, not a failure, so
+raise <code>timeout</code> for legitimately long-running (e.g. Bayesian)
+scripts. <code>dependency_unavailable</code> means the script’s own
+package could not be installed from live CRAN, the CRAN Archive, or a
+named GitHub/URL source — an infrastructure limitation, not a defect in
+the paper’s code. The full stdout/stderr of every run is kept in the
+result’s <code>run_results</code> (the report shows it in per-script
+dropdowns, capped for readability).</p>
+<p>Provenance, kept so that a TRACE Research Object (TRO) declaration of
+the run can be written later from a stored result (metacheck #404; the
+helpers are in R/provenance.R). Only when code was run
+(<code>execute = TRUE</code>): * <code>run_results$started_at</code>,
+<code>run_results$ended_at</code>: when each run of a script started and
+ended (ISO 8601, UTC, milliseconds); NA for a script that was not
+started. A script run again in a later pass has the times of its last
+run. A TRO uses them for each trov:TransparentResearchPerformance. *
+<code>run_results$exit_status</code>: the exit status of the process
+that ran the script (0 = ended normally); NA when the process did not
+report one (a time limit, or Docker failing to start the container). *
+<code>artifacts</code>: one row per file, with <code>stage</code>
+(<code>deposit</code>: as downloaded from the repository, hashed from
+the downloaded file; <code>before_run</code>: the run folder just before
+the first script ran, after metacheck’s own changes, such as rewritten
+paths and unpacked archives; <code>after_run</code>: only the files the
+scripts made (<code>status</code> <code>new</code>), changed
+(<code>changed</code>) or removed (<code>removed</code>), as an
+unchanged file is the one listed before the run), <code>path</code>
+(relative to the run folder, as valid UTF-8, a byte of another encoding
+written as <code>&lt;xx&gt;</code>), <code>size</code> (bytes),
+<code>sha256</code>, <code>mime_type</code> (by extension, NA when
+unknown), <code>source</code> (the file’s address in the repository, for
+<code>deposit</code>). The package libraries metacheck installs in the
+run folder are left out, as are metacheck’s own files there (a script’s
+runner, and the statistical output it writes in
+<code>statistical_output/</code>). Files metacheck itself copied or made
+between passes (see <code>modifications</code>,
+<code>output_copied</code>, <code>file_placed</code>) show in
+<code>after_run</code> too. A TRO uses the rows as
+trov:ResearchArtifacts and each stage as a trov:ArtifactArrangement. *
+<code>modifications$sha256_before</code>,
+<code>modifications$sha256_after</code>: the hash of the changed script
+as downloaded and as it ran; NA when the script is not at the same path
+in both (a script made from an R Markdown file). *
+<code>environment</code>: the system that ran the code
+(trov:TransparentResearchSystem in a TRO):
+<code>metacheck_version</code>, <code>started_at</code>,
+<code>ended_at</code>, <code>host</code> (R version, platform, operating
+system), <code>sandbox</code>, <code>network_isolated</code> (TRUE only
+when every Docker run had <code>--network none</code>; the process
+sandbox does not stop the network), <code>internet</code>,
+<code>timeout_per_script</code>, <code>total_timeout</code>,
+<code>python_local</code> (the Python run outside Docker and its
+version), and <code>docker</code>: <code>runs</code> (for each kind of
+run, <code>r_run</code>, <code>r_install</code>,
+<code>python_run</code>, <code>python_install</code>, the image and the
+<code>docker run</code> arguments, such as <code>--network none</code>,
+<code>--read-only</code>, <code>--cap-drop ALL</code>,
+<code>no-new-privileges</code>, the process limit and the memory and
+processor limits) and <code>images</code> (for each image, its ID and
+digests from <code>docker image inspect</code>, its creation time and
+the R and Python versions its environment declares).</p>
+<p><code>run_results$checked</code> says what the run of each script
+shows about the code, in five groups, so that a script that does not
+reproduce is kept apart from one the check could not test:
+<code>ran</code> (it ran to the end); <code>code_error</code> (it did
+not reproduce: it stopped with an error of the code or the deposit,
+could not be read, or needs a file the deposit does not hold);
+<code>dependency</code> (a package or program was not available: a
+package that could not be installed or was not loaded, a program outside
+R and Python, a system library, or R crashing in a package’s compiled
+code); <code>time</code> (it did not finish within the time limit for
+one script, or was not started because the time for all scripts had run
+out); and <code>not_checkable</code> (it could not be checked
+automatically: it needs a person, the internet, a key or another setting
+of the authors’ computer, one platform such as Google Colab, Windows or
+OpenSAFELY, more memory than the run allows, a file that was not
+downloaded, a screen, or a program that runs it, or it is a file of a
+package of the code that Python runs only as a module of that package).
+It is NA for files run inside another script, files that are not an
+analysis, files not read, and a Docker failure.
+<code>summary_table</code> counts each group (<code>repro_ran_n</code>,
+<code>repro_code_error_n</code>, <code>repro_dependency_n</code>,
+<code>repro_time_n</code>, <code>repro_not_checkable_n</code>), and the
+report’s first sentence gives them. The traffic light reflects the
+static readiness signals by default; a script in <code>code_error</code>
+that stopped with an error makes it red, as a script that crashes on its
+own analysis is a genuine reproduction failure, and a script in one of
+the other three groups keeps it from being green. Calls that need a
+screen, which the run does not have (<code>dev.print()</code>,
+<code>dev.copy2pdf()</code>, <code>dev.copy2eps()</code>,
+<code>savePlot()</code>, <code>windows()</code>,
+<code>win.graph()</code>, <code>x11()</code>, <code>quartz()</code>,
+<code>View()</code>), are replaced before the run by calls that need
+none, which <code>modifications</code> records as
+<code>screen_call_replaced</code>. A script that fails with
+<code>could not find function</code> is run once more with the
+<code>library()</code> calls the project’s other scripts make added at
+its top (or the one package that exports the function, or magrittr for
+<code>%&gt;%</code>), and a script that then runs is reported as
+reproducible only after that repair.</p>
+<p>Dependencies are reported name-only, with the source (CRAN, GitHub,
+or a base package already shipped with R) — static analysis of the code
+cannot know which <em>version</em> was used, and running against current
+package versions is itself informative: a break argues the authors
+should have pinned versions. When the repository does record versions, a
+run with <code>recorded_versions = TRUE</code> installs the packages the
+scripts load at those versions, but it does not change the R version,
+which remains a limitation of the check.</p>
+<p>Run order is derived from read-after-write data dependencies (a
+script writing a file another reads must run first),
+<code>source()</code> edges, and numeric filename prefixes as a weak
+tie-breaker. Ambiguous orderings, dependency cycles, and inputs a script
+reads but that no earlier script produces (and that are not in the
+repository) are surfaced as warnings, since these are the situations
+most likely to make an otherwise-correct reproduction fail.</p>
+<p>Python code (<code>.py</code> files, and notebooks and Quarto
+documents whose code is Python, from which the code is extracted first)
+goes through the same two phases, reported in its own “Python code”
+section. Each file is checked for syntax errors with Python’s own parser
+when a Python interpreter (<code>python</code>, or else
+<code>python3</code>) is available; dependencies are read from the
+<code>import</code> statements, with versions from a
+<code>requirements.txt</code> or <code>pyproject.toml</code> when there
+is one, and installed with <code>pip</code>; each script runs as its own
+<code>python</code> process (<code>processx</code> is required), so
+unlike R scripts, a name one script defines is not available to another.
+When no Python interpreter is available, the Python files are reported
+as not run and the R results are still returned. Statistics the Python
+scripts print are compared with the paper together with the R output and
+any self-reproducible output (JASP/jamovi, SPSS-Viewer, notebook
+outputs).</p>
+<p>This module was developed by Daniel Lakens</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-reproducibility-check.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How PubPeer Comments works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations that have
+comments on pubpeer (excluding Statcheck comments).</p>
+<p>The PubPeer module uses the PubPeer API to check for each reference
+that has a DOI whether there are comments on the post-publication peer
+review platform. If comments are found, a link to the comments is
+provided. Comments by ‘Statcheck’ on PubPeer are ignored, see <a href="https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/" class="uri">https://retractionwatch.com/2016/09/02/heres-why-more-than-50000-psychology-studies-are-about-to-have-pubpeer-entries/</a>.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>For more information, see <a href="https://www.pubpeer.com/static/about">PubPeer</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-pubpeer.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How RetractionWatch works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations in the
+RetractionWatch Database.</p>
+<p>The RetractionWatch Check module compares the reference list against
+studies in the RetractionWatch database based on the DOI. If a study in
+the database is found, a reminder is provided that the study was
+retracted, has an expression of concern, or a correction.</p>
+<p>The module requires that the reference has a DOI: the DOI in the
+paper’s reference list, or one looked up with
+<code>add_bib_match()</code> before the module runs (see
+<code>ref_table()</code>). References without a DOI are not checked.</p>
+<p>It is possible the authors are already aware that a study was
+retracted, but the module can’t evaluate this.</p>
+<p>The table gives the date of each notice
+(<code>retraction_date</code>, in the order of the notices in
+<code>retractionwatch</code>). For a paper with a publication date
+(<code>published_date</code> in <code>info</code>),
+<code>notice_after_paper</code> says whether every notice of a reference
+is dated after it: the authors could not have known of such a notice
+when they wrote the paper.</p>
+<p>The database can be manually updated with the rw_update function. For
+more information, see <a href="https://gitlab.com/crossref/retraction-watch-data" class="uri">https://gitlab.com/crossref/retraction-watch-data</a>.</p>
+<p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-retraction.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details>
+<summary>
+How Replication Check works
+</summary>
+<div class="fold">
+<p>This module checks references and warns for citations of original
+studies for which replication or reproduction studies exist in the FLoRA
+database.</p>
+<p>The Replication Check module compares the reference list against
+original studies in the FLoRA (FORRT Library of Reproduction and
+Replication Attempts) database based on the DOI. If a study in the
+database is found, a reminder is provided that a replication or
+reproduction of the original study exists, and should be cited.</p>
+<p>No reminder is given when the paper already cites that replication or
+reproduction, or is that replication. A reference matches when it has
+the replication’s DOI or another DOI FLoRA gives for it (a preprint, the
+individual report of a study in a project paper, or that project paper),
+or when its text contains both the replication’s title (of at least 20
+characters, compared as words in lower case) and the surname of its
+first author. The title and surname also find a replication cited
+without a DOI or as another version, and keep apart replications with
+the same title by different authors. The paper itself counts as the
+replication when it has the replication’s DOI or its title.</p>
+<p>No reminder is given either for a replication or reproduction
+published more than a year after the paper, which the authors could not
+have cited: the year in brackets in FLoRA’s reference is compared with
+the year of the paper’s publication date (<code>published_date</code> in
+<code>info</code>). A paper without a publication date, such as a
+manuscript, gets every reminder.</p>
+<p>Original studies are found only by DOI: the DOI in the paper’s
+reference list, or one looked up with <code>add_bib_match()</code>
+before the module runs (see <code>ref_table()</code>). A cited original
+without a DOI is not checked.</p>
+<p>It is possible the original study was cited for other reasons than
+the empirical claim tested, or that the replication/reproduction in the
+FLoRA database is for only one of the studies in the paper, and not the
+study the authors discuss.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
+Wallrich</p>
+<p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
+manual</a>.</p>
+</div>
+</details>
+<details id="full-text">
+<summary>
+Full text
+</summary>
+<div class="fold">
+<h3>Abstract</h3>
+<p>Taking the eyes off the forward roadway while driving is known as one of the key causal factors behind road crashes, in particular front-to-rear (F2R) crashes where a following vehicle hits a braking or stopped lead vehicle in the rear. Previous empirical work using naturalistic driving data has shown that one key mechanism by which off-road glances cause F2R crashes is a mismatch between the drivers&#x27; expectation of how a traffic situation will develop, and how it actually plays out, leading the following driver to look away from the road ahead at precisely the wrong moment, that is, just before the lead vehicle starts braking. This mechanism, known as the &quot;perfect mismatch&quot;, is relatively well understood conceptually but has so far not been modeled computationally.</p>
+<p>In this paper, starting from existing human driving behavior models based on active inference, we propose a computational model of the perfect mismatch mechanism. We show in simulation that the model is able to reproduce the key behavioral patterns associated with the perfect mismatch phenomenon observed in the literature, thus offering a precise computational account of the perfect mismatch phenomenon. We discuss the relationship between our active inference-based model and traditional theoretical accounts of goal-driven visual behavior and suggest some directions toward a general, active-inference-based, computational model of visually guided action in driving.</p>
+<h3>1 Introduction</h3>
+<p>Vision plays a key role in driving, both for guiding vehicle control [1, 2] and for detecting critical hazards [3]. Taking the eyes off the forward roadway has consistently been shown to increase the risk of crashes and nearcrashes [4, 5, 6]. Such off-road glances may be related to both driving-related activities (e.g., scanning for traffic at an intersection or checking the rear view mirrors) and secondary, non-driving related, tasks (e.g., operating the in-vehicle infotainment system or texting on a cell phone) often referred to as visual distraction.</p>
+<p>In managing multiple visual tasks while driving, drivers engage in visual time sharing, which represents an adaptive tradeoff between obtaining visual information needed to guide vehicle control and performing a secondary task. This typically involves a pattern of shifting the gaze back and forth between road ahead and other visual targets associated with different driving-or non-driving-related tasks. There exists a large body of literature on visual time sharing in driving, in particular related to visual distraction (secondary tasks). Existing studies have consistently found a number of behavioral effects of visual time sharing on driving performance and behavior. First, performing a visual secondary task while driving has been shown to impair object and event detection, for example responses to a braking lead vehicle [7] or to other safety-relevant events [8, 9, 10]. Second, visual time sharing typically leads to impaired vehicle control measured in terms of increased lateral control variability [9, 11, 12, 13, 14, 15, 16], which is often associated with a higher frequency and magnitude of steering actions to correct for the lateral control errors [13, 17]. Third, visual time sharing is typically associated with compensatory behaviors to reduce the visual demand of controlling the vehicle such as slowing down [13, 15, 18] and increasing the following distance to a lead vehicle [15].</p>
+<p>Other studies have looked at the opposite effect, that is, how visual time sharing behavior is affected by changes in driving demand. These studies have found that increased driving demand typically leads drivers to allocate more visual attention to the road [19, 20, 21]; for example, Victor et al [22] found that drivers time sharing between driving and a visual secondary task adopted significantly shorter off-road glances when driving in curves compared to straight road sections, as well as a trend for more frequent off-road glances in curves.</p>
+<p>In general, these studies indicate that human drivers regulate their behavior to strike a balance between obtaining visual information required for the secondary tasks and maintaining driving demand at an acceptable level. Importantly, this adaptive behavior depends on the driving context (e.g., to what extent slowing down is a feasible option) and the driver&#x27;s motivations for performing the secondary task (e.g., an urge to read a text message of strong personal significance [21, 23]).</p>
+<p>Yet other studies have focused on understanding the role of off-road (or, more correctly, off-path [6]) glances in naturalistic crash and near crash data [6, 24]. These studies have focused on front-to-rear (F2R) conflicts, which constitute a large fraction of road crashes, where visual behavior is known to play a central role. These studies, along with earlier work on visual behavior in naturalistic non-conflict driving [25], suggest that many F2R crashes happen due to a mismatch between the driver&#x27;s expectations on how a traffic situation will develop, and how it actually plays out, where the temporal alignment between off-path glances and the development of a hazardous traffic situation strongly determines the outcome in terms of a crash versus a close escape (near crash). For example, if a following driver strongly expects that the lead vehicle is going to continue ahead at an intersection, they may feel safe to take their eyes off the road to scan for oncoming traffic. If the lead vehicle then brakes unexpectedly, the response of the following driver may be severely delayed if the lead vehicle&#x27;s braking coincides with the off-road glance and the visual information signaling the hazard (brake lights and the optical expansion of the lead vehicle, looming) occurs outside the following driver&#x27;s field of view (or is masked by a saccade and/or a blink [26]). Thus, the likelihood of a crash outcome depends critically on the temporal alignment between the last glance away from the road prior to the crash and changes in the kinematics of the lead vehicle, such as sudden, unexpected, braking during this last glance (see Figure 7.9 in Victor et al. [6] for an example). This general explanation for how visual behavior causes F2R crashes is referred to as the perfect mismatch hypothesis [6].</p>
+<p>Victor et al. [6], analyzing naturalistic F2R crashes and near crashes in the SHRP2 dataset, found several consistent behavioral patterns supporting the perfect mismatch hypothesis. First, F2R crashes were usually preceded by longer last off-path glances than near-crashes. Second, in crashes, the urgency of the situation, quantified as the inverse time-to-collision (inverse TTC), increased more rapidly during the final glance away from the road compared to near crashes. As a result, the duration of the last off-path glance and the rate of change in urgency interact in determining crash likelihood: short glances away from the road require a rapid deterioration of the situation to result in a crash, whereas longer glances can lead to crashes even when the change in kinematics is less severe. Finally, once drivers return their gaze to the road, their response time and response (longitudinal acceleration and jerk) magnitude depend strongly on the urgency of the situation at the end of the last glance [6, 27]. These results were later replicated by Eriksdottir et al. [24] for naturalistic crash and near crash data collected from a commercial onboard safety monitoring system. The cognitive processes underlying visual time sharing in driving and their relation to crash causation, are relatively well understood at a conceptual level. Existing theories of visual attention and visual behavior traditionally make a general distinction between top-down and bottom-up driven processes [28]. Top-down visual behavior is driven endogenously by the agent&#x27;s goals and expectations where a key role of vision is to guide action based on how the situation is expected to play out [29, 30]. By contrast, the role of bottom-up visual processes is to redirect visual attention to relevant parts of the scene when expectations fail (e.g., a surprising movement), as primarily driven by stimulus saliency [31, 32]. This distinction is also commonly applied in traffic psychology [33].</p>
+<p>Classical work by Land and Hayhoe [34, 35] on visually guided action demonstrated that gaze in everyday tasks such as driving, playing table tennis, reading music or making tea is driven by the specific task goals at hand, where gaze is allocated proactively to obtain specific information needed to perform the task [34, 35]. More recent modeling work in this tradition has suggested that a key role of these proactive, task-specific, glances is to reduce uncertainty about task-relevant states of the world in order to unblock potentially valuable actions [36, 29, 30]; see Marigold [37] for a recent review. For example, a mirror check is typically required before changing lanes to reduce uncertainty in the belief about potential vehicles in the adjacent lane before overtaking. Similarly, during visual time sharing with a secondary task, uncertainty about the position of the own vehicle relative to the road and the presence of potential obstacles (such as other road users), builds up, requiring intermittent visual sampling of the forward roadway to reduce the uncertainty [19, 38, 39, 40]. This role of glances in reducing uncertainty about task-relevant states aligns well with the perfect mismatch hypothesis for the genesis of F2R crashes outlined above: As demonstrated empirically by Tijerina et al. [25], drivers in a car following situation typically look away from the road only when they experience the situation to be stable and predictable (i.e., low uncertainty), which put them at risk if the lead vehicle brakes suddenly and unexpectedly.</p>
+<p>However, computational models of these phenomena are rare and typically use the artificial visual occlusion task as a proxy for visual sampling, rather than modeling visual behavior directly per se [19, 38]. The few existing computational models of visual behavior in driving (e.g., [39]) typically focus specifically on visual time sharing behavior and lack integration into a broader computational framework for road user behavior modeling.</p>
+<p>As we have proposed in a series of existing publications [40, 41, 42], active inference [43, 44] may serve as a general computational framework for road user behavior modeling. Specifically, Engström et al. [40] proposed a computational model of driver visual time-sharing based on active inference. In this model, agents maintain beliefs (expectations) about how the current situation will develop in the (near) future, partly as a consequence of their own actions, where the beliefs/expectations are subject to varying degrees of uncertainty. Based on these beliefs, the agent chooses policies (sequences of actions, including both steering / acceleration and gaze actions) that (1) bring about future observations that are consistent with those preferred by the agent (yielding pragmatic value) and/or (2) obtain information that resolve task-relevant uncertainty in the agent&#x27;s own beliefs (yielding epistemic value). This offers a computational framework for modeling top-down, action-driven, gaze behavior in everyday tasks like driving.</p>
+<p>In active inference, maximizing pragmatic and epistemic value entails minimizing expected free energy (EFE; [43, 44]). Hence, in this framework, drivers&#x27; visual time sharing can be generally understood as EFE minimization, that is, the joint maximization of pragmatic and epistemic value, which can also be interpreted in terms of the exploitation-exploration tradeoff [43, 44]. Thus, in a situation where the driver has a high certainty of how the traffic situation will play out, they will tend to focus on exploiting pragmatic value (perceived utility associated with the current task; e.g., changing lane, reading a text message). By contrast, in a situation where the driver is uncertain about how the current situation will evolve (e.g., they are unsure if the there is a vehicle in the adjacent lane, or whether they have drifted laterally in the lane while looking away) they will tend to engage in exploratory actions, yielding epistemic value, in order to obtain more information to resolve the uncertainty (e.g., checking mirrors or looking back to the road).</p>
+<p>Thus, in this model, glances away from the road toward a secondary task are driven by pragmatic value (perceived utility), such as the desire to complete the secondary task. In contrast, glances back to the forward path are driven by epistemic value, here representing the need to reduce uncertainty about the driver&#x27;s own kinematic state (e.g., the own vehicle&#x27;s lateral position in the lane) and the state of the driving environment (e.g., the location of other vehicles), which increases while the driver&#x27;s gaze is directed away from the road. Importantly, the rate at which uncertainty grows during glances away from the road depends on the driver&#x27;s internal (generative) world model, reflecting their expectations about how the driving scenario will evolve.</p>
+<p>As shown by Engström et al. [40], simulations based on this model generally reproduced the adaptive tradeoffs observed during visual time sharing in the driving behavior literature (reviewed above). In particular, the model accounted for the reduction of off-path glance durations under increased driving task demand [22] (e.g., reduced lane width) and reproduced characteristic changes in driving performance associated with visual distraction (i.e., reduced speed, increased lane position variation and increased frequency of steering corrections). However, this initial visual time sharing model [40] focused on non-conflict driving in a highly simplified scenario without any other road users present. Schumann et al. [41] extended this active inference-based framework toward a more comprehensive simulated driver agent capable of reproducing human collision-avoidance behavior in traffic conflict scenarios. However, this model did not account for visual behavior.</p>
+<p>In this paper, building on these two earlier models, we present a model of visual time sharing behavior in the context of F2R conflict scenarios and demonstrate how it can provide a computational account of the perfect mismatch hypothesis discussed above [6, 24], thus offering a concrete mechanistic explanation for the genesis of many F2R crashes. In particular, we show how this computational model is able to account for the key main empirical findings related to the perfect mismatch hypothesis reviewed above [6, 24].</p>
+<h3>2 Methods</h3>
+<p>The present model of visual time sharing and the perfect mismatch mechanism builds on the general active inference framework for driver behavior modeling described in [40, 41]. In active inference, sentient agents [45, 43, 44] act so as to minimize surprise in their interactions with the environment. To minimize surprise in practice, agents minimize free energy, which provides an upper bound on surprise [46]. This minimization involves both perception, where the agent updates its beliefs to align better with the world state, given incoming observations, by minimizing the variational free energy, and action, where the agent selects policies (sequences of actions) to align the world state with its current beliefs, through minimizing expected free energy. Importantly, agents do not have direct access to the true environmental dynamics (the generative process), but instead rely on an internal approximation thereof (the generative model).</p>
+<p>Our starting point is the collision avoidance behavior model described in Schumann et al. [41], which models evasive maneuvering (braking, steering and/or accelerating) in urgent traffic conflicts. In this context, evasive maneuver selection is primarily driven by the pragmatic value component of EFE, which entails behaving in a way that yields observations that are preferred by the agent (avoiding collisions, keeping the vehicle on the road and in the lane, minimizing harsh accelerations, and keeping the speed close to the speed limit when possible). To model visual time sharing, we extend the model [41] with the model of visual behavior originally described in Engström et al. [40], which we further develop to account for more complex traffic scenarios with surrounding agents. In this model, visual time sharing is seen as driven by the balancing of epistemic and pragmatic value when minimizing EFE. More specifically, the model attempts to balance between the perceived utility of performing a secondary task and the need to intermittently resolve uncertainty about the situation on the road to maintain perceived safety at an acceptable level. The next section introduces the basic principles of the collision avoidance model [41] which is then followed by a description of the extended visual behavior model.</p>
+<h3>2.1 Modeling human driver collision avoidance behavior as active inference</h3>
+<p>This section provides an overview of the implementation of the original collision avoidance active inference model in [41]. The agent&#x27;s internal generative model of the world operates on states s that represent the inferred state of the environment. The agent maintains a stochastic belief q(s) over these states but it has no access to the true world state. The agent updates this belief based on observations o according to an observation probability p(o | s). The agent evolves its belief under an action a based on the transition function p(s ′ | s, a), which represents the agent&#x27;s approximation of the world&#x27;s dynamics. This transition is factorized into a kinematic component p 0 (s ′ | s, a) (based on a kinematic bicycle model), representing the agent&#x27;s understanding of physically plausible dynamics, and a normative likelihood component pn (s ′ ), representing normative expectations that other road users will adhere to established traffic norms [47], such as keeping within their lane unless signaling otherwise. Specifically, for a currently norm-compliant agent, the normative likelihood limits the noise introduced by the kinematic transition function by biasing the model&#x27;s beliefs toward states that facilitate future norm compliance. In contrast, when an agent violates normative expectations, the constraint imposed by the normative likelihood weakens, allowing potentially the full kinematic transition noise to propagate into the state transition function, thereby increasing transition uncertainty. In addition, the agent is equipped with a preference prior p(o), which encodes desirable outcomes in observation space.</p>
+<p>In the time-discrete model, inference and action selection proceed iteratively based on the following process: 1.</p>
+<p>Belief updating. At each time step t, the agent propagates its previous belief q(s t-1 ) through the transition model p(s t | s t-1 , a t-1 ) conditioned on the previously executed action a t-1 , forming a predictive belief over current states within the generative model. This predicted belief -given an incoming observation o t -is then updated using Bayesian inference, where the observation probability p(o t | s t ) represents the likelihood. This process yields the posterior belief q(s t ).</p>
+<h3>2. Policy propagation.</h3>
+<p>The agent evaluates candidate policies π = a t:t+H-1 (i.e., sequences of future actions over a finite horizon H, where H is typically set to a value between 4-6 seconds). For each policy, it recursively propagates predicted beliefs q(s|π) forward using the transition model, similarly to the belief update above.</p>
+<h3>3. Policy selection.</h3>
+<p>Each policy is evaluated using expected free energy G, which can be defined as [43, 44] G (1) This combines the pragmatic value, reflecting alignment of predicted observations with the preference prior p(o), and epistemic value, reflecting the expected information gain under the predicted beliefs q(s|π).</p>
+<p>In this way, action simultaneously supports goal-directed behavior and information gathering.</p>
+<p>The epistemic value can be further decomposed into the difference between posterior predictive entropy (PPE) and expected ambiguity (EA) [43, 44, 40]. The PPE represents the uncertainty about future observations associated with a given policy. Concretely, a high PPE is associated with a diverse range of possible future observations, providing a greater potential for information gain (observations would carry no information if the agent were certain about the future state). By contrast, EA captures the average uncertainty in the predicted observations conditioned on a predicted state (i.e., how much information can we can expect to gain from an observation of that state). Intuitively, this term discounts epistemic value in situations where the inferred states themselves do not generate informative observations (for example, due to occlusion, darkness, or otherwise degraded sensing conditions). The agent selects the policy that minimizes this expected free energy. 4. Surprise accumulation. Policy optimization is conditioned on evidence accumulation to produce realistic human response times. Full re-planning of the whole policy is triggered only when accumulated evidence for surprising (i.e., suboptimal according to the preference prior p(o)) outcomes exceeds a threshold. Otherwise, the previously selected policy is retained and extended by optimizing the last action in the planning window incrementally.</p>
+<h3>5. Action execution.</h3>
+<p>The first action of the selected policy is executed in the environment, thereby influencing the generative process, which updates its true world state and generates new observations o, closing the perception-action loop.</p>
+<p>A detailed mathematical implementation of this model can be found in Appendix A.</p>
+<h3>2.2 Modeling visual behavior</h3>
+<p>Our proposed visual behavior model, based on [40], is built on top of the collision avoidance model described in the previous section [41] with a largely unchanged generative model and preference priors. The key modification is the introduction of a glance action and its impact on the observability of other agents.</p>
+<p>As discussed above, during visual time sharing, off-road glances (e.g., towards a mobile phone) can be seen as driven by pragmatic value (e.g., the perceived utility of reading a text message) while on-road glances are motivated by a desire to reduce uncertainty about the current traffic environment [19, 39, 38] in order to enable the off-road glances. In the active inference framework, this uncertainty is represented by the entropy of the agent&#x27;s belief about current state q(s) [40]. As outlined above, the epistemic value depends on two factors (PPE and EA). Importantly, actions that yield no informative observations from the traffic environment (i.e., observations become independent of the current belief with p(o|s) → p(o) 1 ) such as off-road glances in the present model, therefore, have zero epistemic value [44]. Conversely, information-seeking actions are epistemically valuable when they are expected to induce diverse future observations (high PPE) while targeting states that generate reliable sensory evidence (low EA).</p>
+<p>In our model, we assume that the observation noise characteristics of on-road glances and, therefore, the associated EA does not change substantially. Consequently, the epistemic value of on-road glances is driven predominantly by how much uncertainty in the belief over states they allow the agent to resolve (i.e., the PPE).</p>
+<p>A policy involving on-road glances is therefore more likely to be selected if it yields higher PPE, which in turn increases epistemic value and reduces expected free energy.</p>
+<p>In our model, off-road glances are driven solely by the agent&#x27;s perceived utility of performing a hypothetical visual secondary task, represented in terms of pragmatic value. High pragmatic value of off-road glances may, for example, be due to the driver feeling an urge to send a text message on their phone. Similar to Engström et al. [40], we are modeling the visual secondary task at a high level of abstraction (i.e., by associating off-road glances with pragmatic value) without representing any specific characteristics of the secondary task (e.g., the human-machine interface and the location of the display relative to the road or the task content). Theoretically, with a more detailed secondary task representation, off-road glances may also be partly driven by epistemic value (as they could yield novel information that may resolve uncertainty related to the secondary task). However, in the current model they are purely driven by pragmatic value, conceptually representing the desire to perform the secondary task.</p>
+<p>Additionally, in the current model we do not account for peripheral vision, assuming that during off-road glances, no information about the surrounding traffic situation is available (i.e., conceptually, off-road glances are assumed to be directed towards a location at a high visual eccentricity relative to the forward roadway).</p>
+<p>Another simplification of the model is that we do not attempt to represent the mechanisms determining the duration of on-road glances, such as the dynamics underlying the extraction of relevant information from the environment (where the perception time may depend -among other things -on the complexity of the visual input or visibility constraints). Thus, similar to Engström et al. [40], we assume that the information needed for the model to update its belief can always be extracted during a single 200 ms simulation time step.</p>
+<p>In practice, glance behavior is implemented through the following modifications to the original collision avoidance model [41] (a detailed mathematical description is provided in Appendix B): • We augment both the action (a) space and the state (s) space with a binary glance variable r (on-road: r = 1, off-road: r = 0).</p>
+<p>We assume that the current glance state is equal to the previously executed glance action.</p>
+<p>• We modify the observation model p(o | s), assumed to be Gaussian. Concretely, we set the observation variance for the surrounding agents&#x27; states to approach infinity during off-road glances. This renders observations uninformative about those states (i.e., EA equals zero), as all belief states become equally likely given such observation, and no information can be gained. Consequently, off-road glances will have no epistemic value [44].</p>
+<p>• We modify the preference prior to associate off-road glances with pragmatic value. As discussed above, this represents the intrinsic or task-related preference for diverting visual attention to a secondary task (e.g., phone use) during visual time-sharing. This is implemented by the fixed pragmatic cost g r &lt; 0 which is added during on-road glances. The smaller g r , the higher the agent&#x27;s preference is for the secondary task.</p>
+<p>• We decouple gaze policy selection from kinematic policy selection by re-planning the glance action r at every timestep. Thus, whereas kinematic policies are re-planned intermittently based on accumulated surprise [41], gaze decisions depend directly on the current uncertainty in the agent&#x27;s beliefs and are therefore updated at each timestep. This choice is driven by the unsophisticated inference nature of our model (see Section 4 for a more detailed discussion), which prevents the construction of proactive gaze policies extending into the future.</p>
+<p>A mathematical analysis showing that this implementation is consistent with the theoretical interpretation (i.e., off-road glances yield no epistemic value, while epistemic value for on-road glances is driven by PPE) is provided in Appendix C.1.</p>
+<p>The uncertainty that drives on-road glances is induced by noise in the state transition function. As shown in Appendix C.2, increasing transition noise (variance) accelerates uncertainty accumulation in the agent&#x27;s belief. In a visual time-sharing task with fixed pragmatic cost g r , on-road glances become preferable once their epistemic value exceeds this cost. Consequently, higher transition noise leads to faster growth of uncertainty (and the corresponding epistemic value of on-road glances) and, consequently, earlier on-road glances, which results in an overall shorter average off-road glance duration. In Engström et al. [40], which modeled visual time sharing in scenarios with just the modeled agent (i.e., no other traffic was present), the transition noise consisted solely of steering noise, leading to uncertainty in the modeled agent&#x27;s lateral position on the road. However, in the current model, the transition noise was related to the behavior of a lead vehicle (while the steering noise was not included for simplicity).</p>
+<p>In general, transition noise is low as long as the agent believes itself to be in a predictable environment where other agents act according to normative expectations, facilitating long off-road glances (see Appendix C.3 for how this is driven by the normative likelihood pn ). Importantly, this belief is not affected by unobserved events in the real world. Consequently, the agent determines the timing of its next on-road glance based on its belief about how the world (and the growing uncertainty in the agent&#x27;s belief about it) would have developed under the assumption other road users behave as expected. This can create an extended period during which the agent&#x27;s beliefs (e.g., that the lead vehicle will continue ahead) increasingly diverge from the true state of the world (e.g., the lead vehicle is unexpectedly braking). This discrepancy between the following (modeled) driver&#x27;s belief, based on expectations formed prior to the off-road glance, and events occurring during the off-road glance provides the key mechanism by which the model captures the perfect mismatch hypothesis as an explanation for a major portion of front-to-rear crashes [6, 24].</p>
+<h3>2.3 Simulation experiments</h3>
+<p>In this section, we describe the SHRP2 human data [6] which we use as baseline for model comparison, discuss our simulation setup, and present the metrics used for comparing our model and the human data.</p>
+<h3>2.3.1 Data</h3>
+<p>The SHRP2 naturalistic driving dataset consists of continuous driving data from over 3100 participant drivers across approximately 5.4 million trips and 35 million vehicle miles. Vehicles were instrumented with a standardized Data Acquisition System (DAS) including an interior face view for capturing driver eye glances. From this repository, Victor et al. [6] extracted a dedicated dataset of F2R lead-vehicle conflict scenarios. Frame-by-frame manual human video reduction was conducted to code driver eye glance locations and precise glance timing relative to the kinematic development of the conflict. The resulting dataset contained 257 F2R safety-critical events (SCEs), consisting of 46 crashes and 211 near-crashes (events where a rapid evasive steering or braking maneuver successfully averted an impact).</p>
+<p>The glance distributions from SHRP2 crashes and near-crashes provide the baseline ground truth against which our active inference agent&#x27;s simulated visual time-sharing and collision avoidance performance are compared. Specifically, the key goal of the present study was to investigate the extent to which our model was able to reproduce the behavioral patterns observed in [6] indicative of the perfect mismatch mechanism, as further described below. The ego agent is gazing on-road, so everything in its field of view (80 degrees to each side of the centerline) is observable. This includes the leading agent, which results in an accurate belief about its current state. b) The ego agent has been gazing off-road for an extended period, during which the lead vehicle has initiated braking. As the leading agent is not observed, the ego agent was unable to update its belief accordingly. This results in a substantial divergence between the actual position of the leading agent (grey box) and the ego agent&#x27;s belief about the agent&#x27;s current position and its predicted trajectory (red lines).</p>
+<h3>2.3.2 Simulation</h3>
+<p>We implemented our model in a simulated car following scenario based on a real front-to-rear (lead vehicle braking) scenario recorded from Waymo driving logs (Figure 1), where the model was applied to the following vehicle (i.e., the responder). The original scenario took place on a straight surface street with a speed limit of 25 miles per hour (11.2 ms -1 ). Both the modeled ego vehicle and the lead vehicle were driving near the speed limit with an starting headway distance of 28.6 m (implying a time gap of roughly 2.6 s, which stayed roughly constant until the start of the conflict). At 6 s into the scenario, the lead vehicle (the initiator) braked with an acceleration of -3 ms -2 and reached a stop at 13 s which caused an F2R conflict with the following vehicle (the responder).</p>
+<p>We removed all other vehicles from the original scenario to focus only on the front-to-rear conflict. To generate a wider variety of F2R conflicts with various degrees of urgency, we varied the lead vehicle braking initiation times between 5 s and 6 s and lead vehicle braking magnitudes between -3 m s -2 and -8 m s -2 . We used a constant braking profile for the lead vehicle (without jerk limits, allowing for instantaneous changes in deceleration magnitude) regardless of ego behavior: once it started braking, it maintained the same deceleration until it reached zero speed, at which point it stopped braking. The model&#x27;s cost of leaving the lane was artificially increased to prevent swerving maneuvers, thus emulating single lane traffic where braking was the only possible evasive maneuver. The simulation updates at a time interval of 0.2 s. Overall, we generated 18 different settings, each running with 30 random seeds. As we aim to reproduce the perfect mismatch phenomena reported by Victor et al. [6], without reproducing the scenario kinematics distribution exactly, we assumed this would induce sufficient variation. Specifically, given a lack of access to the specific data, we did not vary the underlying variances in initial distance, or the velocity of the two agents. Importantly, our assumption of the leading agent always braking until coming to a standstill is not representative of the SHRP2 dataset either. Consequently, quantitative deviations between model simulations and the recorded data are expected and our goal was to reproduce the general patterns of results observed in the literature.</p>
+<p>tSLG tELG tBR -0.5 0.0 (off-road) 0.5 1.0 (on-road) Last off-road glance Time t [s] inverse TTC [s -1 ] acceleration aego [g] on-road glance r</p>
+<p>Figure 2: Definition of key metrics used in the present analysis. We define the last off-road glance duration T = t ELG -t SLG as the difference between the end of the last glance t ELG (i.e., the last timestep with r = 0; first vertical dashed line) and the start of the last glance t SLG (i.e., the last timestep before the off-road glance with r = 1; second vertical dashed line). Furthermore, we define the brake reaction time as T BR = t BR -t ELG , where t BR (third vertical dashed line) is the first timestep where a &lt; -0.5 m s -2 ≈ 0.051g (the dashed red line; note that the y axis is in g). The green dashed line illustrates the inverse TTC change rate, resulting from linear regression over the inverse TTC during the last off-road glance.</p>
+<h3>2.3.3 Metrics</h3>
+<p>We measure the performance of our model using primarily three metrics. We define off-road glance duration similarly as in Victor et al. [6], where a glance was generally defined based on the time from the moment at which the direction of gaze moves toward an area of interest to the moment it moves away from it. A glance consists of transition time toward a target plus the subsequent dwell time on that target (ISO 15007 [48], see Figure 2).</p>
+<p>We also use inverse time-to-collision (inverse TTC) to quantify the kinematic urgency of the conflict, which is the ratio between the relative speed and the bumper-to-bumper distance between ego and the lead vehicle. We define the ego vehicle&#x27;s response onset time as the time frame at which ego acceleration first has decreased below -0.5 m s -2 in order to avoid collision with the braking lead vehicle.</p>
+<h3>3 Results</h3>
+<p>In this section, we present simulation results reproducing human visual time sharing behavior in nominal (non-conflict) driving as well as the perfect mismatch phenomena [6, 24]. Specifically we show that our simulation model is able to reproduce the key pattern of results reported by Victor et al. [6] and later replicated by Eiriksdottir et al. [24] reviewed above.</p>
+<p>Initially, we validate the model mechanisms by showing that our model captures typical human off-road glance duration. We also use model ablations to demonstrate that our model implementation actually performs as intended.</p>
+<h3>]</h3>
+<p>Model data Human data</p>
+<p>Figure 3: A comparison of the distribution of off-road glance duration when following a lead vehicle between our model (using norm-compliant deviation from the speed limit ∆v = 2.5 m s -1 and g r = -71.5, with the density being generated using log-normal kernel density estimation with Silverman&#x27;s rule of thumb [49]) and human data [50]. The Wasserstein distance between the two distributions is approximately 0.38 s. The vertical lines show the respective expected values. The model data results from 540 interactions with different random seeds running between 5 s and 6 s in each scenario. While it is not our goal to achieve a precise fit of the human distribution given the substantially higher homogeneity of our simulation scenarios (fixed initial velocity and time-gap), the model distribution does reproduce the log-normal shape and long tail characteristics of human data and reasonable central tendency to validate subsequent simulations.</p>
+<h3>3.1 Non-conflict car following</h3>
+<p>We first validate the visual behavior mechanism using the nominal (non-conflict) driving parts of the simulation scenarios, which corresponds to the 5 to 6 seconds before the lead vehicle initiated braking. In Figure 3, we compare the off-road glance duration of our model to that of human drivers in non-conflict driving obtained from previous work by Morando et al. [50]. The best model parameters (norm-compliant deviation from the speed limit ∆v = 2.5 m s -1 and the pragmatic cost for on-road glances of g r = -71.5) were chosen using a grid based optimization minimizing the Wasserstein distance to human data. The figure shows that our model reproduces the key characteristic of the human glance distribution: a log-normal shape with a long tail. Furthermore, considering the lack of model scenario diversity compared to human data, the central tendency of the model distribution is calibrated sufficiently to the human distribution to provide a baseline for simulations in subsequent sections, with the difference in mean off-road glance duration between model and human being around 0.16 s (the difference between the vertical lines in Figure 3), which is lower than our model&#x27;s simulation time discretizations of 0.2 s.</p>
+<p>Beyond matching human data, we validate that the model is indeed working as intended by ablating model parameters and confirming that the resulting changes in glance behavior match our theoretical analysis in Appendices C.2 and C.3. Specifically, we vary separately the pragmatic value of on-road glances g r and the speed norm violation tolerance ∆v (Equation ( 11)) in the norm conditioning component of the behavior predictor.</p>
+<p>Figure 4a shows that increasing g r (i.e., reducing the incentive for the secondary task) decreases the off-road glance duration as expected. Meanwhile, Figure 4b shows that weakening the speed norm by increasing ∆v reduces off-road glance duration results (as we theorized) due to a faster build-up of uncertainty and, therefore, shorter off-road glances.</p>
+<h3>3.2 Simulating the Perfect Mismatch</h3>
+<p>In this section, we demonstrate how our model reproduces the perfect mismatch hypothesis [6, 24], which posits that rear-end crashes in car following scenarios are caused by a temporal misalignment of off-road glance in the following vehicle with a surprising braking maneuver by the lead vehicle. Figure 5 presents an example of a crash resulting from such a &quot;perfect mismatch&quot; produced by our model (left panel) compared to the real-world example from Victor et al [6] (right panel). The model example was randomly chosen from a set of runs that resulted in a crash and have an inverse TTC at the end of the last off-road glance more than 0.8 s -1 . This example shows how the model captures the key aspects of the perfect mismatch phenomenon. Both human and (a) Box plots with the distribution of off-road glance duration, depending on the pragmatic cost of on-road glances g r . For the normative velocity expectation, we use the boundary of ∆v = 2.5 m s -1 . a Model result -8 -6 -4 -2 0 -0.5 0.0 0.5 1.0 Time t [s] inverse TTC [s -1 ] on-road glance r velocity vego [100 km h -1 ] acceleration aego [g] b Human data -8 -6 -4 -2 0 Time t [s]</p>
+<p>Figure 5: Examples of the glance behavior when following a suddenly braking lead vehicle with a crash occurring at t = 0, for both the model and human data [6]. It should be noted that our model does not simulate impacts between vehicles, so compared to the human data, the crash does not corresponds to a sudden, excessive deceleration.</p>
+<h3>]</h3>
+<p>Crashes (Model) Near Crashes (Model) Crashes (Human) Near Crashes (Human)</p>
+<p>Figure 6: The distribution of last off-road glance duration differing between crashes and non-crashes, compared to human data [6]. The vertical lines show the respective expected values, and the densities were created using log-normal kernel density estimation. [49] model scenarios start with regular time sharing between on and off-road glances. Shortly after the beginning of a longer off-road glance, the lead vehicle initiates a hard braking maneuver (as seen by the rapid increase in inverse TTC). By the time the following ego agent&#x27;s gaze returns to the road, the scenario urgency has increased substantially (to an inverse TTC larger than 1 s -1 ). Both human and model quickly attempted braking after the off-road glance, yet neither was able to avoid the crash.</p>
+<p>In the following subsections, we present simulation results that replicate the empirical findings reported in [6, 24], and reviewed above, in support for the perfect mismatch hypothesis. To recap, the key empirical findings we seek to reproduce are: • The last off-road glance tends to be longer for crashes than for near crashes.</p>
+<p>• The kinematic urgency is typically low at the onset of the last glance but increases strongly during the glance, with a stronger increase for crashes than for near crashes.</p>
+<p>• Crashes can be produced by long glances even for slowly changing kinematics while short off-road glances require rapidly changing kinematics to produce crashes. This suggests an interaction between last glance duration and kinematic urgency with respect to crash production.</p>
+<p>• The time for the driver to respond after looking back to the road (the end of the last glance, ELG) depends on the kinematic urgency at the ELG [27].</p>
+<p>However, given the relatively simple simulation setup compared to the heterogeneous nature of the original dataset, we do not expect to reproduce the exact distributions or variances observed across a large population of real-world drivers. In particular, our simulations omit surrounding vehicles other than the lead vehicle and use fixed initial conditions, including both agent&#x27;s initially equal velocities and the initial distance between them.</p>
+<h3>3.2.1 Last glance duration</h3>
+<p>In this section we analyze the impact of glance behavior on the crash outcome in aggregate to see if our model reproduces the general empirical finding that the last off-road glance prior to the crash tends to be longer for crashes than for near crashes. Figure 6 shows that observed crashes are correlated with a longer last glance duration in both simulation and human data, as expected. For the near crashes, the simulated results correspond very well with the human data reported by Victor et al. [6], with the average last off-road glance duration differing by less than 0.02 s. However, there are larger differences for crashes, with the off-road glances being significantly longer on average in the simulation. This shift can be explained by the fact that the SHRP2 data also contained crashes following shorter off-road glances resulting from other causes than the perfect mismatch phenomenon which our model is not designed to reproduce (see Section 2.3.1). Furthermore, the human data exhibited markedly longer tails, regardless of the outcome. We return to this finding in the Discussion (see Section 4).</p>
+<p>a Start of the last glance Figure 7: The distribution of urgency (based on inverse TTC), at the start and end of the last off-road glance, conditioned on the scenario outcome. The probability densities for model and human data [6] was generated using normal KDE [49], with the vertical lines indicating the expected value of each distribution.</p>
+<h3>3.2.2 Kinematic urgency</h3>
+<p>In this section, we analyze the contribution of kinematic urgency (represented as inverse TTC) to collision outcomes, investigating whether our model captures the key empirical finding that kinematic urgency is typically low (i.e., an inverse TTC close to zero) at the start of the last off-road glance (SLG) but increases strongly during the glance, and that this increase is stronger for crashes than for near crashes. Figure 7 shows the inverse TTC distributions at the start and end of the last off-road glance for our model and humans in crash and near crash scenarios with vertical lines annotating the mean values. For both the model and humans, the inverse TTC distributions at the SLG are largely equivalent for crash and near crash events, with few events with inverse TTC greater than 0.5 s -1 (i.e., we generally have TTC ≥ 2 s). This indicates that both the human and the model at this point -having a precise (high certainty) belief about the future of the interaction -perceived the situation as non-threatening and thus decided that it was safe to initiate an off-road glance. While the human distributions have a wider spread and higher mean values, this is, again, likely due to the higher variance in the initial kinematics condition in the human data which we limited in the simulations. While being nearly identical at the beginning of the last off-road glance, the inverse TTC at the end of the last glance is higher for crashes (in both model and human data). This suggests that the more rapidly developing kinematic urgency during the last glance is critical in determining crash outcomes. Similar to Figure 6, the mean inverse TTC in crash cases is markedly higher than in the human data. This is again, likely, caused by the presence of different crash mechanisms in the human data which do not rely on a high inverse TTC at the end of the last off-road glance (see Section 2.3.1).</p>
+<p>Next, we analyze the interaction between the change in kinematic urgency and last glance duration T in producing crash outcomes, following the analysis in Victor et al. [6]. Consistent with Victor et al., we operationalize the change in kinematic urgency as the change rate of inverse TTC, which is computed by fitting a line to the TTC sequence in the last glance window and estimating its slope (Figure 2). The resulting data can be seen in Figure 8, where the color indicates the crash outcomes. The dashed line corresponds to the boundary of safe glances proposed by Victor et al. [6]. Our model captured the key effect that collisions occur more frequently above the safe crash boundary, which corresponds to the &quot;perfect mismatch&quot; case (referred to as Category 1 -&quot;Inopportune Glance&quot; in Victor et al. [6]).</p>
+<p>As mentioned in Section 2.3.1, the human data also contains clusters of crashes and near crashes that Victor et al. [6] did not consider being caused by a &quot;perfect mismatch&quot; and which are absent from the model plot (left panel of Figure 8). Category 2 events (short off-road glances with high changes in urgency) typically reflect drivers already in an urgent situation looking for an escape route (e.g., checking the mirrors), which was unnecessary in our model as the ego agent was certain that no other vehicles were present, and did not have the option to swerve. Category 3 events (very short last glances with little change in urgency) were instead primarily caused by insufficient following distances, leaving too little time to react to braking by the lead vehicle; since our , while the ellipses described different categories of crashes. These points underlie the marginal distributions shown in Figure 6. simulation used a fixed initial time gap of about 2.6 s, generally considered safe for a fully attentive human [41], these events are likewise not reproduced.</p>
+<p>In summary, our model successfully captures the &quot;perfect mismatch&quot; phenomena, generally reproducing the effect of glance duration and kinematic urgency on event outcomes in Category 1 crashes from Victor et al. [6] and Eiriksdottir et al. [24].</p>
+<h3>3.2.3 Response times</h3>
+<p>Finally, we show that our model reproduces the relationship between the kinematic urgency (inverse TTC) when the driver looks back to the road (i.e., at the ELG) on response time, which is an important metric for conflict avoidance models. A key finding in Markkula et al. [27], originally presented by Victor et al. [6] was that the inverse TTC at the ELG and the subsequent human response time exhibit a L-shaped relationship (see the right panel of Figure 9). For low urgency (inverse TTC &lt; 0.2 s -1 ), response times are strongly variable and similar inverse TTC values can correspond to substantially different response times ranging from 0 s to 5 s. Yet, once the inverse TTC passes a threshold of approximately 0.2 s -1 (corresponding to TTC = 5 s), response times are generally concentrated below 1 s. Additionally, there is a slight negative correlation such that higher inverse TTC (stronger urgency to respond) corresponds to faster response time, a result also found by many other studies [51, 52, 53, 54]. This signifies that the concept of response time is only meaningful in the presence of an urgent conflict, where the driver has little choice but to respond immediately. The left panel in Figure 9 shows that this L-shaped relationship is generally reproduced by our model. Furthermore, the negative correlation between inverse TTC at the last glance and response times in urgent scenarios is also found for our model.</p>
+<p>However, for non-urgent conflicts, our model does not reproduce the longer, and highly variable, response times observed in the human data. This is a consequence of our simulation setup, where contrary to the human data in SHRP2, the lead vehicle always braked until coming to a stop, thereby necessitating a response. Furthermore, our model was unable to reproduce the observed collisions in events that were not urgent at the end of the last off-road glance, but those are Category 3 crashes (see Section 3.2.2) that we did not aim to reproduce. Additionally, the response times produced by our model in urgent conflicts is around 0.2 s slower than human data (which contains multiple responses with T BR ≤ 0.1 s). Possible explanations for this discrepancy are considered in the Discussion (see Section 4). Near Crashes (Human) Crashes (Human)</p>
+<p>Figure 9: The brake response time T BR (i.e., the difference between brake onset and ELG) for both model and human data [6], depending on the urgency (based on inverse TTC) at the end of the last off-road glance. The dashed vertical black line indicates the threshold for immediate human reactions suggested by Marrkula et al. [27], while the dashed horizontal lines are the result of linear regression over all the respective points to the right of that threshold (Model R² = 0.216; Human R² = 0.061). These points underlie the marginal distributions shown in Figure 7b.</p>
+<h3>4 Discussion</h3>
+<p>In this work, we expanded an active inference model of human collision avoidance behavior [41] with a visual behavior model previously implemented in a basic lane following scenario [40]. This expanded model represents visual behavior in a car following scenario and its effects on collision avoidance performance when the lead vehicle unexpectedly brakes. Our simulations demonstrated that the model reproduces general visual timesharing patterns, such as off-road glance duration distributions, in nominal non-conflict driving, as well as the key behavioral signatures of the perfect mismatch crash causation mechanism. In particular, we modeled a car-following scenario in which the lead vehicle braked suddenly and unexpectedly, and showed that our model could reproduce the perfect mismatch mechanism described in existing naturalistic crash and near-crash analyses [6, 24]. In these studies, many front-to-rear (F2R) crashes result from a &quot;perfect&quot; temporal alignment between an off-road glance (e.g., toward a secondary task), the lead vehicle initiating braking, and the closing of the braking lead vehicle not being perceived due to occurring outside the driver&#x27;s field of view during the last off-road glance. This alignment (perfect mismatch) leads to a sudden change in scenario kinematics and an increase in scenario urgency, which the visually distracted following driver is unable to respond to in time. Specifically, previous work [6, 24] showed that the key behavioral signatures distinguishing front-to-rear crashes from near crashes are: (1) longer last glances, (2) larger increases in kinematic urgency during the last glance, and (3) an interaction between glance duration and urgency change rate. Here, we demonstrate that our model is able to reproduce these empirical findings. In addition, our model largely replicated existing results on response timing after looking back to the road [6, 27]. In particular, we reproduced the dependency of response time on scenario urgency. This finding aligns with previous work on active inference models [41], which demonstrate the same relationship in F2R scenarios involving a fully attentive driver who is continuously looking ahead, thus always observing the lead vehicle.</p>
+<p>Our model offers a detailed mechanistic, and computational, account of the perfect mismatch mechanism which has so far only been described conceptually [6, 24, 25]. First, based on continuously updated beliefs about its kinematic relation to the lead vehicle, the model generates expectations about how the situation will unfold, including both its own actions (its planned policy) and the behavior of the lead vehicle. Crucially, these beliefs and future projections are associated with varying levels of uncertainty. In a car-following situation, when the current belief uncertainty is low and the model has a high confidence in the lead vehicle continuing at the current speed, the model infers that it safe to look away and engage in the pragmatically valuable secondary task (e.g., checking a text message on a phone). However, while looking away, uncertainty in the belief state increases because no new observations are available for belief updating. With increased variance in the current belief about the relative position of the lead vehicle, its predicted future trajectories become more dispersed as well. This generates a need to look back to resolve uncertainty, driven by epistemic value. Thus, visual time-sharing behavior emerges from the single mandate to minimize expected free energy (i.e., maximize both pragmatic and epistemic value), similar to the original visual behavior model in [40]). If the situation changes drastically during the off-road glance (e.g., the lead vehicle brakes unexpectedly), the driver, which is initially unaware of this development, may not be able to respond in time, which may lead to a crash. In such cases, a key factor determining the outcome (crash or near crash) is the increase in urgency during the last off-road glance (i.e., the perfect mismatch). Moreover, the shorter response times associated with higher urgency when the driver eventually looks back to the road are also accounted for by our model by the surprise accumulation mechanism conditioning the full policy re-planning [41]. Specifically, collisions would be predicted to occur sooner and with higher probability in a more urgent scenario, resulting in faster surprise accumulation. Consequently, a full policy re-plan and the resulting evasive maneuver (e.g., braking) are initiated earlier.</p>
+<p>Our model is largely based on similar principles of uncertainty management as the classical work by Senders et al. [19] and the more recent model by Pekkanen et al. [38]. However, these models do not explicitly model visual behavior and instead use the visual occlusion paradigm as a proxy for visual sampling. Moreover, these models focus specifically on visual sampling and lack integration into a general modeling framework. Furthermore, unlike our model, these approaches do not offer an explicit account of the exploration-exploitation trade-off (i.e., balancing epistemic and pragmatic value).</p>
+<p>Our model is generally consistent with the suggestion by Hayhoe and colleagues [36, 29, 30], reviewed in Marigold et al. [37], that a key role of gaze behavior in goal-directed motor action is to ensure task relevant reductions in uncertainty. The model is also based on similar underlying principles as Johnson et al. [39], who-building on earlier work in non-traffic contexts by Sprague and Ballard [36] explicitly modeled visual time-sharing behavior based on principles of uncertainty management. However, this model only addressed nominal driving scenarios (i.e., car following). Moreover, the effect of visual time-sharing on vehicle control (e.g., slowing down to manage task demands) was not explicitly addressed, whereas this is a key feature in our current model and demonstrated for our previous visual time-sharing model (Engström et al. [40]). While Engström et al. already demonstrated that glance behavior can be modeled with active inference, the present work provides two key extensions: (i) accounting for how beliefs about surrounding vehicles (here the lead vehicle) affect visual behavior and (ii) a revised treatment of observation modeling. Specifically, Engström et al. [40] model off-road glances as non-observations: when the agent looks away from the road, it effectively receives no visual information about the surrounding state. This is implemented mathematically by treating an off-road glance as equivalent to observing a fixed reference (in this case a &quot;null observation&quot;) independent from the current belief, resulting in zero epistemic value. While functional, this arbitrary reference does not have an obvious interpretation in terms of human visual perception or decision-making. In contrast, our formulation represents an off-road glance as an observation with a very high -effectively uninformative -level of ambiguity, rather than as a non-observation. This approach makes the formulation naturally extensible to partial observability. For example, the degree of ambiguity could vary continuously with the quality of visual sampling, allowing the model to represent partially occluded agents or degraded visibility due to adverse weather conditions such as fog.</p>
+<p>It should also be noted that the commercially available human driver model from cogniBIT [55, 56], similar to our model, can simulate visual behavior in a closed-loop fashion. However, since the detailed mechanisms are not disclosed, it is difficult to assess precise similarities and differences relative to our approach.</p>
+<p>While the model is generally able to reproduce human visual time-sharing behavior and the perfect mismatch crash causation mechanism, it is still subject to several simplifications and limitations that could be addressed in future work. First, although our simulation results reproduce the general behavioral patterns observed in the human data, there are also some clear differences. For example, the model displays lower variance and fails to reproduce the long tail of last off-road glances in the human data (i.e., T &gt; 3 s, as shown in Figures 6 and 8) [6, 24]. On the one hand, this may be due to the generation of the SHRP2 dataset, which specifically selects safety-critical edge cases (crashes and near-crashes). Since longer off-road glances are correlated with higher crash risk, this may bias the dataset toward longer glances, that is, an example of survival bias in the glance data. However, as our model parameters were fitted to reproduce visual time sharing in non-conflict scenarios, the model is not subject to this survival bias thus generates less long-tail events than seen in the human data. On the other hand, this discrepancy may also be related to model design and simulation choices. For instance, as already discussed, the human data exhibit greater diversity in scenario kinematics than our simulations, where initial speed and headway are held approximately constant compared to the natural variation in the human data. In particular, the human data includes a substantial portion of low-speed events, in which uncertainty about a vehicle&#x27;s state accumulates more slowly, enabling longer off-road glances [40].</p>
+<p>Another possible reason for the difference between the glance distribution generated by the model and that derived from the human data is that the current model does not account for peripheral vision(i.e., the accuracy of the visual field degrades gradually towards the outer periphery instead of cutting off, as currently modeled), assuming that no information from the forward roadway is available during off-road glances. Under this assumption, uncertainty can only be reduced through on-road glances. In reality, however, for low-eccentricity off-road glances, humans may still obtain partial (albeit lower-fidelity) information about the environment. This would reduce uncertainty accumulation and therefore make returning to the road less urgent. For instance, as shown by Summala et al. [57], peripheral visual information appears to be particularly effective for guiding lateral vehicle control. Lastly, in the current implementation, we use fixed model parameters to represent the behavior of a heterogeneous driver population. While the good fit suggests that the model is a reasonable representation of the average driver, it does not capture individual outlier behavior such as very long off-road glances. Similar reductions in variability of response times compared to human drivers in collision-avoidance scenarios have been observed in our previous work [41]. Future work should therefore evaluate the model under a wider range of kinematic conditions and incorporate individual differences within the driver population.</p>
+<p>Second, another observed difference between human and model behavior is in the response time data (measured from the end of the last off-road glance). While the overall patterns in the response time data are similar, the human data contain a substantial proportion of very fast response times (i.e., T BR ≤ 0.3 s), which are not reproduced by the model (Figure 9). On the one hand, this discrepancy is likely attributable to the model&#x27;s current lack of peripheral vision. In particular, this precludes the bottom-up (data-driven) attentional capture by looming cues in the peripheral field [58], which could alert a human driver to the potential hazard, triggering the glance back to the road. In such situations, the evasive response is likely already being prepared before the end of the last glance (i.e., when the response-time &quot;clock&quot; is started), leading to very short measured response times. This further supports the incorporation of peripheral vision in the model as an important direction for future work. One possible approach is to exploit our model&#x27;s previously discussed ability to represent intermediate states of observability and model peripheral vision accordingly (e.g., assuming r = 0.1). This would allow the agent to partially observe braking of a lead vehicle while technically looking away, allowing an early evidence accumulation towards a re-plan and, therefore, a faster reaction. Additionally, fast reaction times in the human data may also arise when the last glance is not dedicated to a secondary task but instead serves as an active search for an escape opportunity (as discussed for Category 2 crashes in Victor et al. [6]). In such cases, the driver is already aware of the urgency before the end of the last off-road glance (i.e., before the official onset of the response window), which leads to faster recorded reaction times. However, since our model is not designed to capture such goal-directed escape scanning behavior, it fails to reproduce this pattern.</p>
+<p>Third, the current model cannot account for the dynamics of information extraction and perceptual inference during on-road glances. As a result, the model typically requires only a single time frame (0.2 s) to resolve nearly all uncertainty in its beliefs about the current environmental state, which is generally shorter than observed for human drivers [50]. One reason for this is the model&#x27;s simplified implementation of human perception, which assumes that all objects within the field of view can be observed with equal accuracy in a single time step. In reality, however, high-acuity vision is limited to a small region of the visual field, namely the fovea [59]. As a consequence, drivers must continuously scan the environment to detect and monitor relevant objects such as surrounding vehicles or lane markers. This visual search process takes time and is not currently represented in the model. Another possible reason for the model&#x27;s comparatively short on-road glances is the assumption that state derivatives, such as velocity, are directly observable while, in reality, they need to be inferred from perceptually available information which may require multiple consecutive observations to sufficiently reduce uncertainty, potentially resulting in longer on-road glances that more closely resemble human driving behavior.</p>
+<p>In this regard, it is likely that a more detailed representation of the driving environment would be necessary to accurately capture the duration of on-road glances. Overall, modeling the temporal dynamics of information extraction and perceptual inference during on-road glances therefore represents an important direction for future model development.</p>
+<p>Fourth, as already mentioned, the representation of the visual secondary task is strongly simplified in the current implementation. It abstracts away specific task features such as the location of the display relative to the forward roadway, human-machine interface design (e.g., display properties and input/output modalities), and task content (e.g., reading or sending a text message) and the social/emotional significance of the task (e.g., a perceived need to respond quickly to a received text message). Incorporating a more detailed representation of secondary tasks could potentially extend the model&#x27;s applicability to model-based human-machine interaction evaluation [60]. In addition, we made several additional simplifications to human perception modeling in the current implementation.</p>
+<p>In particular, the model represents glance behavior as a simple binary state (on-road vs. off-road), whereas in reality drivers exhibit a richer set of glance actions, including driving-related glances such as mirror checks or head turns to the side, each associated with a distinct field of view (even when abstracting away fine-grained eye movements). While this limitation is not critical in the current scenario with a single lead vehicle, more complex environments involving multiple surrounding vehicles require a more comprehensive representation of glance actions.</p>
+<p>Finally, while we showed that the current model is capable of modeling visual time sharing and its contribution to rear-end collision risk, extending it to more goal-directed, top-down gaze behavior [34, 35, 29, 30] involves several key challenges. First, the current re-planning of gaze at every timestep makes gaze selection inherently reactive. This design decision was here motivated primarily by the model&#x27;s use of an unsophisticated inference scheme [61], which prevents the agent from anticipating how a planned glance will affect uncertainty at subsequent timesteps. The agent is therefore unable to assign a proper value to information acquired now based on its expected consequences for future beliefs. Thus, the current model cannot proactively plan sequences of glances over longer horizons in anticipation of a future kinematic actions. Second, epistemic value is currently defined solely in terms of uncertainty over low-level kinematic states, without considering whether resolving that uncertainty is relevant to the agent&#x27;s current goals. One example of such proactive glance behavior that our current model is unable to reproduce would be the human tendency to increase the frequency of glances toward the adjacent lane when preparing for a lane change [62]. Making such preemptive glances valuable would require a sophisticated inference scheme [61], allowing the agent to anticipate that an earlier glance can reduce future uncertainty and facilitate subsequent actions, such as a lane change. Moreover, to make such glances valuable specifically when a lane change is being considered, epistemic value would need to be defined over an appropriate task-relevant outcome space, making uncertainty about the occupancy of the adjacent lane more important when a lane change is contemplated. Developing these capabilities is an important direction for future work toward a comprehensive active-inference account of human visual behavior.</p>
+<p>To conclude, based on earlier work, we introduced an active inference-based model of visual time sharing in driving. We showed that this model provides a detailed mechanistic account of the perfect mismatch crash causation mechanism that has been empirically observed in naturalistic human driving data [6, 24]. By extending our existing active inference model [40, 41, 42], we provide further evidence for the feasibility of a general human driving modeling framework based on active inference. While the current model implementation is subject to several simplifications and limitations, especially regarding the modeling of driving-related glances and the representation of the secondary task, most of these can be addressed in future work.</p>
+<h3>A An active inference model of human driving</h3>
+<p>In this appendix, we will give a detailed description of the mechanisms underlying the active inference model of human driving [40, 41, 42]. In mathematical terms, the environment the agent acts in (which behaves in accordance with the generative process) is described by the state η, with the generative process&#x27;s observation probability p(o | η) allowing the extraction of observable states o. These observations can be used by the agent to update its belief q(s) about the state s of it&#x27;s internal generative model, using that model&#x27;s observation probability p(o | s). When selecting its own action a, the agent uses the state transition function p(s ′ | s, a) to assess the influence of those actions onto the world state and to propagate its belief forward in time. The selected actions a will then influence the actual world state according to the generative process&#x27;s state transition function p(η ′ | η, a). The specific driving model uses a time-wise discrete approach with a continuous state s in the generative model. To represent the agent&#x27;s belief q(s), we use a set of N initially independent and identically distributed particles S = {s 1 , . . . , s N }, s n ∼ q(s).</p>
+<p>(2)</p>
+<p>For brevity, we denote S = s 1:N. 2 While this means that the resulting representation can be somewhat noisy, it has the advantage of losing less of the expressiveness of a non-linear generative model than, say, normal distributions, and also allow simpler implementations [63]. Given the time-wise discrete implementation, we can simulate an agent&#x27;s behavior over consecutive time-steps by repeating the following steps.</p>
+<p>1. At timestep t, and agent first has to update its previous belief S t-1 using the previous action a t-1 and the generative model&#x27;s state transition function to form the expected belief S A,t (where the subscript A denotes that this is the expected belief conditioned on the previous action), with s A,t,1:N ∼ p(s A,t |s t-1,1:N , a t-1 )foot_2.</p>
+<p>This expected belief then serves as the prior in the Bayesian inference -given an observation o t -to find the new belief S t as the posterior, where the likelihood is the generative model&#x27;s observation probability p(o t | s t ). A detailed mathematical description of this update is given in Schumann et al. [41], but in principle -under the assumption of a Gaussian likelihood -one can use a Gaussian kernel density estimation on S A,t to represent it as a gaussian mixture model (GMM), making it a conjugate prior. Consequently, the posterior will be a GMM as well, from which sampling the new set of i.i.d. samples S t is trivial.</p>
+<p>2. The agent considers different policies (i.e., sequences of H actions) π t = a t:t+H-1 to select. Given such a policy, it will project the beliefs S τ (for the time-steps τ ∈ {t + 1, . . . , t + H} within the prediction horizon), with s τ,1:N ∼ p(s τ | s τ -1,1:N , a τ -1 )foot_3 (4) and S t = S t . Importantly, we assume here that we can factorize the state transition function between the states associated with the modeled ego agent s ego (dependent on π t ) and the states s V associated with the surrounding agents ν ∈ V , which are therefore independent of π. Consequently, we only need to predict the states of those surrounding agents only once at each timestep. An important aspect of the original collision avoidance model is the use of norm-conditioned behavior predictions. Specifically, the state transition function can be split into the kinematic likelihood p 0 as well as the projected normative probability 5 pn -based on the normative probability p n -with where with</p>
+<p>This normative bias represents the expectation by human drivers that other road users will behave predictably in traffic according to established customs [64, 65], such as following their own lane, even if other options are kinematically feasible. To capture the delayed effect of control inputs such as acceleration or steering rate -whose influence on state unfolds only gradually through the vehicle dynamics -the norm is evaluated not only at the immediate next step (i.e., evaluating p n (s V τ +1 )) but also at a short auxiliary horizon H n , which is distinct from the planning horizon and chosen such that dynamically induced norm violations can manifest. The projected normative probability in Equation ( 6) combines these evaluations using a harmonic mean, which acts as a smooth approximation of a minimum while still retaining sensitivity to less critical states (i.e., if two control inputs lead to norm violations after H n steps, there is some preference for the one which does not immediately produce a violation). The outer minimum ensures that if the current or imminent state is already strongly norm-violating, the model does not artificially maintain a belief in norm compliance. In such cases, the prediction reverts to relying purely on the kinematic likelihood [41].</p>
+<p>3. Candidate policies are evaluated based on the EFE, which we define [41, 43] as</p>
+<p>Here, p(o) is the preference prior of the agent. In our particle-based approximation, this is then defined as where o τ,1:N ∼ p(o τ | s τ,1:N ) is the particle representation of q(o) = E q(sτ ) p(o τ | s τ ).</p>
+<p>Given our assumption of a Gaussian observation probability, H(p(o τ | s τ,n )) can be calculated analytically. For the PPE, we apply Gaussian kernel density estimation to the particles S τ , with q n (s τ ) being the kernel centered on s τ,n . Consequently, the integral over s τ can be computed analytically as well.</p>
+<p>4. To minimize G(π) and find the chosen policy π * t , we use the cross entropy method [41]. Importantly, for the kinematic actions, we only optimize the full policy (also referred to as re-planning [41, 42]) if the accumulated surprise E t of the agent reaches the threshold of 1. Specifically, the accumulated surprise is based on the pragmatic value, with less preferred observations leading to a faster evidence accumulation:</p>
+<p>If this threshold is not reached, we maintain all but the already executed action from the previous policy π * t-1 . We then extend the policy by one step by optimizing the last action a t+H-1 . 5. The first action a * t ∈ π * t is passed to the generative process to update the environment. In regard to the implementation details of the generative model and preference prior, we mostly reuse the presented original model [41]. This for example refers to the angle-based perception or the bicycle model-based state transition function.</p>
+<h3>A.1 Additional norms</h3>
+<p>One notable change in the model compared to original model [41] can be found in the implementation of the normative likelihood p n . Specifically, while the original model was limited to norms of lane following and respecting traffic lights, we here introduce a speed keeping norm and a reasonable braking norm to facilitate the model&#x27;s reasoning about potential front-to-rear conflicts induced by other vehicles. Motivated by the fact that in normal traffic, hard braking at above 5 ms -2 deceleration is very uncommon and road user speed is typically bounded by a small deviation ∆v from the speed limit (i.e., to not over speed or disrupt traffic flow [66, 67]foot_5 ), we implement the following normative probability function where v 0 is the speed limit.</p>
+<p>We multiply this term to the normative probability [41] p n from Equation (6). Here, multiplication ensures that violation of these speed expectations only result in the model losing trust (i.e., having more uncertain beliefs) that the surrounding agent will follow the normative speed expectations, while retaining its belief in other norms such as lane following.</p>
+<h3>B Adding glance behavior</h3>
+<p>In this work, we extend the original collision avoidance model [41] described above by extending the action space from the kinematic control actions of the bicycle model (i.e., acceleration a and steering rate ω) to include a glance action r (i.e., we now have a r = a ∪ {r}). If r = 1, the agent will look at the road (on-road glance) and be able to make observations, while for r = 0, the agent will focus on a secondary task (off-road glance). By also extending the state s to s r = s ∪ {r s , C s } (C s will be defined later) with the state transition function we can carry this action to the observation probability, where we assume that off-road glance means that the surrounding agents V can no longer be observed 7 .</p>
+<p>Specifically, in our assumed normally distributed observation probability with the diagonal matrix Σ V o , we set the variance associated with the states of the surrounding vehicles V to approach infinity:</p>
+<p>Specifically, this has the effect that for an off-glance, there is no mutual information between the state s V and o V . This means, for instance, that during the belief update described above the agent needs to use its expected belief for the surrounding agents (i.e., S V t ≈ S V A,t ). Here, it must be noted that this implementation implies that a single observation step can reduce uncertainty as far as possible. While this is convenient for modeling purposes, we must acknowledge that this is a significant simplification of human perception. In reality, human perception is limited both by the narrow focus area of the eye, as well as mechanical constraints on eye movement (saccade length is usually tens of milliseconds, and focusing takes further time [59]).</p>
+<p>However, this change to the observation probability requires further adjustments to the original collision avoidance model [41]. Specifically, the preference distribution from Equation (8) is originally defined to factorize as where the preference over collision outcomes p coll = p coll,C (C(o)) depends on both ego and other agent observations, with C being a classifier regarding the existing of a collision and p coll,C being the preference prior conditioned on the existence of a collision.</p>
+<p>Meanwhile, the preference over other outcome modalities p rest (such as velocity preferences or lane keeping) only depends on ego observations. Under an off-road glance (r s = 0), the observations o V become effectively uniformly random across an infinite space, which would make it extremely unlikely to predict any crashes, even if they are very likely in the predicted belief S τ . This is problematic, as it unrealistic for an agent to ignore kinematically likely crashes simply because it is not currently looking. To address this, we us the previously introduced state variable C s which represents the predicted collision preference given the current state, action, and the state transition distribution</p>
+<p>We assume a deterministic observation for this component:</p>
+<p>We then define the adjusted preference prior over the augmented observation o r , where we also assume (with p(r o | r s ) = δ(r o -r s )) that the glance state is kinematically valuable (where the g r &lt; 0 is the pragmatic cost associated with on-road glances, which for example represents the human desire to concentrate on a secondary task):</p>
+<p>This modification ensures that the agent continues to respond to previously observed collision risks, even when performing off-road glances. Specifically, the collision preference still forms a tradeoff with the secondary task preference so that the agent cannot permanently attend to the secondary task (off-road glances) to avoid responding to predicted collisions.</p>
+<p>Given that r is a binary, non-kinematic action, we do not apply cross-entropy method-based optimization or re-planning based on accumulated surprise. Instead, we assume that the corresponding policy is updated at every timestep. On the one hand, this design choice is motivated by the fact that a glance has an immediate, local effect only on the current predicted timestep and does not influence future state transitions (Equation ( 12)). Consequently, glance decisions across time can be optimized independently, reducing the combinatorial space from 2 H possible glance policies to 2H relevant candidates (where 2H -2 choices are effectively irrelevant, since the belong to parts of the policy that is never executed). On the other hand, this stepwise optimization avoids a pathological behavior that would arise under evidence accumulation-based re-planning. In such a setting, uncertainty accumulates monotonically over the prediction horizon, since predicted observations do not affect subsequent predicted states in our unsophisticated inference scheme [61]. As a result, a sequence-level optimization may defer all glancing actions until uncertainty approaches a critical threshold and then switch to glancing at every subsequent timestep. Updating the policy at each timestep prevents this &quot;late-onset continuous looking&quot; behavior and ensures that glance decisions remain responsive to the current belief state rather than being driven solely by accumulated future uncertainty.</p>
+<h3>C Deriving glance behavior</h3>
+<p>In the appendix, we provide detailed derivations of our predictions of the glance behavior produced by our model.</p>
+<h3>C.1 Calculating the epistemic advantage of off-road glances</h3>
+<p>The part of the epistemic value g epist,r that depends on the glance state r is the one of the surrounding vehicles.</p>
+<p>Based on the assumption of a normally distributed predicted belief q(s V τ ) and a normally distributed observation probability (Equation ( 13)), we can use Equation (8) to derive that</p>
+<p>Here, it can be easily seen that for the off-glance with r = 0, the corresponding epistemic value will be</p>
+<p>The idea that the non-information seeking action will not have an epistemic value is consistent with previous work [40, 42]. Meanwhile, for r = 1, assuming that as full rank covariance matrices Σ V τ and Σ V o are positive definite, we can use Minkowski&#x27;s determinant inequality [69] and Jensen&#x27;s inequality to show that and that therefore, we have</p>
+<p>As can be seen, g epist,r=1 &gt; 0 will grow monotonically with |Σ V τ |. It would also fall monotonically with |Σ V o |, but as we assume |Σ V o | to be constant, this is not really relevant. Importantly, under this assumption, we can see that EA is indeed constant, and the epistemic value of on-road glances are driven by the PPE, which is dominated by Σ V τ (i.e., the uncertainty in the belief q(s r,τ )).</p>
+<h3>C.2 Calculate the average off-road glance duration</h3>
+<p>As shown above, the epistemic value of on-road glances is primarily determined by the uncertainty Σ V τ . Given that under unsophisticated inference road glance are selected independently at each timestep, and we only execute the first timestep in each policy due to constant re-planing, we have to determine the uncertainty |Σ V t+1 |. This inherently depends on the state transition function (Equation ( 5)). For the sake of analytical tractability, we approximate the two relevant terms thereof (the kinematic and normative likelihoods) as Gaussian distributions and linearize the dynamic model underlying the kinematic likelihood, such that</p>
+<p>We now also have to determine the current uncertainty Σ V t . There, assuming we know Σ V t-1 ∈ R d×d , we obtain the variance of the expected belief using one step belief propagation, which according to standard convolution rules [69] is</p>
+<p>During Bayesian updating with the likelihood (the observation probability in Equation ( 13)) centered around the belief state, the resulting variance in the posterior is then the harmonic sum [69] of the variances in the prior (Σ A,t V ) and likelihood, resulting in</p>
+<p>We can therefore consider two cases: • r s,t = 1: During the current belief update, we are looking at the road.</p>
+<p>In that case, we get the result of</p>
+<p>Here, assuming that our observations are generally very accurate compared to the belief (i.e.,</p>
+<p>A,t |), we can roughly assume that in other words, when observing the world, we can reduce the uncertainty in our belief as far as our observation precision allows.</p>
+<p>• r s,t = 0: During the belief update, we do not look at the road. In that case, as discussed earlier, our new belief (and therefore its uncertainty) will correspond to the expected belief, with</p>
+<p>Combining the points above, and assuming that our last on-road glance is T ≥ 0 time-steps back, we estimate that</p>
+<p>The predicted belief is in principle another convolution over the state transition function, and consequently, we can get that</p>
+<p>We can then show that</p>
+<p>Here, d is the dimensionality of s V ∈ R d . Specifically, we can now assume that the agent will look on the road if</p>
+<p>Consequently, the agent will also glance on-road if this condition holds for the lower bound of g epist,r=1 -g epist,r=0 established in Equation (21), which allows us to derive the on-road glance conditionfoot_7</p>
+<p>Therefore, we can approximate the average off-road glance duration 9 , which is</p>
+<p>From Equation (33), it can be predicted that a lower value of g r (i.e., a larger cost for on-road glances) will result in longer off-road glances. Additionally, more accurate observations during on-road glances (i.e., lower values of |Σ V o |) will result in shorter off-road glances as well. Under the assumption of looming-based perception [41], where closer objects can be perceived more accurately, this would mean objects further away would result in longer off-road glances. This seems reasonable, as the potential for interactions necessitating exact knowledge about the other agent is low.</p>
+<h3>C.3 The influence on norm compliance on the frequency of belief updates</h3>
+<p>It can be seen from Equation (33) that the glance duration T depends on the variance Σ n associated with the projected normative probability. In particular, using Minkowski&#x27;s determinant inequality [69] and Jensen&#x27;s inequality, we have (T + 1)</p>
+<p>From this, we can infer that T increases as the uncertainty in the normative probability |Σ n | decreases 10 . Intuitively, stricter norms create a stronger bias that helps the agent constrain the growth of uncertainty in its belief. Conversely, looser norms, or the extreme case of |Σ n | -1 = 0 (no norms or norm violations by surrounding agents), result in shorter off-road glances, or potentially no off-road glance at all.</p>
+<h3>References</h3>
+<p>Michael F Land and David N Lee. Where we look when we steer. Nature, 369(6483):742-744, 1994.</p>
+<p>John P Wann and David K Swapp. Why you should look where you are going. Nature neuroscience, 3(7):647-648, 2000.</p>
+<p>Geoffrey Underwood. Visual attention and the transition from novice to advanced driver. Ergonomics, 50(8):1235-1249, 2007.</p>
+<p>Yulan Liang, John D Lee, and Lora Yekhshatyan. How dangerous is looking away from the road? algorithms predict crash risk from glance patterns in naturalistic driving. Human factors, 54(6):1104-1116, 2012.</p>
+<p>Sheila G Klauer, Thomas A Dingus, Vicki L Neale, Jeremy D Sudweeks, and David J Ramsey. The impact of driver inattention on near-crash/crash risk: An analysis using the 100-car naturalistic driving study data. 2006.</p>
+<p>Trent Victor, Marco Dozza, Jonas Bärgman, Christian-Nils Boda, Johan Engström, Carol Flannagan, John D Lee, and Gustav Markkula. Analysis of naturalistic driving study data: Safer glances, driver inattention, and crash risk. Technical report, 2015.</p>
+<p>John D Lee, Daniel V McGehee, Timothy L Brown, and Michelle L Reyes. Collision warning timing, driver distraction, and driver response to imminent rear-end collisions in a high-fidelity driving simulator. Human factors, 44(2):314-334, 2002.</p>
+<p>William J Horrey, Christopher D Wickens, and Kyle P Consalus. Modeling drivers&#x27; visual attention allocation while interacting with in-vehicle technologies. Journal of Experimental Psychology: Applied, 12(2):67, 2006.</p>
+<p>Jeff Greenberg, Louis Tijerina, Reates Curry, Bruce Artz, Larry Cathey, Dev Kochhar, Ksenia Kozak, Mike Blommer, and Peter Grant. Driver distraction: Evaluation with event detection paradigm. Transportation Research Record, 1843(1):1-9, 2003.</p>
+<p>L Angell, J Auflick, PA Austria, D Kochhar, Louis Tijerina, W Biever, T Diptiman, J Hogsett, and S Kiger. Driver workload metrics project. National Highway Traffic Safety Administration, 2006.</p>
+<p>Helmut T Zwahlen, Charles C Adams, and David P DeBals. Safety aspects of crt touch panel controls in automobiles. In Vision in Vehicles II. Second International Conference on Vision in VehiclesApplied Vision AssociationErgonomics SocietyAssociation of Optometrists, 1988.</p>
+<p>Joakim Östlund, Björn Peters, Birgitta Thorslund, Johan Engström, Gustav Markkula, Andreas Keinath, Dorit Horst, Susann Juch, Stefan Mattes, and Uli Foehl. Driving performance assessment-methods and metrics. EU Deliverable, Adaptive Integrated Driver-Vehicle Interface Project (AIDE), 2005.</p>
+<p>Johan Engström, Emma Johansson, and Joakim Östlund. Effects of visual and cognitive load in real and simulated motorway driving. Transportation research part F: traffic psychology and behaviour, 8(2):97-120, 2005.</p>
+<p>William J Horrey, Mary F Lesch, and A Garabet. Dissociation between driving performance and drivers&#x27; subjective estimates of performance and workload in dual-task conditions. Journal of safety research, 40(1):7-12, 2009.</p>
+<p>Natasha Merat and A Hamish Jamson. The effect of stimulus modality on signal detection: Implications for assessing the safety of in-vehicle technology. Human factors, 50(1):145-158, 2008.</p>
+<p>Anthony D McDonald, Thomas K Ferris, and Tyler A Wiener. Classification of driver distraction: A comprehensive analysis of feature generation, machine learning, and input measures. Human factors, 62(6):1019-1035, 2020.</p>
+<p>Gustav Markkula and Johan Engström. A steering wheel reversal rate metric for assessing effects of visual and cognitive secondary task load. In Proceedings of the 13th ITS World Congress. Leeds, 2006.</p>
+<p>Jonathan F Antin, Thomas A Dingus, Melissa C Hulse, and Walter W Wierwille. An evaluation of the effectiveness and efficiency of an automobile moving-map navigational display. International Journal of Man-Machine Studies, 33(5):581-594, 1990.</p>
+<p>John W Senders, Alfred B Kristofferson, William H Levison, Charles W Dietrich, JL Ward, et al. The attentional demand of automobile driving. Highway research record, 195(2):15-33, 1967.</p>
+<p>Emma Tivesten and Marco Dozza. Driving context and visual-manual phone tasks influence glance behavior in naturalistic driving. Transportation research part F: traffic psychology and behaviour, 26:258-272, 2014.</p>
+<p>Monique Van der Hulst, Talib Rothengatter, and Theo Meijman. Strategic adaptations to lack of preview in driving. Transportation research part F: traffic psychology and behaviour, 1(1):59-75, 1998.</p>
+<p>Trent W Victor, Joanne L Harbluk, and Johan A Engström. Sensitivity of eye-movement measures to in-vehicle task difficulty. Transportation Research Part F: Traffic Psychology and Behaviour, 8(2):167-190, 2005.</p>
+<p>Heikki Summala. Towards understanding motivational and emotional factors in driver behaviour: Comfort through satisficing. In Modelling driver behaviour in automotive environments: Critical issues in driver interactions with intelligent transport systems, pages 189-207. Springer, 2007.</p>
+<p>Hrafnhildur Hekla Eiríksdóttir, Johan Engström, and Jonas Bärgman. The perfect mismatch: Analysis of rear-end crash causation mechanisms based on naturalistic crash data. In International Naturalistic Driving Research Symposium, 2017.</p>
+<p>Louis Tijerina, W Riley Garrott, Duane Stoltzfus, and Edwin Parmer. Eye glance behavior of van and passenger car drivers during lane change decision phase. Transportation Research Record, 1937(1):37-43, 2005.</p>
+<p>Arien Mack and Irvin Rock. Inattentional blindness. The MIT Press, 1998.</p>
+<p>Gustav Markkula, Johan Engström, Johan Lodin, Jonas Bärgman, and Trent Victor. A farewell to brake reaction times? kinematics-dependent brake response in naturalistic rear-end emergencies. Accident Analysis &amp; Prevention, 95:209-226, 2016.</p>
+<p>Maurizio Corbetta and Gordon L Shulman. Control of goal-directed and stimulus-driven attention in the brain. Nature reviews neuroscience, 3(3):201-215, 2002.</p>
+<p>Mary Hayhoe and Dana Ballard. Eye movements in natural behavior. Trends in cognitive sciences, 9(4):188-194, 2005.</p>
+<p>Mary M Hayhoe. Vision and action. Annual review of vision science, 3:389-413, 2017.</p>
+<p>Laurent Itti and Christof Koch. A saliency-based search mechanism for overt and covert shifts of visual attention. Vision research, 40(10-12):1489-1506, 2000.</p>
+<p>Laurent Itti. Models of bottom-up attention and saliency. In Neurobiology of attention, pages 576-582. Elsevier, 2005.</p>
+<p>Heikki Summala and Mikko Rasanen. Top-down and bottom-up processes in driver behavior at roundabouts and crossroads. Transportation Human Factors, 2(1):29-37, 2000.</p>
+<p>Michael F Land and Sophie Furneaux. The knowledge base of the oculomotor system. Philosophical Transactions of the Royal Society B: Biological Sciences, 352(1358):1231, 1997.</p>
+<p>Michael F Land and Mary Hayhoe. In what ways do eye movements contribute to everyday activities? Vision research, 41(25-26):3559-3565, 2001.</p>
+<p>Nathan Sprague and Dana Ballard. Eye movements for reward maximization. Advances in neural information processing systems, 16, 2003.</p>
+<p>Daniel S Marigold. When, where, and for how long: What drives gaze behavior during goal-directed motor action? Neuroscience &amp; Biobehavioral Reviews, page 106740, 2026.</p>
+<p>Jami Pekkanen, Otto Lappi, Paavo Rinkkala, Samuel Tuhkanen, Roosa Frantsi, and Heikki Summala. A computational model for driver&#x27;s cognitive state, visual perception and intermittent attention in a distracted car following task. Royal Society open science, 5(9), 2018.</p>
+<p>Leif Johnson, Brian Sullivan, Mary Hayhoe, and Dana Ballard. Predicting human visuomotor behaviour in a driving task. Philosophical Transactions of the Royal Society B: Biological Sciences, 369(1636), 2014.</p>
+<p>Johan Engström, Ran Wei, Anthony D McDonald, Alfredo Garcia, Matthew O&#x27;Kelly, and Leif Johnson. Resolving uncertainty on the fly: modeling adaptive driving behavior as active inference. Frontiers in neurorobotics, 18:1341750, 2024.</p>
+<p>Julian F. Schumann, Johan Engström, Leif Johnson, Matthew O&#x27;Kelly, Joao Messias, Jens Kober, and Arkady Zgonnikov. Active inference as a model of collision avoidance behavior in human drivers. Nature Communication, 17, June 2026.</p>
+<p>Julian F. Schumann, Johan Engström, Ran Wei, Shu-Yuan Liu, Jens Kober, and Arkady Zgonnikov. Resolving space-sharing conflicts in road user interactions through uncertainty reduction: An active inference-based computational model, 2026.</p>
+<p>Karl Friston, Thomas FitzGerald, Francesco Rigoli, Philipp Schwartenbeck, and Giovanni Pezzulo. Active Inference: A Process Theory. Neural Computation, 29(1):1-49, January 2017.</p>
+<p>Thomas Parr, Giovanni Pezzulo, and Karl J. Friston. Active Inference: The Free Energy Principle in Mind, Brain, and Behavior. MIT Press, March 2022. Google-Books-ID: UrZNEAAAQBAJ.</p>
+<p>Karl Friston. Life as we know it. Journal of The Royal Society Interface, 10(86):20130475, September 2013. Publisher: Royal Society.</p>
+<p>Karl Friston. The free-energy principle: a unified brain theory? Nature reviews neuroscience, 11(2):127- 138, 2010.</p>
+<p>Cristina Bicchieri. Norms in the wild: How to diagnose, measure, and change social norms. Oxford University Press, 2016.</p>
+<p>Road vehicles -Measurement and analysis of driver visual behaviour with respect to transport information and control systems, 2014. Part 1: Definitions and parameters.</p>
+<p>Bernard W Silverman. Density estimation for statistics and data analysis. Routledge, 1998.</p>
+<p>Alberto Morando, Trent Victor, and Marco Dozza. A reference model for driver attention in automation: Glance behavior changes during lateral and longitudinal assistance. IEEE Transactions on Intelligent Transportation Systems, 20(8):2999-3009, 2018.</p>
+<p>Mikael Ljung Aust, Johan Engström, and Matias Viström. Effects of forward collision warning and repeated event exposure on emergency braking. Transportation research part F: traffic psychology and behaviour, 18:34-46, 2013.</p>
+<p>Guofa Li, Wenjun Wang, Shengbo Eben Li, Bo Cheng, and Paul Green. Effectiveness of flashing brake and hazard systems in avoiding rear-end crashes. Advances in Mechanical Engineering, 6:792670, 2014.</p>
+<p>Anthony D McDonald, Hananeh Alambeigi, Johan Engström, Gustav Markkula, Tobias Vogelpohl, Jarrett Dunne, and Norbert Yuma. Toward computational simulations of behavior during automated driving takeovers: a review of the empirical and modeling literatures. Human factors, 61(4):642-688, 2019.</p>
+<p>Giulio Bianchi Piccinini, Esko Lehtonen, Fabio Forcolin, Johan Engström, Deike Albers, Gustav Markkula, Johan Lodin, and Jesper Sandin. How do drivers respond to silent automation failures? driving simulator study and comparison of computational driver braking models. Human factors, 62(7):1212-1229, 2020.</p>
+<p>Lucas Fonseca Alexandre de Oliveira, Lars Schories, Lukas Brostek, and Martin Meywerk. Simulation- Based Evaluation of a Generic Autonomous Emergency Braking System Using a Cognitive Pedestrian Behavior Model. In 27th International Technical Conference on the Enhanced Safety of Vehicles (ESV), 2023. Number: 23-0217.</p>
+<p>Christian Rössert, Johannes Drever, and Lukas Brostek. Cognitive behavior model replicates road user response timing in naturalistic rear-end traffic conflicts, November 2024.</p>
+<p>Heikki Summala, Tapio Nieminen, and Maaret Punto. Maintaining lane position with peripheral vision during in-vehicle tasks. Human factors, 38(3):442-451, 1996.</p>
+<p>Steven L Franconeri and Daniel J Simons. Moving and looming stimuli capture attention. Perception &amp; psychophysics, 65(7):999-1010, 2003.</p>
+<p>Christian Vater, Benjamin Wolfe, and Ruth Rosenholtz. Peripheral vision in real-world tasks: A systematic review. Psychonomic bulletin &amp; review, 29(5):1531-1557, 2022.</p>
+<p>Gary E Burnett, Nirwan Sharma, Michael A Pettitt, and Alan Stevens. Modelling and predicting the visual demand of in-vehicleinformation systems. In 2nd International conference on driver distraction and inattention, 2011.</p>
+<p>Karl Friston, Lancelot Da Costa, Danijar Hafner, Casper Hesp, and Thomas Parr. Sophisticated inference. Neural Computation, 33(3):713-763, 2021.</p>
+<p>Sujitha Martin, Sourabh Vora, Kevan Yuen, and Mohan Manubhai Trivedi. Dynamics of driver&#x27;s gaze: Explorations in behavior modeling and maneuver prediction. IEEE Transactions on Intelligent Vehicles, 3(2):141-150, 2018.</p>
+<p>Arnaud Doucet, Nando De Freitas, and Neil Gordon. An introduction to sequential monte carlo methods. In Sequential Monte Carlo methods in practice, pages 3-14. Springer, 2001.</p>
+<p>Hélène Laurent, Marc Sangnier, and Carole Treibich. Traffic safety and norms of compliance with rules: An exploratory study. Economics Bulletin, 41(4):2464-2483, 2021.</p>
+<p>Sheer Abbas, Sidra Fatima, Azhar Sharif, and Shiekh Muhammad Adnan. Drivers&#x27; knowledge, attitude and practices towards traffic rules and regulations. Journal of Road Safety, 35(3):24-31, 2024.</p>
+<p>Chen Yuan, Yuntao Shi, Bin Pan, and Ye Li. Developing a variable speed limit control strategy for mixed traffic flow based on car-following collision avoidance theory. Mathematics, 10(16):2987, 2022.</p>
+<p>Rui Jiang, Cheng-Jie Jin, HM Zhang, Yong-Xian Huang, Jun-Fang Tian, Wei Wang, Mao-Bin Hu, Hao Wang, and Bin Jia. Experimental and empirical investigations of traffic flow instability. Transportation research part C: emerging technologies, 94:83-98, 2018.</p>
+<p>Roger A Horn and Charles R Johnson. Matrix analysis. Cambridge university press, 2012.</p>
+<p>Figure1: Visualizations of the car following scenario with a single lead vehicle (white box) and the modeled ego vehicle (blue box). Red dotted lines extending forward from the lead vehicle represent its future trajectories predicted by the ego vehicle, while the green dotted lines show the ego vehicle&#x27;s own future trajectory, conditioned on its currently selected, deterministic policy. for 20 future time steps (i.e., the next 4 s). The gray shadow in each plot represent the unobservable area outside the driver&#x27;s field of view, depending on the modeled agents glance state. a) The ego agent is gazing on-road, so everything in its field of view (80 degrees to each side of the centerline) is observable. This includes the leading agent, which results in an accurate belief about its current state. b) The ego agent has been gazing off-road for an extended period, during which the lead vehicle has initiated braking. As the leading agent is not observed, the ego agent was unable to update its belief accordingly. This results in a substantial divergence between the actual position of the leading agent (grey box) and the ego agent&#x27;s belief about the agent&#x27;s current position and its predicted trajectory (red lines).</p>
+<p>glance duration T [s] Probability density [s -1</p>
+<p>glance duration T [s]</p>
+<p>-1 ] Off-road glance duration T [s] (b) Box plots with the distribution of off-road glance duration, depending on the norm compliant speed variations ∆v. The pragmatic cost of on-road glances is set to g r = -71.5.</p>
+<p>Figure 4: An overview of the influence of two model parameters on the glance behavior when following a lead vehicle, where the whiskers represent the 5th and 95th percentile, respectively. The results corresponding to the parameters used throughout this paper are highlighted with the black bounds. Each model state was run 10 times with different random seeds running for 6 s.</p>
+<p>1 Last off-road glance duration T [s] Probability density [s -1</p>
+<p>ELG [s-1 ]</p>
+<p>Figure8: The distribution of last off-road glance duration T and the corresponding change in urgency (based on change in inverse TTC) between different scenario outcomes. The black dashed line represent the boundary for safe glances drawn on the human data by Victor et al.[6], while the ellipses described different categories of crashes. These points underlie the marginal distributions shown in Figure6.</p>
+<p>at ELG [s-1 ]</p>
+<p>Here, p(o) does not refer to the preference prior.</p>
+<p>To avoid repetition, we will occasionally use the phrase &quot;belief S&quot; as shorthand for &quot;belief q(s) represented by the set of i.i.d. samples S&quot;.</p>
+<p>This formulation is used here and later as the shorthand for the independent sampling SA,t = {sA,t,i ∼ p(sA,t|st-1,n, at-1) | st-1,n ∈ St-1}.</p>
+<p>For readability, we will implicitly assume the dependence of the predicted belief on a given policy (i.e., Sτ = Sτ (πt))</p>
+<p>We here assume that the implemented norms are non-interactive (i.e., pn only depends on the surrounding agents themselves). The impact of interactive norms is discussed in Schumann et al.[42].</p>
+<p>For instance, California Vehicle Code §22400 states that &quot;No person shall drive upon a highway at such a slow speed as to impede or block the normal and reasonable movement of traffic unless the reduced speed is necessary for safe operation, because of a grade, or in compliance with law.&quot;[68]</p>
+<p>As the influence of off-road glances on the observability of the ego agent has been explored before[40], we will disregard it here for simplicities sake.</p>
+<p>Because this uses a lower bound for gepist,r=1, the condition is conservative: in reality, even smaller values of |Σ V t+1 | may suffice to trigger on-road glances, but this possibility is neglected here for simplicity.</p>
+<p>Given that equation(32) was using a lower bound for the epistemic value calculation, the given values here are an overestimation.</p>
+<p>Here, a reduction in uncertainty corresponds to a decrease in the Loewner order[69]; that is, we assume T 1 &gt; T 2 if Σn,1 ≺ Σn,2, though the converse need not hold.</p>
+</div>
+</details>
+</div>
+</div>
+<footer>
+<p>
+If there are things we can improve, please email us at
+<a href="mailto:metacheck@scienceverse.org">metacheck@scienceverse.org</a>
+or leave an issue at
+<a href="https://github.com/scienceverse/metacheck/issues">github.com/scienceverse/metacheck/issues</a>.
+</p>
+</footer>
+
+
+
+<!-- code folding -->
+
+
+
+</body>
+</html>
