@@ -154,15 +154,20 @@ rerun_one <- function(job) {
       listed <- full[["repo_check"]]$table
       out$crate <- tryCatch({
         if (!is.data.frame(listed) || !nrow(listed)) list(status = "none") else {
-          crate <- metacheck::repo_file_metadata(session, job$crate, paper = paper, results = full,
-                                                 name = job$name, parts = file.path(job$crate, "parts.rds"),
-                                                 quiet = TRUE)
+          # with the experimental tasks in the trial-level files, as the
+          # server's crates (surf-research-cloud api/worker.R; metacheck
+          # 0.6.1.2 and later): without tasks = TRUE the crate had none
+          meta_args <- list(session, job$crate, paper = paper, results = full,
+                            name = job$name, parts = file.path(job$crate, "parts.rds"), quiet = TRUE)
+          if ("tasks" %in% names(formals(metacheck::repo_file_metadata))) meta_args$tasks <- TRUE
+          crate <- do.call(metacheck::repo_file_metadata, meta_args)
           graph <- jsonlite::read_json(crate)[["@graph"]]
           described <- sum(vapply(graph, function(e) "File" %in% unlist(e[["@type"]]) &&
                                     !startsWith(as.character(e[["@id"]] %||% ""), "openscales/") &&
                                     !isFALSE(e[["metacheck:downloaded"]]), logical(1)))
           list(status = "kept", files = described, files_listed = nrow(listed),
-               scales = length(full[["codebook_check"]]$scales_osd))
+               scales = length(full[["codebook_check"]]$scales_osd),
+               tasks = sum(vapply(graph, function(e) "metacheck:Task" %in% unlist(e[["@type"]]), logical(1))))
         }
       }, error = function(e) list(status = "failed", error = conditionMessage(e)))
     }
