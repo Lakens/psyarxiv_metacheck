@@ -90,7 +90,7 @@ def main():
         # run's (data/current_job.json), which would otherwise wait for it
         update.CURRENT_JOB = os.path.join(tempfile.gettempdir(), "psyarxiv_redo_job.json")
         send = update.post_job
-        update.post_job = lambda fields, file=None: send({**fields, **keys}, file=file)
+        update.post_job = lambda fields, *a, **k: send({**fields, **keys}, *a, **k)
         # check_one asks the server once more just before sending: here with
         # this script's rule (a free place), not the hourly run's (idle)
         update.server_idle = free_place
