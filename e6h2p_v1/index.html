@@ -206,7 +206,7 @@ MetaCheck Report
 The material-word Stroop effect
 </p>
 <p class="meta">
-2026-12-15 · Metacheck 0.6.0.10
+2026-12-23 · Metacheck 0.6.1.16
 </p>
 </header>
 <div class="mc-main">
@@ -1322,14 +1322,57 @@ otherwise it is named in the report and not counted
 (<code>open_ended_not_counted</code>). The OSF is asked once per linked
 id, and the answers are kept for the session
 (<code>osf_cache_clear()</code>).</p>
+<p>The module also finds the registration numbers of other study
+registries in the text and links of the article
+(<code>registration_ids()</code>): ClinicalTrials.gov, ISRCTN, the EU
+registers (EudraCT, CTIS), the WHO’s primary clinical trial registries
+(ANZCTR, ChiCTR, DRKS, CTRI, jRCT and UMIN, PACTR, IRCT, the Netherlands
+Trial Register, ReBEC, CRiS, TCTR and others), PROSPERO and INPLASY, the
+AEA RCT Registry, EGAP, RIDIE, PreclinicalTrials.eu and the Animal Study
+Registry. These are named in the report with a link to the record where
+one can be made, and returned as <code>registrations</code>; they are
+not counted in <code>preregistration</code>. The summary table gives
+their number (<code>registrations_other</code>) and the numbers
+themselves (<code>registration_ids</code>). The study’s own
+registrations on ClinicalTrials.gov (<code>ctgov_info()</code>, up to
+100 in one request), ISRCTN (<code>isrctn_info()</code>, up to 40 in one
+request), DRKS (<code>drks_info()</code>, one request every 10 seconds),
+the EU Clinical Trials Register (<code>euctr_info()</code>, up to 5 in
+one request), CTIS (<code>ctis_info()</code>, one request each), the AEA
+RCT Registry (<code>aea_info()</code>, one request each),
+PreclinicalTrials.eu (<code>pcte_info()</code>, all in one request), the
+Animal Study Registry (<code>asr_info()</code>, its DataCite metadata),
+INPLASY (<code>inplasy_info()</code>, the protocol’s PDF) , PROSPERO
+(<code>prospero_info()</code>, one request each) and, from a snapshot of
+the WHO ICTRP when there is one (<code>ictrp_info()</code>, no
+requests), the other registries of the WHO network (ANZCTR, ChiCTR,
+CRiS, CTRI, jRCT and UMIN, IRCT, PACTR, the Dutch register and others)
+are read. For ClinicalTrials.gov the report gives when each was
+registered and the study started, the sample size and the primary
+outcomes; ClinicalTrials.gov gives the current version of a
+registration, which may have been changed since the study started. For
+ISRCTN, which keeps the earlier text of a changed item, it gives when
+the trial was registered and recruitment started, which items have
+changed, and the primary outcomes as registered. For PROSPERO, which
+keeps every version, it gives when the review was registered and
+started, how far the review was when it was registered, which items have
+changed since, and the main outcomes as registered. They are returned as
+<code>registration_info</code>, and <code>registered_after_start</code>
+in the summary table counts those registered after the study started
+(for a review on PROSPERO: after data extraction had started), which
+makes the check yellow. The content of the other registries is not read
+yet.</p>
 <p>The summary table also says what the article itself states:
 <code>not_preregistered</code> (with the sentence in
 <code>not_preregistered_statement</code>) when it says the study was not
 preregistered, and <code>registered_report</code> when the article type
 or the title names a Registered Report.</p>
+<p>In the table, <code>sample_size_text</code> is the answer about the
+sample size as it was written, and <code>sample_size</code> the sample
+size as a whole number only when the whole answer is one (“120”,
+“1,200”; not “14 people”), as the other registries give it.</p>
 <p>If you want to extend the package to be able to download information
-from other preregistration sites, reach out to the Metacheck development
-team.</p>
+from other registries, reach out to the Metacheck development team.</p>
 <p>This module was developed by Daniel Lakens and Lisa DeBruine</p>
 <p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-prereg-check.html">metacheck
 manual</a>.</p>
@@ -1424,8 +1467,9 @@ without a DOI is not checked.</p>
 the empirical claim tested, or that the replication/reproduction in the
 FLoRA database is for only one of the studies in the paper, and not the
 study the authors discuss.</p>
-<p>The database can be manually updated with the
-<code>FLoRA_update()</code> function. For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
+<p>metacheck looks for a newer FLoRA once a day (see
+<code>FLoRA()</code>), and <code>FLoRA_update()</code> looks at once.
+For more information, see <a href="https://forrt.org/replication-hub/flora/" class="uri">https://forrt.org/replication-hub/flora/</a>.</p>
 <p>This module was developed by Daniel Lakens, Lisa DeBruine and Lukas
 Wallrich</p>
 <p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-ref-replication.html">metacheck
@@ -1520,10 +1564,11 @@ its own row, also when the same one is written twice in a sentence.</p>
 how p-value thresholds were set. It can also miss an imprecise p-value
 that is reported against a threshold (“decreased at the p &lt; .05
 significance threshold”).</p>
-<p>This module only checks p-values reported in the running text of the
-manuscript. It cannot (yet) process p-values reported only in tables (as
-opposed to a table’s footnote text, which the module does see and tries
-to exclude — see above).</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped. The notes below a table are read as well;
+the module tries to leave them out (see above).</p>
 <p>This module was developed by Lisa DeBruine and Daniel Lakens</p>
 <p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-exact.html">metacheck
 manual</a>.</p>
@@ -1563,9 +1608,10 @@ left out, as in stat_p_exact; the column <code>not_a_test</code> says
 why. A p-value next to words that state a threshold is kept, because
 such sentences often report a result against that level (“not
 significant at the conventional threshold (p = .054)”).</p>
-<p>This module only checks p-values reported in the running text of the
-manuscript. It cannot (yet) process p-values reported only in
-tables.</p>
+<p>This module checks the p-values in the running text of the manuscript
+and in the cells of its tables: a p-value written out in a cell, and the
+values in a column whose heading names a p-value. Tables for which no
+caption was found are skipped.</p>
 <p>This module was developed by Daniel Lakens</p>
 <p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-stat-p-nonsig.html">metacheck
 manual</a>.</p>
@@ -1979,6 +2025,12 @@ Qualtrics survey exports are recognised
 (<code>data_check_is_qualtrics()</code>): their extra header rows are
 stripped so columns type correctly, and the reserved response-metadata
 columns (StartDate, Duration, Finished, …) are tagged.</p>
+<p>The module’s language model steps (file types, column concepts and
+measurement levels, study groups) are blocked for now, whatever
+<code>llm_use()</code> or the <code>llm</code> argument says: they do
+not add enough to run them currently (#893), so everything described
+below as done with <code>llm_use(TRUE)</code> is done by the rules
+alone.</p>
 <p>The module defaults to <strong>rules-only</strong> when
 <code>llm_use(FALSE)</code>: columns the rules cannot resolve (ambiguous
 3–20-unique integers, ambiguous character columns) fall back to
@@ -2070,6 +2122,13 @@ optional LLM tiers run: parsing unstructured codebook text that the
 rules could not handle, fuzzy-matching still-unlabelled columns to
 still-unmatched codebook variables, and merging conflicting label
 definitions into a single canonical label.</p>
+<p>The language model steps that FIND scales (the instruments the paper
+names, matching groups of columns to them, and scales the model makes up
+from the columns) are blocked for now, whatever <code>llm_use()</code>
+or the <code>llm</code> argument says: measured on 2026-12-13, the model
+found scales no better than the rules. Naming the scales the rules found
+still uses the model, with <code>llm_use(TRUE)</code>,
+<code>llm = TRUE</code> or <code>llm_scale_names = TRUE</code>.</p>
 <p><strong>Finding and naming scales: what works.</strong> What authors
 can do so that the scales in their data are found and named
 (<code>extract_scales = TRUE</code>), with how often each worked on
@@ -2124,8 +2183,10 @@ How Scale Check works
 columns that are the items of one questionnaire. It lists the scales it
 recognised, and the columns that could be a scale but that it could not
 recognise as one, with what the authors can do so that they are
-recognised. It says nothing when the data hold no columns that could be
-a scale.</p>
+recognised. When the data files hold columns but no scale and no
+experimental task was found, it gives general advice on how to make
+scales and tasks findable. It says nothing when there are no data
+files.</p>
 <p>The scales are found by <code>codebook_check</code> (its
 <code>extract_scales = TRUE</code>), from the columns and files of
 <code>data_check</code>: the names of the columns, their answers, the
@@ -2139,19 +2200,34 @@ are used and nothing is read again; give it
 <code>scale_report = FALSE</code> there, so that the scales are reported
 once, by this module. Otherwise this module runs
 <code>codebook_check</code> itself, which reads the data again.</p>
-<p>The result is “na” when no set of columns could be a scale, green
-when every scale found was matched with high confidence to a named
-instrument and no file has rating columns left over, and yellow when
-something could be a scale but was not recognised as one: a set of
-columns without a name or with a name of medium or low confidence, a
-score without its items, or a file with five or more rating columns that
-are in no scale.</p>
+<p>The result is “na” when no set of columns could be a scale (“info”,
+with the general advice, when the data files hold columns and
+<code>codebook_check</code> also saw no file with the columns of an
+experimental task), green when every scale found was matched with high
+confidence to a named instrument and no file has rating columns left
+over, and yellow when something could be a scale but was not recognised
+as one: a set of columns without a name or with a name of medium or low
+confidence, a set named after what the paper says it measures and not
+after an instrument (scale_source “topic”), a score without its items,
+or a file with five or more rating columns that are in no scale.</p>
 <p>Returns the scales as <code>scales_osd</code> (OpenScales records,
 OSD 1.1.0), which [repo_file_metadata()] writes into the RO-Crate,
 <code>table</code> (one row per scale), <code>scale_unassigned</code>
 (per data file, the rating columns in no scale) and
 <code>scale_groups_dropped</code> (sets of columns proposed and
 rejected).</p>
+<p>Under the scales, the module reports the experimental tasks that
+<code>codebook_check</code> found in the trial-level data files (its
+<code>extract_tasks</code>): the name of each task and where it comes
+from, its files, its response-time and accuracy columns and its phases,
+and feedback on the names of the files: files that do not say which task
+they hold, files of one folder that only their names keep apart
+(possibly one task), files with the same trials as another (raw and
+processed versions), and files in which only a column tells tasks or
+experiments apart. The first two make the result yellow. No numbers of
+participants or trials are given, as a report does not download every
+file of a task. The tasks are returned as <code>tasks</code> (one row
+per task) and <code>task_feedback</code> (one row per finding).</p>
 <p>This module was developed by Daniel Lakens</p>
 <p>Read more in the <a href="https://www.scienceverse.org/metacheck_book/chapters/mod-scale-check.html">metacheck
 manual</a>.</p>
