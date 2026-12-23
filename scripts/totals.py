@@ -138,7 +138,11 @@ def top(counter, n=TOP):
 
 
 def r3(x):
-    return None if x is None else round(x, 4)
+    # four decimals, but a small p value keeps three digits: p < .00001 became 0,
+    # which reads as a p value reported as zero
+    if x is None:
+        return None
+    return float("%.3g" % x) if 0 < x < 0.001 else round(x, 4)
 
 
 # The age of each preprint's sample, from the data check's summary of each

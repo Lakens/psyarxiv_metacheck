@@ -822,6 +822,23 @@ function drawP(cards) {
   }), { total: ps.length, labelW: 120, what: "Part", unit: "P values" });
 }
 
+// p values as text, with enough decimals to see why StatCheck finds two of them
+// inconsistent: fmt() has two decimals, which made .001 and .0024 both "0.00"
+function pText(p, decimals) {
+  return p.toFixed(decimals).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "").replace(/^0\./, ".");
+}
+function pReported(p) {
+  if (p === 0) return ".000";
+  return pText(p, p < 0.0001 ? Math.min(20, 2 - Math.floor(Math.log10(p))) : 4);
+}
+function pRecomputed(p, reported) {
+  // below .0001 the value itself only matters beside a reported p that is as small
+  if (p < 0.0001) return reported > 0 && reported < 0.0001 ? "= " + p.toExponential(1) : "< .0001";
+  var d = 4;
+  while (d < 7 && p !== reported && pText(p, d) === pReported(reported)) d++;
+  return "= " + pText(p, d);
+}
+
 function drawStatcheck(cards) {
   var sc = D.statcheck.map(function (r) { return { rep: r[0], comp: r[1], cmp: r[2], type: r[3], err: r[4], dec: r[5], df1: r[6], df2: r[7], i: r[8] }; });
   var c = card(cards, "Reported against recomputed",
@@ -835,8 +852,8 @@ function drawStatcheck(cards) {
     var p = P[r.i];
     return { x: Math.max(r.comp, 1e-4), y: Math.max(r.rep, 1e-4), z: r.dec ? 2 : r.err ? 1 : 0,
              color: r.dec ? C.red : r.err ? C.yellow : C.grey, opacity: r.err ? 0.95 : 0.45, href: p ? link(p) : null,
-             tip: (p ? paperTip(p) + "<br>" : "") + esc((r.type || "") + " test") + "<br>reported p " + esc(r.cmp) + " " + fmt(r.rep) +
-                  "<br>recomputed p = " + (r.comp < 0.0001 ? r.comp.toExponential(1) : fmt(r.comp)) + (r.dec ? "<br><b>decision error</b>" : r.err ? "<br><b>inconsistent</b>" : "") };
+             tip: (p ? paperTip(p) + "<br>" : "") + esc((r.type || "") + " test") + "<br>reported p " + esc(r.cmp) + " " + pReported(r.rep) +
+                  "<br>recomputed p " + esc(pRecomputed(r.comp, r.rep)) + (r.dec ? "<br><b>decision error</b>" : r.err ? "<br><b>inconsistent</b>" : "") };
   }), { xmode: "log", ymode: "log", diag: true, xdom: [1e-4, 1], ydom: [1e-4, 1], xlabel: "recomputed p (log scale; below .0001 at the edge)", ylabel: "reported p", height: 340 });
   say(c, "Not shown: " + fmt(tiny) + " consistent tests with a recomputed p below .001.");
   tiles(c, [{ value: fmt(sc.length), label: "tests recomputed" },
