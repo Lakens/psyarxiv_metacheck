@@ -77,11 +77,24 @@ UA = "psyarxiv_metacheck (github.com/Lakens/psyarxiv_metacheck)"
 REST_SECONDS = 60
 POLL_SECONDS = 15
 # A job is sent while fewer than SERVER_PLACES jobs run on the server (and
-# none waits). Each site has at most one job there. The server has 4 places
+# none waits). Each site has at most OWN_JOBS jobs there. The server has 4 places
 # since 18 November 2026; with 3 here the sites' jobs never take the fourth,
 # which stays free for other people (Daniel, 18 November 2026). medrxiv_metacheck
 # has the same.
 SERVER_PLACES = 3
+# A site keeps up to OWN_JOBS jobs on the server at once (Daniel, 24 December
+# 2026: the server should be busy all the time; before, one job per site, and
+# the server often stood idle). A run sends a job and goes on; every
+# POLL_SECONDS it looks at its jobs, and saves and commits each result when
+# its job ends. The rule above still holds for every job: with SERVER_PLACES
+# 3 and 4 places on the server, one place stays free.
+OWN_JOBS = 3
+# When the OSF refuses or limits a check (a repository or preregistration
+# check says the OSF did not answer, or that a key reached its limit), or the
+# server reports a problem with its OSF key, older preprints wait
+# OSF_BRAKE_MINUTES; new preprints and checks again go on (Daniel, 24 December
+# 2026: three jobs at once ask the OSF about three times as much).
+OSF_BRAKE_MINUTES = 60
 # the checks the SURF server runs for its regular report; with run_code=true the
 # server adds reproducibility_check, which runs the paper's code in the sandbox.
 # ethics_check comes last: it reads the results of power, stat_p_exact,
@@ -113,7 +126,8 @@ SOURCE_DOWN_MIN = 3
 # not count as a try; later ones do, as the job itself may be their cause
 RESTART_FREE = 2
 RESTARTED = "The service restarted while the job was running"
-BACKFILL_LIMIT = 1000           # older preprints sent to the server, at most
+BACKFILL_LIMIT = 10000          # older preprints sent to the server, at most (Daniel,
+                                # 24 December 2026; 1000 before)
 # A result is current when metacheck CURRENT_FROM or newer made it, after
 # CURRENT_SINCE: the moment that version was installed on the SURF server
 # (the server keeps repo_check's `ownership` and `table_not_checked` since
@@ -466,6 +480,9 @@ def plan_again(state, osf_id, modules, checked=None):
     # not answer, and drops the note when all answered
     again = state.setdefault("again", {})
     found = unanswered(modules)
+    osf = [line for line in found if "osf" in line.lower()]
+    if osf:
+        osf_brake(state, osf[0])
     if not found:
         again.pop(osf_id, None)
         return
@@ -557,19 +574,19 @@ def list_older_day(state, index):
     return True
 
 
-def run_job(name, data, ctype, downloaded=None, crate_name=None):
+def send_job(name, data, ctype, downloaded=None, crate_name=None):
     # a check returns the JSON result; report=true adds the report page
     # (report_html), paper=true the paper as converted (`paper`: its full text,
     # sections, references, tables, ..., as metacheck reads it). With pCloud
     # (pcloud_on()), keep_files=true: the server also keeps what the checks
-    # downloaded and the folders the code ran in, as a .zip, fetched here.
-    # downloaded: the .zip an earlier check kept (bytes), whose files the
-    # server uses instead of fetching them again. Returns the result, an error,
-    # and what the server said about the kept files (its `files`, with `zip`:
-    # where the .zip was saved, or `error`). With pCloud also rocrate=true: the
-    # server describes the files of the preprint's repositories in an RO-Crate
-    # (with the scales in the data), named crate_name, fetched here as well
-    # (fetch_crate()). A server that does not know `rocrate` returns none.
+    # downloaded and the folders the code ran in, as a .zip, fetched by
+    # job_outcome(). downloaded: the .zip an earlier check kept (bytes), whose
+    # files the server uses instead of fetching them again. With pCloud also
+    # rocrate=true: the server describes the files of the preprint's
+    # repositories in an RO-Crate (with the scales in the data), named
+    # crate_name (fetch_crate()). A server that does not know `rocrate`
+    # returns none. Returns the job's id and None, or None and the reason the
+    # server refused the file; raises ServerDown when it cannot be reached.
     fields = {"kind": "check", "report": "true", "paper": "true", "report_type": "checklist",
               "modules": MODULES, "run_code": "true", "crossref": "true"}
     if pcloud_on():
@@ -589,27 +606,56 @@ def run_job(name, data, ctype, downloaded=None, crate_name=None):
     except urllib.error.HTTPError as e:
         if e.code >= 500:
             raise ServerDown(f"the server answered {e.code}")
-        return None, f"the server refused the file ({e.code}): {e.read().decode(errors='replace')[:300]}", None
+        return None, f"the server refused the file ({e.code}): {e.read().decode(errors='replace')[:300]}"
     except (urllib.error.URLError, TimeoutError) as e:
         raise ServerDown(str(e))
-    remember_job(job["id"])
-    end = time.time() + JOB_WAIT_MINUTES * 60
-    while time.time() < end:
-        time.sleep(15)
-        try:
-            status = get(f"{SERVER}/jobs/{job['id']}")
-        except (urllib.error.URLError, TimeoutError) as e:
-            raise ServerDown(str(e))
-        if status.get("status") == "done":
-            result = get(f"{SERVER}/jobs/{job['id']}/result")
-            kept = fetch_crate(job["id"], status, fetch_kept_files(job["id"], status)) if pcloud_on() else None
-            remember_job(None)
-            return result, None, kept
-        if status.get("status") == "failed":
-            remember_job(None)
-            return None, status.get("error") or "the job failed", None
-    # still on the server: stop here rather than send a second job next to it
-    raise ServerDown(f"job {job['id']} still running after {JOB_WAIT_MINUTES} minutes")
+    remember_job(job["id"], crate_name)
+    return job["id"], None
+
+
+def job_outcome(job_id, sent):
+    # None while the job runs; once it has ended, its result, an error, and
+    # what the server said about the kept files (its `files`, with `zip`:
+    # where the .zip was saved, or `error`, and the crate, fetch_crate()).
+    # sent: when it was sent (time.time()). Raises ServerDown when the server
+    # cannot be reached, and JobStuck (a ServerDown) when the job still runs
+    # JOB_WAIT_MINUTES after it was sent.
+    try:
+        status = get(f"{SERVER}/jobs/{job_id}")
+    except (urllib.error.URLError, TimeoutError) as e:
+        raise ServerDown(str(e))
+    if status.get("status") == "done":
+        result = get(f"{SERVER}/jobs/{job_id}/result")
+        kept = fetch_crate(job_id, status, fetch_kept_files(job_id, status)) if pcloud_on() else None
+        forget_job(job_id)
+        return result, None, kept
+    if status.get("status") == "failed":
+        forget_job(job_id)
+        return None, status.get("error") or "the job failed", None
+    if time.time() - sent > JOB_WAIT_MINUTES * 60:
+        raise JobStuck(f"job {job_id} still running after {JOB_WAIT_MINUTES} minutes")
+    return None
+
+
+class JobStuck(ServerDown):
+    # a job still running JOB_WAIT_MINUTES after it was sent; the main loop
+    # sets it aside (it stays in CURRENT_JOB, so its preprint is not sent
+    # again beside it, and counts as one of this site's jobs until it ends)
+    pass
+
+
+def run_job(name, data, ctype, downloaded=None, crate_name=None):
+    # send_job() and then wait for its outcome (job_outcome()): one job, from
+    # start to end
+    job_id, error = send_job(name, data, ctype, downloaded, crate_name)
+    if error:
+        return None, error, None
+    sent = time.time()
+    while True:
+        time.sleep(POLL_SECONDS)
+        out = job_outcome(job_id, sent)
+        if out is not None:
+            return out
 
 
 def fetch_kept_files(job_id, status):
@@ -822,40 +868,88 @@ def store_on_pcloud(osf_id, name, data, kept):
     return stored
 
 
-# One preprint of this site at a time on the server (see SERVER_PLACES): the
-# job this script has on the server is kept in <data-dir>/current_job.json
-# (committed with the data, so the next run sees it, even when GitHub stopped
-# this one), and no job is sent while it runs.
+# Up to OWN_JOBS jobs of this site on the server (see SERVER_PLACES): the
+# jobs this script has there are kept in <data-dir>/current_job.json (committed
+# with the data, so the next run sees them, even when GitHub stopped this one),
+# as {"jobs": {job id: {"id": preprint, "sent": time}}}. A job of an earlier
+# run that is still there counts as one of this site's jobs until it ends.
 CURRENT_JOB = os.path.join("data", "current_job.json")   # set in main()
 
 
 LAST_JOB_END = 0.0      # when this run's last job ended (time.time()); see REST_SECONDS
+OUR_JOBS = set()        # the ids of this run's jobs on the server
 
 
-def remember_job(job_id):
+def recorded_jobs():
+    # the jobs in CURRENT_JOB; a file written before 24 December 2026 holds
+    # one job as {"id": ..., "sent": ...}
+    rec = load(CURRENT_JOB, {})
+    if "jobs" in rec:
+        return dict(rec["jobs"])
+    return {rec["id"]: {"id": None, "sent": rec.get("sent")}} if rec.get("id") else {}
+
+
+def remember_job(job_id, osf_id=None):
+    OUR_JOBS.add(job_id)
+    jobs = recorded_jobs()
+    jobs[job_id] = {"id": osf_id, "sent": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    save(CURRENT_JOB, {"jobs": jobs})
+
+
+def forget_job(job_id):
     global LAST_JOB_END
-    if not job_id:
-        LAST_JOB_END = time.time()
-    save(CURRENT_JOB, {"id": job_id, "sent": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-         if job_id else {})
+    LAST_JOB_END = time.time()
+    OUR_JOBS.discard(job_id)
+    jobs = recorded_jobs()
+    jobs.pop(job_id, None)
+    save(CURRENT_JOB, {"jobs": jobs} if jobs else {})
 
 
 def server_idle():
     # True when the server answers, runs fewer than SERVER_PLACES jobs and
-    # has none waiting, and no job of ours left by an earlier run is still
-    # there (its record is cleared once it has finished); False otherwise,
-    # also when it cannot be reached. False too in the REST_SECONDS after this
-    # run's own job ended, so that the other site's run gets its turn.
+    # has none waiting, and this site has fewer than OWN_JOBS jobs there (this
+    # run's, and those left by an earlier run that are still there; their
+    # record is cleared once they have finished); False otherwise, also when
+    # it cannot be reached. False too in the REST_SECONDS after one of this
+    # run's jobs ended, so that the other sites' runs get their turn. A
+    # problem with the server's OSF key starts the OSF brake (osf_brake()).
     if time.time() - LAST_JOB_END < REST_SECONDS:
         return False
     try:
-        if previous_job_running():
+        if len(OUR_JOBS) + previous_jobs_running() >= OWN_JOBS:
             return False
         health = get(f"{SERVER}/health", tries=1)
     except (urllib.error.URLError, TimeoutError, ValueError):
         return False
+    osf = [p for p in health.get("key_problems") or [] if isinstance(p, dict) and p.get("service") == "osf"]
+    if osf:
+        osf_brake(STATE, f"the server's OSF key: {osf[0].get('problem') or osf[0].get('message')}")
     return (health.get("status") == "ok" and (health.get("jobs_running") or 0) < SERVER_PLACES
             and not health.get("jobs_waiting"))
+
+
+STATE = {}      # the run's state (main()), for osf_brake() from server_idle()
+
+
+def osf_brake(state, why):
+    # older preprints wait OSF_BRAKE_MINUTES from now (state["osf_brake"])
+    if state is None:
+        return
+    until = dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=OSF_BRAKE_MINUTES)
+    if not state.get("osf_brake") or state["osf_brake"]["until"] < until.isoformat(timespec="seconds"):
+        if not osf_brake_left(state):
+            print(f"The OSF refused or limited a request ({why[:200]}); older preprints wait "
+                  f"{OSF_BRAKE_MINUTES} minutes.", flush=True)
+        state["osf_brake"] = {"until": until.isoformat(timespec="seconds"), "why": why[:300]}
+
+
+def osf_brake_left(state):
+    # seconds older preprints still wait for the OSF (0: none)
+    brake = (state or {}).get("osf_brake")
+    if not brake:
+        return 0
+    left = (dt.datetime.fromisoformat(brake["until"]) - dt.datetime.now(dt.timezone.utc)).total_seconds()
+    return max(0, int(left))
 
 
 def pause(stop_at, seconds):
@@ -867,21 +961,25 @@ def pause(stop_at, seconds):
     return time.time() < stop_at
 
 
-def previous_job_running():
-    job_id = load(CURRENT_JOB, {}).get("id")
-    if not job_id:
-        return False
-    try:
-        status = get(f"{SERVER}/jobs/{job_id}")
-    except urllib.error.HTTPError as e:
-        if e.code == 404:                    # finished over an hour ago: gone
-            remember_job(None)
-            return False
-        raise
-    if status.get("status") in ("done", "failed"):
-        remember_job(None)
-        return False
-    return True
+def previous_jobs_running():
+    # how many jobs of an earlier run are still on the server; the record of
+    # those that ended is cleared
+    jobs = recorded_jobs()
+    left = 0
+    for job_id in [j for j in jobs if j not in OUR_JOBS]:
+        try:
+            status = get(f"{SERVER}/jobs/{job_id}")
+        except urllib.error.HTTPError as e:
+            if e.code != 404:                # 404: finished over an hour ago: gone
+                raise
+            status = {"status": "done"}
+        if status.get("status") in ("done", "failed"):
+            jobs = recorded_jobs()
+            jobs.pop(job_id, None)
+            save(CURRENT_JOB, {"jobs": jobs} if jobs else {})
+        else:
+            left += 1
+    return left
 
 
 def drop_converter_note(html):
@@ -1183,11 +1281,31 @@ def preprint_of(rec, osf_id, name):
     }
 
 
+class Pending:
+    # a preprint whose job is on the server: finish(result, error, kept) does
+    # the rest once it has ended (job_outcome()) and returns the outcome
+    def __init__(self, item, job_id, finish):
+        self.item, self.job_id, self.finish, self.sent = item, job_id, finish, time.time()
+
+
 def check_one(item, state, index, papers_dir, site_dir):
-    # returns "done", "skipped", "failed", or "busy" (the server became busy
-    # during the download; nothing changed)
+    # start_check(), and when it sent a job, wait for it and finish it: one
+    # preprint from start to end (redo.py)
+    out = start_check(item, state, index, papers_dir, site_dir)
+    while isinstance(out, Pending):
+        time.sleep(POLL_SECONDS)
+        result = job_outcome(out.job_id, out.sent)
+        if result is not None:
+            return out.finish(*result)
+    return out
+
+
+def start_check(item, state, index, papers_dir, site_dir):
+    # returns "skipped", "failed", "busy" (the server became busy during the
+    # download; nothing changed), or a Pending: the job sent, whose finish()
+    # gives "done" or "failed" once it has ended
     if item["source"] == "rerun":
-        return recheck_one(item, state, index, papers_dir, site_dir)
+        return start_recheck(item, state, index, papers_dir, site_dir)
     osf_id = item["id"]
     base, version = split_id(osf_id)
     redo = item["source"] == "redo"         # --redo: this version, whatever else is there
@@ -1226,29 +1344,35 @@ def check_one(item, state, index, papers_dir, site_dir):
     if not server_idle():
         return "busy"
     print(f"{osf_id}: sending {name} ({len(data) // 1024} KB)", flush=True)
-    result, error, kept = run_job(name, data, FILE_TYPES[ext], crate_name=osf_id)
-    if item["source"] == "older" and osf_id not in state["tries"]:
-        state["backfill_sent"] += 1
+    job_id, error = send_job(name, data, FILE_TYPES[ext], crate_name=osf_id)
+
+    def finish(result, error, kept):
+        if item["source"] == "older" and osf_id not in state["tries"]:
+            state["backfill_sent"] += 1
+        if error:
+            return fail(state, osf_id, error)
+        stored = None
+        if pcloud_on():
+            try:
+                stored = store_on_pcloud(osf_id, name, data, kept)
+                state.setdefault("not_stored", {}).pop(osf_id, None)
+                print(f"{osf_id}: stored on pCloud (files kept by the server: "
+                      f"{(kept or {}).get('status')})", flush=True)
+            except PcloudError as e:
+                state.setdefault("not_stored", {})[osf_id] = str(e)[:300]
+                print(f"{osf_id}: not stored on pCloud: {e}", flush=True)
+        state["tries"].pop(osf_id, None)
+        # a new check that failed earlier (the earlier report stayed) and now
+        # succeeded is no longer listed as failed
+        state.get("rerun_failed", {}).pop(osf_id, None)
+        preprint = preprint_of(rec, osf_id, name)
+        save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir)
+        plan_again(state, osf_id, result.get("modules") or {})
+        return "done"
+
     if error:
-        return fail(state, osf_id, error)
-    stored = None
-    if pcloud_on():
-        try:
-            stored = store_on_pcloud(osf_id, name, data, kept)
-            state.setdefault("not_stored", {}).pop(osf_id, None)
-            print(f"{osf_id}: stored on pCloud (files kept by the server: "
-                  f"{(kept or {}).get('status')})", flush=True)
-        except PcloudError as e:
-            state.setdefault("not_stored", {})[osf_id] = str(e)[:300]
-            print(f"{osf_id}: not stored on pCloud: {e}", flush=True)
-    state["tries"].pop(osf_id, None)
-    # a new check that failed earlier (the earlier report stayed) and now
-    # succeeded is no longer listed as failed
-    state.get("rerun_failed", {}).pop(osf_id, None)
-    preprint = preprint_of(rec, osf_id, name)
-    save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir)
-    plan_again(state, osf_id, result.get("modules") or {})
-    return "done"
+        return finish(None, error, None)
+    return Pending(item, job_id, finish)
 
 
 def save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir, extra=None):
@@ -1297,7 +1421,7 @@ def save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir, e
     print(f"{osf_id}: saved", flush=True)
 
 
-def recheck_one(item, state, index, papers_dir, site_dir):
+def start_recheck(item, state, index, papers_dir, site_dir):
     # a preprint checked before, checked again with the current metacheck
     # (queue_reruns()): from the paper as converted that its result holds,
     # so the file is neither downloaded nor converted again, and with the
@@ -1305,7 +1429,7 @@ def recheck_one(item, state, index, papers_dir, site_dir):
     # are not asked for them again; files not in it are downloaded as usual.
     # Nothing is asked of the OSF: the preprint's details are those saved. A
     # check that fails leaves the saved result as it is. Returns "done",
-    # "skipped", "failed" or "busy", as check_one().
+    # "skipped", "failed", "busy" or a Pending, as start_check().
     osf_id = item["id"]
     old = load_result(papers_dir, osf_id)
     if not old or osf_id not in index or is_current(old):
@@ -1327,31 +1451,37 @@ def recheck_one(item, state, index, papers_dir, site_dir):
     print(f"{osf_id}: checking again (made with metacheck {old.get('metacheck_version')}), from the "
           f"converted paper ({len(data) // 1024} KB)" + (f" and its earlier downloads "
           f"({len(downloaded) // 1024} KB)" if downloaded else ""), flush=True)
-    result, error, kept = run_job(osf_id + ".json", data, "application/json", downloaded, crate_name=osf_id)
+    job_id, error = send_job(osf_id + ".json", data, "application/json", downloaded, crate_name=osf_id)
+
+    def finish(result, error, kept):
+        if error:
+            return fail(state, osf_id, error, rerun=True)
+        stored = was or None
+        if pcloud_on():
+            try:
+                # the preprint's file is on pCloud already when `was` names it;
+                # the new files.zip replaces the old one (pCloud keeps that as a
+                # revision), and when there is no new one the old one stays
+                stored = store_on_pcloud(osf_id, was.get("preprint_file"), None, kept)
+                if not stored["files_zip"] and was.get("files_zip"):
+                    stored["files_zip"] = was["files_zip"]
+                state.setdefault("not_stored", {}).pop(osf_id, None)
+            except PcloudError as e:
+                state.setdefault("not_stored", {})[osf_id] = str(e)[:300]
+                print(f"{osf_id}: not stored on pCloud: {e}", flush=True)
+        state["tries"].pop(osf_id, None)
+        # the server says "converter": null for a paper sent as converted
+        if not result.get("converter"):
+            result["converter"] = old.get("converter")
+        save_result(osf_id, result, old["preprint"], stored, index, papers_dir, site_dir,
+                    extra={"rerun_of": {"metacheck_version": old.get("metacheck_version"),
+                                        "checked": old.get("checked")}})
+        plan_again(state, osf_id, result.get("modules") or {})
+        return "done"
+
     if error:
-        return fail(state, osf_id, error, rerun=True)
-    stored = was or None
-    if pcloud_on():
-        try:
-            # the preprint's file is on pCloud already when `was` names it;
-            # the new files.zip replaces the old one (pCloud keeps that as a
-            # revision), and when there is no new one the old one stays
-            stored = store_on_pcloud(osf_id, was.get("preprint_file"), None, kept)
-            if not stored["files_zip"] and was.get("files_zip"):
-                stored["files_zip"] = was["files_zip"]
-            state.setdefault("not_stored", {}).pop(osf_id, None)
-        except PcloudError as e:
-            state.setdefault("not_stored", {})[osf_id] = str(e)[:300]
-            print(f"{osf_id}: not stored on pCloud: {e}", flush=True)
-    state["tries"].pop(osf_id, None)
-    # the server says "converter": null for a paper sent as converted
-    if not result.get("converter"):
-        result["converter"] = old.get("converter")
-    save_result(osf_id, result, old["preprint"], stored, index, papers_dir, site_dir,
-                extra={"rerun_of": {"metacheck_version": old.get("metacheck_version"),
-                                    "checked": old.get("checked")}})
-    plan_again(state, osf_id, result.get("modules") or {})
-    return "done"
+        return finish(None, error, None)
+    return Pending(item, job_id, finish)
 
 
 # ── The page of examples per check (modules/index.html) ──────────────────────
@@ -1884,8 +2014,9 @@ def main():
     n = refresh_pages(args.site_dir, args.data_dir)
     if n:
         print(f"Brought {n} report pages up to date with this script's changes.")
-    global CURRENT_JOB
+    global CURRENT_JOB, STATE
     CURRENT_JOB = os.path.join(args.data_dir, "current_job.json")
+    STATE = state
     sent = 0
     listed_at = 0.0      # when PsyArXiv's list was last read
     changed = False
@@ -1924,85 +2055,169 @@ def main():
     if n:
         print(f"{n} preprints are checked again first: a repository's platform did not answer "
               "when they were checked.", flush=True)
+    running = {}         # this run's jobs on the server: job id -> Pending
+    list_pause = 0.0     # the preprint site is not asked before this time (it did not answer)
+    polled_at = 0.0      # when this run's jobs were last looked at
+    stop_sending = None  # why no new preprint is sent any more; the jobs running are still finished
+
+    def settle(item, outcome):
+        # what a preprint's outcome changes in the queue, the index and the
+        # state, and the commit of its files; "stop" when the preprint site
+        # stopped answering
+        nonlocal sent, changed, down_in_a_row
+        if outcome == "busy":       # the server became busy during the download
+            return None
+        at = next((i for i, q in enumerate(state["queue"]) if q["id"] == item["id"]), None)
+        if outcome == "later":      # the preprint site did not answer
+            if at is not None:
+                state["queue"].append(state["queue"].pop(at))
+            save(state_path, state)
+            down_in_a_row += 1
+            if down_in_a_row >= SOURCE_DOWN_STOP:
+                print(f"The preprint site did not answer for {down_in_a_row} preprints in a row; "
+                      "stopping until the next run.", flush=True)
+                return "stop"
+            return None
+        down_in_a_row = 0
+        state.get("source_down", {}).pop(item["id"], None)
+        if at is not None:
+            state["queue"].pop(at)
+        if outcome == "failed" and item["id"] in state["tries"]:
+            state["queue"].append(item)        # try again after the others
+        if outcome != "skipped":
+            sent += 1
+        if outcome == "done":
+            changed = True
+            # with the --redo lines not yet checked again, so none is lost
+            write_index_and_tally(args.data_dir, {**held, **index}, [item["id"]])
+        save(state_path, state)
+        if args.push and outcome != "skipped":
+            store(item["id"], state, index, state_path, os.path.join(args.data_dir, "index.json"))
+        return None
+
+    def guarded(item, step):
+        # step() (start_check(), or a job's finish()), with what PsyArXiv answered
+        # that could not be read made a failure or a preprint for later
+        try:
+            return step()
+        except ServerDown:
+            raise
+        except (urllib.error.URLError, TimeoutError, KeyError, TypeError, ValueError) as e:
+            if is_source_down(e):
+                return source_down(state, item, e)
+            # an answer that could not be read: tried again later
+            return fail(state, item["id"], f"{type(e).__name__}: {e}", rerun=item["source"] == "rerun")
+
+    def nap(seconds):
+        # waits `seconds`, but POLL_SECONDS at most while jobs run (they are
+        # looked at that often), and not past stop_at when none runs
+        if running:
+            time.sleep(min(seconds, POLL_SECONDS))
+        else:
+            pause(stop_at, seconds)
+
     try:
-        while time.time() < stop_at and (args.max == 0 or sent < args.max):
-            try:
-                # PsyArXiv's list at most every 2 minutes (the server is asked
-                # every POLL_SECONDS while it is busy)
-                if time.time() - listed_at >= 120 or not state["queue"]:
-                    posted_since = list_new(state, index)
-                    listed_at = time.time()
-                    # each new preprint is announced when it is listed
-                    post_news(args, index, state_path, state, new=posted_since)
-                older = (not state["queue"] and state["backfill_sent"] < BACKFILL_LIMIT
-                         and list_older_day(state, index))
-            except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
-                # PsyArXiv did not answer as expected: try again in 5 minutes
-                print("PsyArXiv could not be read; trying again in 5 minutes:", e, flush=True)
-                if not pause(stop_at, 300):
+        while True:
+            # this run's jobs that ended (looked at every POLL_SECONDS): each
+            # result saved and committed
+            if running and time.time() >= polled_at + POLL_SECONDS:
+                polled_at = time.time()
+                for job_id in list(running):
+                    pending = running[job_id]
+                    try:
+                        out = job_outcome(job_id, pending.sent)
+                    except JobStuck as e:
+                        # left on the server and in CURRENT_JOB; counted there
+                        # (previous_jobs_running()) until it ends
+                        print(f"{pending.item['id']}: {e}; set aside", flush=True)
+                        del running[job_id]
+                        OUR_JOBS.discard(job_id)
+                        continue
+                    if out is None:
+                        continue
+                    del running[job_id]
+                    if settle(pending.item, guarded(pending.item, lambda: pending.finish(*out))) == "stop":
+                        stop_sending = stop_sending or "the preprint site does not answer"
+            if stop_sending is None and time.time() >= stop_at:
+                stop_sending = "time"
+            if stop_sending is None and args.max and sent + len(running) >= args.max:
+                stop_sending = "max"
+            if stop_sending:
+                if not running:
                     break
+                time.sleep(POLL_SECONDS)
                 continue
+            # the preprints waiting that have no job on the server yet (this
+            # run's, or one an earlier run left there)
+            busy_ids = ({p.item["id"] for p in running.values()}
+                        | {j.get("id") for j in recorded_jobs().values()})
+            waiting = [q for q in state["queue"] if q["id"] not in busy_ids]
+            older = False
+            if time.time() >= list_pause:
+                try:
+                    # PsyArXiv's list at most every 2 minutes (the server is asked
+                    # every POLL_SECONDS while it is busy); every 10 minutes
+                    # when nothing waits and no job runs (nap(600) below)
+                    if time.time() >= listed_at + 120:
+                        posted_since = list_new(state, index)
+                        listed_at = time.time()
+                        # each new preprint is announced when it is listed
+                        post_news(args, index, state_path, state, new=posted_since)
+                    older = (not waiting and state["backfill_sent"] < BACKFILL_LIMIT
+                             and list_older_day(state, index))
+                except (urllib.error.URLError, TimeoutError, KeyError, ValueError) as e:
+                    # PsyArXiv did not answer as expected: try again in 5 minutes
+                    print("PsyArXiv could not be read; trying again in 5 minutes:", e, flush=True)
+                    list_pause = time.time() + 300
+                    nap(300)
+                    continue
             if older:
                 save(state_path, state)
                 continue
-            if not state["queue"]:
-                # nothing waiting: look for new preprints again in 10 minutes
-                # (a test run with --max stops here)
-                if args.max:
-                    print("Nothing waiting.")
-                    break
-                if said != "nothing":
-                    print("Nothing waiting; looking for new preprints every 10 minutes.", flush=True)
-                    said = "nothing"
-                if not pause(stop_at, 600):
-                    break
+            waiting = [q for q in state["queue"] if q["id"] not in busy_ids]
+            if not waiting:
+                if not running:
+                    # nothing waiting: look for new preprints again in 10 minutes
+                    # (a test run with --max stops here)
+                    if args.max:
+                        print("Nothing waiting.")
+                        break
+                    if said != "nothing":
+                        print("Nothing waiting; looking for new preprints every 10 minutes.", flush=True)
+                        said = "nothing"
+                    nap(600)
+                    listed_at = 0.0
+                else:
+                    nap(POLL_SECONDS)
                 continue
-            # one preprint at a time, and only when the server has a place
-            # free (SERVER_PLACES) and nothing waiting, ours or anyone's
+            # older preprints wait while the OSF brake is on (and, where
+            # OLDER_GAP_MINUTES is set, until it has passed since the last);
+            # a preprint of another kind goes first
+            item = waiting[0]
+            hold = osf_brake_left(state)
+            if item["source"] == "older" and hold > 0:
+                item = next((q for q in waiting if q["source"] != "older"), None)
+                if item is None:
+                    if said != "older":
+                        print(f"Older preprints wait: the next one in about {hold // 60 + 1} min.", flush=True)
+                        said = "older"
+                    nap(min(hold, 120))
+                    continue
+            # a job only when the server has a place free (SERVER_PLACES),
+            # nothing waiting, and this site has fewer than OWN_JOBS there
             if not server_idle():
                 if said != "busy":
-                    print("The server is busy or cannot be reached; waiting until it is idle.", flush=True)
+                    print("The server is busy, cannot be reached, or has our jobs; waiting.", flush=True)
                     said = "busy"
-                if not pause(stop_at, POLL_SECONDS):
-                    break
+                nap(POLL_SECONDS)
                 continue
             said = None
-            item = state["queue"][0]
-            try:
-                outcome = check_one(item, state, index, papers_dir, args.site_dir)
-            except ServerDown:
-                raise
-            except (urllib.error.URLError, TimeoutError, KeyError, TypeError, ValueError) as e:
-                if is_source_down(e):
-                    outcome = source_down(state, item, e)
-                else:
-                    # a PsyArXiv answer that could not be read: tried again later
-                    outcome = fail(state, item["id"], f"{type(e).__name__}: {e}", rerun=item["source"] == "rerun")
-            if outcome == "busy":       # the server became busy during the download
+            outcome = guarded(item, lambda: start_check(item, state, index, papers_dir, args.site_dir))
+            if isinstance(outcome, Pending):
+                running[outcome.job_id] = outcome
                 continue
-            if outcome == "later":      # the preprint site did not answer
-                state["queue"].append(state["queue"].pop(0))
-                save(state_path, state)
-                down_in_a_row += 1
-                if down_in_a_row >= SOURCE_DOWN_STOP:
-                    print(f"The preprint site did not answer for {down_in_a_row} preprints in a row; "
-                          "stopping until the next run.", flush=True)
-                    break
-                continue
-            down_in_a_row = 0
-            state.get("source_down", {}).pop(item["id"], None)
-            state["queue"].pop(0)
-            if outcome == "failed" and item["id"] in state["tries"]:
-                state["queue"].append(item)        # try again after the others
-            if outcome != "skipped":
-                sent += 1
-            if outcome == "done":
-                changed = True
-                # with the --redo lines not yet checked again, so none is lost
-                write_index_and_tally(args.data_dir, {**held, **index}, [item["id"]])
-            save(state_path, state)
-            if args.push and outcome != "skipped":
-                store(item["id"], state, index, state_path, os.path.join(args.data_dir, "index.json"))
+            if settle(item, outcome) == "stop":
+                stop_sending = "the preprint site does not answer"
     except ServerDown as e:
         print("The server could not be reached; stopping until the next run:", e)
     except NotStored as e:
