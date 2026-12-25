@@ -2,6 +2,8 @@
 
 These are the working notes for the people who maintain this project. The description for readers is in `README.md`.
 
+**Paced since 25 December 2026 (Daniel).** The OSF refused (403) every request whose User-Agent contained "metacheck" from about 18:50 UTC on 24 December 2026, a block that the OSF says starts by itself after many downloads, so the checks' OSF requests, and the reports, failed (metacheck reported public OSF projects as private). Going back is switched off (`BACKFILL_LIMIT = 0`; older preprints already in `queue` wait there until it is raised again), one job at a time (`OWN_JOBS = 1`), and while the OSF brake is on no new check is sent, nor while the server reports a problem with its OSF key. metacheck 0.6.1.33 sends no name of its own to the OSF and reports a blocked request as "the OSF API did not answer", which starts the brake and checks the paper again later. The notes below describe how it was before where they say otherwise.
+
 ## Status
 
 Done:
