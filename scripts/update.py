@@ -591,7 +591,11 @@ def send_job(name, data, ctype, downloaded=None, crate_name=None):
     # returns none. Returns the job's id and None, or None and the reason the
     # server refused the file; raises ServerDown when it cannot be reached.
     fields = {"kind": "check", "report": "true", "paper": "true", "report_type": "checklist",
-              "modules": MODULES, "run_code": "true", "crossref": "true"}
+              "modules": MODULES, "run_code": "true", "crossref": "true",
+              # these checks may use the server's language model too, besides
+              # power (only gpt-oss:120b; otherwise they work by rules). A
+              # server that does not know this field ignores it
+              "llm_checks": "stat_p_nonsig,ethics_check"}
     if pcloud_on():
         fields["keep_files"] = "true"
         fields["rocrate"] = "true"
