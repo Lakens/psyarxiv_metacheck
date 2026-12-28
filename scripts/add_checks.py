@@ -124,7 +124,8 @@ def save_added(osf_id, old, out, asked, papers_dir, site_dir):
     for m in asked:
         added[m] = {"metacheck_version": out["metacheck_version"], "checked": now}
     old["page"] = {"metacheck_version": out["metacheck_version"], "made": now}
-    update.save_page(made_line(new["report_html"], old), site_dir, osf_id, old.get("paper"))
+    update.save_page(made_line(new["report_html"], old), site_dir, osf_id, old.get("paper"),
+                     preprint=old.get("preprint"))
     report_card.make(site_dir, osf_id, old["preprint"]["title"])
     update.save_result_file(papers_dir, osf_id, old)
     return None

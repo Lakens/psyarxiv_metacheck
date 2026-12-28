@@ -782,9 +782,11 @@ class Rerun:
                 result["paper"] = update.withhold_text(result["paper"])
         with GIT_LOCK:
             if "licence" in inspect.signature(update.save_page).parameters:
-                update.save_page(new["report_html"], self.args.site_dir, i, page_paper, licence)
+                update.save_page(new["report_html"], self.args.site_dir, i, page_paper, licence,
+                                 preprint=result["preprint"])
             else:
-                update.save_page(new["report_html"], self.args.site_dir, i, page_paper)
+                update.save_page(new["report_html"], self.args.site_dir, i, page_paper,
+                                 preprint=result["preprint"])
             report_card.make(self.args.site_dir, i, result["preprint"]["title"])
             update.save_result_file(self.papers_dir, i, result)
         with LOCK:

@@ -1147,9 +1147,27 @@ def needs_detail_links(html):
     return link_details(html) != html
 
 
-def decorate_page(html, paper):
+SITE_NAME = "PsyArXiv"
+
+
+def add_source_link(html, preprint):
+    # a link to the preprint at the end of the line below the report's title
+    # (Daniel, 28 December 2026). Once only.
+    if not preprint or 'id="preprint-link"' in html:
+        return html
+    # built from the id and version, as PsyArXiv's DOIs do: the stored address
+    # is the OSF's, which PsyArXiv does not give for its newest preprints and
+    # which names the wrong version for two others (q2jt7_v2, zk5ps_v2)
+    base, version = split_id(preprint["osf_id"])
+    url = f"{PSYARXIV_SITE}/preprint/{base}/v{version}"
+    link = f' · <a id="preprint-link" href="{html_escape(url)}">Read the preprint on {SITE_NAME}</a>'
+    return re.sub(r'(<p class="meta">.*?)(\s*</p>)', lambda m: m.group(1) + link + m.group(2),
+                  html, count=1, flags=re.S)
+
+
+def decorate_page(html, paper, preprint=None):
     # this site's changes to the server's report page
-    return link_details(relabel(add_way_back(add_full_text(drop_converter_note(html), paper))))
+    return add_source_link(link_details(relabel(add_way_back(add_full_text(drop_converter_note(html), paper)))), preprint)
 
 
 def refresh_pages(site_dir, data_dir):
@@ -1163,8 +1181,8 @@ def refresh_pages(site_dir, data_dir):
                 and not has_old_label(html) and not needs_detail_links(html)):
             continue
         osf_id = os.path.basename(os.path.dirname(path))
-        paper = load_result(os.path.join(data_dir, "papers"), osf_id, {}).get("paper")
-        new = decorate_page(html, paper)
+        record = load_result(os.path.join(data_dir, "papers"), osf_id, {})
+        new = decorate_page(html, record.get("paper"), record.get("preprint"))
         if new != html:
             with open(path, "w", encoding="utf-8", newline="") as f:
                 f.write(new)
@@ -1172,7 +1190,7 @@ def refresh_pages(site_dir, data_dir):
     return changed
 
 
-def save_page(html, site_dir, osf_id, paper=None):
+def save_page(html, site_dir, osf_id, paper=None, preprint=None):
     # the report page in <site_dir>/<osf_id>/index.html; a font or image it
     # carries inside it is linked to the site's copy when the two are the same
     # file, byte for byte, and kept inside the page otherwise
@@ -1184,7 +1202,7 @@ def save_page(html, site_dir, osf_id, paper=None):
                     return "../" + rel
         return m.group(0)
     html = re.sub(r"data:(font/ttf|image/png);base64,([A-Za-z0-9+/=]+)", link, html)
-    html = decorate_page(html, paper)
+    html = decorate_page(html, paper, preprint)
     folder = os.path.join(site_dir, osf_id)
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, "index.html"), "w", encoding="utf-8", newline="\n") as f:
@@ -1398,7 +1416,7 @@ def save_result(osf_id, result, preprint, stored, index, papers_dir, site_dir, e
     # metacheck site does, and leaves it empty when it could not render it
     html = result.pop("report_html", "") or ""
     if html:
-        save_page(html, site_dir, osf_id, result.get("paper"))
+        save_page(html, site_dir, osf_id, result.get("paper"), preprint=preprint)
         # the picture of the page's top for its preview card (report_card.py)
         report_card.make(site_dir, osf_id, preprint["title"])
     modules = result.get("modules", {})
