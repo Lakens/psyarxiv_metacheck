@@ -839,6 +839,42 @@ function pRecomputed(p, reported) {
   return "= " + pText(p, d);
 }
 
+// Non-significant results (28 December 2026): how stat_p_nonsig, with a
+// language model, judges the sentence around each non-significant p value,
+// and the sentences marginal lists, with their red and yellow flags.
+function drawMisread(cards) {
+  var judged = P.filter(function (p) { return p.nsjud !== undefined; });
+  if (!judged.length) { cards.appendChild(el("p", { class: "note" }, "Nothing to count yet.")); return; }
+  var ns = total("nonsig"), jud = total("nsjud"), red = total("nsred"), yel = total("nsyel");
+  var withNs = count(P, function (p) { return p.nonsig > 0; }), withMis = count(P, function (p) { return p.nsred + p.nsyel > 0; });
+  var c = card(cards, "Non-significant p values read as the absence of an effect",
+    "For each non-significant p value, a language model judges whether its sentence concludes that there is no effect or no difference. A non-significant result does not show that: there can be an effect the test did not detect. A red flag: the sentence concludes it. A yellow flag: the same, but the sentence has a word about significance, and the model is then wrong more often.");
+  tiles(c, [{ value: fmt(ns), label: "non-significant p values" },
+            { value: pc(red + yel, jud), label: "of the " + fmt(jud) + " judged are flagged" },
+            { value: pc(withMis, withNs), label: "of the " + fmt(withNs) + " preprints with one have a flag" }]);
+  hbars(c, [{ label: "red flag", value: red, color: C.red }, { label: "yellow flag", value: yel, color: C.yellow },
+            { label: "not flagged", value: jud - red - yel, color: C.na }], { total: jud, labelW: 120, what: "Flag", unit: "P values" });
+  var TYPE = { nonsig_absence: "concludes there is no effect or no difference", nonsig_not_found: "\u201cno effect was found\u201d",
+               p_no_evidence: "\u201cno evidence for an effect\u201d" };
+  var c2 = card(cards, "What the flagged sentences say", "");
+  hbars(c2, list(ranked(D.nonsig_types || {}), function (k) { return TYPE[k] || k; }), { total: red + yel, labelW: 300, clip: 52, what: "Kind", unit: "Sentences" });
+
+  var mr = total("margred"), my = total("margyel"), withM = count(P, function (p) { return p.marg > 0; }), withP = count(P, function (p) { return p.p > 0; });
+  var c3 = card(cards, "\u201cMarginally significant\u201d",
+    "Sentences that describe a non-significant result as nearly significant. A red flag: the sentence gives a p value from .05 to .10. A yellow flag: it uses such words without a p value in that range.");
+  tiles(c3, [{ value: fmt(mr + my), label: "sentences" }, { value: fmt(mr), label: "with a red flag" }, { value: fmt(my), label: "with a yellow flag" },
+             { value: pc(withM, withP), label: "of the " + fmt(withP) + " preprints with p values have one" }]);
+  var years = tally(P.filter(function (p) { return p.p > 0 && p.pub; }), function (p) { return String(p.pub).slice(0, 4); });
+  var ys = Object.keys(years).sort();
+  if (ys.length > 1) {
+    c3.appendChild(el("p", { class: "note" }, "Per year, the share of the preprints with p values that have such a sentence:"));
+    hbars(c3, ys.map(function (y) {
+      var m = count(P, function (p) { return p.p > 0 && p.pub && String(p.pub).slice(0, 4) === y && p.marg > 0; });
+      return { label: y, value: Math.round(100 * m / years[y]), tip: "<b>" + y + "</b><br>" + fmt(m) + " of " + fmt(years[y]) + " preprints (" + pc(m, years[y]) + ")" };
+    }), { max: 100, labelW: 60, fmt: function (v) { return v + "%"; }, what: "Year", unit: "Percent" });
+  }
+}
+
 function drawStatcheck(cards) {
   var sc = D.statcheck.map(function (r) { return { rep: r[0], comp: r[1], cmp: r[2], type: r[3], err: r[4], dec: r[5], df1: r[6], df2: r[7], i: r[8] }; });
   var c = card(cards, "Reported against recomputed",
@@ -896,18 +932,46 @@ function drawStatcheck(cards) {
 }
 
 function drawPower(cards) {
-  var pw = D.power.map(function (r) { return { power: r[0], alpha: r[1], metric: r[2], software: r[3], type: r[4], test: r[5], n: r[6], es: r[7], complete: r[8], i: r[9] }; });
+  var pw = D.power.map(function (r) { return { power: r[0] > 1 && r[0] <= 100 ? r[0] / 100 : r[0], alpha: r[1], metric: r[2], software: r[3], type: r[4], test: r[5], n: r[6], es: r[7], complete: r[8], i: r[9], desc: r[10], light: r[11] }; });
   var c = card(cards, "Power analyses", "What the power analyses Metacheck found aim for.");
   tiles(c, [{ value: fmt(pw.length), label: "power analyses" }, { value: share(function (p) { return p.pow > 0; }), label: "of the preprints have one" },
-            { value: pc(count(pw, function (r) { return r.complete; }), pw.length), label: "report everything needed to repeat them" }]);
+            { value: pc(count(pw, function (r) { return r.complete; }), pw.length), label: "state the alpha level, the power and the effect size" }]);
   var targets = tally(pw.filter(function (r) { return r.power; }), function (r) { return Math.round(r.power * 100); });
   columns(c, Object.keys(targets).sort(function (a, b) { return a - b; }).map(function (k) {
     return { label: k + "%", value: targets[k], tip: "<b>power " + k + "%</b><br>" + targets[k] + " power analyses" };
   }), { every: 1, xlabel: "the power aimed for", ylabel: "analyses", what: "Power", unit: "Analyses" });
 
+  // the lights of the power check (28 December 2026): per power analysis
+  var lit = pw.filter(function (r) { return r.light; });
+  if (lit.length) {
+    var kp = modIndex("power"), withPw = P.filter(function (p) { return p.pow > 0; });
+    var cl = card(cards, "How completely they are reported",
+      "Red: a clearly described power analysis that does not state the alpha level, the power or the effect size, or a post hoc power analysis. Yellow: a value Metacheck could not find, or an analysis that is only described briefly. Green: nothing to add.");
+    var clear = count(lit, function (r) { return r.desc === 1; });
+    tiles(cl, [{ value: pc(clear, lit.length), label: "are described clearly, the others briefly" },
+               { value: fmt(count(pw, function (r) { return r.type === "posthoc"; })), label: "are post hoc power analyses" }]);
+    hbars(cl, [["r", "red", C.red], ["y", "yellow", C.yellow], ["g", "green", C.fine]].map(function (q) {
+      return { label: q[1], value: count(lit, function (r) { return r.light === q[0]; }), color: q[2] };
+    }), { total: lit.length, labelW: 120, what: "Light", unit: "Analyses" });
+    var cm = clear ? lit.filter(function (r) { return r.desc === 1 && r.type !== "posthoc"; }) : [];
+    if (cm.length) {
+      cl.appendChild(el("p", { class: "note" }, "What the " + fmt(cm.length) + " clearly described analyses (without the post hoc ones) do not state:"));
+      hbars(cl, [{ label: "the effect size", value: count(cm, function (r) { return r.es === null; }) },
+                 { label: "the alpha level", value: count(cm, function (r) { return r.alpha === null; }) },
+                 { label: "the power", value: count(cm, function (r) { return r.power === null; }) }],
+            { total: cm.length, labelW: 120, color: C.yellow, what: "Not stated", unit: "Analyses" });
+    }
+    if (kp >= 0 && withPw.length) {
+      cl.appendChild(el("p", { class: "note" }, "Per preprint with a power analysis, the light of the power check:"));
+      hbars(cl, [["r", "red", C.red], ["y", "yellow", C.yellow], ["g", "green", C.fine]].map(function (q) {
+        return { label: q[1], value: count(withPw, function (p) { return L(p, kp) === q[0]; }), color: q[2] };
+      }), { total: withPw.length, labelW: 120, what: "Light", unit: "Number" });
+    }
+  }
+
   var c2 = card(cards, "Kinds of power analysis", "");
   hbars(c2, list(ranked(tally(pw, function (r) { return r.type || "not stated"; })), function (k) {
-    return { apriori: "a priori (to plan the sample)", sensitivity: "sensitivity (what the sample can detect)", unknown: "not clear" }[k] || k;
+    return { apriori: "a priori (to plan the sample)", sensitivity: "sensitivity (what the sample can detect)", unknown: "not clear", posthoc: "post hoc (computed after the study)" }[k] || k;
   }), { total: pw.length, what: "Kind", unit: "Analyses" });
   hbars(c2, list(ranked(tally(pw, function (r) { return r.software || "not stated"; }))), { total: pw.length, color: C.s1, what: "Software", unit: "Analyses" });
 
@@ -1005,7 +1069,47 @@ function drawOwnership(cards) {
   ]);
 }
 
+// Ethics approval, from the check's decisions per article (28 December 2026):
+// whether approval is needed (needs_ethics), and the check's light for those
+// where it is. Totals made before that day have no decisions: the older chart.
+function modIndex(id) { var k = -1; MODS.forEach(function (m, i) { if (m.id === id) k = i; }); return k; }
 function drawEthics(cards) {
+  var known = P.filter(function (p) { return p.eneed === 0 || p.eneed === 1; }), ke = modIndex("ethics_check");
+  if (!known.length || ke < 0) { drawEthicsOld(cards); return; }
+  var need = known.filter(function (p) { return p.eneed === 1; }), n = known.length, nn = need.length;
+  var ok = count(need, function (p) { return L(p, ke) === "g"; }), red = count(need, function (p) { return L(p, ke) === "r"; }),
+      yel = nn - ok - red;
+  var c = card(cards, "", "Of all checked preprints, those for which Metacheck expects a statement about ethics: the authors collected data from people or animals, or used records about individual people. Of those, the ones in which it finds such a statement. Point at a band to see the numbers.", true);
+  sankey(c, [
+    { id: "all", col: 0, value: n, color: C.greenDark, label: "all preprints", sub: fmt(n) },
+    { id: "need", col: 1, value: nn, color: C.s1, label: "statement expected", sub: fmt(nn) + " (" + pc(nn, n) + ")" },
+    { id: "noneed", col: 1, value: n - nn, color: C.na, label: "none expected", sub: fmt(n - nn) + " (" + pc(n - nn, n) + ")" },
+    { id: "ok", col: 2, value: ok, color: C.fine, label: "statement found", sub: fmt(ok) + " (" + pc(ok, nn) + " of expected)" },
+    { id: "yel", col: 2, value: yel, color: C.yellow, label: "to check", sub: fmt(yel) + " (" + pc(yel, nn) + " of expected)" },
+    { id: "red", col: 2, value: red, color: C.red, label: "no statement found", sub: fmt(red) + " (" + pc(red, nn) + " of expected)" }
+  ], [
+    { from: "all", to: "need", value: nn, tip: "<b>A statement about ethics is expected</b><br>" + fmt(nn) + " of " + fmt(n) + " preprints (" + pc(nn, n) + ")" },
+    { from: "all", to: "noneed", value: n - nn, tip: "<b>No statement expected</b><br>" + fmt(n - nn) + " of " + fmt(n) + " preprints (" + pc(n - nn, n) + ")" },
+    { from: "need", to: "ok", value: ok, tip: "<b>Statement expected and found</b><br>" + fmt(ok) + " of " + fmt(nn) + " (" + pc(ok, nn) + ")" },
+    { from: "need", to: "yel", value: yel, tip: "<b>Statement expected, to check (yellow light)</b><br>" + fmt(yel) + " of " + fmt(nn) + " (" + pc(yel, nn) + ")" },
+    { from: "need", to: "red", value: red, tip: "<b>Statement expected, none found (red light)</b><br>" + fmt(red) + " of " + fmt(nn) + " (" + pc(red, nn) + ")" }
+  ], { height: 280 });
+
+  var SRC = { own: "collected by the authors, from people or animals", existing_records: "records about individual people",
+              existing_unclear: "existing data about people, source not identified", open_resource: "an open resource, such as UK Biobank",
+              none: "no data about people or animals", uncertain: "not clear", other_language: "not in English", no_text: "no text" };
+  var c2 = card(cards, "Where the data come from", "How Metacheck sorts each of the preprints. A statement about ethics is expected when the authors collected the data, used records about individual people, or used existing data about people from a source Metacheck could not identify.");
+  hbars(c2, list(ranked(tally(known, function (p) { return p.esrc || "uncertain"; })), function (k) { return SRC[k] || k; }),
+        { total: n, labelW: 300, clip: 52, what: "Source of the data", unit: "Number" });
+
+  var KIND = { approval: "an ethics committee approved or reviewed the study", not_needed: "approval was not needed",
+               rules: "ethical rules were followed", permit: "a permit", none: "no statement found" };
+  var c3 = card(cards, "What the statements say", "The kind of statement about ethics, in the preprints for which one is expected.");
+  hbars(c3, list(ranked(tally(need, function (p) { return p.ekind || "none"; })), function (k) { return KIND[k] || k; }),
+        { total: nn, labelW: 300, clip: 52, color: C.s1, what: "Kind of statement", unit: "Number" });
+}
+
+function drawEthicsOld(cards) {
   var live = count(P, function (p) { return p.live > 0; });
   var eth = count(P, function (p) { return p.live > 0 && p.ethics > 0; });
   var c = card(cards, "", "Of all checked preprints, those whose text says they collected new data; of those, the ones that mention ethics approval. Point at a band to see the numbers.", true);
@@ -1631,6 +1735,7 @@ fetch("../data/totals.json", { cache: "no-cache" })
     section("relations", "How problems relate", "How strongly do potential issues correlate?", drawRelations);
     section("time", "Number of converted preprints over time", "", drawTime);
     section("pvalues", "P values", "Every p value Metacheck found in the text.", drawP);
+    section("misread", "Non-significant results", "How non-significant results are described.", drawMisread);
     section("statcheck", "Tests and effect sizes", "", drawStatcheck);
     section("power", "Power analyses", "", drawPower);
     section("code", "Code", "The code files in the preprints' repositories.", drawCode);

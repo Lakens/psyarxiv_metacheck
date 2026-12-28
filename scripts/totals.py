@@ -112,6 +112,19 @@ def num(x):
     return v if math.isfinite(v) else None
 
 
+def summary(result):
+    # the summary columns of all checks in one dict (they are stored with one
+    # or more checks, each as a table of one row)
+    out = {}
+    for m in (result.get("modules") or {}).values():
+        t = m.get("summary_table") if isinstance(m, dict) else None
+        t = t[0] if isinstance(t, list) and t else t
+        if isinstance(t, dict):
+            for k, v in t.items():
+                out[k] = v[0] if isinstance(v, list) and len(v) == 1 else v
+    return out
+
+
 def table(result, module):
     t = result.get("modules", {}).get(module, {}).get("table")
     return [r for r in t if isinstance(r, dict)] if isinstance(t, list) else []
@@ -360,8 +373,22 @@ def paper_row(i, item, result, acc):
         m = re.search(r"[<>=≤≥]\s*0?\.(\d+)", str(r.get("text") or ""))
         acc["p"].append([r3(p), r.get("p_comp") or "=", SECTION_CODE.get(r.get("section_type"), "o"),
                          1 if true(r.get("imprecise")) else 0, i, m.group(1) if m else None])
-    row["nonsig"] = len(table(result, "stat_p_nonsig"))
-    row["marg"] = len(table(result, "marginal"))
+    # the non-significant p values, and what the check (with a language
+    # model) says of the sentence around each: red or yellow when the
+    # sentence misinterprets it (28 December 2026)
+    ns = table(result, "stat_p_nonsig")
+    row["nonsig"] = len(ns)
+    row["nsjud"] = sum(1 for r in ns if r.get("misinterpreted") is not None)
+    row["nsred"] = sum(1 for r in ns if r.get("flag") == "red")
+    row["nsyel"] = sum(1 for r in ns if r.get("flag") == "yellow")
+    for r in ns:
+        if r.get("flag") in ("red", "yellow") and r.get("misinterpretation_type"):
+            acc["nonsig_types"][r.get("misinterpretation_type")] += 1
+    # marginal significance: red, or yellow for the less certain sentences
+    mg = table(result, "marginal")
+    row["marg"] = len(mg)
+    row["margred"] = sum(1 for r in mg if r.get("flag") == "red")
+    row["margyel"] = sum(1 for r in mg if r.get("flag") == "yellow")
 
     # StatCheck
     sc = table(result, "stat_check")
@@ -401,7 +428,10 @@ def paper_row(i, item, result, acc):
                              r.get("effect_size_metric") or None, r.get("software") or None,
                              r.get("power_type") or None, r.get("statistical_test") or None,
                              num(r.get("sample_size")), num(r.get("effect_size")),
-                             1 if true(r.get("complete")) else 0, i])
+                             1 if true(r.get("complete")) else 0, i,
+                             # described clearly (1) or only briefly (0), and its light
+                             None if not r.get("described") else 1 if r.get("described") == "clear" else 0,
+                             LIGHT_CODE.get(r.get("light"))])
 
     # preregistration, ethics
     pr = table(result, "prereg_check")
@@ -411,6 +441,13 @@ def paper_row(i, item, result, acc):
     eth = table(result, "ethics_check")
     row["live"] = sum(1 for r in eth if true(r.get("live_data")))
     row["ethics"] = sum(1 for r in eth if true(r.get("ethics")))
+    # the check's decisions for the article (28 December 2026): whether
+    # approval is needed, where the data come from, the kind of statement
+    s = summary(result)
+    need = s.get("needs_ethics")
+    row["eneed"] = None if need is None or str(need) in ("", "NA", "None") else 1 if true(need) else 0
+    row["esrc"] = s.get("data_source") if isinstance(s.get("data_source"), str) and s.get("data_source") else None
+    row["ekind"] = s.get("ethics_kind") if isinstance(s.get("ethics_kind"), str) and s.get("ethics_kind") else None
 
     # the repository
     repo = table(result, "repo_check")
@@ -567,7 +604,7 @@ def main():
     tally = load(os.path.join(data_dir, "tally.json"), {})
     state = load(os.path.join(data_dir, "state.json"), {})
     C, S = collections.Counter, lambda: collections.defaultdict(set)
-    acc = {"modules": [], "titles": {}, "p": [], "sc": [], "power": [], "d_pairs": [],
+    acc = {"modules": [], "titles": {}, "p": [], "sc": [], "power": [], "d_pairs": [], "nonsig_types": collections.Counter(),
            "section_types": C(), "domains": C(), "title_words": C(), "keywords": C(),
            "authors": S(), "countries": C(), "bib_types": C(), "ref_years": C(), "ref_ages": C(),
            "journals": C(), "cited": S(), "cited_info": {}, "es_symbols": C(),
@@ -631,6 +668,7 @@ def main():
         "p": acc["p"],
         "statcheck": acc["sc"],
         "power": acc["power"],
+        "nonsig_types": dict(acc["nonsig_types"]),
         "d_pairs": acc["d_pairs"],
         # per preprint (newest version, any metacheck), the age of its sample
         # from the data check's summaries (sample_age())

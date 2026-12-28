@@ -227,7 +227,8 @@ if (sys.nframe() == 0) {
     suppressMessages(library(metacheck))
   }
   source(system.file("plumber", "utils", "helpers.R", package = "metacheck"), local = FALSE)
-  # A language model for the power check only, as on the server (its
+  # A language model for the power check, stat_p_nonsig and ethics_check
+  # only, as on the server (its
   # app/llm_modules.R: metacheck has one switch, llm_use(), so it is set at
   # the start of every check): RERUN_LLM_MODEL, e.g. ollama/gpt-oss:120b-capped
   # on the SURF GPU workspace through an SSH tunnel (OLLAMA_BASE_URL).
@@ -235,7 +236,8 @@ if (sys.nframe() == 0) {
   if (nzchar(model)) {
     metacheck::llm_model(model)
     metacheck::llm_max_calls(5000L)
-    hook <- quote(metacheck::llm_use(isTRUE(module %in% "power")))
+    # as on the server since 28 December 2026: also stat_p_nonsig and ethics_check
+    hook <- quote(metacheck::llm_use(isTRUE(module %in% c("power", "stat_p_nonsig", "ethics_check"))))
     places <- list(asNamespace("metacheck"))
     if ("package:metacheck" %in% search()) places <- c(places, list(as.environment("package:metacheck")))
     for (where in places) suppressMessages(trace("module_run", tracer = hook, where = where, print = FALSE))
