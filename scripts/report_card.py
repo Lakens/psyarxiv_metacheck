@@ -120,7 +120,7 @@ def picture(page, out):
 
 def tags(osf_id, title):
     # the lines in the page's head for its preview card
-    title = htmlmod.escape(f"MetaCheck Report: {' '.join(str(title or '').split())}", quote=True)
+    title = htmlmod.escape(f"Metacheck Report: {' '.join(str(title or '').split())}", quote=True)
     page = f"{SITE}/{osf_id}/"
     lines = [("og:type", "article"), ("og:site_name", "Metacheck"), ("og:title", title),
              ("og:description", htmlmod.escape(PURPOSE, quote=True)), ("og:url", page),
